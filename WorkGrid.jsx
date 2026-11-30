@@ -147,7 +147,7 @@ function ArchiveGrid({ cases, view, pillar = "All" }) {
             return (
               <div key={p.key} style={{ marginBottom: 56 }}>
                 <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 18, paddingBottom: 14, borderBottom: `1.5px solid ${BW.ink}`, marginBottom: 14, flexWrap: "wrap" }}>
-                  <h2 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: "clamp(36px, 5vw, 56px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 1, margin: 0, color: p.color }}>
+                  <h2 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontSize: "clamp(36px, 5vw, 56px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 1, margin: 0, color: p.color }}>
                     {p.key}.
                   </h2>
                   <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(20,16,12,0.55)", fontWeight: 600 }}>

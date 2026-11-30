@@ -167,7 +167,7 @@ function ContactForm() {
           {state === "success" ? (
             <div style={{ padding: "48px 40px", background: BW.chalk50, border: `1px solid ${BW.ruleL}`, borderRadius: 4 }}>
               <div style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 18 }}>Message received</div>
-              <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(30px, 5vw, 44px)", fontWeight: 400, fontStyle: "italic", letterSpacing: "-0.015em", lineHeight: 1.1, margin: "0 0 20px", color: BW.ink }}>Thanks — we've got it.</h2>
+              <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(30px, 5vw, 44px)", fontWeight: 400, fontStyle: "normal", letterSpacing: "-0.015em", lineHeight: 1.1, margin: "0 0 20px", color: BW.ink }}>Thanks — we've got it.</h2>
               <p style={{ fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.55, color: BW.ink2, margin: "0 0 8px" }}>
                 Every message reaches Mark directly. You'll hear back within one business day.
               </p>

@@ -126,7 +126,7 @@ function BMArchiveMasthead({ totalCount, filteredCount }) {
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.5fr 1fr", gap: isMobile ? 32 : 80, alignItems: "end" }}>
-          <h1 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(56px, 12vw, 144px)", lineHeight: 0.9, letterSpacing: "-0.015em", margin: 0, color: BW.ink }}>
+          <h1 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(56px, 12vw, 144px)", lineHeight: 0.9, letterSpacing: "-0.015em", margin: 0, color: BW.ink }}>
             Everything<br/>on the desk.
           </h1>
           <div style={{ paddingBottom: isMobile ? 0 : 16 }}>
@@ -381,7 +381,7 @@ function BenchMarksArchivePage() {
             <div>
               {/* Result count + active chips */}
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: 14, borderBottom: `1.5px solid ${BW.ink}`, marginBottom: 24, flexWrap: "wrap", gap: 12 }}>
-                <h2 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(24px, 3vw, 36px)", lineHeight: 1, letterSpacing: "-0.02em", margin: 0 }}>
+                <h2 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(24px, 3vw, 36px)", lineHeight: 1, letterSpacing: "-0.02em", margin: 0 }}>
                   {filtered.length === 0 ? "No artifacts." : filtered.length === 1 ? "One artifact." : `${filtered.length} artifacts.`}
                 </h2>
                 <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700 }}>
