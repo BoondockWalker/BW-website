@@ -25,6 +25,15 @@
     line-height: 1.68 !important;
   }
 
+  /* Young Serif Regular reads heavier than Fraunces Regular because
+     its stroke contrast is lower. Drop display headlines to Light
+     (300) so they sit at a comparable weight to the Fraunces original.
+     Targets elements whose inline font-family stack still carries
+     "Fraunces" (the ffD fallback), so it hits display headlines only. */
+  [style*="Fraunces"] {
+    font-weight: 300 !important;
+  }
+
   /* Fixed trial badge so it's obvious this is the Young Serif variant */
   .ys-trial-badge {
     position: fixed; bottom: 16px; left: 16px; z-index: 9999;
