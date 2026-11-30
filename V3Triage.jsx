@@ -57,10 +57,10 @@ function V3Triage() {
           </h2>
           <div>
             <p style={{ fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.55, margin: "0 0 18px", color: BW.ink2 }}>
-              Most founders feel the symptom long before they can name it. The quick check below maps ten common patterns to a single response — <em style={{ fontFamily: BW.ffD, color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>watch</em>, <em style={{ fontFamily: BW.ffD, color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>treat</em>, or <em style={{ fontFamily: BW.ffD, color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>rebuild</em>. A useful starting point, not a diagnosis.
+              Most founders feel the symptom long before they can name it. The quick check below maps ten common patterns to a single response — <em style={{ fontFamily: BW.ffSerif, color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>watch</em>, <em style={{ fontFamily: BW.ffSerif, color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>treat</em>, or <em style={{ fontFamily: BW.ffSerif, color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>rebuild</em>. A useful starting point, not a diagnosis.
             </p>
             <p style={{ fontFamily: BW.ffSerif, fontSize: 14, lineHeight: 1.5, margin: 0, color: "rgba(20,16,12,0.65)" }}>
-              For the diagnosis, run the <em style={{ fontFamily: BW.ffD, color: BW.ink, fontStyle: "italic", fontWeight: 400 }}>Brand Triage</em> — a deeper, guided intake that returns a personalized written report on what's driving the discomfort and a recommended path forward.
+              For the diagnosis, run the <em style={{ fontFamily: BW.ffSerif, color: BW.ink, fontStyle: "italic", fontWeight: 400 }}>Brand Triage</em> — a deeper, guided intake that returns a personalized written report on what's driving the discomfort and a recommended path forward.
             </p>
           </div>
         </Reveal>
