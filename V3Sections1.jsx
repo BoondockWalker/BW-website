@@ -22,7 +22,7 @@ function V3Thesis() {
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.4fr 1fr", gap: isMobile ? 40 : 80, alignItems: "start" }}>
           <Reveal kind="rise">
             <p style={{ fontFamily: BW.ffD, fontSize: "clamp(32px, 6vw, 56px)", lineHeight: 1.08, fontStyle: "normal", margin: "0 0 32px", color: BW.ink, letterSpacing: "-0.015em", fontWeight: 400 }}>
-              Brand-led demand, built to <em style={{ fontStyle: "italic", color: BW.clay, fontWeight: 400 }}>compound.</em>
+              Brand-led demand, built to <em style={{ fontStyle: "normal", color: BW.clay, fontWeight: 400 }}>compound.</em>
             </p>
             <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(16px, 2.4vw, 20px)", lineHeight: 1.55, margin: "0 0 24px", color: BW.ink2, maxWidth: "44ch" }}>
               Most firms split brand and growth into separate disciplines, separate teams, separate invoices. We don't. Boondock Walker builds the brand foundation and the demand engine as <em style={{ fontFamily: BW.ffD, fontStyle: "italic", color: BW.ink, fontWeight: 400 }}>one connected system</em> — so the strategy that defines who you are is the same strategy generating pipeline. Senior principals lead the work. Our proprietary tools accelerate it. The outcomes carry forward.
@@ -49,7 +49,7 @@ function V3Thesis() {
       <div style={{ background: BW.ink, color: BW.chalk, borderTop: `1.5px solid ${BW.ink}` }}>
         <Reveal kind="rise" style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(40px, 6vw, 56px) clamp(20px, 5vw, 64px)", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 200px", alignItems: isMobile ? "start" : "center", gap: isMobile ? 24 : 40 }}>
           <p style={{ fontFamily: BW.ffD, fontSize: "clamp(36px, 8vw, 64px)", lineHeight: 1.02, fontStyle: "normal", margin: 0, color: BW.chalk, letterSpacing: "-0.02em", fontWeight: 400 }}>
-            Pipeline, <em style={{ color: BW.brass, fontStyle: "italic", fontWeight: 400 }}>not applause.</em>
+            Pipeline, <em style={{ color: BW.brass, fontStyle: "normal", fontWeight: 400 }}>not applause.</em>
           </p>
           <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(244,236,218,0.45)", fontWeight: 600, textAlign: isMobile ? "left" : "right", lineHeight: 1.5 }}>
             fig. 02.ii<br/>BDW · 2026
@@ -110,7 +110,7 @@ function V3Pillars() {
           <span>Capabilities · Three Pillars / One Arc</span>
         </div>
         <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(48px, 9vw, 96px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.92, margin: 0, color: BW.chalk, maxWidth: 1180 }}>
-          We do the <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "italic" }}>three things</em> most teams need from <em style={{ color: BW.brass, fontWeight: 400, fontStyle: "italic" }}>five</em> vendors.
+          We do the <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "normal" }}>three things</em> most teams need from <em style={{ color: BW.brass, fontWeight: 400, fontStyle: "normal" }}>five</em> vendors.
         </h2>
       </Reveal>
       <Reveal kind="cascade" stagger={140} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", borderTop: `1px solid rgba(244,236,218,0.18)` }}>
@@ -160,7 +160,7 @@ function V3BrandAgentFeature() {
           </div>
           <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(48px, 10vw, 112px)", lineHeight: 0.9, letterSpacing: "-0.03em", margin: 0, color: BW.chalk50 }}>
             Your brand,<br />
-            <em style={{ color: BW.clay300, fontStyle: "italic", fontWeight: 400 }}>on call.</em>
+            <em style={{ color: BW.clay300, fontStyle: "normal", fontWeight: 400 }}>on call.</em>
           </h2>
         </div>
         <div style={{ paddingBottom: isMobile ? 0 : 16 }}>

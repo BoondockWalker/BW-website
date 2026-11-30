@@ -1101,7 +1101,7 @@ function AiToolsBlock({ block }) {
         )}
         {b.title && (
           <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(36px, 5.6vw, 64px)", lineHeight: 1.0, letterSpacing: "-0.02em", margin: "0 0 20px", color: BW.ink, maxWidth: 900 }}>
-            {b.title.pre}{b.title.italic && <em style={{ color: BW.forest, fontStyle: "italic", fontWeight: 400 }}>{b.title.italic}</em>}{b.title.post}
+            {b.title.pre}{b.title.italic && <em style={{ color: BW.forest, fontStyle: "normal", fontWeight: 400 }}>{b.title.italic}</em>}{b.title.post}
           </h2>
         )}
         {b.lede && (

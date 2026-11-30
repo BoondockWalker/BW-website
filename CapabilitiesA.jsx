@@ -25,7 +25,7 @@ function CapHero() {
           </div>
           <h1 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 12vw, 156px)", lineHeight: 0.88, letterSpacing: "-0.015em", margin: 0, color: BW.chalk50, maxWidth: 1180 }}>
             {d.title}<br />
-            <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "italic" }}>{d.titleItalic}</em>
+            <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "normal" }}>{d.titleItalic}</em>
           </h1>
           <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2.4vw, 22px)", lineHeight: 1.5, color: BW.chalk2, maxWidth: "52ch", margin: "44px 0 0" }}>
             {d.standfirst}
