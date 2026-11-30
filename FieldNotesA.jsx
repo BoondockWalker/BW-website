@@ -108,7 +108,7 @@ function FNFeatured({ note, themed }) {
               <span style={{ width: 22, height: 1, background: c }} />
               <span>{note.issue} · {note.date}</span>
             </div>
-            <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "italic", fontSize: "clamp(40px, 7vw, 88px)", lineHeight: 0.96, letterSpacing: "-0.02em", margin: "0 0 24px", color: BW.ink }}>
+            <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "normal", fontSize: "clamp(40px, 7vw, 88px)", lineHeight: 0.96, letterSpacing: "-0.02em", margin: "0 0 24px", color: BW.ink }}>
               {note.title}
             </h2>
             <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 1.8vw, 21px)", lineHeight: 1.5, margin: 0, color: BW.ink2, maxWidth: "52ch" }}>{note.dek}</p>

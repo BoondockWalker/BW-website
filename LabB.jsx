@@ -191,7 +191,7 @@ function LabProductionModal({ item, onClose }) {
             <span style={{ color: BW.clay }}>For · {item.client}</span>
             <span style={{ color: BW.forest }}>● {item.status}</span>
           </div>
-          <h2 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(32px, 4.4vw, 56px)", lineHeight: 1, letterSpacing: "-0.02em", margin: 0, color: BW.ink }}>
+          <h2 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(32px, 4.4vw, 56px)", lineHeight: 1, letterSpacing: "-0.02em", margin: 0, color: BW.ink }}>
             {item.name}.
           </h2>
         </div>

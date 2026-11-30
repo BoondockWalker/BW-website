@@ -234,7 +234,7 @@ function BMToday({ artifact, isArchive, onPrev, onNext, onShare, sharing, shareT
         <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(56px, 8vw, 96px) clamp(20px, 5vw, 64px)" }}>
           <Eyebrow>§02 · Today</Eyebrow>
           <div style={{ marginTop: 28, padding: "64px 32px", border: `1.5px dashed ${BW.ruleL}`, textAlign: "center" }}>
-            <h2 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(36px, 6vw, 64px)", lineHeight: 1.04, letterSpacing: "-0.02em", margin: "0 0 14px", color: BW.ink }}>
+            <h2 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(36px, 6vw, 64px)", lineHeight: 1.04, letterSpacing: "-0.02em", margin: "0 0 14px", color: BW.ink }}>
               First artifact lands soon.
             </h2>
             <p style={{ fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.55, margin: 0, color: BW.ink2, maxWidth: "44ch", marginInline: "auto" }}>
@@ -870,7 +870,7 @@ function BMDesk({ desk }) {
           <span style={{ flex: 1, height: 1, background: BW.ruleL, minWidth: 32 }} />
         </div>
 
-        <h2 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(36px, 5vw, 64px)", lineHeight: 1, letterSpacing: "-0.02em", margin: "0 0 36px", color: BW.ink, maxWidth: "26ch" }}>
+        <h2 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(36px, 5vw, 64px)", lineHeight: 1, letterSpacing: "-0.02em", margin: "0 0 36px", color: BW.ink, maxWidth: "26ch" }}>
           What the operator's reading, listening to, and arguing with this week.
         </h2>
 
@@ -942,7 +942,7 @@ function BMRecentPosts({ posts }) {
           <span style={{ flex: 1, height: 1, background: "rgba(244,236,218,0.18)", minWidth: 32 }} />
         </div>
 
-        <h2 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(36px, 5vw, 64px)", lineHeight: 1, letterSpacing: "-0.02em", margin: "0 0 44px", color: BW.chalk50, maxWidth: "20ch" }}>
+        <h2 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(36px, 5vw, 64px)", lineHeight: 1, letterSpacing: "-0.02em", margin: "0 0 44px", color: BW.chalk50, maxWidth: "20ch" }}>
           From the field.
         </h2>
 
@@ -1029,7 +1029,7 @@ function BMEdits({ edits }) {
           <span style={{ flex: 1, height: 1, background: "rgba(244,236,218,0.18)", minWidth: 32 }} />
         </div>
 
-        <h2 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(36px, 5vw, 64px)", lineHeight: 1, letterSpacing: "-0.02em", margin: "0 0 44px", color: BW.chalk50, maxWidth: "20ch" }}>
+        <h2 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(36px, 5vw, 64px)", lineHeight: 1, letterSpacing: "-0.02em", margin: "0 0 44px", color: BW.chalk50, maxWidth: "20ch" }}>
           Where I changed my mind.
         </h2>
 
@@ -1153,7 +1153,7 @@ function BMRecent({ artifacts, todayId }) {
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: 16, borderBottom: `1.5px solid ${BW.ink}`, marginBottom: 28, flexWrap: "wrap", gap: 12 }}>
-          <h2 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(28px, 3.4vw, 40px)", lineHeight: 1, letterSpacing: "-0.02em", margin: 0 }}>
+          <h2 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(28px, 3.4vw, 40px)", lineHeight: 1, letterSpacing: "-0.02em", margin: 0 }}>
             Lately, on the desk.
           </h2>
           <a href="benchmarks-archive.html" style={{ fontFamily: BW.ffG, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 700, color: BW.ink, textDecoration: "none", borderBottom: `1.5px solid ${BW.ink}`, paddingBottom: 3 }}>
