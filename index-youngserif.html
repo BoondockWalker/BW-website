@@ -15,6 +15,32 @@
   a { cursor: pointer; }
   a:hover { opacity: 0.88; }
 
+  /* Young Serif has taller ascenders/descenders than Copernicus, so
+     the `line-height: 1.5` the body components bake in inline reads
+     too tight and produces awkward word gaps. Loosen line-height for
+     any element whose inline font-family stack still carries
+     "Copernicus" (the ffSerif fallback) — that isolates the override
+     to body paragraphs on this trial page. */
+  [style*="Copernicus"] {
+    line-height: 1.68 !important;
+  }
+
+  /* Young Serif Regular reads heavier than Fraunces Regular because
+     its stroke contrast is lower. Drop display headlines to Light
+     (300) so they sit at a comparable weight to the Fraunces original.
+     Targets elements whose inline font-family stack still carries
+     "Fraunces" (the ffD fallback), so it hits display headlines only. */
+  [style*="Fraunces"] {
+    font-weight: 300 !important;
+  }
+
+  /* Subheads non-italic. The :not(em) carve-out preserves inline
+     italic emphasis in body copy (e.g. "one connected system",
+     "make you the hero") — those stay italic for emphasis. */
+  [style*="Fraunces"]:not(em) {
+    font-style: normal !important;
+  }
+
   /* Fixed trial badge so it's obvious this is the Young Serif variant */
   .ys-trial-badge {
     position: fixed; bottom: 16px; left: 16px; z-index: 9999;
