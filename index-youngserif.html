@@ -16,13 +16,21 @@
   a:hover { opacity: 0.88; }
 
   /* Young Serif has taller ascenders/descenders than Copernicus, so
-     the `line-height: 1.5` the body components bake in inline reads
-     too tight and produces awkward word gaps. Loosen line-height for
-     any element whose inline font-family stack still carries
-     "Copernicus" (the ffSerif fallback) — that isolates the override
-     to body paragraphs on this trial page. */
+     the body paragraphs' inline `line-height: 1.55` reads too tight
+     and produces awkward word gaps. Target any element whose inline
+     font-family stack still carries "Copernicus" (the ffSerif
+     fallback) — isolates the override to body copy on this trial. */
   [style*="Copernicus"] {
-    line-height: 1.68 !important;
+    line-height: 1.8 !important;
+  }
+
+  /* Kill Young Serif's discretionary ligatures ("st", "ct", etc.) —
+     Mark doesn't want them anywhere on the trial. Applied to body
+     so it cascades to every child, and `* { ... inherit }` so inline
+     styles don't block the cascade. */
+  body, body * {
+    font-feature-settings: "liga" 0, "dlig" 0, "clig" 0 !important;
+    font-variant-ligatures: no-common-ligatures no-discretionary-ligatures no-contextual !important;
   }
 
   /* Young Serif Regular reads heavier than Fraunces Regular because
