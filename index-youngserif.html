@@ -43,11 +43,18 @@
     font-weight: 300 !important;
   }
 
-  /* Subheads non-italic. The :not(em) carve-out preserves inline
-     italic emphasis in body copy (e.g. "one connected system",
-     "make you the hero") — those stay italic for emphasis. */
-  [style*="Fraunces"]:not(em) {
+  /* Non-italic everywhere on the display stack — big headlines,
+     subheads, AND <em> emphasis that lives INSIDE a headline (like
+     "compound.", "not applause.", "on call."). */
+  [style*="Fraunces"] {
     font-style: normal !important;
+  }
+
+  /* Exception: <em> emphasis that lives inside a BODY paragraph
+     (Copernicus-stack parent) stays italic — those are real
+     emphases like "one connected system" and "make you the hero". */
+  [style*="Copernicus"] [style*="Fraunces"] {
+    font-style: italic !important;
   }
 
   /* Fixed trial badge so it's obvious this is the Young Serif variant */
