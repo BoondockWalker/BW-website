@@ -191,6 +191,13 @@ function NoteDetailPage({ note, themed, marginNotes, drop, related, recirc }) {
       {/* Hero — kicker, title, dek, meta */}
       <section style={{ background: BW.chalk, borderBottom: `0.75px solid ${BW.ink}` }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", padding: "clamp(36px, 5vw, 72px) clamp(20px, 5vw, 56px) clamp(32px, 4vw, 48px)" }}>
+          {/* Vesper lockup — shown only on the "Introducing Vesper"
+              launch note; sits above the kicker rail as a product mark. */}
+          {note.slug === "introducing-vesper" && (
+            <div style={{ marginBottom: 24 }}>
+              <img src="assets/vesper-lockup.svg" alt="Vesper" style={{ display: "block", height: 48, width: "auto" }} />
+            </div>
+          )}
           {/* kicker rail */}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 14, borderBottom: `0.75px solid ${BW.ink}`, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700, flexWrap: "wrap", gap: 10 }}>
             <span style={{ color: c }}>{note.kicker}</span>
