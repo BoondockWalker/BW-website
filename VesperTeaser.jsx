@@ -2,15 +2,15 @@
 /* Vesper — teaser page on the Boondock Walker site. Announces Vesper and
    routes all signups to the canonical waitlist at vesper.build. */
 
-function VesperMark({ height = 48 }) {
-  // The Vesper lockup — horizontal wordmark + sparkle. Shipped as an
-  // SVG asset so colour choices are preserved and the image survives
-  // downstream treatments without needing palette tokens.
+function VesperMark({ size = 72 }) {
+  // Compact Vesper mark — the gold sparkle enlarged inside a navy circle.
+  // Used on vesper.html, where the huge "Vesper." headline already carries
+  // the wordmark, so the lockup would read as a repeat.
   return (
     <img
-      src="assets/vesper-lockup.svg"
+      src="assets/vesper-mark.svg"
       alt="Vesper"
-      style={{ display: "block", height, width: "auto" }}
+      style={{ display: "block", width: size, height: size }}
     />
   );
 }
@@ -48,7 +48,7 @@ function VesperPage() {
           {/* Editorial nameplate */}
           <div style={{ display: "flex", flexDirection: isMobile ? "column" : "row", gap: isMobile ? 24 : 40, alignItems: isMobile ? "flex-start" : "flex-end", justifyContent: "space-between", paddingBottom: 28, borderBottom: `1px solid ${BW.ink}` }}>
             <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-              <VesperMark height={isMobile ? 40 : 56} />
+              <VesperMark size={isMobile ? 56 : 80} />
               <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                 <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700 }}>A bureau release · 2026</div>
                 <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(20,16,12,0.55)", fontWeight: 600 }}>From the Lab at Boondock Walker</div>

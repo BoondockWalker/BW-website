@@ -5,6 +5,18 @@ on `main`; the PR carries the full diff and the detailed rationale.
 Earlier work (go-live staging, Brand Agent build, Contact page) lives
 in git history prior to this file.
 
+## 2026-12-01
+
+### Vesper
+
+- **Teaser masthead — circle mark instead of the lockup.** The
+  horizontal Vesper wordmark was sitting directly above the giant
+  "Vesper." headline on vesper.html, so the name was reading twice in
+  a row. Swapped it for a compact mark: the gold sparkle enlarged
+  inside a navy circle outline (`assets/vesper-mark.svg`). The note
+  page (`note.html?slug=introducing-vesper`) still uses the full
+  lockup, where it isn't competing with a title.
+
 ## 2026-10-31
 
 ### Lab
