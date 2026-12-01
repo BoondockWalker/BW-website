@@ -2,27 +2,16 @@
 /* Vesper — teaser page on the Boondock Walker site. Announces Vesper and
    routes all signups to the canonical waitlist at vesper.build. */
 
-function VesperMark({ size = 96 }) {
-  // Editorial mark for the masthead — paired stars / dusk glyph
+function VesperMark({ height = 48 }) {
+  // The Vesper lockup — horizontal wordmark + sparkle. Shipped as an
+  // SVG asset so colour choices are preserved and the image survives
+  // downstream treatments without needing palette tokens.
   return (
-    <svg viewBox="0 0 100 100" width={size} height={size} aria-hidden="true" style={{ display: "block" }}>
-      <defs>
-        <pattern id="vgrain" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(20,16,12,0.2)" strokeWidth="1.4" />
-        </pattern>
-      </defs>
-      <circle cx="50" cy="50" r="44" fill="none" stroke={BW.ink} strokeWidth="1.3" />
-      <circle cx="50" cy="50" r="44" fill="url(#vgrain)" opacity="0.45" />
-      {/* horizon */}
-      <line x1="14" y1="62" x2="86" y2="62" stroke={BW.ink} strokeWidth="0.9" />
-      {/* the evening star — a four-point bloom */}
-      <g transform="translate(50 40)">
-        <polygon points="0,-18 3,0 18,0 3,3 0,18 -3,3 -18,0 -3,0" fill={BW.brass} stroke={BW.ink} strokeWidth="0.6" />
-        <circle cx="0" cy="0" r="2" fill={BW.ink} />
-      </g>
-      {/* lowercase mark */}
-      <text x="50" y="82" textAnchor="middle" fontFamily={BW.ffM} fontSize="9" letterSpacing="3" fill={BW.ink} fontWeight="700">VESPER</text>
-    </svg>
+    <img
+      src="assets/vesper-lockup.svg"
+      alt="Vesper"
+      style={{ display: "block", height, width: "auto" }}
+    />
   );
 }
 
@@ -59,7 +48,7 @@ function VesperPage() {
           {/* Editorial nameplate */}
           <div style={{ display: "flex", flexDirection: isMobile ? "column" : "row", gap: isMobile ? 24 : 40, alignItems: isMobile ? "flex-start" : "flex-end", justifyContent: "space-between", paddingBottom: 28, borderBottom: `1px solid ${BW.ink}` }}>
             <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-              <VesperMark size={isMobile ? 72 : 96} />
+              <VesperMark height={isMobile ? 40 : 56} />
               <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                 <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700 }}>A bureau release · 2026</div>
                 <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(20,16,12,0.55)", fontWeight: 600 }}>From the Lab at Boondock Walker</div>
