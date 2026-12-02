@@ -17,66 +17,107 @@ function VesperMark({ size = 72, theme = "light" }) {
 }
 
 /* NightSky — the atmospheric layer for §01.
-   A seeded star field (tiny chalk dots at varied opacities) and two
-   gold shooting-star streaks that cross the sky on a long loop. The
-   streaks are suppressed under prefers-reduced-motion, which leaves
-   a quiet, still night sky for people who asked for less motion. */
+   A seeded star field of 4-point sparkles (same geometry as the
+   Vesper mark) at varied sizes and opacities, and two gold shooting
+   stars that cross the sky — each a sparkle head leading a tail that
+   trails behind it. Suppressed under prefers-reduced-motion, which
+   leaves a quiet, still night sky. */
 function NightSky() {
+  // 4-point sparkle — centred in a 100×100 viewBox, same geometry as
+  // the Vesper mark's star. Reused for every star in the field and
+  // for the heads of both shooting stars.
+  const SPARKLE = "M50 10L54.5 45.5L90 50L54.5 54.5L50 90L45.5 54.5L10 50L45.5 45.5Z";
+
   // Deterministic placement — no randomness at render time, so the
   // field is stable across re-renders and between viewers.
+  // [left%, top%, baseOpacity, sizePx]
   const stars = [
-    [4,12,0.9,1.4],[9,38,0.6,1.1],[14,22,0.8,1.0],[18,64,0.7,1.2],[23,8,0.9,1.3],
-    [27,46,0.5,0.9],[31,78,0.7,1.1],[36,18,0.6,1.0],[40,52,0.9,1.5],[45,30,0.7,1.1],
-    [48,70,0.5,0.9],[53,14,0.8,1.2],[58,42,0.6,1.0],[62,82,0.9,1.4],[67,24,0.7,1.1],
-    [71,58,0.8,1.2],[76,36,0.6,1.0],[80,74,0.9,1.3],[84,16,0.5,0.9],[88,48,0.7,1.1],
-    [92,28,0.8,1.2],[95,66,0.6,1.0],[6,56,0.5,0.9],[12,86,0.7,1.1],[21,38,0.4,0.8],
-    [34,62,0.4,0.8],[44,10,0.5,0.9],[55,88,0.6,1.0],[65,50,0.4,0.8],[73,12,0.7,1.1],
-    [82,60,0.4,0.8],[91,84,0.5,0.9],[16,48,0.4,0.8],[29,28,0.6,1.0],[50,80,0.5,0.9],
-    [60,20,0.4,0.8],[70,90,0.6,1.0],[78,52,0.4,0.8],[86,32,0.5,0.9],[20,76,0.7,1.1],
+    [4,12,0.9,6],[9,38,0.6,4.5],[14,22,0.8,4.5],[18,64,0.7,5],[23,8,0.9,6],
+    [27,46,0.5,4],[31,78,0.7,4.5],[36,18,0.6,4.5],[40,52,0.9,7],[45,30,0.7,5],
+    [48,70,0.5,4],[53,14,0.8,5.5],[58,42,0.6,4.5],[62,82,0.9,6],[67,24,0.7,4.5],
+    [71,58,0.8,5.5],[76,36,0.6,4.5],[80,74,0.9,5.5],[84,16,0.5,4],[88,48,0.7,4.5],
+    [92,28,0.8,5],[95,66,0.6,4.5],[6,56,0.5,4],[12,86,0.7,4.5],[21,38,0.4,3.5],
+    [34,62,0.4,3.5],[44,10,0.5,4],[55,88,0.6,4.5],[65,50,0.4,3.5],[73,12,0.7,4.5],
+    [82,60,0.4,3.5],[91,84,0.5,4],[16,48,0.4,3.5],[29,28,0.6,4.5],[50,80,0.5,4],
+    [60,20,0.4,3.5],[70,90,0.6,4.5],[78,52,0.4,3.5],[86,32,0.5,4],[20,76,0.7,4.5],
   ];
+
+  // Shooting-star tracks. Motion lives in the per-track keyframes
+  // below; this array only carries the per-track layout.
+  const shoots = [
+    { top: "6%",  width: 320, size: 24 },
+    { top: "24%", width: 260, size: 20 },
+  ];
+
   return (
     <>
       <style>{`
-        @keyframes bdw-vesper-shoot {
-          0%   { transform: translate3d(-10vw, -6vh, 0) rotate(18deg); opacity: 0; }
-          6%   { opacity: 1; }
-          22%  { transform: translate3d(70vw, 36vh, 0) rotate(18deg); opacity: 0; }
-          100% { transform: translate3d(70vw, 36vh, 0) rotate(18deg); opacity: 0; }
+        @keyframes bdw-vesper-shoot-1 {
+          0%   { transform: translate3d(-18vw, -10vh, 0) rotate(22deg); opacity: 0; }
+          4%   { opacity: 1; }
+          20%  { transform: translate3d(78vw, 46vh, 0) rotate(22deg); opacity: 0; }
+          100% { transform: translate3d(78vw, 46vh, 0) rotate(22deg); opacity: 0; }
+        }
+        @keyframes bdw-vesper-shoot-2 {
+          0%   { transform: translate3d(-16vw, -8vh, 0) rotate(20deg); opacity: 0; }
+          4%   { opacity: 1; }
+          20%  { transform: translate3d(82vw, 40vh, 0) rotate(20deg); opacity: 0; }
+          100% { transform: translate3d(82vw, 40vh, 0) rotate(20deg); opacity: 0; }
         }
         @keyframes bdw-vesper-twinkle {
           0%, 100% { opacity: var(--bdw-star-a, 0.7); }
           50%      { opacity: calc(var(--bdw-star-a, 0.7) * 0.35); }
         }
-        .bdw-vesper-shoot { animation: bdw-vesper-shoot 14s linear infinite; will-change: transform, opacity; }
-        .bdw-vesper-shoot-2 { animation-delay: 7s; animation-duration: 16s; }
+        .bdw-vesper-shoot { will-change: transform, opacity; opacity: 0; }
+        .bdw-vesper-shoot-1 { animation: bdw-vesper-shoot-1 11s linear infinite; }
+        .bdw-vesper-shoot-2 { animation: bdw-vesper-shoot-2 13s linear 6.5s infinite; }
         .bdw-vesper-star { animation: bdw-vesper-twinkle 4.2s ease-in-out infinite; }
         @media (prefers-reduced-motion: reduce) {
           .bdw-vesper-shoot, .bdw-vesper-star { animation: none !important; }
           .bdw-vesper-shoot { opacity: 0 !important; }
         }
       `}</style>
-      {/* Star field */}
-      <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}>
-        {stars.map(([x, y, a, r], i) => (
-          <circle
+
+      {/* Star field — each sparkle is its own absolutely-positioned
+          SVG so the 4-point shape keeps 1:1 aspect at every width. */}
+      <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+        {stars.map(([x, y, a, size], i) => (
+          <svg
             key={i}
             className="bdw-vesper-star"
-            cx={x}
-            cy={y}
-            r={r * 0.18}
-            fill="#FBF7EE"
-            style={{ "--bdw-star-a": a, animationDelay: `${(i % 7) * 0.6}s` }}
-          />
+            viewBox="0 0 100 100"
+            style={{ position: "absolute", left: `${x}%`, top: `${y}%`, width: size, height: size, "--bdw-star-a": a, animationDelay: `${(i % 7) * 0.6}s` }}
+          >
+            <path d={SPARKLE} fill="#FBF7EE" />
+          </svg>
         ))}
-      </svg>
-      {/* Shooting stars — gold head with a trailing fade */}
-      {[0, 1].map((i) => (
+      </div>
+
+      {/* Shooting stars — each is a rotated rectangle holding a
+          trailing gradient tail on the left and a bright gold
+          sparkle head on the right, which leads the motion. */}
+      {shoots.map((s, i) => (
         <div
           key={i}
           aria-hidden="true"
-          className={`bdw-vesper-shoot${i === 1 ? " bdw-vesper-shoot-2" : ""}`}
-          style={{ position: "absolute", top: i === 0 ? "12%" : "28%", left: 0, width: 240, height: 1.5, pointerEvents: "none", background: "linear-gradient(90deg, rgba(200,149,90,0) 0%, rgba(200,149,90,0.25) 40%, rgba(200,149,90,0.85) 90%, #FBF7EE 100%)", filter: "drop-shadow(0 0 4px rgba(200,149,90,0.55))" }}
-        />
+          className={`bdw-vesper-shoot bdw-vesper-shoot-${i + 1}`}
+          style={{ position: "absolute", top: s.top, left: 0, width: s.width, height: s.size, pointerEvents: "none" }}
+        >
+          {/* Tail — brightest at the head end, fades back into dark */}
+          <div style={{
+            position: "absolute",
+            top: s.size / 2 - 1,
+            left: s.size / 2,
+            right: s.size,
+            height: 2,
+            background: "linear-gradient(90deg, rgba(200,149,90,0) 0%, rgba(200,149,90,0.25) 35%, rgba(200,149,90,0.75) 80%, rgba(251,247,238,0.95) 100%)",
+            filter: "drop-shadow(0 0 5px rgba(200,149,90,0.65))",
+          }} />
+          {/* Sparkle head — leads the motion */}
+          <svg viewBox="0 0 100 100" style={{ position: "absolute", top: 0, right: 0, width: s.size, height: s.size, filter: "drop-shadow(0 0 6px rgba(200,149,90,0.9))" }}>
+            <path d={SPARKLE} fill="#C8955A" />
+          </svg>
+        </div>
       ))}
     </>
   );
