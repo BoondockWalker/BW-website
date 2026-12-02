@@ -322,7 +322,7 @@ function VesperPage() {
             <span>§04</span><span style={{ width: 28, height: 1, background: BW.clay }} /><span>Who it's for</span>
           </div>
           <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(40px, 7vw, 72px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.98, margin: "0 0 48px", color: BW.ink, maxWidth: "26ch" }}>
-            A rock-solid foundation. <em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>Built for founders.</em>
+            A rock-solid foundation.<br/><em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>Built for founders.</em>
           </h2>
 
           <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", border: `1.5px solid ${BW.ink}`, background: BW.chalk }}>
