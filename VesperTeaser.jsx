@@ -18,14 +18,13 @@ function VesperMark({ size = 72, theme = "light" }) {
 
 /* NightSky — the atmospheric layer for §01.
    A seeded star field of 4-point sparkles (same geometry as the
-   Vesper mark) at varied sizes and opacities, and two gold shooting
-   stars that cross the sky — each a sparkle head leading a tail that
-   trails behind it. Suppressed under prefers-reduced-motion, which
-   leaves a quiet, still night sky. */
+   Vesper mark) at varied sizes and opacities, and a few falling
+   stars that cross down-left in under a second. The meteor rules
+   are ported verbatim from the Vesper app
+   (src/app/globals.css `.star-meteor` on branch claude/meteor-taper)
+   so the two surfaces share the same look. Suppressed under
+   prefers-reduced-motion. */
 function NightSky() {
-  // 4-point sparkle — centred in a 100×100 viewBox, same geometry as
-  // the Vesper mark's star. Reused for every star in the field and
-  // for the heads of both shooting stars.
   const SPARKLE = "M50 10L54.5 45.5L90 50L54.5 54.5L50 90L45.5 54.5L10 50L45.5 45.5Z";
 
   // Deterministic placement — no randomness at render time, so the
@@ -42,39 +41,74 @@ function NightSky() {
     [60,20,0.4,3.5],[70,90,0.6,4.5],[78,52,0.4,3.5],[86,32,0.5,4],[20,76,0.7,4.5],
   ];
 
-  // Shooting-star tracks. Motion lives in the per-track keyframes
-  // below; this array only carries the per-track layout.
-  const shoots = [
-    { top: "6%",  width: 320, size: 24 },
-    { top: "24%", width: 260, size: 20 },
+  // Falling stars. The Vesper app seeds these via mulberry32; here we
+  // pin them deterministically to a handful of starting positions in
+  // the right half of the hero, each with its own cycle length.
+  // [top%, left%, every(s), delay(s)]
+  const meteors = [
+    [12, 72, 18, 2],
+    [26, 82, 22, 11],
   ];
 
   return (
     <>
       <style>{`
-        @keyframes bdw-vesper-shoot-1 {
-          0%   { transform: translate3d(-18vw, -10vh, 0) rotate(22deg); opacity: 0; }
-          4%   { opacity: 1; }
-          20%  { transform: translate3d(78vw, 46vh, 0) rotate(22deg); opacity: 0; }
-          100% { transform: translate3d(78vw, 46vh, 0) rotate(22deg); opacity: 0; }
-        }
-        @keyframes bdw-vesper-shoot-2 {
-          0%   { transform: translate3d(-16vw, -8vh, 0) rotate(20deg); opacity: 0; }
-          4%   { opacity: 1; }
-          20%  { transform: translate3d(82vw, 40vh, 0) rotate(20deg); opacity: 0; }
-          100% { transform: translate3d(82vw, 40vh, 0) rotate(20deg); opacity: 0; }
-        }
+        /* Star field twinkle */
         @keyframes bdw-vesper-twinkle {
           0%, 100% { opacity: var(--bdw-star-a, 0.7); }
           50%      { opacity: calc(var(--bdw-star-a, 0.7) * 0.35); }
         }
-        .bdw-vesper-shoot { will-change: transform, opacity; opacity: 0; }
-        .bdw-vesper-shoot-1 { animation: bdw-vesper-shoot-1 11s linear infinite; }
-        .bdw-vesper-shoot-2 { animation: bdw-vesper-shoot-2 13s linear 6.5s infinite; }
         .bdw-vesper-star { animation: bdw-vesper-twinkle 4.2s ease-in-out infinite; }
+
+        /* .star-meteor — ported from vesper-app / globals.css
+           (branch claude/meteor-taper). Trail is a ::after wedge
+           clipped so it's full-height at the head and tapers to a
+           point at the tail. Head is a ::before dot centred on the
+           trail with a two-ring amber box-shadow. Must live on
+           pseudo-elements: a clip-path on the element itself would
+           clip the head too and kill its glow. */
+        .bdw-star-meteor {
+          position: absolute;
+          width: 150px;
+          height: 3.5px;
+          opacity: 0;
+          transform-origin: left center;
+          pointer-events: none;
+          animation: bdw-star-meteor var(--every, 16s) cubic-bezier(0.3, 0, 0.6, 1) var(--delay, 3s) infinite;
+        }
+        .bdw-star-meteor::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(90deg, rgba(255, 250, 240, 0.95) 0%, rgba(255, 244, 220, 0.55) 15%,
+                      rgba(232, 192, 121, 0.26) 44%, rgba(232, 192, 121, 0) 100%);
+          clip-path: polygon(0 0, 0 100%, 100% 50%);
+          filter: blur(0.35px);
+        }
+        .bdw-star-meteor::before {
+          content: "";
+          position: absolute;
+          left: -1.5px;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 4.5px;
+          height: 4.5px;
+          border-radius: 999px;
+          background: #FFF8EC;
+          box-shadow: 0 0 5px 1.5px rgba(255, 246, 228, 0.9), 0 0 14px 5px rgba(232, 192, 121, 0.34);
+          z-index: 1;
+        }
+        @keyframes bdw-star-meteor {
+          0%   { opacity: 0;   transform: rotate(-32deg) translateX(0); }
+          1%   { opacity: 1; }
+          5%   { opacity: 0.9; }
+          7%   { opacity: 0;   transform: rotate(-32deg) translateX(-260px); }
+          100% { opacity: 0;   transform: rotate(-32deg) translateX(-260px); }
+        }
+
         @media (prefers-reduced-motion: reduce) {
-          .bdw-vesper-shoot, .bdw-vesper-star { animation: none !important; }
-          .bdw-vesper-shoot { opacity: 0 !important; }
+          .bdw-star-meteor, .bdw-vesper-star { animation: none !important; }
+          .bdw-star-meteor { display: none; }
         }
       `}</style>
 
@@ -93,31 +127,14 @@ function NightSky() {
         ))}
       </div>
 
-      {/* Shooting stars — each is a rotated rectangle holding a
-          trailing gradient tail on the left and a bright gold
-          sparkle head on the right, which leads the motion. */}
-      {shoots.map((s, i) => (
-        <div
+      {/* Falling stars */}
+      {meteors.map(([top, left, every, delay], i) => (
+        <span
           key={i}
           aria-hidden="true"
-          className={`bdw-vesper-shoot bdw-vesper-shoot-${i + 1}`}
-          style={{ position: "absolute", top: s.top, left: 0, width: s.width, height: s.size, pointerEvents: "none" }}
-        >
-          {/* Tail — brightest at the head end, fades back into dark */}
-          <div style={{
-            position: "absolute",
-            top: s.size / 2 - 1,
-            left: s.size / 2,
-            right: s.size,
-            height: 2,
-            background: "linear-gradient(90deg, rgba(200,149,90,0) 0%, rgba(200,149,90,0.25) 35%, rgba(200,149,90,0.75) 80%, rgba(251,247,238,0.95) 100%)",
-            filter: "drop-shadow(0 0 5px rgba(200,149,90,0.65))",
-          }} />
-          {/* Sparkle head — leads the motion */}
-          <svg viewBox="0 0 100 100" style={{ position: "absolute", top: 0, right: 0, width: s.size, height: s.size, filter: "drop-shadow(0 0 6px rgba(200,149,90,0.9))" }}>
-            <path d={SPARKLE} fill="#C8955A" />
-          </svg>
-        </div>
+          className="bdw-star-meteor"
+          style={{ top: `${top}%`, left: `${left}%`, "--every": `${every}s`, "--delay": `${delay}s` }}
+        />
       ))}
     </>
   );
