@@ -2,16 +2,83 @@
 /* Vesper — teaser page on the Boondock Walker site. Announces Vesper and
    routes all signups to the canonical waitlist at vesper.build. */
 
-function VesperMark({ size = 72 }) {
-  // Compact Vesper mark — the gold sparkle enlarged inside a navy circle.
-  // Used on vesper.html, where the huge "Vesper." headline already carries
-  // the wordmark, so the lockup would read as a repeat.
+function VesperMark({ size = 72, theme = "light" }) {
+  // Compact Vesper mark — the gold sparkle inside a circle outline.
+  // "light" = navy circle on cream (default); "dark" = chalk circle on
+  // the night-sky treatment, where the navy variant would disappear.
+  const src = theme === "dark" ? "assets/vesper-mark-dark.svg" : "assets/vesper-mark.svg";
   return (
     <img
-      src="assets/vesper-mark.svg"
+      src={src}
       alt="Vesper"
       style={{ display: "block", width: size, height: size }}
     />
+  );
+}
+
+/* NightSky — the atmospheric layer for §01.
+   A seeded star field (tiny chalk dots at varied opacities) and two
+   gold shooting-star streaks that cross the sky on a long loop. The
+   streaks are suppressed under prefers-reduced-motion, which leaves
+   a quiet, still night sky for people who asked for less motion. */
+function NightSky() {
+  // Deterministic placement — no randomness at render time, so the
+  // field is stable across re-renders and between viewers.
+  const stars = [
+    [4,12,0.9,1.4],[9,38,0.6,1.1],[14,22,0.8,1.0],[18,64,0.7,1.2],[23,8,0.9,1.3],
+    [27,46,0.5,0.9],[31,78,0.7,1.1],[36,18,0.6,1.0],[40,52,0.9,1.5],[45,30,0.7,1.1],
+    [48,70,0.5,0.9],[53,14,0.8,1.2],[58,42,0.6,1.0],[62,82,0.9,1.4],[67,24,0.7,1.1],
+    [71,58,0.8,1.2],[76,36,0.6,1.0],[80,74,0.9,1.3],[84,16,0.5,0.9],[88,48,0.7,1.1],
+    [92,28,0.8,1.2],[95,66,0.6,1.0],[6,56,0.5,0.9],[12,86,0.7,1.1],[21,38,0.4,0.8],
+    [34,62,0.4,0.8],[44,10,0.5,0.9],[55,88,0.6,1.0],[65,50,0.4,0.8],[73,12,0.7,1.1],
+    [82,60,0.4,0.8],[91,84,0.5,0.9],[16,48,0.4,0.8],[29,28,0.6,1.0],[50,80,0.5,0.9],
+    [60,20,0.4,0.8],[70,90,0.6,1.0],[78,52,0.4,0.8],[86,32,0.5,0.9],[20,76,0.7,1.1],
+  ];
+  return (
+    <>
+      <style>{`
+        @keyframes bdw-vesper-shoot {
+          0%   { transform: translate3d(-10vw, -6vh, 0) rotate(18deg); opacity: 0; }
+          6%   { opacity: 1; }
+          22%  { transform: translate3d(70vw, 36vh, 0) rotate(18deg); opacity: 0; }
+          100% { transform: translate3d(70vw, 36vh, 0) rotate(18deg); opacity: 0; }
+        }
+        @keyframes bdw-vesper-twinkle {
+          0%, 100% { opacity: var(--bdw-star-a, 0.7); }
+          50%      { opacity: calc(var(--bdw-star-a, 0.7) * 0.35); }
+        }
+        .bdw-vesper-shoot { animation: bdw-vesper-shoot 14s linear infinite; will-change: transform, opacity; }
+        .bdw-vesper-shoot-2 { animation-delay: 7s; animation-duration: 16s; }
+        .bdw-vesper-star { animation: bdw-vesper-twinkle 4.2s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) {
+          .bdw-vesper-shoot, .bdw-vesper-star { animation: none !important; }
+          .bdw-vesper-shoot { opacity: 0 !important; }
+        }
+      `}</style>
+      {/* Star field */}
+      <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}>
+        {stars.map(([x, y, a, r], i) => (
+          <circle
+            key={i}
+            className="bdw-vesper-star"
+            cx={x}
+            cy={y}
+            r={r * 0.18}
+            fill="#FBF7EE"
+            style={{ "--bdw-star-a": a, animationDelay: `${(i % 7) * 0.6}s` }}
+          />
+        ))}
+      </svg>
+      {/* Shooting stars — gold head with a trailing fade */}
+      {[0, 1].map((i) => (
+        <div
+          key={i}
+          aria-hidden="true"
+          className={`bdw-vesper-shoot${i === 1 ? " bdw-vesper-shoot-2" : ""}`}
+          style={{ position: "absolute", top: i === 0 ? "12%" : "28%", left: 0, width: 240, height: 1.5, pointerEvents: "none", background: "linear-gradient(90deg, rgba(200,149,90,0) 0%, rgba(200,149,90,0.25) 40%, rgba(200,149,90,0.85) 90%, #FBF7EE 100%)", filter: "drop-shadow(0 0 4px rgba(200,149,90,0.55))" }}
+        />
+      ))}
+    </>
   );
 }
 
@@ -41,50 +108,55 @@ function VesperPage() {
     <div style={{ background: BW.chalk, minHeight: "100vh", fontFamily: BW.ffG, color: BW.ink }}>
       <SiteHeader current={null} sticky={true} />
 
-      {/* §01 — Masthead / Hero */}
-      <section style={{ background: BW.chalk, borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.04) 0 1px, transparent 1px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
-        <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(48px, 8vw, 96px) clamp(20px, 5vw, 64px) clamp(48px, 6vw, 80px)", position: "relative" }}>
+      {/* §01 — Masthead / Hero · Vesper night-sky treatment.
+          Dark navy ground (the lockup's navy), a quiet star field, and
+          two gold shooting-star streaks that cross the sky on a long
+          loop (suppressed under prefers-reduced-motion). The §02 band
+          below returns to cream, so the sky reads as one atmospheric
+          moment at the top of the page. */}
+      <section style={{ background: "radial-gradient(ellipse at 60% 0%, #233a52 0%, #1C2B3A 45%, #121c27 100%)", borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden", color: BW.chalk50 }}>
+        <NightSky />
+        <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(48px, 8vw, 96px) clamp(20px, 5vw, 64px) clamp(48px, 6vw, 80px)", position: "relative", zIndex: 2 }}>
           {/* Editorial nameplate */}
-          <div style={{ display: "flex", flexDirection: isMobile ? "column" : "row", gap: isMobile ? 24 : 40, alignItems: isMobile ? "flex-start" : "flex-end", justifyContent: "space-between", paddingBottom: 28, borderBottom: `1px solid ${BW.ink}` }}>
+          <div style={{ display: "flex", flexDirection: isMobile ? "column" : "row", gap: isMobile ? 24 : 40, alignItems: isMobile ? "flex-start" : "flex-end", justifyContent: "space-between", paddingBottom: 28, borderBottom: `1px solid rgba(251,247,238,0.28)` }}>
             <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-              <VesperMark size={isMobile ? 56 : 80} />
+              <VesperMark size={isMobile ? 56 : 80} theme="dark" />
               <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700 }}>A bureau release · 2026</div>
-                <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(20,16,12,0.55)", fontWeight: 600 }}>From the Lab at Boondock Walker</div>
+                <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700 }}>A bureau release · 2026</div>
+                <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(251,247,238,0.6)", fontWeight: 600 }}>From the Lab at Boondock Walker</div>
               </div>
             </div>
-            <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(20,16,12,0.55)", fontWeight: 600, textAlign: isMobile ? "left" : "right" }}>
+            <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(251,247,238,0.6)", fontWeight: 600, textAlign: isMobile ? "left" : "right" }}>
               Vol I · No 01<br/>Early access · rolling
             </div>
           </div>
 
           {/* Title */}
-          <h1 style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "normal", fontSize: "clamp(72px, 18vw, 220px)", lineHeight: 0.84, letterSpacing: "-0.02em", margin: "clamp(36px, 5vw, 56px) 0 clamp(28px, 4vw, 40px)", color: BW.ink }}>
+          <h1 style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "normal", fontSize: "clamp(72px, 18vw, 220px)", lineHeight: 0.84, letterSpacing: "-0.02em", margin: "clamp(36px, 5vw, 56px) 0 clamp(28px, 4vw, 40px)", color: BW.chalk50 }}>
             Vesper.
           </h1>
 
           {/* Tagline */}
-          <p style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(28px, 4.8vw, 56px)", lineHeight: 1.05, letterSpacing: "-0.015em", margin: "0 0 clamp(24px, 3vw, 32px)", color: BW.ink, maxWidth: "26ch" }}>
-            Build a living brand foundation, AI-guided — <em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>for founders and small businesses.</em>
+          <p style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(28px, 4.8vw, 56px)", lineHeight: 1.05, letterSpacing: "-0.015em", margin: "0 0 clamp(24px, 3vw, 32px)", color: BW.chalk50, maxWidth: "26ch" }}>
+            Build a living brand foundation,<br/>AI-guided — <em style={{ color: BW.brass, fontStyle: "italic", fontWeight: 400 }}>for founders and small businesses.</em>
           </p>
 
           {/* Standfirst */}
-          <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2.1vw, 22px)", lineHeight: 1.5, margin: "0 0 clamp(36px, 4vw, 48px)", color: BW.ink2, maxWidth: "62ch" }}>
+          <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2.1vw, 22px)", lineHeight: 1.5, margin: "0 0 clamp(36px, 4vw, 48px)", color: "rgba(251,247,238,0.82)", maxWidth: "62ch" }}>
             Most brands are built on a foundation that's never been defined. Vesper fixes that. A new product from the Boondock Walker Lab, Vesper guides founders and small business owners through a proven brand strategy process — and delivers a living brand foundation that grows with the business. Built for companies that aren't ready for a full agency engagement, but are ready to build something that lasts.
           </p>
 
-          {/* Ledger row */}
-          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(4, 1fr)", borderTop: `1px solid ${BW.ink}`, borderLeft: `1px solid ${BW.ink}` }}>
+          {/* Ledger row — dark tiles on the night sky */}
+          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(4, 1fr)", borderTop: `1px solid rgba(251,247,238,0.28)`, borderLeft: `1px solid rgba(251,247,238,0.28)` }}>
             {[
               { k: "What it is", v: "An AI-guided brand strategy platform from Boondock Walker" },
               { k: "Who it's for", v: "Founders and small businesses without a defined brand foundation" },
               { k: "How fast", v: "Days, not months" },
               { k: "How much", v: "A fraction of agency cost" },
             ].map((s) => (
-              <div key={s.k} style={{ padding: "18px 20px", borderRight: `1px solid ${BW.ink}`, borderBottom: `1px solid ${BW.ink}`, background: BW.chalk50 }}>
-                <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 6 }}>{s.k}</div>
-                <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 17, lineHeight: 1.25, color: BW.ink, fontWeight: 400, letterSpacing: "-0.01em" }}>{s.v}</div>
+              <div key={s.k} style={{ padding: "18px 20px", borderRight: `1px solid rgba(251,247,238,0.28)`, borderBottom: `1px solid rgba(251,247,238,0.28)`, background: "rgba(10,16,24,0.35)", backdropFilter: "blur(4px)" }}>
+                <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 6 }}>{s.k}</div>
+                <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 17, lineHeight: 1.25, color: BW.chalk50, fontWeight: 400, letterSpacing: "-0.01em" }}>{s.v}</div>
               </div>
             ))}
           </div>
