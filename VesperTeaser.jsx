@@ -239,7 +239,7 @@ function VesperPage() {
                 { letter: "E", k: "Execute",    v: "Everything comes together in your living brand foundation, ready from day one." },
               ].map((p, i) => (
                 <div key={p.letter} style={{ padding: "22px 22px", borderRight: !isMobile && i < 4 ? `1px solid ${BW.ruleL}` : "none", borderBottom: isMobile && i < 4 ? `1px solid ${BW.ruleL}` : "none", display: "flex", flexDirection: "column", gap: 10 }}>
-                  <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 48, lineHeight: 0.9, color: BW.clay, fontWeight: 400, letterSpacing: "-0.02em" }}>{p.letter}</div>
+                  <div style={{ fontFamily: BW.ffD, fontStyle: "normal", fontSize: 52, lineHeight: 0.9, color: BW.clay, fontWeight: 700, letterSpacing: "-0.035em" }}>{p.letter}</div>
                   <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 20, lineHeight: 1.15, color: BW.ink, fontWeight: 400, letterSpacing: "-0.015em" }}>{p.k}</div>
                   <div style={{ fontFamily: BW.ffSerif, fontSize: 14, lineHeight: 1.5, color: BW.ink2 }}>{p.v}</div>
                 </div>
@@ -263,45 +263,27 @@ function VesperPage() {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.2fr 1fr", gap: isMobile ? 28 : 64, alignItems: "start", marginBottom: 40 }}>
             <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(40px, 7vw, 72px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.98, margin: 0, color: BW.ink }}>
-              Not a document. <em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>A living foundation.</em>
+              Not a document.<br/><em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>A living foundation.</em>
             </h2>
             <p style={{ fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.6, color: BW.ink2, margin: 0, maxWidth: "44ch" }}>
               Everything your brand needs to operate with clarity — in one place, always current, built to grow with you.
             </p>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", border: `1.5px solid ${BW.ink}`, background: BW.chalk50 }}>
+          {/* Open 2-column layout — no outer box, no cross-rules; each
+              bucket carries a thin top rule in its own colour for ID.
+              align-items:start so the shorter bucket (02) doesn't get
+              stretched to match the taller one, which is where the
+              "hole" was coming from in the old windowpane version.
+              Keeps editorial rhythm after the bordered GUIDE row. */}
+          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", columnGap: 72, rowGap: isMobile ? 40 : 56, alignItems: "start" }}>
             {[
-              {
-                n: "01",
-                eyebrow: "Who you are",
-                title: "Internal Identity",
-                items: ["Vision", "Core Purpose", "Mission", "Core Brand Values", "Brand Personality"],
-                c: BW.clay,
-              },
-              {
-                n: "02",
-                eyebrow: "What you communicate",
-                title: "External Positioning",
-                items: ["Brand Promise", "Value Proposition", "Position Statement"],
-                c: BW.brass,
-              },
-              {
-                n: "03",
-                eyebrow: "How you show up",
-                title: "Identity Guidelines",
-                items: ["Color Palette", "Typography", "Image and Illustration Style", "Usage Guidelines"],
-                c: BW.plum,
-              },
-              {
-                n: "04",
-                eyebrow: "Putting it to work",
-                title: "Messaging in Action",
-                items: ["Email templates", "Social Media Messaging", "Elevator Pitch Frameworks"],
-                c: BW.forest,
-              },
-            ].map((b, i) => (
-              <div key={b.n} style={{ borderRight: !isMobile && i % 2 === 0 ? `1px solid ${BW.ink}` : "none", borderBottom: (!isMobile && i < 2) || (isMobile && i < 3) ? `1px solid ${BW.ink}` : "none", padding: "32px 28px 28px", display: "flex", flexDirection: "column", gap: 14 }}>
+              { n: "01", eyebrow: "Who you are",          title: "Internal Identity",    items: ["Vision", "Core Purpose", "Mission", "Core Brand Values", "Brand Personality"], c: BW.clay },
+              { n: "02", eyebrow: "What you communicate", title: "External Positioning", items: ["Brand Promise", "Value Proposition", "Position Statement"],                   c: BW.brass },
+              { n: "03", eyebrow: "How you show up",      title: "Identity Guidelines",  items: ["Color Palette", "Typography", "Image and Illustration Style", "Usage Guidelines"], c: BW.plum },
+              { n: "04", eyebrow: "Putting it to work",   title: "Messaging in Action",  items: ["Email templates", "Social Media Messaging", "Elevator Pitch Frameworks"],      c: BW.forest },
+            ].map((b) => (
+              <div key={b.n} style={{ borderTop: `3px solid ${b.c}`, paddingTop: 18, display: "flex", flexDirection: "column", gap: 14 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
                   <div style={{ fontFamily: BW.ffG, fontSize: 32, fontWeight: 700, color: b.c, letterSpacing: "-0.02em", lineHeight: 0.9 }}>{b.n}</div>
                   <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: b.c, fontWeight: 700 }}>{b.eyebrow}</div>
