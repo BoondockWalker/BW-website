@@ -146,8 +146,13 @@ function VesperPage() {
   );
 
   return (
-    <div style={{ background: BW.chalk, minHeight: "100vh", fontFamily: BW.ffG, color: BW.ink }}>
-      <SiteHeader current={null} sticky={true} />
+    <div style={{ minHeight: "100vh", fontFamily: BW.ffG, color: BW.ink }}>
+      {/* bisect=false keeps the nav fully transparent so the night-sky
+          navy (carried by the body) reads continuously through it;
+          tone="dark" switches the top-rail text to chalk for the dark
+          hero. The top rail scrolls off before the pill pins, so the
+          dark tone only applies while the sky is in view. */}
+      <SiteHeader current={null} sticky={true} bisect={false} tone="dark" />
 
       {/* §01 — Masthead / Hero · Vesper night-sky treatment.
           Dark navy ground (the lockup's navy), a quiet star field, and
