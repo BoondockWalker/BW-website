@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-label="Vesper mark">
+  <!-- Dark-sky variant: chalk circle outline + gold star. Used on the
+       Vesper teaser's night-sky masthead, where the navy circle of the
+       light mark would disappear into the background. -->
+  <circle cx="50" cy="50" r="47" fill="none" stroke="#FBF7EE" stroke-width="1.5"/>
+  <path fill="#C8955A" d="M50 22L54.7 45.3L78 50L54.7 54.7L50 78L45.3 54.7L22 50L45.3 45.3Z"/>
+</svg>

@@ -5,6 +5,21 @@ on `main`; the PR carries the full diff and the detailed rationale.
 Earlier work (go-live staging, Brand Agent build, Contact page) lives
 in git history prior to this file.
 
+## 2026-12-02
+
+### Vesper
+
+- **Teaser masthead — night-sky treatment.** The §01 hero on
+  vesper.html flips from cream to Vesper-navy, with a quiet twinkling
+  star field and two gold shooting-star streaks that cross on a long
+  loop (`prefers-reduced-motion` suppresses them and holds the sky
+  still). The compact mark picks up a dark-sky variant
+  (`assets/vesper-mark-dark.svg`) — chalk circle outline, gold
+  sparkle — so it reads against the navy. Tagline now breaks after
+  "brand foundation," with "AI-guided" on its own line. Rest of the
+  page stays as-is so the sky reads as one atmospheric moment at the
+  top.
+
 ## 2026-12-01
 
 ### Vesper
