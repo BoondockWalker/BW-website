@@ -457,7 +457,7 @@
   let selected = [];
   let ranked = [];
 
-  // Bodie (BrandTriageGuide.jsx) listens for these and reacts.
+  // Bob (BrandTriageGuide.jsx) listens for these and reacts.
   function emit(type, detail) {
     try { window.dispatchEvent(new CustomEvent('bw:triage', { detail: Object.assign({ type: type }, detail || {}) })); } catch (e) {}
   }

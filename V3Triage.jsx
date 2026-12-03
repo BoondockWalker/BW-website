@@ -20,7 +20,7 @@ function V3Triage() {
 
   const [selected, setSelected] = React.useState(new Set());
 
-  // Dr. Bodie reacts to each change: { id, added, n } — n doubles as the mascot's actionKey.
+  // Dr. Bob reacts to each change: { id, added, n } — n doubles as the mascot's actionKey.
   const [lastPick, setLastPick] = React.useState(null);
   const toggle = (id) => {
     const added = !selected.has(id);
@@ -170,13 +170,13 @@ function V3Triage() {
               </div>
             )}
 
-            {/* Dr. Bodie, on call */}
+            {/* Dr. Bob, on call */}
             <div style={{ position: "relative", borderTop: `1px solid rgba(244,236,218,0.18)`, display: "flex", alignItems: "flex-end", gap: isNarrow ? 4 : 10, padding: isNarrow ? "8px 16px 0 4px" : "8px 26px 0 10px" }}>
               <div style={{ flex: "0 0 auto", marginBottom: -4 }}>
-                <BAMascot role="doctor" size={isNarrow ? 112 : 150} expression={doc.expr} action={doc.action} actionKey={lastPick ? lastPick.n : 0} interactive={!isMobile} title="Dr. Bodie, the Brand Agent mascot, reading your chart" />
+                <BAMascot role="doctor" size={isNarrow ? 112 : 150} expression={doc.expr} action={doc.action} actionKey={lastPick ? lastPick.n : 0} interactive={!isMobile} title="Dr. Bob, the Brand Agent mascot, reading your chart" />
               </div>
               <div aria-live="polite" style={{ flex: 1, alignSelf: "center", padding: "14px 0 18px" }}>
-                <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 6 }}>Dr. Bodie · On call</div>
+                <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 6 }}>Dr. Bob · On call</div>
                 <p key={lastPick ? lastPick.n : 0} style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: isNarrow ? 16 : 18, lineHeight: 1.3, margin: 0, color: "rgba(244,236,218,0.86)", letterSpacing: "-0.01em", animation: "bodieLine 420ms ease-out" }}>{doc.line}</p>
               </div>
               <style>{"@keyframes bodieLine{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion: reduce){@keyframes bodieLine{from{opacity:1}to{opacity:1}}}"}</style>
@@ -223,7 +223,7 @@ function V3Triage() {
   );
 }
 
-/* What Dr. Bodie says and does, given the chart so far. */
+/* What Dr. Bob says and does, given the chart so far. */
 function triageDoctorLine(selected, lastPick, symptoms) {
   const count = selected.size;
   if (!lastPick || count === 0) {

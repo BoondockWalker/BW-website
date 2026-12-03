@@ -1,5 +1,5 @@
 /* global React, ReactDOM, BW, BAMascot, useMediaQuery */
-/* Bodie as the brand agent on the full Brand Triage (brand-triage.html).
+/* Bob as the brand agent on the full Brand Triage (brand-triage.html).
 
    The intake itself is vanilla JS; it fires `bw:triage` CustomEvents on
    window ({ type, ... }) and this component turns them into a line of
@@ -21,10 +21,10 @@ const BT_CATEGORY_LINES = {
 function btReact(e) {
   switch (e.type) {
     case "step":
-      if (e.step === 0) return { expr: "happy", action: "wave", line: "Hi, I'm Bodie. I'll keep you company while you fill this in. It takes about two minutes." };
+      if (e.step === 0) return { expr: "happy", action: "wave", line: "Hi, I'm Bob. I'll keep you company while you fill this in. It takes about two minutes." };
       if (e.step === 1) return { expr: "neutral", action: "nod", line: "Pick anything that sounds like your week. There aren't any wrong answers here." };
       if (e.step === 2) return { expr: "thinking", action: "think", line: "Now the harder part. If you could only fix one of these, which would it be?" };
-      if (e.step === 4) return { expr: "starstruck", action: "wave", line: "Here's your read. If you'd like to talk it through with one of us, the button below books a call." };
+      if (e.step === 4) return { expr: "happy", action: "wave", line: "Here's your read. If you'd like to talk it through with one of us, the button below books a call." };
       if (e.step === 3) return { expr: "happy", action: "write", line: "Last bit. Tell me where to send your report and I'll get it written up." };
       return null;
     case "select": {
@@ -36,7 +36,7 @@ function btReact(e) {
     }
     case "rank":
       if (!e.added) return { expr: "neutral", action: "nod", line: "Taken off the list. Reorder or swap as much as you like." };
-      if (e.count === 1) return { expr: "focused", action: "write", line: "That's your headline. Add a few more if they're close behind." };
+      if (e.count === 1) return { expr: "neutral", action: "write", line: "That's your headline. Add a few more if they're close behind." };
       if (e.count >= 5) return { expr: "happy", action: "nod", line: "Five is the limit, and it's a good, focused list." };
       return { expr: "neutral", action: "write", line: "Got it, that's number " + e.count + "." };
     case "formComplete":
@@ -67,16 +67,16 @@ function BrandTriageGuide() {
 
   const bubble = (
     <div style={{ position: "relative", background: BW.chalk50, border: `1.5px solid ${BW.ink}`, padding: "14px 36px 16px 16px", boxShadow: isWide ? "6px 6px 0 rgba(20,16,12,0.12)" : "none", maxWidth: isWide ? 300 : "none" }}>
-      <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 6 }}>Bodie · Brand agent</div>
+      <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 6 }}>Bob · Brand agent</div>
       <p key={say.n} aria-live="polite" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 17, lineHeight: 1.32, margin: 0, color: BW.ink, letterSpacing: "-0.01em", animation: "bodieLine 420ms ease-out" }}>{say.line}</p>
-      <button onClick={toggle} aria-label="Tuck Bodie's notes away" style={{ position: "absolute", top: 6, right: 6, width: 28, height: 28, border: 0, background: "transparent", color: BW.ink3, fontSize: 18, lineHeight: 1, cursor: "pointer" }}>×</button>
+      <button onClick={toggle} aria-label="Tuck Bob's notes away" style={{ position: "absolute", top: 6, right: 6, width: 28, height: 28, border: 0, background: "transparent", color: BW.ink3, fontSize: 18, lineHeight: 1, cursor: "pointer" }}>×</button>
       {isWide && <span aria-hidden style={{ position: "absolute", right: 58, bottom: -11, width: 18, height: 18, background: BW.chalk50, borderRight: `1.5px solid ${BW.ink}`, borderBottom: `1.5px solid ${BW.ink}`, transform: "rotate(45deg)" }} />}
     </div>
   );
 
   const mascot = (
-    <div onClick={open ? undefined : toggle} title={open ? undefined : "Show Bodie's notes"} style={{ flex: "0 0 auto" }}>
-      <BAMascot role="agent" size={isWide ? 150 : 96} expression={say.expr} action={say.action} actionKey={say.n} interactive={isWide && open} title="Bodie, the Brand Agent mascot, guiding the Brand Triage" />
+    <div onClick={open ? undefined : toggle} title={open ? undefined : "Show Bob's notes"} style={{ flex: "0 0 auto" }}>
+      <BAMascot role="agent" size={isWide ? 150 : 96} expression={say.expr} action={say.action} actionKey={say.n} interactive={isWide && open} title="Bob, the Brand Agent mascot, guiding the Brand Triage" />
     </div>
   );
 
@@ -98,7 +98,7 @@ function BrandTriageGuide() {
     <div style={{ display: "flex", alignItems: "center", gap: 10, margin: "0 0 28px", cursor: open ? "default" : "pointer" }}>
       {keyframes}
       {mascot}
-      {open ? <div style={{ flex: 1 }}>{bubble}</div> : <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink3, fontWeight: 600 }} onClick={toggle}>Show Bodie's notes</span>}
+      {open ? <div style={{ flex: 1 }}>{bubble}</div> : <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink3, fontWeight: 600 }} onClick={toggle}>Show Bob's notes</span>}
     </div>
   );
 }
