@@ -33,33 +33,146 @@ function AboutHero({ showDiagram }) {
   );
 }
 
-/* Compact editorial diagram of bureau structure */
+/* Compact editorial diagram of bureau structure.
+   The un-agency model flexes with each engagement — brand stays at
+   the centre; the bench reshapes around it. The figure cycles
+   through a handful of real engagement shapes so the reader sees
+   that flex instead of one frozen hub-and-spoke. Each shape has
+   its own satellite count, sizes, angles, and caption.
+   prefers-reduced-motion freezes the figure on the first shape. */
+const AB_HUB = { cx: 160, cy: 125, r: 34 };
+const AB_SLOT_COUNT = 8;
+const AB_SHAPES = [
+  {
+    cap: "brand at centre · full bench",
+    sats: [
+      { ang: 0,   r: 78, sz: 14, lbl: "BRAND" },
+      { ang: 60,  r: 78, sz: 14, lbl: "DEMAND" },
+      { ang: 120, r: 78, sz: 14, lbl: "LAB" },
+      { ang: 180, r: 78, sz: 14, lbl: "STRATEGY" },
+      { ang: 240, r: 78, sz: 14, lbl: "VOICE" },
+      { ang: 300, r: 78, sz: 14, lbl: "BENCH" },
+    ],
+  },
+  {
+    cap: "brand-led · focused bench",
+    sats: [
+      { ang: 20,  r: 72, sz: 18, lbl: "BRAND" },
+      { ang: 110, r: 82, sz: 11, lbl: "VOICE" },
+      { ang: 200, r: 76, sz: 16, lbl: "STRATEGY" },
+      { ang: 300, r: 78, sz: 12, lbl: "LAB" },
+    ],
+  },
+  {
+    cap: "demand-forward · mixed bench",
+    sats: [
+      { ang: 0,   r: 72, sz: 18, lbl: "DEMAND" },
+      { ang: 70,  r: 80, sz: 13, lbl: "BRAND" },
+      { ang: 140, r: 76, sz: 11, lbl: "STRATEGY" },
+      { ang: 215, r: 80, sz: 13, lbl: "LAB" },
+      { ang: 290, r: 78, sz: 12, lbl: "VOICE" },
+    ],
+  },
+  {
+    cap: "advisory · tight bench",
+    sats: [
+      { ang: 30,  r: 86, sz: 20, lbl: "BRAND" },
+      { ang: 150, r: 86, sz: 18, lbl: "STRATEGY" },
+      { ang: 270, r: 86, sz: 16, lbl: "DEMAND" },
+    ],
+  },
+  {
+    cap: "integrated build · weighted bench",
+    sats: [
+      { ang: 10,  r: 74, sz: 16, lbl: "BRAND" },
+      { ang: 70,  r: 78, sz: 14, lbl: "DEMAND" },
+      { ang: 128, r: 76, sz: 15, lbl: "LAB" },
+      { ang: 190, r: 80, sz: 11, lbl: "STRATEGY" },
+      { ang: 250, r: 78, sz: 13, lbl: "VOICE" },
+      { ang: 318, r: 80, sz: 10, lbl: "BENCH" },
+    ],
+  },
+];
+
 function AboutHeroDiagram() {
+  const [shapeIdx, setShapeIdx] = React.useState(0);
+  const [reduced, setReduced] = React.useState(false);
+
+  React.useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  React.useEffect(() => {
+    if (reduced) return;
+    const t = setInterval(() => setShapeIdx(i => (i + 1) % AB_SHAPES.length), 4200);
+    return () => clearInterval(t);
+  }, [reduced]);
+
+  const activeIdx = reduced ? 0 : shapeIdx;
+  const active = AB_SHAPES[activeIdx];
+
+  // Pad to a fixed number of slots so React keys stay stable and
+  // satellites can smoothly resize / reposition / fade rather than
+  // unmount-and-remount between shapes.
+  const slots = Array.from({ length: AB_SLOT_COUNT }, (_, i) => {
+    const s = active.sats[i];
+    if (s) return { ...s, on: true };
+    // Place inactive slots at their last known angle (fade in place
+    // rather than snap back to 0°).
+    const prev = AB_SHAPES[(activeIdx + AB_SHAPES.length - 1) % AB_SHAPES.length].sats[i];
+    return { ang: prev?.ang ?? 0, r: prev?.r ?? 78, sz: prev?.sz ?? 10, lbl: "", on: false };
+  });
+
   return (
-    <svg viewBox="0 0 320 240" width="100%" style={{ display: "block", border: `0.75px solid ${BW.ink}` }}>
+    <svg viewBox="0 0 320 240" width="100%" style={{ display: "block", border: `0.75px solid ${BW.ink}` }} aria-label="The un-agency model, flexing across engagement shapes">
+      <style>{`
+        .ab-sat          { transition: opacity 0.55s ease; }
+        .ab-sat circle   { transition: cx 0.8s cubic-bezier(.4,0,.2,1), cy 0.8s cubic-bezier(.4,0,.2,1), r 0.8s cubic-bezier(.4,0,.2,1); }
+        .ab-sat line     { transition: x2 0.8s cubic-bezier(.4,0,.2,1), y2 0.8s cubic-bezier(.4,0,.2,1); }
+        .ab-sat text     { transition: x 0.8s cubic-bezier(.4,0,.2,1), y 0.8s cubic-bezier(.4,0,.2,1), opacity 0.4s ease; }
+        .ab-cap          { transition: opacity 0.45s ease; }
+        @media (prefers-reduced-motion: reduce) {
+          .ab-sat, .ab-sat circle, .ab-sat line, .ab-sat text, .ab-cap { transition: none !important; }
+        }
+      `}</style>
       <defs>
         <pattern id="abhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(20,16,12,0.18)" strokeWidth="1.5" /></pattern>
       </defs>
       <rect x="0" y="0" width="100%" height="100%" fill={BW.chalk50} />
       <rect x="0" y="0" width="100%" height="100%" fill="url(#abhatch)" opacity="0.35" />
       <text x="14" y="22" fontFamily={BW.ffM} fontSize="9" letterSpacing="2" fill={BW.ink2} fontWeight="700">FIG · 01 — THE BUREAU</text>
-      <circle cx="160" cy="125" r="34" fill={BW.clay} />
-      <text x="160" y="121" textAnchor="middle" fontFamily={BW.ffM} fontSize="8.5" letterSpacing="1.6" fill={BW.chalk50} fontWeight="700">YOUR</text>
-      <text x="160" y="134" textAnchor="middle" fontFamily={BW.ffM} fontSize="8.5" letterSpacing="1.6" fill={BW.chalk50} fontWeight="700">BRAND</text>
-      {[0, 60, 120, 180, 240, 300].map((deg, i) => {
-        const r = 78;
-        const x = 160 + r * Math.cos((deg - 90) * Math.PI / 180);
-        const y = 125 + r * Math.sin((deg - 90) * Math.PI / 180);
-        const labels = ["Brand", "Demand", "Lab", "Strategy", "Voice", "Bench"];
+
+      {/* Satellites — drawn first so the hub paints over their lines. */}
+      {slots.map((s, i) => {
+        const rad = (s.ang - 90) * Math.PI / 180;
+        const x = AB_HUB.cx + s.r * Math.cos(rad);
+        const y = AB_HUB.cy + s.r * Math.sin(rad);
         return (
-          <g key={deg}>
-            <line x1="160" y1="125" x2={x} y2={y} stroke={BW.ink} strokeWidth="0.75" opacity="0.4" />
-            <circle cx={x} cy={y} r="14" fill={BW.chalk} stroke={BW.ink} strokeWidth="0.75" />
-            <text x={x} y={y + 3} textAnchor="middle" fontFamily={BW.ffM} fontSize="7" letterSpacing="1" fill={BW.ink} fontWeight="700">{labels[i].toUpperCase()}</text>
+          <g key={i} className="ab-sat" style={{ opacity: s.on ? 1 : 0 }}>
+            <line x1={AB_HUB.cx} y1={AB_HUB.cy} x2={x} y2={y} stroke={BW.ink} strokeWidth="0.75" opacity="0.4" />
+            <circle cx={x} cy={y} r={s.sz} fill={BW.chalk} stroke={BW.ink} strokeWidth="0.75" />
+            <text x={x} y={y + 3} textAnchor="middle" fontFamily={BW.ffM} fontSize="7" letterSpacing="1" fill={BW.ink} fontWeight="700" style={{ opacity: s.on && s.sz >= 11 ? 1 : 0 }}>{s.lbl}</text>
           </g>
         );
       })}
-      <text x="306" y="230" textAnchor="end" fontFamily={BW.ffD} fontStyle="italic" fontSize="11" fill={BW.ink2}>brand at center · bench around</text>
+
+      {/* Hub — always at centre, slight breathing pulse */}
+      <circle cx={AB_HUB.cx} cy={AB_HUB.cy} r={AB_HUB.r} fill={BW.clay} />
+      <text x={AB_HUB.cx} y={AB_HUB.cy - 4} textAnchor="middle" fontFamily={BW.ffM} fontSize="8.5" letterSpacing="1.6" fill={BW.chalk50} fontWeight="700">YOUR</text>
+      <text x={AB_HUB.cx} y={AB_HUB.cy + 9} textAnchor="middle" fontFamily={BW.ffM} fontSize="8.5" letterSpacing="1.6" fill={BW.chalk50} fontWeight="700">BRAND</text>
+
+      {/* Caption — one <text> per shape, stacked and crossfaded by index.
+          Keeps text-content changes from snapping mid-fade. */}
+      {AB_SHAPES.map((sh, i) => (
+        <text key={i} className="ab-cap" x="306" y="230" textAnchor="end" fontFamily={BW.ffD} fontStyle="italic" fontSize="11" fill={BW.ink2} style={{ opacity: i === activeIdx ? 1 : 0 }}>
+          {sh.cap}
+        </text>
+      ))}
     </svg>
   );
 }
