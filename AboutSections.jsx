@@ -79,9 +79,9 @@ function AboutHero({ showDiagram }) {
           <span>Vol. XII · No 04</span>
           <span>Cleveland · 41.49°N</span>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1.15fr", gap: isMobile ? 32 : 56, paddingTop: "clamp(28px, 4vw, 48px)", alignItems: "center" }}>
+        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.5fr 1fr", gap: isMobile ? 32 : 56, paddingTop: "clamp(28px, 4vw, 48px)", alignItems: "center" }}>
           <div>
-            <h1 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 12vw, 156px)", lineHeight: 0.88, letterSpacing: "-0.02em", margin: 0, color: BW.ink }}>
+            <h1 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 13vw, 200px)", lineHeight: 0.88, letterSpacing: "-0.02em", margin: 0, color: BW.ink }}>
               Not an agency.<br /><em style={{ fontStyle: "normal", fontWeight: 400, color: BW.clay }}>The right team.</em>
             </h1>
             <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(18px, 2vw, 24px)", lineHeight: 1.45, margin: "clamp(28px, 3vw, 40px) 0 0", color: BW.ink2, maxWidth: "44ch" }}>
@@ -251,10 +251,11 @@ function AboutHeroDiagram() {
 
       {/* White webbing — all aura circles in one goo-filtered group
           so they merge into a single organic shape that morphs with
-          the team. The hub aura is always present; satellite auras
-          shrink to r=0 at the hub when their slot isn't active, so
-          the merged shape smoothly contracts back to the hub. */}
-      <g filter="url(#ab-goo)">
+          the team. 80% opacity so the ghost pattern on the hero bg
+          reads through the webbing. Hub aura always present; sat
+          auras shrink to r=0 at the hub when their slot is inactive,
+          so the merged shape smoothly contracts back to the hub. */}
+      <g filter="url(#ab-goo)" opacity="0.8">
         <circle cx={AB_HUB.cx} cy={AB_HUB.cy} r="74" fill="#FFFFFF" />
         {slots.map((s, i) => (
           <circle key={`aura-${i}`} className="ab-aura" cx={s.x} cy={s.y} r={s.auraR} fill="#FFFFFF" />
