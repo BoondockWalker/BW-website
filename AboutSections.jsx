@@ -74,22 +74,36 @@ function AboutHero({ showDiagram }) {
     <section style={{ background: BW.chalk, color: BW.ink, fontFamily: BW.ffG, borderBottom: `0.75px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
       <AboutBgPattern />
       <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(24px, 4vw, 40px) clamp(20px, 5vw, 64px) clamp(48px, 6vw, 80px)", position: "relative", zIndex: 1 }}>
+        {/* Top editorial rail */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 14, borderBottom: `0.75px solid ${BW.ink}`, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700, flexWrap: "wrap", gap: 12 }}>
           <span>About the model</span>
           <span>Vol. XII · No 04</span>
           <span>Cleveland · 41.49°N</span>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.5fr 1fr", gap: isMobile ? 32 : 56, paddingTop: "clamp(28px, 4vw, 48px)", alignItems: "center" }}>
-          <div>
-            <h1 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 13vw, 200px)", lineHeight: 0.88, letterSpacing: "-0.02em", margin: 0, color: BW.ink }}>
-              Not an agency.<br /><em style={{ fontStyle: "normal", fontWeight: 400, color: BW.clay }}>The right team.</em>
-            </h1>
-            <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(18px, 2vw, 24px)", lineHeight: 1.45, margin: "clamp(28px, 3vw, 40px) 0 0", color: BW.ink2, maxWidth: "44ch" }}>
-              Most agencies sell you a fixed team and ask the work to fit around it. We do it the other way: each engagement gets a team built around your brand — the right mix of strategy, voice, demand, and lab work, with the senior names you hired on the file from day one.
-            </p>
-          </div>
-          {showDiagram && !isMobile && <AboutHeroDiagram />}
+
+        {/* Headline — full container width, two lines */}
+        <h1 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 13vw, 200px)", lineHeight: 0.88, letterSpacing: "-0.02em", margin: "clamp(28px, 4vw, 48px) 0 0", color: BW.ink }}>
+          Not an agency.<br /><em style={{ fontStyle: "normal", fontWeight: 400, color: BW.clay }}>The right team.</em>
+        </h1>
+
+        {/* Paragraph (top-left, narrow) + Animation (bottom-right) */}
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
+          gap: isMobile ? 32 : 56,
+          marginTop: "clamp(32px, 4vw, 56px)",
+          alignItems: "end",
+        }}>
+          <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(18px, 2vw, 24px)", lineHeight: 1.45, margin: 0, color: BW.ink2, maxWidth: "44ch", alignSelf: "start" }}>
+            Most agencies sell you a fixed team and ask the work to fit around it. We do it the other way: each engagement gets a team built around your brand — the right mix of strategy, voice, demand, and lab work, with the senior names you hired on the file from day one.
+          </p>
+          {showDiagram && !isMobile && (
+            <div style={{ alignSelf: "end", justifySelf: "end", width: "100%", maxWidth: 600 }}>
+              <AboutHeroDiagram />
+            </div>
+          )}
         </div>
+
         <div style={{ marginTop: "clamp(36px, 5vw, 64px)", paddingTop: 24, borderTop: `0.75px solid ${BW.ink}`, display: "flex", flexWrap: "wrap", gap: "clamp(20px, 3vw, 48px)", fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700 }}>
           <span>— Founded 2015</span>
           <span>— A team per engagement</span>
@@ -214,8 +228,15 @@ function AboutHeroDiagram() {
 
   React.useEffect(() => {
     if (reduced) return;
-    const t = setInterval(() => setTeamIdx(i => (i + 1) % AB_TEAMS.length), AB_CYCLE_MS);
-    return () => clearInterval(t);
+    // First morph lands quickly so the viewer sees motion right away,
+    // then the normal AB_CYCLE_MS hold between subsequent morphs.
+    let timer;
+    const advance = () => {
+      setTeamIdx(i => (i + 1) % AB_TEAMS.length);
+      timer = setTimeout(advance, AB_CYCLE_MS);
+    };
+    timer = setTimeout(advance, 1000);
+    return () => clearTimeout(timer);
   }, [reduced]);
 
   const slots = abResolveSlots(AB_TEAMS[teamIdx]);
