@@ -1,4 +1,4 @@
-/* global React, BW, BAMascot, useMediaQuery */
+/* global React, BW */
 /* Homepage v3 — Sections following the editorial L1/N1 system */
 
 /* §02 — Thesis manifesto. Cream paper, big serif statement, numbered tenets, marquee */
@@ -148,18 +148,6 @@ window.V3Pillars = V3Pillars;
    ──────────────────────────────────────────────────────────────────── */
 function V3BrandAgentFeature() {
   const isMobile = useMediaQuery("(max-width: 900px)");
-  // Bob gives a little wiggle the first time the section scrolls into view.
-  const bobRef = React.useRef(null);
-  const [hello, setHello] = React.useState(0);
-  React.useEffect(() => {
-    const el = bobRef.current;
-    if (!el || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { setHello(1); io.disconnect(); }
-    }, { threshold: 0.6 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
   return (
     <section id="brand-agent-feature" style={{ position: "relative", background: BW.ink, color: BW.chalk50, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, overflow: "hidden" }}>
       <div aria-hidden style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.025) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "screen", pointerEvents: "none" }} />
@@ -176,11 +164,6 @@ function V3BrandAgentFeature() {
           </h2>
         </div>
         <div style={{ paddingBottom: isMobile ? 0 : 16 }}>
-          {window.BAMascot && (
-            <div ref={bobRef} style={{ margin: isMobile ? "0 0 12px -8px" : "0 0 8px -22px", width: "fit-content" }}>
-              <BAMascot role="agent" size={isMobile ? 120 : 220} expression="happy" action="wiggle" actionKey={hello} interactive={!isMobile} title="Bob, the Brand Agent mascot" />
-            </div>
-          )}
           <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2vw, 20px)", lineHeight: 1.55, color: BW.chalk2, margin: "0 0 28px", maxWidth: "44ch" }}>
             An AI agent that knows your brand — built from your foundation, calibrated by senior principals, and maintained as your brand evolves.
           </p>
