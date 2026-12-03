@@ -6,7 +6,7 @@ compatibility_flags = ["nodejs_compat"]
 # Tighten this to your production origin(s) once deployed.
 # During dev, "*" is fine.
 [vars]
-ALLOWED_ORIGINS = "https://boondockwalker.github.io,https://boondockwalker.com,http://localhost:8000"
+ALLOWED_ORIGINS = "https://stage.boondockwalker.com,https://boondockwalker.github.io,https://boondockwalker.com,http://localhost:8000"
 EMAIL_FROM = "Boondock Walker <hello@boondockwalker.com>"
 EMAIL_SUBJECT = "Your Brand Triage Report"
 
