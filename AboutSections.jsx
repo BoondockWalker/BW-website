@@ -38,13 +38,15 @@ function AboutHero({ showDiagram }) {
    distinct constellation around a fixed client at the centre. The
    figure forms one team, holds it, then the dots collapse behind
    the clay hub before the next team emerges from behind the hub.
-   Behind the current team: a faint "webbing" of ghostly hub-and-
-   spoke clusters — other configurations lurking in the atmosphere.
+   Behind the current team: a webbing — six ghost clusters linked
+   to each other and to the client hub, so the backdrop reads as
+   one connected network of possible team configurations.
    No box, no border, no caption — stands free on the hero bg.
    prefers-reduced-motion freezes the figure on the first team. */
 const AB_HUB = { cx: 220, cy: 180, r: 42 };
 
-/* Five engagement teams. */
+/* Seven engagement teams — each a distinct shape, size mix, and
+   count, so the cycle shows real variety per client. */
 const AB_TEAMS = [
   { sats: [
     { ang:   0, r: 108, sz: 20 },
@@ -55,8 +57,8 @@ const AB_TEAMS = [
     { ang: 300, r: 108, sz: 20 },
   ] },
   { sats: [
-    { ang:  25, r:  98, sz: 28 },
-    { ang: 110, r: 114, sz: 14 },
+    { ang:  25, r:  98, sz: 30 },
+    { ang: 110, r: 116, sz: 12 },
     { ang: 200, r: 104, sz: 22 },
     { ang: 300, r: 108, sz: 17 },
   ] },
@@ -68,9 +70,9 @@ const AB_TEAMS = [
     { ang: 290, r: 108, sz: 17 },
   ] },
   { sats: [
-    { ang:  30, r: 124, sz: 28 },
-    { ang: 150, r: 124, sz: 25 },
-    { ang: 270, r: 124, sz: 22 },
+    { ang:  30, r: 128, sz: 30 },
+    { ang: 150, r: 128, sz: 26 },
+    { ang: 270, r: 128, sz: 22 },
   ] },
   { sats: [
     { ang:  10, r: 102, sz: 22 },
@@ -81,38 +83,70 @@ const AB_TEAMS = [
     { ang: 275, r: 108, sz: 14 },
     { ang: 320, r: 116, sz: 20 },
   ] },
+  /* Dense specialist team — 8 smaller dots, close in */
+  { sats: [
+    { ang:  22, r: 104, sz: 13 },
+    { ang:  67, r: 108, sz: 15 },
+    { ang: 112, r: 104, sz: 12 },
+    { ang: 157, r: 108, sz: 14 },
+    { ang: 202, r: 104, sz: 13 },
+    { ang: 247, r: 108, sz: 15 },
+    { ang: 292, r: 104, sz: 12 },
+    { ang: 337, r: 108, sz: 14 },
+  ] },
+  /* One-dominant team — a single large service with three supports */
+  { sats: [
+    { ang:   0, r:  94, sz: 34 },
+    { ang: 120, r: 116, sz: 15 },
+    { ang: 200, r: 108, sz: 17 },
+    { ang: 310, r: 116, sz: 13 },
+  ] },
 ];
 
-/* Ghost clusters — static webbing behind the active team.
-   Each is a small hub + a few outline satellites + spokes, drawn
-   at very low opacity so the hero background reads through. */
+/* Ghost clusters — static webbing behind the active team. Each is
+   a small hub + a few outline satellites + spokes. The ghosts then
+   connect to each other and to the main hub via extra web lines
+   so the backdrop reads as one network, not a scatter. */
 const AB_GHOSTS = [
-  { cx:  60, cy:  50, hubR: 12, sats: [{ ang:  35, r: 34, sz:  8 }, { ang: 130, r: 30, sz:  6 }, { ang: 240, r: 36, sz: 10 }] },
-  { cx: 395, cy:  60, hubR:  9, sats: [{ ang:   0, r: 28, sz:  7 }, { ang:  90, r: 32, sz:  5 }, { ang: 180, r: 26, sz:  8 }, { ang: 280, r: 30, sz:  5 }] },
-  { cx:  50, cy: 300, hubR: 10, sats: [{ ang:  30, r: 30, sz:  6 }, { ang: 150, r: 34, sz:  8 }, { ang: 270, r: 28, sz:  5 }] },
-  { cx: 400, cy: 310, hubR: 13, sats: [{ ang:  10, r: 36, sz:  9 }, { ang:  85, r: 30, sz:  6 }, { ang: 170, r: 34, sz:  8 }, { ang: 235, r: 28, sz:  6 }, { ang: 310, r: 36, sz:  7 }] },
-  { cx: 220, cy:  24, hubR:  8, sats: [{ ang:  60, r: 22, sz:  5 }, { ang: 180, r: 24, sz:  6 }, { ang: 300, r: 22, sz:  5 }] },
-  { cx: 220, cy: 338, hubR:  7, sats: [{ ang:  40, r: 20, sz:  5 }, { ang: 200, r: 22, sz:  6 }] },
+  { cx:  58, cy:  48, hubR: 13, sats: [{ ang:  35, r: 38, sz:  9 }, { ang: 130, r: 32, sz:  6 }, { ang: 240, r: 40, sz: 11 }] },
+  { cx: 395, cy:  58, hubR: 10, sats: [{ ang:   0, r: 30, sz:  7 }, { ang:  90, r: 34, sz:  5 }, { ang: 180, r: 28, sz:  8 }, { ang: 280, r: 32, sz:  6 }] },
+  { cx:  48, cy: 300, hubR: 11, sats: [{ ang:  30, r: 32, sz:  7 }, { ang: 150, r: 36, sz:  9 }, { ang: 270, r: 30, sz:  6 }] },
+  { cx: 405, cy: 308, hubR: 14, sats: [{ ang:  10, r: 40, sz: 10 }, { ang:  85, r: 32, sz:  6 }, { ang: 170, r: 36, sz:  9 }, { ang: 235, r: 30, sz:  6 }, { ang: 310, r: 38, sz:  8 }] },
+  { cx: 220, cy:  22, hubR:  9, sats: [{ ang:  60, r: 24, sz:  6 }, { ang: 180, r: 26, sz:  7 }, { ang: 300, r: 24, sz:  5 }] },
+  { cx: 220, cy: 340, hubR:  8, sats: [{ ang:  40, r: 22, sz:  6 }, { ang: 200, r: 24, sz:  7 }] },
+];
+
+/* Perimeter mesh — pairs of ghost indices that get a connecting
+   line. Chosen so the lines don't cross the active hub. */
+const AB_GHOST_LINKS = [
+  [0, 1], [1, 3], [3, 2], [2, 0],  // corner perimeter
+  [4, 0], [4, 1],                   // top centre to top corners
+  [5, 2], [5, 3],                   // bottom centre to bottom corners
 ];
 
 const AB_HOLD_MS = 3200;
 const AB_SWAP_MS = 750;
 
+/* Webbing colour — a darker tone of the chalk hero background so
+   the mesh reads as atmosphere, not inkwork. Picked by shifting
+   chalk (#F4ECDA) ~22% darker. */
+const AB_WEB = "#CFC4A7";
+
 function AboutGhost({ cx, cy, hubR, sats }) {
   return (
-    <g opacity="0.1">
+    <g>
       {sats.map((s, i) => {
         const rad = (s.ang - 90) * Math.PI / 180;
         const x = cx + s.r * Math.cos(rad);
         const y = cy + s.r * Math.sin(rad);
         return (
           <g key={i}>
-            <line x1={cx} y1={cy} x2={x} y2={y} stroke={BW.ink} strokeWidth="0.75" />
-            <circle cx={x} cy={y} r={s.sz} fill="none" stroke={BW.ink} strokeWidth="0.75" />
+            <line x1={cx} y1={cy} x2={x} y2={y} stroke={AB_WEB} strokeWidth="0.9" />
+            <circle cx={x} cy={y} r={s.sz} fill="none" stroke={AB_WEB} strokeWidth="0.9" />
           </g>
         );
       })}
-      <circle cx={cx} cy={cy} r={hubR} fill="none" stroke={BW.ink} strokeWidth="1.2" />
+      <circle cx={cx} cy={cy} r={hubR} fill="none" stroke={AB_WEB} strokeWidth="1.5" />
     </g>
   );
 }
@@ -182,7 +216,18 @@ function AboutHeroDiagram() {
         }
       `}</style>
 
-      {/* Ghost webbing — static, low opacity, behind everything */}
+      {/* Ghost webbing — static, drawn in darker-chalk, behind
+          everything. Three layers, back to front:
+          1. Perimeter links between ghost cluster centres
+          2. Radial spokes from every ghost cluster into the hub
+          3. The ghost clusters themselves (hub + outline sats). */}
+      {AB_GHOST_LINKS.map(([a, b], i) => {
+        const g1 = AB_GHOSTS[a], g2 = AB_GHOSTS[b];
+        return <line key={`glink-${i}`} x1={g1.cx} y1={g1.cy} x2={g2.cx} y2={g2.cy} stroke={AB_WEB} strokeWidth="0.9" />;
+      })}
+      {AB_GHOSTS.map((g, i) => (
+        <line key={`ghub-${i}`} x1={g.cx} y1={g.cy} x2={AB_HUB.cx} y2={AB_HUB.cy} stroke={AB_WEB} strokeWidth="0.9" />
+      ))}
       {AB_GHOSTS.map((g, i) => <AboutGhost key={i} {...g} />)}
 
       {/* Exiting team — collapses behind the hub */}
