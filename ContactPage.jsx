@@ -64,7 +64,7 @@ function ContactMasthead() {
         </div>
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.5fr 1fr", gap: isMobile ? 32 : 80, alignItems: "end" }}>
           <h1 style={{ fontFamily: BW.ffD, fontSize: "clamp(72px, 15vw, 148px)", fontWeight: 400, letterSpacing: "-0.015em", lineHeight: 0.9, margin: 0, color: BW.ink }}>
-            Say<br/><em style={{ color: BW.clay, fontStyle: "normal", fontWeight: 400 }}>hello.</em>
+            Say <em style={{ color: BW.clay, fontStyle: "normal", fontWeight: 400 }}>hello.</em>
           </h1>
           <div style={{ paddingBottom: isMobile ? 0 : 24 }}>
             <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(16px, 2vw, 19px)", lineHeight: 1.55, margin: 0, color: BW.ink2, maxWidth: "46ch" }}>
