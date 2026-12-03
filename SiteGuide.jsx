@@ -16,13 +16,24 @@ const BG_STOP = new Set("a an and are as at be but by can do does for from get g
 function bgTokens(s) {
   return String(s || "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9&+ ]+/g, " ").split(/\s+/).filter((w) => w && !BG_STOP.has(w));
 }
-function bgStem(w) { return w.length > 4 ? w.replace(/(ings|ing|ies|es|s|ed)$/, "") : w; }
+// A small stemmer so "websites", "branding" and "agencies" meet "website",
+// "brand" and "agency". Both sides go through it, so it only has to be consistent.
+function bgStem(w) {
+  if (w.length <= 3) return w;
+  if (/ies$/.test(w)) return w.slice(0, -3) + "y";
+  if (/(ss|us|is)$/.test(w)) return w;
+  if (/(sses|xes|ches|shes)$/.test(w)) return w.slice(0, -2);
+  if (/s$/.test(w)) return w.slice(0, -1);
+  if (w.length > 5 && /ing$/.test(w)) return w.slice(0, -3);
+  if (w.length > 4 && /ed$/.test(w)) return w.slice(0, -2);
+  return w;
+}
 
 // Score every destination against the question; best first.
 function bgMatch(query, list) {
   const q = " " + String(query).toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9&+ ]+/g, " ").replace(/\s+/g, " ") + " ";
   const qt = bgTokens(query).map(bgStem);
-  if (!qt.length) return [];
+  if (!q.trim()) return [];
   return list.map((d) => {
     let score = 0;
     for (const k of d.keywords) {
@@ -55,11 +66,22 @@ function SiteGuide() {
 
   // Step aside while Dr. Bob's quick check is on screen (homepage).
   React.useEffect(() => {
-    const el = document.getElementById("triage");
-    if (!el || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver((es) => setHidden(es.some((e) => e.isIntersecting && e.intersectionRatio > 0.15)), { threshold: [0, 0.15, 0.5] });
-    io.observe(el);
-    return () => io.disconnect();
+    if (!("IntersectionObserver" in window)) return;
+    let io = null, tries = 0;
+    // The section is taller than the screen, so measure how much of the
+    // screen it fills rather than how much of it is showing.
+    io = new IntersectionObserver((es) => {
+      const e = es[es.length - 1];
+      const vh = (e.rootBounds && e.rootBounds.height) || window.innerHeight;
+      setHidden(e.isIntersecting && e.intersectionRect.height > vh * 0.3);
+    }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
+    // The homepage sections render after this script runs, so look for the
+    // quick check for a few seconds before giving up.
+    const t = setInterval(() => {
+      const el = document.getElementById("triage");
+      if (el) { clearInterval(t); io.observe(el); } else if (++tries > 40) clearInterval(t);
+    }, 250);
+    return () => { clearInterval(t); io.disconnect(); };
   }, []);
 
   const react = (expr, action) => setMood((m) => ({ expr, action, n: m.n + 1 }));
@@ -79,9 +101,14 @@ function SiteGuide() {
     const asked = String(text || "").trim();
     if (!asked && !presetIds) return;
     let results = presetIds ? presetIds.map((id) => G.destinations.find((d) => d.id === id)).filter(Boolean) : bgMatch(asked, G.destinations);
+    // A destination can bring a companion along (a case study brings Work).
+    for (const d of results.slice(0, 1)) for (const id of d.also || []) {
+      const extra = G.destinations.find((x) => x.id === id);
+      if (extra && !results.includes(extra)) results = [...results, extra];
+    }
     results = results.filter((d) => !bgHere(d.href)).slice(0, 3);
     if (results.length) {
-      setAnswer({ asked, line: results[0].line, results });
+      setAnswer({ asked, line: results[0].line, results, preset: !!presetIds });
       react("happy", "nod");
     } else {
       const fb = (G.fallback || []).map((id) => G.destinations.find((d) => d.id === id)).filter(Boolean);
@@ -90,7 +117,7 @@ function SiteGuide() {
     }
   };
 
-  const submit = (e) => { e.preventDefault(); ask(q); };
+  const submit = (e) => { e.preventDefault(); ask(q); setQ(""); };
 
   const W = isNarrow ? "calc(100vw - 24px)" : 360;
   const size = isNarrow ? 78 : 96;
@@ -101,6 +128,7 @@ function SiteGuide() {
       <div style={{ ...mono, color: BW.clay, marginBottom: 8, paddingRight: 28 }}>Bob · Site guide</div>
       <button onClick={closePanel} aria-label="Close Bob's guide" style={{ position: "absolute", top: 8, right: 8, width: 32, height: 32, border: 0, background: "transparent", color: BW.ink3, fontSize: 20, lineHeight: 1, cursor: "pointer" }}>×</button>
 
+      {answer && answer.asked && !answer.preset && <div style={{ fontFamily: BW.ffG, fontSize: 13, color: BW.ink3 || "rgba(20,16,12,0.6)", margin: "0 0 6px" }}>You asked: “{answer.asked}”</div>}
       <p aria-live="polite" key={answer ? answer.asked + answer.line : "hello"} style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 17, lineHeight: 1.32, margin: "0 0 12px", color: BW.ink, letterSpacing: "-0.01em", animation: "bobGuideLine 360ms ease-out" }}>
         {answer ? answer.line : G.greeting}
       </p>
