@@ -11,7 +11,7 @@ function AboutHero({ showDiagram }) {
           <span>Vol. XII · No 04</span>
           <span>Cleveland · 41.49°N</span>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.5fr 1fr", gap: isMobile ? 32 : 80, paddingTop: "clamp(28px, 4vw, 48px)", alignItems: "end" }}>
+        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1.15fr", gap: isMobile ? 32 : 56, paddingTop: "clamp(28px, 4vw, 48px)", alignItems: "center" }}>
           <div>
             <h1 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 12vw, 156px)", lineHeight: 0.88, letterSpacing: "-0.02em", margin: 0, color: BW.ink }}>
               A bureau,<br /><em style={{ fontStyle: "normal", fontWeight: 400, color: BW.clay }}>not an agency.</em>
@@ -33,33 +33,182 @@ function AboutHero({ showDiagram }) {
   );
 }
 
-/* Compact editorial diagram of bureau structure */
+/* Un-agency figure for the About hero.
+   Each engagement is its own team — distinct count, distinct sizes,
+   distinct constellation around a fixed client at the centre. The
+   figure morphs continuously and smoothly from one team into the
+   next: satellite positions, sizes, and the white webbing that
+   wraps the team all tween together. Dots that aren't in the next
+   team shrink into the hub while fading; dots that are new to
+   the next team grow out of the hub. The webbing is a soft, hand-
+   drawn-looking white aura behind the team, produced by SVG's
+   classic "goo" filter so overlapping white circles merge into
+   one organic shape and that shape morphs with the team.
+   No box, no ghost clusters — the figure stands free on the hero
+   cream with its own atmosphere.
+   prefers-reduced-motion freezes the figure on the first team. */
+const AB_HUB = { cx: 220, cy: 180, rInner: 28, rRing: 36 };
+const AB_HUB_SKY = "#B6C7CE"; // muted blue-grey centre, matches the reference
+
+/* Seven engagement teams — each a distinct shape, size mix, and
+   count, so the cycle shows real variety per client. */
+const AB_TEAMS = [
+  { sats: [
+    { ang:   0, r: 108, sz: 20 },
+    { ang:  60, r: 108, sz: 20 },
+    { ang: 120, r: 108, sz: 20 },
+    { ang: 180, r: 108, sz: 20 },
+    { ang: 240, r: 108, sz: 20 },
+    { ang: 300, r: 108, sz: 20 },
+  ] },
+  { sats: [
+    { ang:  25, r:  98, sz: 30 },
+    { ang: 110, r: 116, sz: 12 },
+    { ang: 200, r: 104, sz: 22 },
+    { ang: 300, r: 108, sz: 17 },
+  ] },
+  { sats: [
+    { ang:   0, r:  98, sz: 26 },
+    { ang:  70, r: 112, sz: 17 },
+    { ang: 142, r: 104, sz: 15 },
+    { ang: 215, r: 112, sz: 20 },
+    { ang: 290, r: 108, sz: 17 },
+  ] },
+  { sats: [
+    { ang:  30, r: 128, sz: 30 },
+    { ang: 150, r: 128, sz: 26 },
+    { ang: 270, r: 128, sz: 22 },
+  ] },
+  { sats: [
+    { ang:  10, r: 102, sz: 22 },
+    { ang:  65, r: 112, sz: 16 },
+    { ang: 118, r: 104, sz: 21 },
+    { ang: 170, r: 112, sz: 14 },
+    { ang: 220, r: 108, sz: 18 },
+    { ang: 275, r: 108, sz: 14 },
+    { ang: 320, r: 116, sz: 20 },
+  ] },
+  /* Dense specialist team — 8 smaller dots, close in */
+  { sats: [
+    { ang:  22, r: 104, sz: 13 },
+    { ang:  67, r: 108, sz: 15 },
+    { ang: 112, r: 104, sz: 12 },
+    { ang: 157, r: 108, sz: 14 },
+    { ang: 202, r: 104, sz: 13 },
+    { ang: 247, r: 108, sz: 15 },
+    { ang: 292, r: 104, sz: 12 },
+    { ang: 337, r: 108, sz: 14 },
+  ] },
+  /* One-dominant team — a single large service with three supports */
+  { sats: [
+    { ang:   0, r:  94, sz: 34 },
+    { ang: 120, r: 116, sz: 15 },
+    { ang: 200, r: 108, sz: 17 },
+    { ang: 310, r: 116, sz: 13 },
+  ] },
+];
+
+const AB_SLOT_COUNT = 8; // max satellites across any team
+const AB_CYCLE_MS = 3600; // time one team is held before morphing to the next
+const AB_TWEEN_MS = 1500; // morph duration between teams
+
+/* Resolve a team to a fixed-length slot array. Slots not present in
+   the team collapse to the hub (r = 0, sz = 0) — the CSS attribute
+   transition then shrinks them into the client as the team morphs. */
+function abResolveSlots(team) {
+  return Array.from({ length: AB_SLOT_COUNT }, (_, i) => {
+    const sat = team.sats[i];
+    if (sat) {
+      const rad = (sat.ang - 90) * Math.PI / 180;
+      return {
+        x: AB_HUB.cx + sat.r * Math.cos(rad),
+        y: AB_HUB.cy + sat.r * Math.sin(rad),
+        sz: sat.sz,
+        auraR: Math.max(32, sat.sz * 1.9),
+        on: true,
+      };
+    }
+    return { x: AB_HUB.cx, y: AB_HUB.cy, sz: 0, auraR: 0, on: false };
+  });
+}
+
 function AboutHeroDiagram() {
+  const [teamIdx, setTeamIdx] = React.useState(0);
+  const [reduced, setReduced] = React.useState(false);
+
+  React.useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  React.useEffect(() => {
+    if (reduced) return;
+    const t = setInterval(() => setTeamIdx(i => (i + 1) % AB_TEAMS.length), AB_CYCLE_MS);
+    return () => clearInterval(t);
+  }, [reduced]);
+
+  const slots = abResolveSlots(AB_TEAMS[teamIdx]);
+
   return (
-    <svg viewBox="0 0 320 240" width="100%" style={{ display: "block", border: `0.75px solid ${BW.ink}` }}>
+    <svg viewBox="0 0 440 360" width="100%" style={{ display: "block", overflow: "visible" }} aria-hidden="true">
       <defs>
-        <pattern id="abhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(20,16,12,0.18)" strokeWidth="1.5" /></pattern>
+        {/* "Goo" filter — Gaussian blur then an alpha threshold.
+            Overlapping white circles merge into one organic shape
+            with a soft edge, which is exactly what the reference's
+            hand-drawn white webbing looks like. Filter region is
+            padded so the merged shape isn't clipped. */}
+        <filter id="ab-goo" x="-15%" y="-15%" width="130%" height="130%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b" />
+          <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 15 -6" />
+        </filter>
       </defs>
-      <rect x="0" y="0" width="100%" height="100%" fill={BW.chalk50} />
-      <rect x="0" y="0" width="100%" height="100%" fill="url(#abhatch)" opacity="0.35" />
-      <text x="14" y="22" fontFamily={BW.ffM} fontSize="9" letterSpacing="2" fill={BW.ink2} fontWeight="700">FIG · 01 — THE BUREAU</text>
-      <circle cx="160" cy="125" r="34" fill={BW.clay} />
-      <text x="160" y="121" textAnchor="middle" fontFamily={BW.ffM} fontSize="8.5" letterSpacing="1.6" fill={BW.chalk50} fontWeight="700">YOUR</text>
-      <text x="160" y="134" textAnchor="middle" fontFamily={BW.ffM} fontSize="8.5" letterSpacing="1.6" fill={BW.chalk50} fontWeight="700">BRAND</text>
-      {[0, 60, 120, 180, 240, 300].map((deg, i) => {
-        const r = 78;
-        const x = 160 + r * Math.cos((deg - 90) * Math.PI / 180);
-        const y = 125 + r * Math.sin((deg - 90) * Math.PI / 180);
-        const labels = ["Brand", "Demand", "Lab", "Strategy", "Voice", "Bench"];
-        return (
-          <g key={deg}>
-            <line x1="160" y1="125" x2={x} y2={y} stroke={BW.ink} strokeWidth="0.75" opacity="0.4" />
-            <circle cx={x} cy={y} r="14" fill={BW.chalk} stroke={BW.ink} strokeWidth="0.75" />
-            <text x={x} y={y + 3} textAnchor="middle" fontFamily={BW.ffM} fontSize="7" letterSpacing="1" fill={BW.ink} fontWeight="700">{labels[i].toUpperCase()}</text>
-          </g>
-        );
-      })}
-      <text x="306" y="230" textAnchor="end" fontFamily={BW.ffD} fontStyle="italic" fontSize="11" fill={BW.ink2}>brand at center · bench around</text>
+      <style>{`
+        /* Smooth tween on every geometry attribute that changes
+           between team configurations. Spokes animate x2/y2, dots
+           animate cx/cy/r, auras animate cx/cy/r. */
+        .ab-sat, .ab-spoke, .ab-aura {
+          transition: cx ${AB_TWEEN_MS}ms cubic-bezier(.4,.1,.3,1),
+                      cy ${AB_TWEEN_MS}ms cubic-bezier(.4,.1,.3,1),
+                      r  ${AB_TWEEN_MS}ms cubic-bezier(.4,.1,.3,1),
+                      x2 ${AB_TWEEN_MS}ms cubic-bezier(.4,.1,.3,1),
+                      y2 ${AB_TWEEN_MS}ms cubic-bezier(.4,.1,.3,1);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .ab-sat, .ab-spoke, .ab-aura { transition: none !important; }
+        }
+      `}</style>
+
+      {/* White webbing — all aura circles in one goo-filtered group
+          so they merge into a single organic shape that morphs with
+          the team. The hub aura is always present; satellite auras
+          shrink to r=0 at the hub when their slot isn't active, so
+          the merged shape smoothly contracts back to the hub. */}
+      <g filter="url(#ab-goo)">
+        <circle cx={AB_HUB.cx} cy={AB_HUB.cy} r="74" fill="#FFFFFF" />
+        {slots.map((s, i) => (
+          <circle key={`aura-${i}`} className="ab-aura" cx={s.x} cy={s.y} r={s.auraR} fill="#FFFFFF" />
+        ))}
+      </g>
+
+      {/* Spokes — thin orange lines from hub to each satellite. */}
+      {slots.map((s, i) => (
+        <line key={`spoke-${i}`} className="ab-spoke" x1={AB_HUB.cx} y1={AB_HUB.cy} x2={s.x} y2={s.y} stroke={BW.clay} strokeWidth="1" opacity="0.55" />
+      ))}
+
+      {/* Satellite outlines — orange rings only, no fill. */}
+      {slots.map((s, i) => (
+        <circle key={`sat-${i}`} className="ab-sat" cx={s.x} cy={s.y} r={s.sz} fill="none" stroke={BW.clay} strokeWidth="2.2" />
+      ))}
+
+      {/* Hub — grey-blue centre set inside a thick clay ring, as
+          in the reference tile. Drawn last so it paints over spokes
+          and any satellite that collapses through the centre. */}
+      <circle cx={AB_HUB.cx} cy={AB_HUB.cy} r={AB_HUB.rRing} fill="none" stroke={BW.clay} strokeWidth="4" />
+      <circle cx={AB_HUB.cx} cy={AB_HUB.cy} r={AB_HUB.rInner} fill={AB_HUB_SKY} />
     </svg>
   );
 }
