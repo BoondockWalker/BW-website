@@ -11,7 +11,7 @@ function AboutHero({ showDiagram }) {
           <span>Vol. XII · No 04</span>
           <span>Cleveland · 41.49°N</span>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.5fr 1fr", gap: isMobile ? 32 : 80, paddingTop: "clamp(28px, 4vw, 48px)", alignItems: "end" }}>
+        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1.15fr", gap: isMobile ? 32 : 56, paddingTop: "clamp(28px, 4vw, 48px)", alignItems: "center" }}>
           <div>
             <h1 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 12vw, 156px)", lineHeight: 0.88, letterSpacing: "-0.02em", margin: 0, color: BW.ink }}>
               A bureau,<br /><em style={{ fontStyle: "normal", fontWeight: 400, color: BW.clay }}>not an agency.</em>
@@ -33,55 +33,89 @@ function AboutHero({ showDiagram }) {
   );
 }
 
-/* Compact editorial diagram of bureau structure.
+/* Un-agency figure for the About hero.
    Each engagement is its own team — distinct count, distinct sizes,
-   distinct constellation around a fixed client. The figure forms
-   one team, holds it, then sweeps those dots outward past the hub
-   before the next team emerges from the client. prefers-reduced-
-   motion freezes the figure on the first team. */
-const AB_HUB = { cx: 160, cy: 125, r: 34 };
+   distinct constellation around a fixed client at the centre. The
+   figure forms one team, holds it, then the dots collapse behind
+   the clay hub before the next team emerges from behind the hub.
+   Behind the current team: a faint "webbing" of ghostly hub-and-
+   spoke clusters — other configurations lurking in the atmosphere.
+   No box, no border, no caption — stands free on the hero bg.
+   prefers-reduced-motion freezes the figure on the first team. */
+const AB_HUB = { cx: 220, cy: 180, r: 42 };
 
-/* Five engagement teams — the un-agency reshaping per client. */
+/* Five engagement teams. */
 const AB_TEAMS = [
   { sats: [
-    { ang:   0, r: 78, sz: 14 },
-    { ang:  60, r: 78, sz: 14 },
-    { ang: 120, r: 78, sz: 14 },
-    { ang: 180, r: 78, sz: 14 },
-    { ang: 240, r: 78, sz: 14 },
-    { ang: 300, r: 78, sz: 14 },
+    { ang:   0, r: 108, sz: 20 },
+    { ang:  60, r: 108, sz: 20 },
+    { ang: 120, r: 108, sz: 20 },
+    { ang: 180, r: 108, sz: 20 },
+    { ang: 240, r: 108, sz: 20 },
+    { ang: 300, r: 108, sz: 20 },
   ] },
   { sats: [
-    { ang:  25, r: 72, sz: 20 },
-    { ang: 110, r: 82, sz: 10 },
-    { ang: 200, r: 76, sz: 15 },
-    { ang: 300, r: 78, sz: 12 },
+    { ang:  25, r:  98, sz: 28 },
+    { ang: 110, r: 114, sz: 14 },
+    { ang: 200, r: 104, sz: 22 },
+    { ang: 300, r: 108, sz: 17 },
   ] },
   { sats: [
-    { ang:   0, r: 72, sz: 19 },
-    { ang:  70, r: 80, sz: 12 },
-    { ang: 142, r: 76, sz: 11 },
-    { ang: 215, r: 80, sz: 14 },
-    { ang: 290, r: 78, sz: 12 },
+    { ang:   0, r:  98, sz: 26 },
+    { ang:  70, r: 112, sz: 17 },
+    { ang: 142, r: 104, sz: 15 },
+    { ang: 215, r: 112, sz: 20 },
+    { ang: 290, r: 108, sz: 17 },
   ] },
   { sats: [
-    { ang:  30, r: 88, sz: 20 },
-    { ang: 150, r: 88, sz: 18 },
-    { ang: 270, r: 88, sz: 16 },
+    { ang:  30, r: 124, sz: 28 },
+    { ang: 150, r: 124, sz: 25 },
+    { ang: 270, r: 124, sz: 22 },
   ] },
   { sats: [
-    { ang:  10, r: 74, sz: 16 },
-    { ang:  65, r: 80, sz: 11 },
-    { ang: 118, r: 76, sz: 15 },
-    { ang: 170, r: 80, sz: 10 },
-    { ang: 220, r: 78, sz: 13 },
-    { ang: 275, r: 78, sz: 10 },
-    { ang: 320, r: 82, sz: 14 },
+    { ang:  10, r: 102, sz: 22 },
+    { ang:  65, r: 112, sz: 16 },
+    { ang: 118, r: 104, sz: 21 },
+    { ang: 170, r: 112, sz: 14 },
+    { ang: 220, r: 108, sz: 18 },
+    { ang: 275, r: 108, sz: 14 },
+    { ang: 320, r: 116, sz: 20 },
   ] },
 ];
 
-const AB_HOLD_MS = 3000;
-const AB_SWAP_MS = 650;
+/* Ghost clusters — static webbing behind the active team.
+   Each is a small hub + a few outline satellites + spokes, drawn
+   at very low opacity so the hero background reads through. */
+const AB_GHOSTS = [
+  { cx:  60, cy:  50, hubR: 12, sats: [{ ang:  35, r: 34, sz:  8 }, { ang: 130, r: 30, sz:  6 }, { ang: 240, r: 36, sz: 10 }] },
+  { cx: 395, cy:  60, hubR:  9, sats: [{ ang:   0, r: 28, sz:  7 }, { ang:  90, r: 32, sz:  5 }, { ang: 180, r: 26, sz:  8 }, { ang: 280, r: 30, sz:  5 }] },
+  { cx:  50, cy: 300, hubR: 10, sats: [{ ang:  30, r: 30, sz:  6 }, { ang: 150, r: 34, sz:  8 }, { ang: 270, r: 28, sz:  5 }] },
+  { cx: 400, cy: 310, hubR: 13, sats: [{ ang:  10, r: 36, sz:  9 }, { ang:  85, r: 30, sz:  6 }, { ang: 170, r: 34, sz:  8 }, { ang: 235, r: 28, sz:  6 }, { ang: 310, r: 36, sz:  7 }] },
+  { cx: 220, cy:  24, hubR:  8, sats: [{ ang:  60, r: 22, sz:  5 }, { ang: 180, r: 24, sz:  6 }, { ang: 300, r: 22, sz:  5 }] },
+  { cx: 220, cy: 338, hubR:  7, sats: [{ ang:  40, r: 20, sz:  5 }, { ang: 200, r: 22, sz:  6 }] },
+];
+
+const AB_HOLD_MS = 3200;
+const AB_SWAP_MS = 750;
+
+function AboutGhost({ cx, cy, hubR, sats }) {
+  return (
+    <g opacity="0.1">
+      {sats.map((s, i) => {
+        const rad = (s.ang - 90) * Math.PI / 180;
+        const x = cx + s.r * Math.cos(rad);
+        const y = cy + s.r * Math.sin(rad);
+        return (
+          <g key={i}>
+            <line x1={cx} y1={cy} x2={x} y2={y} stroke={BW.ink} strokeWidth="0.75" />
+            <circle cx={x} cy={y} r={s.sz} fill="none" stroke={BW.ink} strokeWidth="0.75" />
+          </g>
+        );
+      })}
+      <circle cx={cx} cy={cy} r={hubR} fill="none" stroke={BW.ink} strokeWidth="1.2" />
+    </g>
+  );
+}
 
 function AboutHeroDiagram() {
   const [currentIdx, setCurrentIdx] = React.useState(0);
@@ -114,9 +148,9 @@ function AboutHeroDiagram() {
         const x = AB_HUB.cx + s.r * Math.cos(rad);
         const y = AB_HUB.cy + s.r * Math.sin(rad);
         return (
-          <g key={j} className="ab-dot" style={{ "--stagger": `${j * 40}ms` }}>
-            <line x1={AB_HUB.cx} y1={AB_HUB.cy} x2={x} y2={y} stroke={BW.ink} strokeWidth="0.75" opacity="0.35" />
-            <circle cx={x} cy={y} r={s.sz} fill={BW.chalk} stroke={BW.ink} strokeWidth="0.75" />
+          <g key={j} className="ab-dot" style={{ "--stagger": `${j * 50}ms` }}>
+            <line x1={AB_HUB.cx} y1={AB_HUB.cy} x2={x} y2={y} stroke={BW.ink} strokeWidth="0.9" opacity="0.35" />
+            <circle cx={x} cy={y} r={s.sz} fill={BW.chalk} stroke={BW.ink} strokeWidth="0.9" />
           </g>
         );
       })}
@@ -124,15 +158,15 @@ function AboutHeroDiagram() {
   );
 
   return (
-    <svg viewBox="0 0 320 240" width="100%" style={{ display: "block", border: `0.75px solid ${BW.ink}` }} aria-hidden="true">
+    <svg viewBox="0 0 440 360" width="100%" style={{ display: "block", overflow: "visible" }} aria-hidden="true">
       <style>{`
         /* Dot + its spoke live in one <g>. Transform origin at the
            hub so scale(0) collapses the whole dot (circle + line)
-           into the client at the centre, and scale(3) flings it
-           outward past the hub as its final frame. */
+           into the client at the centre — the dot goes BEHIND the
+           hub, since the hub renders on top in document order. */
         .ab-dot { transform-origin: ${AB_HUB.cx}px ${AB_HUB.cy}px; transform-box: view-box; }
         .ab-enter .ab-dot { animation: ab-dot-enter ${AB_SWAP_MS}ms cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--stagger, 0ms); }
-        .ab-exit  .ab-dot { animation: ab-dot-exit  ${AB_SWAP_MS}ms cubic-bezier(.6,0,.9,.4)  both; animation-delay: var(--stagger, 0ms); }
+        .ab-exit  .ab-dot { animation: ab-dot-exit  ${AB_SWAP_MS}ms cubic-bezier(.4,0,.6,1)  both; animation-delay: var(--stagger, 0ms); }
         @keyframes ab-dot-enter {
           from { opacity: 0; transform: scale(0); }
           60%  { opacity: 1; }
@@ -140,32 +174,29 @@ function AboutHeroDiagram() {
         }
         @keyframes ab-dot-exit {
           from { opacity: 1; transform: scale(1); }
-          40%  { opacity: 1; }
-          to   { opacity: 0; transform: scale(3); }
+          70%  { opacity: 1; }
+          to   { opacity: 0; transform: scale(0); }
         }
         @media (prefers-reduced-motion: reduce) {
           .ab-enter .ab-dot, .ab-exit .ab-dot { animation: none !important; }
         }
       `}</style>
-      <defs>
-        <pattern id="abhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(20,16,12,0.18)" strokeWidth="1.5" /></pattern>
-      </defs>
-      <rect x="0" y="0" width="100%" height="100%" fill={BW.chalk50} />
-      <rect x="0" y="0" width="100%" height="100%" fill="url(#abhatch)" opacity="0.35" />
-      <text x="14" y="22" fontFamily={BW.ffM} fontSize="9" letterSpacing="2" fill={BW.ink2} fontWeight="700">FIG · 01 — THE BUREAU</text>
 
-      {/* Exiting team — sweeps outward past the hub */}
+      {/* Ghost webbing — static, low opacity, behind everything */}
+      {AB_GHOSTS.map((g, i) => <AboutGhost key={i} {...g} />)}
+
+      {/* Exiting team — collapses behind the hub */}
       {exitingIdx !== null && renderTeam(AB_TEAMS[exitingIdx], exitingIdx, "exit")}
 
-      {/* Current team — emerges from the hub */}
+      {/* Current team — emerges from behind the hub */}
       {renderTeam(AB_TEAMS[currentIdx], currentIdx, "enter")}
 
-      {/* Hub — the client at the centre (paints over any exiting
-          dots that have collapsed through it) */}
+      {/* Hub — client at the centre. Paints over collapsing dots
+          so they disappear behind it, and over emerging dots at
+          scale(0) so they appear from behind it. A thin chalk
+          ring reads like the reference — hub set in a halo. */}
+      <circle cx={AB_HUB.cx} cy={AB_HUB.cy} r={AB_HUB.r + 6} fill="none" stroke={BW.chalk} strokeWidth="4" />
       <circle cx={AB_HUB.cx} cy={AB_HUB.cy} r={AB_HUB.r} fill={BW.clay} />
-
-      {/* Fixed editorial caption — not a dot label */}
-      <text x="306" y="230" textAnchor="end" fontFamily={BW.ffD} fontStyle="italic" fontSize="11" fill={BW.ink2}>brand at centre · bench around</text>
     </svg>
   );
 }
