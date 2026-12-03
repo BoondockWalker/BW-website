@@ -34,68 +34,33 @@ function AboutHero({ showDiagram }) {
 }
 
 /* Compact editorial diagram of bureau structure.
-   The un-agency model flexes with each engagement — brand stays at
-   the centre; the bench reshapes around it. The figure cycles
-   through a handful of real engagement shapes so the reader sees
-   that flex instead of one frozen hub-and-spoke. Each shape has
-   its own satellite count, sizes, angles, and caption.
-   prefers-reduced-motion freezes the figure on the first shape. */
+   The un-agency model flexes with each engagement — client at the
+   centre, services morphing around it, the web shifting with them.
+   One continuous animation: each satellite's radius, angle and
+   size oscillate on its own slow sine-wave period and phase, so
+   the composition never freezes or repeats exactly. Lines run from
+   the hub to each satellite and between neighbours to form a web
+   that breathes with the dots. No labels — the hero's heading and
+   standfirst carry the meaning; the figure stays abstract.
+   prefers-reduced-motion freezes the figure in its initial state. */
 const AB_HUB = { cx: 160, cy: 125, r: 34 };
-const AB_SLOT_COUNT = 8;
-const AB_SHAPES = [
-  {
-    cap: "brand at centre · full bench",
-    sats: [
-      { ang: 0,   r: 78, sz: 14, lbl: "BRAND" },
-      { ang: 60,  r: 78, sz: 14, lbl: "DEMAND" },
-      { ang: 120, r: 78, sz: 14, lbl: "LAB" },
-      { ang: 180, r: 78, sz: 14, lbl: "STRATEGY" },
-      { ang: 240, r: 78, sz: 14, lbl: "VOICE" },
-      { ang: 300, r: 78, sz: 14, lbl: "BENCH" },
-    ],
-  },
-  {
-    cap: "brand-led · focused bench",
-    sats: [
-      { ang: 20,  r: 72, sz: 18, lbl: "BRAND" },
-      { ang: 110, r: 82, sz: 11, lbl: "VOICE" },
-      { ang: 200, r: 76, sz: 16, lbl: "STRATEGY" },
-      { ang: 300, r: 78, sz: 12, lbl: "LAB" },
-    ],
-  },
-  {
-    cap: "demand-forward · mixed bench",
-    sats: [
-      { ang: 0,   r: 72, sz: 18, lbl: "DEMAND" },
-      { ang: 70,  r: 80, sz: 13, lbl: "BRAND" },
-      { ang: 140, r: 76, sz: 11, lbl: "STRATEGY" },
-      { ang: 215, r: 80, sz: 13, lbl: "LAB" },
-      { ang: 290, r: 78, sz: 12, lbl: "VOICE" },
-    ],
-  },
-  {
-    cap: "advisory · tight bench",
-    sats: [
-      { ang: 30,  r: 86, sz: 20, lbl: "BRAND" },
-      { ang: 150, r: 86, sz: 18, lbl: "STRATEGY" },
-      { ang: 270, r: 86, sz: 16, lbl: "DEMAND" },
-    ],
-  },
-  {
-    cap: "integrated build · weighted bench",
-    sats: [
-      { ang: 10,  r: 74, sz: 16, lbl: "BRAND" },
-      { ang: 70,  r: 78, sz: 14, lbl: "DEMAND" },
-      { ang: 128, r: 76, sz: 15, lbl: "LAB" },
-      { ang: 190, r: 80, sz: 11, lbl: "STRATEGY" },
-      { ang: 250, r: 78, sz: 13, lbl: "VOICE" },
-      { ang: 318, r: 80, sz: 10, lbl: "BENCH" },
-    ],
-  },
+
+/* Satellite oscillation params. Each dot has its own base position
+   (ang, r, sz) plus three independent sine oscillators (radius,
+   angle, size) with distinct periods and phases, so no two dots
+   move in lockstep and the morph feels organic. */
+const AB_SATS = [
+  { ang:   5, r: 78, sz: 15, rAmp: 10, rP:  8.0, rPhi: 0.0, aAmp: 6, aP: 11.0, aPhi: 0.2, sAmp: 5, sP:  9.3, sPhi: 0.0 },
+  { ang:  54, r: 72, sz: 12, rAmp: 12, rP: 10.5, rPhi: 1.1, aAmp: 7, aP:  8.5, aPhi: 1.4, sAmp: 4, sP: 12.1, sPhi: 0.8 },
+  { ang: 108, r: 80, sz: 14, rAmp:  9, rP:  7.3, rPhi: 2.3, aAmp: 5, aP: 13.2, aPhi: 2.1, sAmp: 6, sP:  8.7, sPhi: 1.6 },
+  { ang: 156, r: 76, sz: 11, rAmp: 11, rP: 12.1, rPhi: 3.0, aAmp: 8, aP:  9.6, aPhi: 0.6, sAmp: 3, sP: 10.4, sPhi: 2.5 },
+  { ang: 206, r: 82, sz: 13, rAmp:  8, rP:  9.1, rPhi: 0.7, aAmp: 6, aP:  7.9, aPhi: 2.8, sAmp: 5, sP: 11.7, sPhi: 3.1 },
+  { ang: 256, r: 74, sz: 12, rAmp: 13, rP: 11.5, rPhi: 1.9, aAmp: 7, aP: 10.3, aPhi: 1.1, sAmp: 4, sP:  9.1, sPhi: 0.5 },
+  { ang: 304, r: 78, sz: 14, rAmp: 10, rP:  8.7, rPhi: 2.6, aAmp: 5, aP: 12.9, aPhi: 0.9, sAmp: 6, sP: 10.9, sPhi: 2.0 },
 ];
 
 function AboutHeroDiagram() {
-  const [shapeIdx, setShapeIdx] = React.useState(0);
+  const svgRef = React.useRef(null);
   const [reduced, setReduced] = React.useState(false);
 
   React.useEffect(() => {
@@ -107,39 +72,58 @@ function AboutHeroDiagram() {
     return () => mq.removeEventListener("change", update);
   }, []);
 
+  /* Animation loop — mutates SVG attributes directly via refs, so
+     React doesn't re-render every frame. Reads the sat params once
+     at effect start; one setAttribute pass per satellite per frame. */
   React.useEffect(() => {
     if (reduced) return;
-    const t = setInterval(() => setShapeIdx(i => (i + 1) % AB_SHAPES.length), 4200);
-    return () => clearInterval(t);
+    const svg = svgRef.current;
+    if (!svg) return;
+    const dots = svg.querySelectorAll('[data-dot]');
+    const spokes = svg.querySelectorAll('[data-spoke]');
+    const ring = svg.querySelectorAll('[data-ring]');
+    const start = performance.now();
+    let raf = 0;
+    const positions = new Array(AB_SATS.length);
+    const tick = (now) => {
+      const t = (now - start) / 1000;
+      for (let i = 0; i < AB_SATS.length; i++) {
+        const s = AB_SATS[i];
+        const ang = s.ang + s.aAmp * Math.sin((2 * Math.PI * t) / s.aP + s.aPhi);
+        const r   = s.r   + s.rAmp * Math.sin((2 * Math.PI * t) / s.rP + s.rPhi);
+        const sz  = s.sz  + s.sAmp * Math.sin((2 * Math.PI * t) / s.sP + s.sPhi);
+        const rad = (ang - 90) * Math.PI / 180;
+        const x = AB_HUB.cx + r * Math.cos(rad);
+        const y = AB_HUB.cy + r * Math.sin(rad);
+        positions[i] = { x, y };
+        const dot = dots[i], spoke = spokes[i];
+        if (dot)   { dot.setAttribute('cx', x); dot.setAttribute('cy', y); dot.setAttribute('r', sz); }
+        if (spoke) { spoke.setAttribute('x2', x); spoke.setAttribute('y2', y); }
+      }
+      // Ring lines between neighbouring satellites — the web.
+      for (let i = 0; i < AB_SATS.length; i++) {
+        const a = positions[i];
+        const b = positions[(i + 1) % AB_SATS.length];
+        const seg = ring[i];
+        if (seg && a && b) {
+          seg.setAttribute('x1', a.x); seg.setAttribute('y1', a.y);
+          seg.setAttribute('x2', b.x); seg.setAttribute('y2', b.y);
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
   }, [reduced]);
 
-  const activeIdx = reduced ? 0 : shapeIdx;
-  const active = AB_SHAPES[activeIdx];
-
-  // Pad to a fixed number of slots so React keys stay stable and
-  // satellites can smoothly resize / reposition / fade rather than
-  // unmount-and-remount between shapes.
-  const slots = Array.from({ length: AB_SLOT_COUNT }, (_, i) => {
-    const s = active.sats[i];
-    if (s) return { ...s, on: true };
-    // Place inactive slots at their last known angle (fade in place
-    // rather than snap back to 0°).
-    const prev = AB_SHAPES[(activeIdx + AB_SHAPES.length - 1) % AB_SHAPES.length].sats[i];
-    return { ang: prev?.ang ?? 0, r: prev?.r ?? 78, sz: prev?.sz ?? 10, lbl: "", on: false };
+  // Initial positions — what renders on first paint and under reduced motion.
+  const initial = AB_SATS.map(s => {
+    const rad = (s.ang - 90) * Math.PI / 180;
+    return { x: AB_HUB.cx + s.r * Math.cos(rad), y: AB_HUB.cy + s.r * Math.sin(rad), sz: s.sz };
   });
 
   return (
-    <svg viewBox="0 0 320 240" width="100%" style={{ display: "block", border: `0.75px solid ${BW.ink}` }} aria-label="The un-agency model, flexing across engagement shapes">
-      <style>{`
-        .ab-sat          { transition: opacity 0.55s ease; }
-        .ab-sat circle   { transition: cx 0.8s cubic-bezier(.4,0,.2,1), cy 0.8s cubic-bezier(.4,0,.2,1), r 0.8s cubic-bezier(.4,0,.2,1); }
-        .ab-sat line     { transition: x2 0.8s cubic-bezier(.4,0,.2,1), y2 0.8s cubic-bezier(.4,0,.2,1); }
-        .ab-sat text     { transition: x 0.8s cubic-bezier(.4,0,.2,1), y 0.8s cubic-bezier(.4,0,.2,1), opacity 0.4s ease; }
-        .ab-cap          { transition: opacity 0.45s ease; }
-        @media (prefers-reduced-motion: reduce) {
-          .ab-sat, .ab-sat circle, .ab-sat line, .ab-sat text, .ab-cap { transition: none !important; }
-        }
-      `}</style>
+    <svg ref={svgRef} viewBox="0 0 320 240" width="100%" style={{ display: "block", border: `0.75px solid ${BW.ink}` }} aria-hidden="true">
       <defs>
         <pattern id="abhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(20,16,12,0.18)" strokeWidth="1.5" /></pattern>
       </defs>
@@ -147,32 +131,27 @@ function AboutHeroDiagram() {
       <rect x="0" y="0" width="100%" height="100%" fill="url(#abhatch)" opacity="0.35" />
       <text x="14" y="22" fontFamily={BW.ffM} fontSize="9" letterSpacing="2" fill={BW.ink2} fontWeight="700">FIG · 01 — THE BUREAU</text>
 
-      {/* Satellites — drawn first so the hub paints over their lines. */}
-      {slots.map((s, i) => {
-        const rad = (s.ang - 90) * Math.PI / 180;
-        const x = AB_HUB.cx + s.r * Math.cos(rad);
-        const y = AB_HUB.cy + s.r * Math.sin(rad);
-        return (
-          <g key={i} className="ab-sat" style={{ opacity: s.on ? 1 : 0 }}>
-            <line x1={AB_HUB.cx} y1={AB_HUB.cy} x2={x} y2={y} stroke={BW.ink} strokeWidth="0.75" opacity="0.4" />
-            <circle cx={x} cy={y} r={s.sz} fill={BW.chalk} stroke={BW.ink} strokeWidth="0.75" />
-            <text x={x} y={y + 3} textAnchor="middle" fontFamily={BW.ffM} fontSize="7" letterSpacing="1" fill={BW.ink} fontWeight="700" style={{ opacity: s.on && s.sz >= 11 ? 1 : 0 }}>{s.lbl}</text>
-          </g>
-        );
+      {/* Spokes — hub to each satellite */}
+      {initial.map((p, i) => (
+        <line key={`spoke-${i}`} data-spoke x1={AB_HUB.cx} y1={AB_HUB.cy} x2={p.x} y2={p.y} stroke={BW.ink} strokeWidth="0.75" opacity="0.35" />
+      ))}
+
+      {/* Ring — between neighbouring satellites — the web */}
+      {initial.map((p, i) => {
+        const q = initial[(i + 1) % initial.length];
+        return <line key={`ring-${i}`} data-ring x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={BW.ink} strokeWidth="0.4" opacity="0.18" />;
       })}
 
-      {/* Hub — always at centre, slight breathing pulse */}
-      <circle cx={AB_HUB.cx} cy={AB_HUB.cy} r={AB_HUB.r} fill={BW.clay} />
-      <text x={AB_HUB.cx} y={AB_HUB.cy - 4} textAnchor="middle" fontFamily={BW.ffM} fontSize="8.5" letterSpacing="1.6" fill={BW.chalk50} fontWeight="700">YOUR</text>
-      <text x={AB_HUB.cx} y={AB_HUB.cy + 9} textAnchor="middle" fontFamily={BW.ffM} fontSize="8.5" letterSpacing="1.6" fill={BW.chalk50} fontWeight="700">BRAND</text>
-
-      {/* Caption — one <text> per shape, stacked and crossfaded by index.
-          Keeps text-content changes from snapping mid-fade. */}
-      {AB_SHAPES.map((sh, i) => (
-        <text key={i} className="ab-cap" x="306" y="230" textAnchor="end" fontFamily={BW.ffD} fontStyle="italic" fontSize="11" fill={BW.ink2} style={{ opacity: i === activeIdx ? 1 : 0 }}>
-          {sh.cap}
-        </text>
+      {/* Satellite dots */}
+      {initial.map((p, i) => (
+        <circle key={`dot-${i}`} data-dot cx={p.x} cy={p.y} r={p.sz} fill={BW.chalk} stroke={BW.ink} strokeWidth="0.75" />
       ))}
+
+      {/* Hub — the client at the centre */}
+      <circle cx={AB_HUB.cx} cy={AB_HUB.cy} r={AB_HUB.r} fill={BW.clay} />
+
+      {/* Caption — a fixed editorial note, not a dot label */}
+      <text x="306" y="230" textAnchor="end" fontFamily={BW.ffD} fontStyle="italic" fontSize="11" fill={BW.ink2}>brand at centre · bench around</text>
     </svg>
   );
 }
