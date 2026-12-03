@@ -33,6 +33,13 @@
   }
   #brandTriageApp > * { position: relative; z-index: 1; }
 
+  /* Wide screens: Bob gets his own rail to the right of the form, starting
+     level with the eyebrow and staying in view as the page scrolls. */
+  @media (min-width: 1180px) {
+    #brandTriageApp { max-width: 1340px; padding-right: calc(clamp(20px, 5vw, 56px) + 300px); }
+    #brandTriageApp > #bodieGuide { position: absolute; top: clamp(56px, 9vw, 110px); bottom: 56px; right: clamp(20px, 5vw, 56px); width: 264px; z-index: 2; }
+  }
+
   #brandTriageApp [data-step] { display: none !important; }
   #brandTriageApp [data-step].active { display: block !important; }
 

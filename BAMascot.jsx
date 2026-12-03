@@ -32,7 +32,7 @@ const BA_MASCOT_ACTIONS = ["bob", "nibble", "nod", "wiggle", "think", "sleep"];
 
 const BAM = {
   ink: "#14100C", chalk: "#F4ECDA", plum: "#5E2638", brass: "#C8962B",
-  orHi: "#E8896A", orMid: "#E25E2F", orLo: "#7A2810", orLip: "#F4A882", orPeg: "#F4A882", water: "#6E98A8", foam: "#F2F7F8",
+  orHi: "#E8896A", orMid: "#E25E2F", orLo: "#7A2810", orLip: "#F4A882", orPeg: "#F4A882", water: "#3F7A9C", foam: "#F2F7F8",
 };
 
 /* Per-expression pose: tilt (deg) and lift (px, negative = up). */
@@ -243,7 +243,7 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
         RP.forEach((t0, i) => {
           const q = (now - t0) / 2600;
           if (q < 0 || q > 1) { back[i].setAttribute("opacity", "0"); front[i].setAttribute("opacity", "0"); return; }
-          const rx = 66 + q * 70, ry = rx * 0.13, o = (0.42 * (1 - q) * Math.min(1, q * 6)).toFixed(3);
+          const rx = 66 + q * 70, ry = rx * 0.13, o = (0.6 * (1 - q) * Math.min(1, q * 6)).toFixed(3);
           back[i].setAttribute("d", `M${170 - rx} ${WL} A${rx} ${ry} 0 0 1 ${170 + rx} ${WL}`);
           front[i].setAttribute("d", `M${170 - rx} ${WL} A${rx} ${ry} 0 0 0 ${170 + rx} ${WL}`);
           back[i].setAttribute("opacity", o); front[i].setAttribute("opacity", o);
@@ -311,7 +311,7 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
         <linearGradient id={id("peg")} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor={BAM.orLo} /><stop offset=".3" stopColor={BAM.orHi} /><stop offset=".55" stopColor={BAM.orMid} /><stop offset="1" stopColor={BAM.orLo} /></linearGradient>
         <linearGradient id={id("brass")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#EBC877" /><stop offset=".45" stopColor={BAM.brass} /><stop offset="1" stopColor="#7E5D17" /></linearGradient>
         <radialGradient id={id("mirror")} cx="40%" cy="35%" r="70%"><stop offset="0" stopColor="#fff" /><stop offset=".6" stopColor={BAM.chalk} /><stop offset="1" stopColor="#BFB08F" /></radialGradient>
-        <radialGradient id={id("pool")} cx="50%" cy="50%" r="50%"><stop offset="0" stopColor={BAM.water} stopOpacity=".26" /><stop offset=".6" stopColor={BAM.water} stopOpacity=".1" /><stop offset="1" stopColor={BAM.water} stopOpacity="0" /></radialGradient>
+        <radialGradient id={id("pool")} cx="50%" cy="50%" r="50%"><stop offset="0" stopColor={BAM.water} stopOpacity=".4" /><stop offset=".6" stopColor={BAM.water} stopOpacity=".17" /><stop offset="1" stopColor={BAM.water} stopOpacity="0" /></radialGradient>
         <radialGradient id={id("drop")} cx="38%" cy="34%" r="62%"><stop offset="0" stopColor="#fff" stopOpacity=".95" /><stop offset=".28" stopColor="#fff" stopOpacity=".35" /><stop offset=".7" stopColor={BAM.water} stopOpacity=".28" /><stop offset="1" stopColor={BAM.water} stopOpacity=".75" /></radialGradient>
         <linearGradient id={id("sheet")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".85" /><stop offset=".5" stopColor="#fff" stopOpacity=".35" /><stop offset="1" stopColor={BAM.water} stopOpacity=".45" /></linearGradient>
         <linearGradient id={id("subg")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={BAM.water} stopOpacity=".42" /><stop offset=".4" stopColor={BAM.water} stopOpacity=".55" /><stop offset="1" stopColor={BAM.water} stopOpacity=".7" /></linearGradient>

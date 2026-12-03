@@ -1,13 +1,13 @@
-/* global React, ReactDOM, BW, BAMascot, useMediaQuery */
+/* global React, BW, BAMascot, useMediaQuery */
 /* Bob as the brand agent on the full Brand Triage (brand-triage.html).
 
    The intake itself is vanilla JS; it fires `bw:triage` CustomEvents on
    window ({ type, ... }) and this component turns them into a line of
-   dialogue plus a motion. Wide screens: docked bottom-right, above the
-   loading overlay so he's visible while the report is written. Narrow
-   screens: an inline strip at the top of the form (no fixed element
-   covering the buttons). The speech bubble can be tucked away; that
-   choice is remembered for the session. */
+   dialogue plus a motion. Wide screens: a rail beside the form (laid out
+   by brand-triage.html), with Bob sticking just below the header as the
+   page scrolls. Narrow screens: an inline strip at the top of the form.
+   The speech bubble can be tucked away; that choice is remembered for
+   the session. */
 
 const BT_CATEGORY_LINES = {
   sales:       "Sales trouble is often a brand question in disguise, so it's good to have that one on the list.",
@@ -66,32 +66,31 @@ function BrandTriageGuide() {
   };
 
   const bubble = (
-    <div style={{ position: "relative", background: BW.chalk50, border: `1.5px solid ${BW.ink}`, padding: "14px 36px 16px 16px", boxShadow: isWide ? "6px 6px 0 rgba(20,16,12,0.12)" : "none", maxWidth: isWide ? 300 : "none" }}>
+    <div style={{ position: "relative", background: BW.chalk50, border: `1.5px solid ${BW.ink}`, padding: "14px 36px 16px 16px", boxShadow: isWide ? "6px 6px 0 rgba(20,16,12,0.12)" : "none", maxWidth: "none" }}>
       <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 6 }}>Bob · Brand agent</div>
       <p key={say.n} aria-live="polite" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 17, lineHeight: 1.32, margin: 0, color: BW.ink, letterSpacing: "-0.01em", animation: "bodieLine 420ms ease-out" }}>{say.line}</p>
       <button onClick={toggle} aria-label="Tuck Bob's notes away" style={{ position: "absolute", top: 6, right: 6, width: 28, height: 28, border: 0, background: "transparent", color: BW.ink3, fontSize: 18, lineHeight: 1, cursor: "pointer" }}>×</button>
-      {isWide && <span aria-hidden style={{ position: "absolute", right: 58, bottom: -11, width: 18, height: 18, background: BW.chalk50, borderRight: `1.5px solid ${BW.ink}`, borderBottom: `1.5px solid ${BW.ink}`, transform: "rotate(45deg)" }} />}
+      {isWide && <span aria-hidden style={{ position: "absolute", right: "calc(50% - 9px)", bottom: -11, width: 18, height: 18, background: BW.chalk50, borderRight: `1.5px solid ${BW.ink}`, borderBottom: `1.5px solid ${BW.ink}`, transform: "rotate(45deg)" }} />}
     </div>
   );
 
   const mascot = (
     <div onClick={open ? undefined : toggle} title={open ? undefined : "Show Bob's notes"} style={{ flex: "0 0 auto" }}>
-      <BAMascot role="agent" size={isWide ? 150 : 96} expression={say.expr} action={say.action} actionKey={say.n} interactive={isWide && open} title="Bob, the Brand Agent mascot, guiding the Brand Triage" />
+      <BAMascot role="agent" size={isWide ? 190 : 96} expression={say.expr} action={say.action} actionKey={say.n} interactive={isWide && open} title="Bob, the Brand Agent mascot, guiding the Brand Triage" />
     </div>
   );
 
   const keyframes = <style>{"@keyframes bodieLine{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion: reduce){@keyframes bodieLine{from{opacity:1}to{opacity:1}}}"}</style>;
 
   if (isWide) {
-    // Portal to <body> so the dock escapes #brandTriageApp's stacking context
-    // and sits above the loading overlay.
-    return ReactDOM.createPortal(
-      <div style={{ position: "fixed", right: 24, bottom: 16, zIndex: 10000, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8, pointerEvents: "none" }}>
+    // Rendered into #bodieGuide, which brand-triage.html turns into a rail
+    // beside the form on wide screens; the inner block sticks below the header.
+    return (
+      <div style={{ position: "sticky", top: 132, display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
         {keyframes}
-        {open && <div style={{ pointerEvents: "auto" }}>{bubble}</div>}
-        <div style={{ pointerEvents: "auto", cursor: open ? "default" : "pointer" }}>{mascot}</div>
-      </div>,
-      document.body
+        {open && <div style={{ alignSelf: "stretch" }}>{bubble}</div>}
+        <div style={{ cursor: open ? "default" : "pointer" }}>{mascot}</div>
+      </div>
     );
   }
   return (
