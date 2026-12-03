@@ -28,7 +28,7 @@ const BA_MASCOT_ROLES = {
   agent:  { label: "Bob, brand agent" },
   angler: { label: "Bob, off duty" },
 };
-const BA_MASCOT_ACTIONS = ["bob", "nibble", "nod", "wiggle", "think", "sleep"];
+const BA_MASCOT_ACTIONS = ["bob", "bite", "nibble", "nod", "wiggle", "think", "sleep"];
 
 const BAM = {
   ink: "#14100C", chalk: "#F4ECDA", plum: "#5E2638", brass: "#C8962B",
@@ -91,6 +91,22 @@ const BAM_TIMELINES = {
     { at: 180, t: { y: -22, sy: 1.05, sx: 0.97 }, k: 200, splash: true },
     { at: 420, t: { y: 0, sy: 1, sx: 1 }, k: 120 },
   ],
+  // a real bite: two twitches, then he's pulled right under, bobs back up,
+  // bounces on the surface and settles. Also plays on its own now and then.
+  bite: [
+    { at: 0,    t: { y: 7 }, k: 600 },
+    { at: 120,  t: { y: 0 }, k: 500 },
+    { at: 420,  t: { y: 9, tilt: 3 }, expr: "surprised", k: 600 },
+    { at: 540,  t: { y: 0, tilt: 0 }, k: 500 },
+    { at: 900,  t: { y: 190, sy: 1.04, sx: 0.97 }, k: 150, splash: true, rings: true },
+    { at: 1250, bubbles: true },
+    { at: 1900, t: { y: -30, sy: 1.06, sx: 0.96, tilt: -5 }, k: 140 },
+    { at: 2230, t: { y: 12, sy: 0.95, sx: 1.04, tilt: 4 }, k: 220, splash: true, rings: true },
+    { at: 2480, t: { y: -12, sy: 1.02, sx: 0.99, tilt: -2 }, k: 200 },
+    { at: 2720, t: { y: 4, sy: 1, sx: 1, tilt: 0 }, k: 160, rings: true },
+    { at: 2950, t: { y: 0 }, expr: "happy", k: 90 },
+    { at: 4200, expr: null },
+  ],
   // two little nibbles: quick shallow dips while he takes a note
   nibble: [
     { at: 0,   t: { y: 6, tilt: 2 }, expr: "thinking", k: 420 },
@@ -133,7 +149,7 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
   const id = (k) => `${k}${uid}`;
   const [exprOverride, setExprOverride] = React.useState(null);
   const svgRef = React.useRef(null);
-  const r = { body: React.useRef(), eyes: React.useRef(), zzz: React.useRef(), sub: React.useRef(), men: React.useRef(), rings: React.useRef(), splash: React.useRef() };
+  const r = { bub: React.useRef(), body: React.useRef(), eyes: React.useRef(), zzz: React.useRef(), sub: React.useRef(), men: React.useRef(), rings: React.useRef(), splash: React.useRef() };
   const sim = React.useRef(null);
   if (!sim.current) {
     sim.current = { s: {}, timers: [], holding: false, look: { lx: 0, ly: 0 }, dir: 1, run: 0, pt: 0 };
@@ -149,6 +165,7 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
 
   const play = React.useCallback((name) => {
     const S = sim.current;
+    S.lastPlay = performance.now();
     S.timers.forEach(clearTimeout);
     S.timers = [];
     const SS = S;
@@ -168,6 +185,8 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
         if ("expr" in step) setExprOverride(step.expr);
         if (step.hold) S.holding = true;
         if (step.splash) SS.splashNow = true;
+        if (step.rings) SS.ringsNow = true;
+        if (step.bubbles) SS.bubblesNow = true;
       }, calm ? 0 : step.at));
     });
     if (calm) tl.forEach((step) => { if (step.t && step.hold) for (const k in step.t) S.s[k].x = step.t[k]; });
@@ -175,6 +194,21 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
 
   React.useEffect(() => { if (action && actionKey) play(action); }, [actionKey]); // eslint-disable-line
   React.useEffect(() => () => sim.current.timers.forEach(clearTimeout), []);
+
+  // Every so often something bites: he's pulled under and pops back up.
+  // Rare on purpose (roughly once a minute or two), and never in the
+  // middle of another reaction or while he's asleep.
+  React.useEffect(() => {
+    if (calm) return;
+    let t;
+    const arm = () => { t = setTimeout(() => {
+      const S = sim.current;
+      if (!S.holding && !document.hidden && performance.now() - (S.lastPlay || 0) > 6000) play("bite");
+      arm();
+    }, 45000 + Math.random() * 75000); };
+    arm();
+    return () => clearTimeout(t);
+  }, [calm, play]);
 
   // Eyes follow the pointer a little.
   React.useEffect(() => {
@@ -246,6 +280,7 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
       }
       // Ripples spread out from the float as it bobs.
       const RP = water.rings;
+      if (sim.current.ringsNow) { sim.current.ringsNow = false; water.nextRing = now; }
       if (!calm && now > water.nextRing) { RP[water.ri] = now; water.ri = (water.ri + 1) % RP.length; water.nextRing = now + (sleeping ? 2600 : 1700) + Math.random() * 500; }
       if (r.rings.current) {
         const back = r.rings.current.back.children, front = r.rings.current.front.children;
@@ -262,6 +297,19 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
       const SP = water.splash;
       if (!calm && !sleeping && now > SP.next) { SP.side = Math.random() < 0.5 ? -1 : 1; SP.t0 = now; SP.x0 = 170 + SP.side * (hw - 3); SP.next = now + 2600 + Math.random() * 4400; SP.seed = Math.random(); }
       if (sim.current.splashNow) { sim.current.splashNow = false; SP.side = -SP.side || 1; SP.t0 = now; SP.x0 = 170 + SP.side * (hw - 3); SP.seed = Math.random(); }
+      // Bubbles rise from where he went under and pop at the surface.
+      if (sim.current.bubblesNow) { sim.current.bubblesNow = false; water.bub = now; }
+      if (r.bub.current) {
+        const bt = (now - (water.bub || -1e9)) / 1000;
+        [...r.bub.current.children].forEach((c, i) => {
+          const tt = bt - i * 0.16;
+          const by = WL + 70 - tt * (55 + i * 9);
+          if (tt < 0 || by < WL + 2) { c.setAttribute("opacity", "0"); return; }
+          c.setAttribute("opacity", Math.min(0.8, tt * 3).toFixed(2));
+          c.setAttribute("cx", (170 + [-14, 9, -3, 16, -9][i] + Math.sin(tt * 9 + i) * 3).toFixed(1));
+          c.setAttribute("cy", by.toFixed(1));
+        });
+      }
       const g = r.splash.current;
       if (g) {
         const t = (now - SP.t0) / 1000;
@@ -324,6 +372,12 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
         <radialGradient id={id("drop")} cx="38%" cy="34%" r="62%"><stop offset="0" stopColor="#fff" stopOpacity=".95" /><stop offset=".28" stopColor="#fff" stopOpacity=".35" /><stop offset=".7" stopColor={BAM.water} stopOpacity=".28" /><stop offset="1" stopColor={BAM.water} stopOpacity=".75" /></radialGradient>
         <linearGradient id={id("sheet")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".85" /><stop offset=".5" stopColor="#fff" stopOpacity=".35" /><stop offset="1" stopColor={BAM.water} stopOpacity=".45" /></linearGradient>
         <linearGradient id={id("subg")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={BAM.water} stopOpacity=".42" /><stop offset=".4" stopColor={BAM.water} stopOpacity=".55" /><stop offset="1" stopColor={BAM.water} stopOpacity=".7" /></linearGradient>
+        {/* The water gets murky with depth, so he fades out as he sinks. */}
+        <linearGradient id={id("depthg")} gradientUnits="userSpaceOnUse" x1="0" y1={BAM_WL} x2="0" y2={BAM_WL + 75}><stop offset="0" stopColor="#fff" /><stop offset=".22" stopColor="#fff" stopOpacity=".8" /><stop offset=".6" stopColor="#fff" stopOpacity=".25" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
+        <mask id={id("depth")} maskUnits="userSpaceOnUse" x="-200" y="-300" width="740" height="900">
+          <rect x="-200" y="-300" width="740" height={BAM_WL + 300} fill="#fff" />
+          <rect x="-200" y={BAM_WL} width="740" height="96" fill={`url(#${id("depthg")})`} />
+        </mask>
         <clipPath id={id("top")}><rect x="0" y="0" width="340" height="182" /></clipPath>
         <clipPath id={id("bot")}><rect x="0" y="182" width="340" height="200" /></clipPath>
         <clipPath id={id("ball")}><circle cx="170" cy="178" r="86" /></clipPath>
@@ -335,6 +389,7 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
         <path opacity="0" /><path opacity="0" /><path opacity="0" />
       </g>
 
+      <g mask={`url(#${id("depth")})`}>
       <g ref={r.body}>
         {/* peg */}
         <g transform="rotate(-8 170 96)">
@@ -399,6 +454,10 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
           <text x="262" y="84" fontSize="18">z</text>
           <text x="276" y="68" fontSize="13">z</text>
         </g>
+      </g>
+      </g>
+      <g ref={r.bub} fill="#fff" fillOpacity=".35" stroke={BAM.foam} strokeWidth="1">
+        {[2.6, 1.8, 3.2, 1.5, 2.2].map((rr, i) => <circle key={i} r={rr} opacity="0" />)}
       </g>
       {/* water in front: the line where he meets it, near side of the ripples, splashes */}
       <g ref={r.men} fill="none" strokeLinecap="round">
