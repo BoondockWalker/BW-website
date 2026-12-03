@@ -33,6 +33,13 @@
   }
   #brandTriageApp > * { position: relative; z-index: 1; }
 
+  /* Wide screens: Bob gets his own rail to the right of the form, starting
+     level with the eyebrow and staying in view as the page scrolls. */
+  @media (min-width: 1180px) {
+    #brandTriageApp { max-width: 1340px; padding-right: calc(clamp(20px, 5vw, 56px) + 300px); }
+    #brandTriageApp > #bodieGuide { position: absolute; top: clamp(56px, 9vw, 110px); bottom: 56px; right: clamp(20px, 5vw, 56px); width: 264px; z-index: 2; }
+  }
+
   #brandTriageApp [data-step] { display: none !important; }
   #brandTriageApp [data-step].active { display: block !important; }
 
@@ -282,6 +289,7 @@
 
 <!-- Brand Triage app — vanilla JS, restyled to match the new BW site -->
 <div id="brandTriageApp">
+  <div id="bodieGuide"></div>
 
   <!-- Step 0: Welcome -->
   <div data-step="0" class="active">
@@ -456,12 +464,19 @@
   let selected = [];
   let ranked = [];
 
+  // Bob (BrandTriageGuide.jsx) listens for these and reacts.
+  function emit(type, detail) {
+    try { window.dispatchEvent(new CustomEvent('bw:triage', { detail: Object.assign({ type: type }, detail || {}) })); } catch (e) {}
+  }
+  var formWasComplete = false;
+
   function goToStep(step) {
     document.querySelectorAll('#brandTriageApp [data-step]').forEach(function(el) {
       el.classList.remove('active');
     });
     document.querySelector('#brandTriageApp [data-step="' + step + '"]').classList.add('active');
     if (step === 2) renderRankingStep();
+    emit('step', { step: step });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -503,6 +518,7 @@
       selected.push(point);
     }
     updateSelectionUI();
+    emit('select', { id: id, category: point.category, added: idx === -1, count: selected.length });
   }
 
   function updateSelectionUI() {
@@ -596,12 +612,14 @@
     if (!ranked.some(function(r) { return r.id === id; })) {
       ranked.push(point);
       renderRankingStep();
+      emit('rank', { id: id, added: true, count: ranked.length });
     }
   }
 
   function removeRank(index) {
     ranked.splice(index, 1);
     renderRankingStep();
+    emit('rank', { added: false, count: ranked.length });
   }
 
   function checkForm() {
@@ -609,7 +627,9 @@
     var email = document.getElementById('contactEmail').value.trim();
     var company = document.getElementById('contactCompany').value.trim();
     var industry = document.getElementById('contactIndustry').value;
-    document.getElementById('step3Next').disabled = !(name && email && company && industry);
+    var complete = !!(name && email && company && industry);
+    document.getElementById('step3Next').disabled = !complete;
+    if (complete !== formWasComplete) { formWasComplete = complete; emit('formComplete', { complete: complete }); }
   }
 
   async function submitForm() {
@@ -628,6 +648,7 @@
     loadingOverlay.className = 'loading-overlay';
     loadingOverlay.innerHTML = '<div class="loading-spinner"></div><div class="loading-text">We\'re working on it…</div><div class="loading-subtext">Generating your personalized guidance</div>';
     document.getElementById('brandTriageApp').appendChild(loadingOverlay);
+    emit('loading');
 
     // Cloudflare Worker endpoint — see worker/README.md for the one-time deploy.
     // Replace this URL with the URL `wrangler deploy` prints for you.
@@ -862,7 +883,10 @@
 <script type="text/babel" src="Primitives.jsx"></script>
 <script type="text/babel" src="V3Sections2.jsx"></script>
 <script type="text/babel" src="SiteHeader.jsx"></script>
+<script type="text/babel" src="BAMascot.jsx"></script>
+<script type="text/babel" src="BrandTriageGuide.jsx"></script>
 <script type="text/babel">
+ReactDOM.createRoot(document.getElementById("bodieGuide")).render(<BrandTriageGuide />);
 ReactDOM.createRoot(document.getElementById("chromeTop")).render(<SiteHeader current="The Lab" sticky={true} />);
 ReactDOM.createRoot(document.getElementById("chromeFooter")).render(<V3Footer />);
 </script>
