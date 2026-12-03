@@ -77,9 +77,9 @@ function LabProduction() {
               </p>
 
               {/* Metric block */}
-              <div style={{ marginTop: 8, padding: "16px 0 18px", borderTop: `1px solid ${BW.ruleL}`, borderBottom: `1px solid ${BW.ruleL}`, display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12 }}>
+              <div style={{ marginTop: 8, padding: "16px 0 18px", borderTop: `1px solid ${BW.ruleL}`, borderBottom: `1px solid ${BW.ruleL}`, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
                 <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700, maxWidth: "16ch" }}>{it.metric}</div>
-                <div style={{ fontFamily: BW.ffG, fontSize: "clamp(28px, 3.4vw, 40px)", fontWeight: 700, color: BW.clay, letterSpacing: "-0.02em", lineHeight: 1 }}>{it.metricValue}</div>
+                <div style={{ fontFamily: BW.ffG, fontSize: "clamp(16px, 1.8vw, 22px)", fontWeight: 700, color: BW.clay, letterSpacing: "-0.01em", lineHeight: 1.15 }}>{it.metricValue}</div>
               </div>
 
               <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: BW.ink3, fontWeight: 600, lineHeight: 1.5 }}>
