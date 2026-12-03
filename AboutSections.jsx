@@ -1,31 +1,99 @@
 /* global React, BW, AB_CODES, AB_TEAM, AB_BUILD, AB_LEDGER, AB_SHELF */
 
+/* Background pattern — a faint scatter of hub-and-spoke clusters
+   across the whole About hero section, suggesting all the possible
+   team configurations that live behind the one the figure shows.
+   Very low opacity (ink on chalk) so it reads as texture, not
+   focal content. Deterministic positions — stable across renders. */
+const AB_BG_CLUSTERS = [
+  // top band
+  { cx:  70, cy:  80, hubR: 14, sats: [{ ang:  30, r: 42, sz: 10 }, { ang: 130, r: 38, sz: 8 }, { ang: 240, r: 44, sz: 12 }] },
+  { cx: 320, cy:  60, hubR: 11, sats: [{ ang:   0, r: 34, sz:  9 }, { ang:  90, r: 38, sz: 7 }, { ang: 180, r: 32, sz: 10 }, { ang: 280, r: 36, sz: 8 }] },
+  { cx: 580, cy: 110, hubR:  9, sats: [{ ang:  60, r: 28, sz:  7 }, { ang: 200, r: 30, sz: 8 }, { ang: 320, r: 26, sz: 6 }] },
+  { cx: 840, cy:  55, hubR: 12, sats: [{ ang:  10, r: 36, sz: 10 }, { ang:  85, r: 32, sz: 7 }, { ang: 170, r: 36, sz: 9 }, { ang: 250, r: 28, sz: 6 }, { ang: 320, r: 34, sz: 7 }] },
+  { cx:1100, cy:  95, hubR: 10, sats: [{ ang:  25, r: 32, sz:  8 }, { ang: 110, r: 36, sz: 6 }, { ang: 220, r: 30, sz: 9 }] },
+  { cx:1340, cy:  75, hubR: 13, sats: [{ ang:  40, r: 40, sz: 11 }, { ang: 160, r: 36, sz: 8 }, { ang: 280, r: 42, sz: 7 }] },
+  // mid band
+  { cx: 150, cy: 310, hubR:  9, sats: [{ ang:   0, r: 28, sz:  7 }, { ang: 120, r: 30, sz: 6 }, { ang: 240, r: 26, sz: 8 }] },
+  { cx: 420, cy: 280, hubR: 11, sats: [{ ang:  30, r: 34, sz:  9 }, { ang: 100, r: 30, sz: 7 }, { ang: 200, r: 36, sz: 8 }, { ang: 300, r: 32, sz: 6 }] },
+  { cx: 700, cy: 320, hubR: 13, sats: [{ ang:  10, r: 40, sz: 11 }, { ang:  90, r: 34, sz: 8 }, { ang: 200, r: 38, sz: 9 }, { ang: 320, r: 32, sz: 10 }] },
+  { cx: 960, cy: 260, hubR: 10, sats: [{ ang:  45, r: 32, sz:  7 }, { ang: 135, r: 36, sz: 8 }, { ang: 225, r: 30, sz: 6 }, { ang: 315, r: 34, sz: 9 }] },
+  { cx:1240, cy: 290, hubR: 12, sats: [{ ang:  20, r: 38, sz: 10 }, { ang: 140, r: 34, sz: 7 }, { ang: 260, r: 36, sz: 8 }] },
+  // mid-lower band
+  { cx:  85, cy: 530, hubR: 11, sats: [{ ang:  15, r: 34, sz:  9 }, { ang: 110, r: 30, sz: 7 }, { ang: 200, r: 36, sz: 10 }, { ang: 300, r: 32, sz: 8 }] },
+  { cx: 380, cy: 490, hubR:  8, sats: [{ ang:  60, r: 26, sz:  6 }, { ang: 180, r: 28, sz: 7 }, { ang: 300, r: 24, sz: 5 }] },
+  { cx: 640, cy: 550, hubR: 13, sats: [{ ang:   0, r: 40, sz: 11 }, { ang:  80, r: 36, sz: 8 }, { ang: 170, r: 38, sz: 9 }, { ang: 240, r: 32, sz: 6 }, { ang: 310, r: 36, sz: 8 }] },
+  { cx: 900, cy: 500, hubR: 10, sats: [{ ang:  40, r: 32, sz:  8 }, { ang: 150, r: 30, sz: 7 }, { ang: 260, r: 34, sz: 9 }] },
+  { cx:1180, cy: 540, hubR: 12, sats: [{ ang:  25, r: 36, sz: 10 }, { ang: 115, r: 38, sz: 7 }, { ang: 220, r: 32, sz: 8 }, { ang: 320, r: 34, sz: 6 }] },
+  // bottom band
+  { cx: 200, cy: 700, hubR:  9, sats: [{ ang:  30, r: 28, sz:  7 }, { ang: 160, r: 30, sz: 8 }, { ang: 280, r: 26, sz: 6 }] },
+  { cx: 480, cy: 680, hubR: 11, sats: [{ ang:  20, r: 34, sz:  9 }, { ang: 130, r: 36, sz: 7 }, { ang: 250, r: 32, sz: 10 }] },
+  { cx: 760, cy: 720, hubR: 13, sats: [{ ang:  10, r: 40, sz: 11 }, { ang: 100, r: 36, sz: 8 }, { ang: 200, r: 38, sz: 9 }, { ang: 300, r: 32, sz: 7 }] },
+  { cx:1040, cy: 670, hubR: 10, sats: [{ ang:  40, r: 32, sz:  8 }, { ang: 150, r: 30, sz: 6 }, { ang: 270, r: 34, sz: 9 }] },
+  { cx:1300, cy: 710, hubR: 12, sats: [{ ang:  25, r: 36, sz: 10 }, { ang: 155, r: 34, sz: 8 }, { ang: 280, r: 36, sz: 7 }] },
+];
+
+function AboutBgCluster({ cx, cy, hubR, sats }) {
+  return (
+    <g>
+      {sats.map((s, i) => {
+        const rad = (s.ang - 90) * Math.PI / 180;
+        const x = cx + s.r * Math.cos(rad);
+        const y = cy + s.r * Math.sin(rad);
+        return (
+          <g key={i}>
+            <line x1={cx} y1={cy} x2={x} y2={y} />
+            <circle cx={x} cy={y} r={s.sz} />
+          </g>
+        );
+      })}
+      <circle cx={cx} cy={cy} r={hubR} strokeWidth="1.3" />
+    </g>
+  );
+}
+
+function AboutBgPattern() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 1440 760"
+      preserveAspectRatio="xMidYMid slice"
+      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}
+    >
+      <g opacity="0.08" fill="none" stroke={BW.ink} strokeWidth="0.8">
+        {AB_BG_CLUSTERS.map((c, i) => <AboutBgCluster key={i} {...c} />)}
+      </g>
+    </svg>
+  );
+}
+
 /* AboutHero — masthead, standfirst, origin, hero diagram */
 function AboutHero({ showDiagram }) {
   const isMobile = useMediaQuery("(max-width: 900px)");
   return (
     <section style={{ background: BW.chalk, color: BW.ink, fontFamily: BW.ffG, borderBottom: `0.75px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
-      <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(24px, 4vw, 40px) clamp(20px, 5vw, 64px) clamp(48px, 6vw, 80px)" }}>
+      <AboutBgPattern />
+      <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(24px, 4vw, 40px) clamp(20px, 5vw, 64px) clamp(48px, 6vw, 80px)", position: "relative", zIndex: 1 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 14, borderBottom: `0.75px solid ${BW.ink}`, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700, flexWrap: "wrap", gap: 12 }}>
-          <span>About the bureau</span>
+          <span>About the model</span>
           <span>Vol. XII · No 04</span>
           <span>Cleveland · 41.49°N</span>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1.15fr", gap: isMobile ? 32 : 56, paddingTop: "clamp(28px, 4vw, 48px)", alignItems: "center" }}>
+        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.5fr 1fr", gap: isMobile ? 32 : 56, paddingTop: "clamp(28px, 4vw, 48px)", alignItems: "center" }}>
           <div>
-            <h1 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 12vw, 156px)", lineHeight: 0.88, letterSpacing: "-0.02em", margin: 0, color: BW.ink }}>
-              A bureau,<br /><em style={{ fontStyle: "normal", fontWeight: 400, color: BW.clay }}>not an agency.</em>
+            <h1 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 13vw, 200px)", lineHeight: 0.88, letterSpacing: "-0.02em", margin: 0, color: BW.ink }}>
+              Not an agency.<br /><em style={{ fontStyle: "normal", fontWeight: 400, color: BW.clay }}>The right team.</em>
             </h1>
             <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(18px, 2vw, 24px)", lineHeight: 1.45, margin: "clamp(28px, 3vw, 40px) 0 0", color: BW.ink2, maxWidth: "44ch" }}>
-              Boondock Walker is a small, opinionated bureau for brand, demand, and lab work. Founded in 2015 in Cleveland on a single idea: the senior names you hire should be the senior hands on the file — every call, every revision, every shipped deliverable.
+              Most agencies sell you a fixed team and ask the work to fit around it. We do it the other way: each engagement gets a team built around your brand — the right mix of strategy, voice, demand, and lab work, with the senior names you hired on the file from day one.
             </p>
           </div>
           {showDiagram && !isMobile && <AboutHeroDiagram />}
         </div>
         <div style={{ marginTop: "clamp(36px, 5vw, 64px)", paddingTop: 24, borderTop: `0.75px solid ${BW.ink}`, display: "flex", flexWrap: "wrap", gap: "clamp(20px, 3vw, 48px)", fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700 }}>
           <span>— Founded 2015</span>
-          <span>— 11 years on the bench</span>
-          <span>— Three principals, one bench, no B-team</span>
+          <span>— A team per engagement</span>
+          <span>— Senior hands on the file, no B-team</span>
           <span style={{ color: BW.clay }}>— Booking Q3 2026</span>
         </div>
       </div>
@@ -48,7 +116,6 @@ function AboutHero({ showDiagram }) {
    cream with its own atmosphere.
    prefers-reduced-motion freezes the figure on the first team. */
 const AB_HUB = { cx: 220, cy: 180, rInner: 28, rRing: 36 };
-const AB_HUB_SKY = "#B6C7CE"; // muted blue-grey centre, matches the reference
 
 /* Seven engagement teams — each a distinct shape, size mix, and
    count, so the cycle shows real variety per client. */
@@ -154,7 +221,7 @@ function AboutHeroDiagram() {
   const slots = abResolveSlots(AB_TEAMS[teamIdx]);
 
   return (
-    <svg viewBox="0 0 440 360" width="100%" style={{ display: "block", overflow: "visible" }} aria-hidden="true">
+    <svg viewBox="0 0 440 360" width="100%" style={{ display: "block", overflow: "visible", transform: "scale(1.1)", transformOrigin: "center center" }} aria-hidden="true">
       <defs>
         {/* "Goo" filter — Gaussian blur then an alpha threshold.
             Overlapping white circles merge into one organic shape
@@ -184,10 +251,11 @@ function AboutHeroDiagram() {
 
       {/* White webbing — all aura circles in one goo-filtered group
           so they merge into a single organic shape that morphs with
-          the team. The hub aura is always present; satellite auras
-          shrink to r=0 at the hub when their slot isn't active, so
-          the merged shape smoothly contracts back to the hub. */}
-      <g filter="url(#ab-goo)">
+          the team. 80% opacity so the ghost pattern on the hero bg
+          reads through the webbing. Hub aura always present; sat
+          auras shrink to r=0 at the hub when their slot is inactive,
+          so the merged shape smoothly contracts back to the hub. */}
+      <g filter="url(#ab-goo)" opacity="0.8">
         <circle cx={AB_HUB.cx} cy={AB_HUB.cy} r="74" fill="#FFFFFF" />
         {slots.map((s, i) => (
           <circle key={`aura-${i}`} className="ab-aura" cx={s.x} cy={s.y} r={s.auraR} fill="#FFFFFF" />
@@ -208,7 +276,10 @@ function AboutHeroDiagram() {
           in the reference tile. Drawn last so it paints over spokes
           and any satellite that collapses through the centre. */}
       <circle cx={AB_HUB.cx} cy={AB_HUB.cy} r={AB_HUB.rRing} fill="none" stroke={BW.clay} strokeWidth="4" />
-      <circle cx={AB_HUB.cx} cy={AB_HUB.cy} r={AB_HUB.rInner} fill={AB_HUB_SKY} />
+      {/* Muted cool blue — uses the brand's sky300 token (also on the
+          Lab specimen cards). Reads as distinct from BW's warm clay,
+          so the hub says "client" rather than echoing the firm. */}
+      <circle cx={AB_HUB.cx} cy={AB_HUB.cy} r={AB_HUB.rInner} fill={BW.sky300} />
     </svg>
   );
 }
