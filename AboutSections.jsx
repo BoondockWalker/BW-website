@@ -36,14 +36,19 @@ function AboutHero({ showDiagram }) {
 /* Un-agency figure for the About hero.
    Each engagement is its own team — distinct count, distinct sizes,
    distinct constellation around a fixed client at the centre. The
-   figure forms one team, holds it, then the dots collapse behind
-   the clay hub before the next team emerges from behind the hub.
-   Behind the current team: a webbing — six ghost clusters linked
-   to each other and to the client hub, so the backdrop reads as
-   one connected network of possible team configurations.
-   No box, no border, no caption — stands free on the hero bg.
+   figure morphs continuously and smoothly from one team into the
+   next: satellite positions, sizes, and the white webbing that
+   wraps the team all tween together. Dots that aren't in the next
+   team shrink into the hub while fading; dots that are new to
+   the next team grow out of the hub. The webbing is a soft, hand-
+   drawn-looking white aura behind the team, produced by SVG's
+   classic "goo" filter so overlapping white circles merge into
+   one organic shape and that shape morphs with the team.
+   No box, no ghost clusters — the figure stands free on the hero
+   cream with its own atmosphere.
    prefers-reduced-motion freezes the figure on the first team. */
-const AB_HUB = { cx: 220, cy: 180, r: 42 };
+const AB_HUB = { cx: 220, cy: 180, rInner: 28, rRing: 36 };
+const AB_HUB_SKY = "#B6C7CE"; // muted blue-grey centre, matches the reference
 
 /* Seven engagement teams — each a distinct shape, size mix, and
    count, so the cycle shows real variety per client. */
@@ -103,57 +108,32 @@ const AB_TEAMS = [
   ] },
 ];
 
-/* Ghost clusters — static webbing behind the active team. Each is
-   a small hub + a few outline satellites + spokes. The ghosts then
-   connect to each other and to the main hub via extra web lines
-   so the backdrop reads as one network, not a scatter. */
-const AB_GHOSTS = [
-  { cx:  58, cy:  48, hubR: 13, sats: [{ ang:  35, r: 38, sz:  9 }, { ang: 130, r: 32, sz:  6 }, { ang: 240, r: 40, sz: 11 }] },
-  { cx: 395, cy:  58, hubR: 10, sats: [{ ang:   0, r: 30, sz:  7 }, { ang:  90, r: 34, sz:  5 }, { ang: 180, r: 28, sz:  8 }, { ang: 280, r: 32, sz:  6 }] },
-  { cx:  48, cy: 300, hubR: 11, sats: [{ ang:  30, r: 32, sz:  7 }, { ang: 150, r: 36, sz:  9 }, { ang: 270, r: 30, sz:  6 }] },
-  { cx: 405, cy: 308, hubR: 14, sats: [{ ang:  10, r: 40, sz: 10 }, { ang:  85, r: 32, sz:  6 }, { ang: 170, r: 36, sz:  9 }, { ang: 235, r: 30, sz:  6 }, { ang: 310, r: 38, sz:  8 }] },
-  { cx: 220, cy:  22, hubR:  9, sats: [{ ang:  60, r: 24, sz:  6 }, { ang: 180, r: 26, sz:  7 }, { ang: 300, r: 24, sz:  5 }] },
-  { cx: 220, cy: 340, hubR:  8, sats: [{ ang:  40, r: 22, sz:  6 }, { ang: 200, r: 24, sz:  7 }] },
-];
+const AB_SLOT_COUNT = 8; // max satellites across any team
+const AB_CYCLE_MS = 3600; // time one team is held before morphing to the next
+const AB_TWEEN_MS = 1500; // morph duration between teams
 
-/* Perimeter mesh — pairs of ghost indices that get a connecting
-   line. Chosen so the lines don't cross the active hub. */
-const AB_GHOST_LINKS = [
-  [0, 1], [1, 3], [3, 2], [2, 0],  // corner perimeter
-  [4, 0], [4, 1],                   // top centre to top corners
-  [5, 2], [5, 3],                   // bottom centre to bottom corners
-];
-
-const AB_HOLD_MS = 3200;
-const AB_SWAP_MS = 750;
-
-/* Webbing colour — a darker tone of the chalk hero background so
-   the mesh reads as atmosphere, not inkwork. Picked by shifting
-   chalk (#F4ECDA) ~22% darker. */
-const AB_WEB = "#CFC4A7";
-
-function AboutGhost({ cx, cy, hubR, sats }) {
-  return (
-    <g>
-      {sats.map((s, i) => {
-        const rad = (s.ang - 90) * Math.PI / 180;
-        const x = cx + s.r * Math.cos(rad);
-        const y = cy + s.r * Math.sin(rad);
-        return (
-          <g key={i}>
-            <line x1={cx} y1={cy} x2={x} y2={y} stroke={AB_WEB} strokeWidth="0.9" />
-            <circle cx={x} cy={y} r={s.sz} fill="none" stroke={AB_WEB} strokeWidth="0.9" />
-          </g>
-        );
-      })}
-      <circle cx={cx} cy={cy} r={hubR} fill="none" stroke={AB_WEB} strokeWidth="1.5" />
-    </g>
-  );
+/* Resolve a team to a fixed-length slot array. Slots not present in
+   the team collapse to the hub (r = 0, sz = 0) — the CSS attribute
+   transition then shrinks them into the client as the team morphs. */
+function abResolveSlots(team) {
+  return Array.from({ length: AB_SLOT_COUNT }, (_, i) => {
+    const sat = team.sats[i];
+    if (sat) {
+      const rad = (sat.ang - 90) * Math.PI / 180;
+      return {
+        x: AB_HUB.cx + sat.r * Math.cos(rad),
+        y: AB_HUB.cy + sat.r * Math.sin(rad),
+        sz: sat.sz,
+        auraR: Math.max(32, sat.sz * 1.9),
+        on: true,
+      };
+    }
+    return { x: AB_HUB.cx, y: AB_HUB.cy, sz: 0, auraR: 0, on: false };
+  });
 }
 
 function AboutHeroDiagram() {
-  const [currentIdx, setCurrentIdx] = React.useState(0);
-  const [exitingIdx, setExitingIdx] = React.useState(null);
+  const [teamIdx, setTeamIdx] = React.useState(0);
   const [reduced, setReduced] = React.useState(false);
 
   React.useEffect(() => {
@@ -167,81 +147,68 @@ function AboutHeroDiagram() {
 
   React.useEffect(() => {
     if (reduced) return;
-    const t1 = setTimeout(() => {
-      setExitingIdx(currentIdx);
-      setCurrentIdx(i => (i + 1) % AB_TEAMS.length);
-    }, AB_HOLD_MS);
-    const t2 = setTimeout(() => setExitingIdx(null), AB_HOLD_MS + AB_SWAP_MS);
-    return () => { clearTimeout(t1); clearTimeout(t2); };
-  }, [currentIdx, reduced]);
+    const t = setInterval(() => setTeamIdx(i => (i + 1) % AB_TEAMS.length), AB_CYCLE_MS);
+    return () => clearInterval(t);
+  }, [reduced]);
 
-  const renderTeam = (team, idx, mode) => (
-    <g key={idx} className={`ab-team ab-${mode}`}>
-      {team.sats.map((s, j) => {
-        const rad = (s.ang - 90) * Math.PI / 180;
-        const x = AB_HUB.cx + s.r * Math.cos(rad);
-        const y = AB_HUB.cy + s.r * Math.sin(rad);
-        return (
-          <g key={j} className="ab-dot" style={{ "--stagger": `${j * 50}ms` }}>
-            <line x1={AB_HUB.cx} y1={AB_HUB.cy} x2={x} y2={y} stroke={BW.ink} strokeWidth="0.9" opacity="0.35" />
-            <circle cx={x} cy={y} r={s.sz} fill={BW.chalk} stroke={BW.ink} strokeWidth="0.9" />
-          </g>
-        );
-      })}
-    </g>
-  );
+  const slots = abResolveSlots(AB_TEAMS[teamIdx]);
 
   return (
     <svg viewBox="0 0 440 360" width="100%" style={{ display: "block", overflow: "visible" }} aria-hidden="true">
+      <defs>
+        {/* "Goo" filter — Gaussian blur then an alpha threshold.
+            Overlapping white circles merge into one organic shape
+            with a soft edge, which is exactly what the reference's
+            hand-drawn white webbing looks like. Filter region is
+            padded so the merged shape isn't clipped. */}
+        <filter id="ab-goo" x="-15%" y="-15%" width="130%" height="130%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b" />
+          <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 15 -6" />
+        </filter>
+      </defs>
       <style>{`
-        /* Dot + its spoke live in one <g>. Transform origin at the
-           hub so scale(0) collapses the whole dot (circle + line)
-           into the client at the centre — the dot goes BEHIND the
-           hub, since the hub renders on top in document order. */
-        .ab-dot { transform-origin: ${AB_HUB.cx}px ${AB_HUB.cy}px; transform-box: view-box; }
-        .ab-enter .ab-dot { animation: ab-dot-enter ${AB_SWAP_MS}ms cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--stagger, 0ms); }
-        .ab-exit  .ab-dot { animation: ab-dot-exit  ${AB_SWAP_MS}ms cubic-bezier(.4,0,.6,1)  both; animation-delay: var(--stagger, 0ms); }
-        @keyframes ab-dot-enter {
-          from { opacity: 0; transform: scale(0); }
-          60%  { opacity: 1; }
-          to   { opacity: 1; transform: scale(1); }
-        }
-        @keyframes ab-dot-exit {
-          from { opacity: 1; transform: scale(1); }
-          70%  { opacity: 1; }
-          to   { opacity: 0; transform: scale(0); }
+        /* Smooth tween on every geometry attribute that changes
+           between team configurations. Spokes animate x2/y2, dots
+           animate cx/cy/r, auras animate cx/cy/r. */
+        .ab-sat, .ab-spoke, .ab-aura {
+          transition: cx ${AB_TWEEN_MS}ms cubic-bezier(.4,.1,.3,1),
+                      cy ${AB_TWEEN_MS}ms cubic-bezier(.4,.1,.3,1),
+                      r  ${AB_TWEEN_MS}ms cubic-bezier(.4,.1,.3,1),
+                      x2 ${AB_TWEEN_MS}ms cubic-bezier(.4,.1,.3,1),
+                      y2 ${AB_TWEEN_MS}ms cubic-bezier(.4,.1,.3,1);
         }
         @media (prefers-reduced-motion: reduce) {
-          .ab-enter .ab-dot, .ab-exit .ab-dot { animation: none !important; }
+          .ab-sat, .ab-spoke, .ab-aura { transition: none !important; }
         }
       `}</style>
 
-      {/* Ghost webbing — static, drawn in darker-chalk, behind
-          everything. Three layers, back to front:
-          1. Perimeter links between ghost cluster centres
-          2. Radial spokes from every ghost cluster into the hub
-          3. The ghost clusters themselves (hub + outline sats). */}
-      {AB_GHOST_LINKS.map(([a, b], i) => {
-        const g1 = AB_GHOSTS[a], g2 = AB_GHOSTS[b];
-        return <line key={`glink-${i}`} x1={g1.cx} y1={g1.cy} x2={g2.cx} y2={g2.cy} stroke={AB_WEB} strokeWidth="0.9" />;
-      })}
-      {AB_GHOSTS.map((g, i) => (
-        <line key={`ghub-${i}`} x1={g.cx} y1={g.cy} x2={AB_HUB.cx} y2={AB_HUB.cy} stroke={AB_WEB} strokeWidth="0.9" />
+      {/* White webbing — all aura circles in one goo-filtered group
+          so they merge into a single organic shape that morphs with
+          the team. The hub aura is always present; satellite auras
+          shrink to r=0 at the hub when their slot isn't active, so
+          the merged shape smoothly contracts back to the hub. */}
+      <g filter="url(#ab-goo)">
+        <circle cx={AB_HUB.cx} cy={AB_HUB.cy} r="74" fill="#FFFFFF" />
+        {slots.map((s, i) => (
+          <circle key={`aura-${i}`} className="ab-aura" cx={s.x} cy={s.y} r={s.auraR} fill="#FFFFFF" />
+        ))}
+      </g>
+
+      {/* Spokes — thin orange lines from hub to each satellite. */}
+      {slots.map((s, i) => (
+        <line key={`spoke-${i}`} className="ab-spoke" x1={AB_HUB.cx} y1={AB_HUB.cy} x2={s.x} y2={s.y} stroke={BW.clay} strokeWidth="1" opacity="0.55" />
       ))}
-      {AB_GHOSTS.map((g, i) => <AboutGhost key={i} {...g} />)}
 
-      {/* Exiting team — collapses behind the hub */}
-      {exitingIdx !== null && renderTeam(AB_TEAMS[exitingIdx], exitingIdx, "exit")}
+      {/* Satellite outlines — orange rings only, no fill. */}
+      {slots.map((s, i) => (
+        <circle key={`sat-${i}`} className="ab-sat" cx={s.x} cy={s.y} r={s.sz} fill="none" stroke={BW.clay} strokeWidth="2.2" />
+      ))}
 
-      {/* Current team — emerges from behind the hub */}
-      {renderTeam(AB_TEAMS[currentIdx], currentIdx, "enter")}
-
-      {/* Hub — client at the centre. Paints over collapsing dots
-          so they disappear behind it, and over emerging dots at
-          scale(0) so they appear from behind it. A thin chalk
-          ring reads like the reference — hub set in a halo. */}
-      <circle cx={AB_HUB.cx} cy={AB_HUB.cy} r={AB_HUB.r + 6} fill="none" stroke={BW.chalk} strokeWidth="4" />
-      <circle cx={AB_HUB.cx} cy={AB_HUB.cy} r={AB_HUB.r} fill={BW.clay} />
+      {/* Hub — grey-blue centre set inside a thick clay ring, as
+          in the reference tile. Drawn last so it paints over spokes
+          and any satellite that collapses through the centre. */}
+      <circle cx={AB_HUB.cx} cy={AB_HUB.cy} r={AB_HUB.rRing} fill="none" stroke={BW.clay} strokeWidth="4" />
+      <circle cx={AB_HUB.cx} cy={AB_HUB.cy} r={AB_HUB.rInner} fill={AB_HUB_SKY} />
     </svg>
   );
 }
