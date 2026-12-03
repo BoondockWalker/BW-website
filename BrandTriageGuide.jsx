@@ -1,4 +1,4 @@
-/* global React, BW, BAMascot, useMediaQuery */
+/* global React, ReactDOM, BW, BAMascot, useMediaQuery */
 /* Bob as the brand agent on the full Brand Triage (brand-triage.html).
 
    The intake itself is vanilla JS; it fires `bw:triage` CustomEvents on
@@ -50,16 +50,30 @@ function btReact(e) {
 function BrandTriageGuide() {
   const isWide = useMediaQuery("(min-width: 1180px)");
   const [say, setSay] = React.useState(() => ({ ...btReact({ type: "step", step: 0 }), n: 1 }));
+  // The loading overlay (added by brand-triage.html while the report is
+  // written) covers the page, so Bob joins it there instead.
+  const [overlay, setOverlay] = React.useState(null);
+  const [mull, setMull] = React.useState(0);
   const [open, setOpen] = React.useState(() => { try { return sessionStorage.getItem("bw-bodie-tucked") !== "1"; } catch (e) { return true; } });
 
   React.useEffect(() => {
     const on = (ev) => {
-      const r = btReact(ev.detail || {});
+      const d = ev.detail || {};
+      if (d.type === "loading") setOverlay(document.querySelector("#brandTriageApp .loading-overlay"));
+      if (d.type === "step") setOverlay(null);
+      const r = btReact(d);
       if (r) setSay((p) => ({ ...r, n: p.n + 1 }));
     };
     window.addEventListener("bw:triage", on);
     return () => window.removeEventListener("bw:triage", on);
   }, []);
+
+  // Keep him mulling it over while the overlay is up.
+  React.useEffect(() => {
+    if (!overlay) return;
+    const t = setInterval(() => setMull((m) => m + 1), 2600);
+    return () => clearInterval(t);
+  }, [overlay]);
 
   const toggle = () => {
     setOpen((o) => { try { sessionStorage.setItem("bw-bodie-tucked", o ? "1" : "0"); } catch (e) {} return !o; });
@@ -82,21 +96,31 @@ function BrandTriageGuide() {
 
   const keyframes = <style>{"@keyframes bodieLine{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion: reduce){@keyframes bodieLine{from{opacity:1}to{opacity:1}}}"}</style>;
 
+  const loadingBob = overlay && overlay.isConnected && ReactDOM.createPortal(
+    <div style={{ order: -1, display: "flex", flexDirection: "column", alignItems: "center", gap: 2, marginBottom: 18, maxWidth: 320, padding: "0 20px" }}>
+      <p aria-live="polite" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 18, lineHeight: 1.32, margin: 0, color: BW.ink, letterSpacing: "-0.01em", textAlign: "center" }}>{say.line}</p>
+      <BAMascot role="agent" size={180} expression="thinking" action="think" actionKey={mull + 1} title="Bob, the Brand Agent mascot, writing up your report" />
+    </div>,
+    overlay
+  );
+
   if (isWide) {
     // Rendered into #bodieGuide, which brand-triage.html turns into a rail
     // beside the form on wide screens; the inner block stays centred in the
     // space below the 115px header.
     return (
-      <div style={{ position: "sticky", top: 115, height: "calc(100vh - 115px)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4 }}>
+      <div style={{ position: "sticky", top: 115, visibility: loadingBob ? "hidden" : "visible", height: "calc(100vh - 115px)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4 }}>
         {keyframes}
         {open && <div style={{ alignSelf: "stretch" }}>{bubble}</div>}
         <div style={{ cursor: open ? "default" : "pointer" }}>{mascot}</div>
+        {loadingBob}
       </div>
     );
   }
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 10, margin: "0 0 28px", cursor: open ? "default" : "pointer" }}>
       {keyframes}
+      {loadingBob}
       {mascot}
       {open ? <div style={{ flex: 1 }}>{bubble}</div> : <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink3, fontWeight: 600 }} onClick={toggle}>Show Bob's notes</span>}
     </div>
