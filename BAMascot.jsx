@@ -1,0 +1,412 @@
+/* global React */
+/* Bob — the Brand Agent mascot.
+   A push-button fishing float with a face: glossy chalk-white on top,
+   Boondock orange below, a lip at the seam and a short peg on top.
+   Every pixel is SVG; no images.
+
+   <BAMascot
+     size={200}                  // rendered width in px (height matches)
+     role="bob"                  // "bob" | "doctor" | "agent" | "angler" (angler = plain Bob)
+     expression="neutral"        // see BA_MASCOT_EXPRESSIONS
+     action="nod" actionKey={n}  // fire a motion; bump actionKey to replay it
+     interactive                 // eyes follow the pointer; click to make him bob
+     still                       // no idle motion (also forced by prefers-reduced-motion)
+   />
+
+   Motion runs on a small spring integrator driven by requestAnimationFrame.
+   Per-frame updates write SVG attributes through refs, so React only
+   re-renders when the expression or role changes.
+
+   Geometry (viewBox 0 0 340 340): ball centre (170,178), r 86; seam at
+   y 182; peg pivot (170,96); tilt pivot (170,264); waterline at y 250.
+*/
+
+const BA_MASCOT_EXPRESSIONS = ["neutral", "happy", "wink", "surprised", "thinking", "sleepy"];
+const BA_MASCOT_ROLES = {
+  bob:    { label: "Bob" },
+  doctor: { label: "Dr. Bob" },
+  agent:  { label: "Bob, brand agent" },
+  angler: { label: "Bob, off duty" },
+};
+const BA_MASCOT_ACTIONS = ["bob", "nibble", "nod", "wiggle", "think", "sleep"];
+
+const BAM = {
+  ink: "#14100C", chalk: "#F4ECDA", plum: "#5E2638", brass: "#C8962B",
+  orHi: "#E8896A", orMid: "#E25E2F", orLo: "#7A2810", orLip: "#F4A882", orPeg: "#F4A882", water: "#6E98A8", foam: "#F2F7F8",
+};
+
+/* Per-expression pose: tilt (deg) and lift (px, negative = up). */
+const BAM_WL = 250; // waterline, in the 340 × 340 viewBox
+
+const BAM_POSE = {
+  neutral:   { tilt: 0,  lift: 0 },
+  happy:     { tilt: -4, lift: -6 },
+  wink:      { tilt: 5,  lift: -2 },
+  surprised: { tilt: 0,  lift: -10 },
+  thinking:  { tilt: 7,  lift: 0 },
+  sleepy:    { tilt: -8, lift: 5 },
+};
+
+/* ── Face ─────────────────────────────────────────────────────────── */
+function BAMEyes({ m, y }) {
+  const L = 150, R = 190, ink = BAM.ink;
+  const open = (x, yy, rx = 9.5, ry = 12.5, gx = 3, gy = -4.5) => (
+    <g key={x}><ellipse cx={x} cy={yy} rx={rx} ry={ry} fill={ink} /><circle cx={x + gx} cy={yy + gy} r={3.3} fill="#fff" /></g>
+  );
+  const arcUp = (x, yy) => <path key={x} d={`M${x - 10} ${yy + 4} Q${x} ${yy - 12} ${x + 10} ${yy + 4}`} fill="none" stroke={ink} strokeWidth={6.5} strokeLinecap="round" />;
+  const arcDown = (x, yy) => <path key={x} d={`M${x - 10} ${yy} Q${x} ${yy + 9} ${x + 10} ${yy}`} fill="none" stroke={ink} strokeWidth={6} strokeLinecap="round" />;
+  const half = (x, yy) => (
+    <g key={x}><path d={`M${x - 9.5} ${yy - 1} A9.5 11 0 0 0 ${x + 9.5} ${yy - 1} Z`} fill={ink} /><circle cx={x + 3.5} cy={yy + 3} r={2.6} fill="#fff" /></g>
+  );
+  switch (m) {
+    case "happy":     return <>{arcUp(L, y)}{arcUp(R, y)}</>;
+    case "wink":      return <>{open(L, y)}{arcUp(R, y)}</>;
+    case "surprised": return <>{open(L, y - 2, 11.5, 15, 3.5, -5.5)}{open(R, y - 2, 11.5, 15, 3.5, -5.5)}</>;
+    case "thinking":  return <>{open(L + 3, y - 3, 9, 12, 3.5, -5)}{half(R + 3, y - 1)}</>;
+    case "sleepy":    return <>{arcDown(L, y + 2)}{arcDown(R, y + 2)}</>;
+    default:          return <>{open(L, y)}{open(R, y)}</>;
+  }
+}
+
+function BAMMouth({ m, y }) {
+  const x = 170, s = 0.9, ink = BAM.ink;
+  const st = { fill: "none", stroke: ink, strokeWidth: 4.5 * s, strokeLinecap: "round" };
+  switch (m) {
+    case "happy":     return <path d={`M${x - 11 * s} ${y - 2 * s} Q${x} ${y + 15 * s} ${x + 11 * s} ${y - 2 * s} Z`} fill={ink} />;
+    case "wink":      return <path d={`M${x - 9 * s} ${y - s} Q${x} ${y + 8 * s} ${x + 9 * s} ${y - 2 * s}`} {...st} />;
+    case "surprised": return <ellipse cx={x} cy={y + 2 * s} rx={5 * s} ry={6.5 * s} fill={ink} />;
+    case "thinking":  return <path d={`M${x - 2 * s} ${y + 2 * s} Q${x + 4 * s} ${y + s} ${x + 9 * s} ${y - 2 * s}`} {...st} />;
+    case "sleepy":    return <ellipse cx={x} cy={y + s} rx={3.2 * s} ry={2.6 * s} fill={ink} />;
+    default:          return <path d={`M${x - 7 * s} ${y} Q${x} ${y + 6 * s} ${x + 7 * s} ${y}`} {...st} />;
+  }
+}
+
+/* ── Motion ───────────────────────────────────────────────────────── */
+const BAM_REST = { y: 0, tilt: 0, sx: 1, sy: 1, blink: 1, lx: 0, ly: 0, z: 0 };
+/* Each step sets spring targets (added on top of the expression pose). */
+const BAM_TIMELINES = {
+  // a fish tugs, he dips, then pops back up
+  bob: [
+    { at: 0,   t: { y: 14, sy: 0.94, sx: 1.04 }, k: 260 },
+    { at: 180, t: { y: -22, sy: 1.05, sx: 0.97 }, k: 200, splash: true },
+    { at: 420, t: { y: 0, sy: 1, sx: 1 }, k: 120 },
+  ],
+  // two little nibbles: quick shallow dips while he takes a note
+  nibble: [
+    { at: 0,   t: { y: 6, tilt: 2 }, expr: "thinking", k: 420 },
+    { at: 140, t: { y: 0, tilt: 0 }, k: 420 },
+    { at: 300, t: { y: 6, tilt: -2 }, k: 420 },
+    { at: 440, t: { y: 0, tilt: 0 }, k: 300 },
+    { at: 700, expr: null },
+  ],
+  nod: [
+    { at: 0,   t: { tilt: 0, y: 7 }, expr: "happy", k: 320 },
+    { at: 180, t: { y: -3 }, k: 320 },
+    { at: 360, t: { y: 6 }, k: 320 },
+    { at: 540, t: { y: 0 }, k: 200 },
+    { at: 1100, expr: null },
+  ],
+  // a happy side-to-side wobble (his version of a wave)
+  wiggle: [
+    { at: 0,   t: { tilt: -11, y: -6 }, expr: "happy", k: 260 },
+    { at: 200, t: { tilt: 10 }, k: 260 },
+    { at: 400, t: { tilt: -8 }, k: 260 },
+    { at: 600, t: { tilt: 6 }, k: 260 },
+    { at: 800, t: { tilt: 0, y: 0 }, k: 140 },
+    { at: 1400, expr: null },
+  ],
+  think: [
+    { at: 0,    t: { tilt: 3, ly: -3, lx: 3 }, expr: "thinking", k: 90 },
+    { at: 1700, t: { tilt: 0, ly: 0, lx: 0 }, expr: null, k: 90 },
+  ],
+  sleep: [
+    { at: 0, t: { tilt: 0, y: 4, z: 1 }, expr: "sleepy", hold: true, k: 30 },
+  ],
+};
+// Older call sites used these names; keep them working.
+BAM_TIMELINES.hop = BAM_TIMELINES.bob;
+BAM_TIMELINES.write = BAM_TIMELINES.nibble;
+BAM_TIMELINES.wave = BAM_TIMELINES.wiggle;
+
+function BAMascot({ size = 200, role = "bob", expression = "neutral", action, actionKey = 0, interactive = false, still = false, style, title = "Bob, the Brand Agent mascot" }) {
+  const uid = React.useId().replace(/[^a-zA-Z0-9]/g, "");
+  const id = (k) => `${k}${uid}`;
+  const [exprOverride, setExprOverride] = React.useState(null);
+  const svgRef = React.useRef(null);
+  const r = { body: React.useRef(), eyes: React.useRef(), zzz: React.useRef(), sub: React.useRef(), men: React.useRef(), rings: React.useRef(), splash: React.useRef() };
+  const sim = React.useRef(null);
+  if (!sim.current) {
+    sim.current = { s: {}, timers: [], holding: false, look: { lx: 0, ly: 0 } };
+    for (const k in BAM_REST) sim.current.s[k] = { x: BAM_REST[k], v: 0, t: BAM_REST[k], k: 180 };
+  }
+
+  const reduced = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const calm = still || reduced;
+  const expr = exprOverride || expression;
+  const pose = BAM_POSE[expr] || BAM_POSE.neutral;
+  const poseRef = React.useRef(pose);
+  poseRef.current = pose;
+
+  const play = React.useCallback((name) => {
+    const S = sim.current;
+    S.timers.forEach(clearTimeout);
+    S.timers = [];
+    const SS = S;
+    for (const k in BAM_REST) if (k !== "lx" && k !== "ly" && k !== "blink") { S.s[k].t = BAM_REST[k]; S.s[k].k = 160; }
+    S.holding = false;
+    setExprOverride(null);
+    const tl = BAM_TIMELINES[name];
+    if (!tl) return;
+    tl.forEach((step) => {
+      S.timers.push(setTimeout(() => {
+        if (step.t) for (const k in step.t) { S.s[k].t = step.t[k]; S.s[k].k = step.k || 180; }
+        if ("expr" in step) setExprOverride(step.expr);
+        if (step.hold) S.holding = true;
+        if (step.splash) SS.splashNow = true;
+      }, calm ? 0 : step.at));
+    });
+    if (calm) tl.forEach((step) => { if (step.t && step.hold) for (const k in step.t) S.s[k].x = step.t[k]; });
+  }, [calm]);
+
+  React.useEffect(() => { if (action && actionKey) play(action); }, [actionKey]); // eslint-disable-line
+  React.useEffect(() => () => sim.current.timers.forEach(clearTimeout), []);
+
+  // Eyes follow the pointer a little.
+  React.useEffect(() => {
+    if (!interactive || calm) return;
+    const onMove = (e) => {
+      const el = svgRef.current; if (!el) return;
+      const b = el.getBoundingClientRect();
+      const dx = (e.clientX - (b.left + b.width / 2)) / Math.max(240, b.width);
+      const dy = (e.clientY - (b.top + b.height * 0.42)) / Math.max(240, b.height);
+      sim.current.look = { lx: Math.max(-1, Math.min(1, dx)) * 6, ly: Math.max(-1, Math.min(1, dy)) * 4 };
+    };
+    window.addEventListener("pointermove", onMove);
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [interactive, calm]);
+
+  // Animation loop
+  React.useEffect(() => {
+    let raf, last = performance.now(), nextBlink = last + 2400;
+    const water = { rings: [-1e9, -1e9, -1e9], ri: 0, nextRing: last + 300, splash: { side: 1, t0: -1e9, x0: 0, next: last + 1500 + Math.random() * 2000, seed: 0 } };
+    const S = sim.current.s;
+    const frame = (now) => {
+      const dt = Math.min(0.033, (now - last) / 1000); last = now;
+      const time = now / 1000;
+      const sleeping = sim.current.holding;
+      const P = poseRef.current;
+      if (!calm) {
+        const look = sleeping ? { lx: 0, ly: 0 } : sim.current.look;
+        if (!sim.current.timers.length || S.lx.t === 0) { S.lx.t = look.lx; S.ly.t = look.ly; }
+        const blinkable = !sleeping;
+        if (now > nextBlink && blinkable) { S.blink.t = 0.08; S.blink.k = 900; setTimeout(() => { S.blink.t = 1; }, 110); nextBlink = now + 2600 + Math.random() * 3400; }
+        const steps = 3, h = dt / steps;
+        for (let i = 0; i < steps; i++) for (const key in S) {
+          const sp = S[key];
+          const damp = 2 * Math.sqrt(sp.k) * 0.45;
+          sp.v += ((sp.t - sp.x) * sp.k - sp.v * damp) * h;
+          sp.x += sp.v * h;
+        }
+      }
+      const v = (k) => S[k].x;
+      // A float is never quite still: a slow swell plus a slight rock.
+      const swell = calm ? 0 : Math.sin(time * (sleeping ? 1.0 : 1.7)) * (sleeping ? 2.5 : 4.5) + Math.sin(time * 2.9 + 1.3) * 1.2;
+      const rock = calm ? 0 : Math.sin(time * 1.1 + 0.6) * 2.2;
+      const y = P.lift + v("y") + swell;
+      const tilt = P.tilt + v("tilt") + rock;
+      r.body.current && r.body.current.setAttribute("transform",
+        `translate(0 ${y.toFixed(2)}) rotate(${tilt.toFixed(2)} 170 264) translate(170 264) scale(${v("sx").toFixed(3)} ${v("sy").toFixed(3)}) translate(-170 -264)`);
+      r.eyes.current && r.eyes.current.setAttribute("transform",
+        `translate(${v("lx").toFixed(2)} ${v("ly").toFixed(2)}) translate(0 138) scale(1 ${Math.max(0.06, v("blink")).toFixed(3)}) translate(0 -138)`);
+      if (r.zzz.current) {
+        const z = Math.max(0, Math.min(1, v("z")));
+        r.zzz.current.setAttribute("opacity", z.toFixed(2));
+        r.zzz.current.setAttribute("transform", `translate(0 ${(-((time * 8) % 10)).toFixed(1)})`);
+      }
+      // Water: the float sits in it, so the waterline stays level while he moves.
+      const WL = BAM_WL;
+      const d = WL - y - 178;
+      const hw = Math.abs(d) < 86 ? Math.sqrt(86 * 86 - d * d) : 0;
+      if (r.sub.current) {
+        r.sub.current.setAttribute("y", (WL - y).toFixed(2));
+        r.sub.current.setAttribute("transform", `rotate(${(-tilt).toFixed(2)} 170 264)`);
+      }
+      if (r.men.current) {
+        const dd = `M${(170 - hw).toFixed(1)} ${WL} Q170 ${(WL + hw * 0.13).toFixed(1)} ${(170 + hw).toFixed(1)} ${WL}`;
+        for (const el of r.men.current.children) el.setAttribute("d", dd);
+      }
+      // Ripples spread out from the float as it bobs.
+      const RP = water.rings;
+      if (!calm && now > water.nextRing) { RP[water.ri] = now; water.ri = (water.ri + 1) % RP.length; water.nextRing = now + (sleeping ? 2600 : 1700) + Math.random() * 500; }
+      if (r.rings.current) {
+        const back = r.rings.current.back.children, front = r.rings.current.front.children;
+        RP.forEach((t0, i) => {
+          const q = (now - t0) / 2600;
+          if (q < 0 || q > 1) { back[i].setAttribute("opacity", "0"); front[i].setAttribute("opacity", "0"); return; }
+          const rx = 66 + q * 70, ry = rx * 0.13, o = (0.42 * (1 - q) * Math.min(1, q * 6)).toFixed(3);
+          back[i].setAttribute("d", `M${170 - rx} ${WL} A${rx} ${ry} 0 0 1 ${170 + rx} ${WL}`);
+          front[i].setAttribute("d", `M${170 - rx} ${WL} A${rx} ${ry} 0 0 0 ${170 + rx} ${WL}`);
+          back[i].setAttribute("opacity", o); front[i].setAttribute("opacity", o);
+        });
+      }
+      // Now and then a small splash on one side: a crown of droplets, then rings.
+      const SP = water.splash;
+      if (!calm && !sleeping && now > SP.next) { SP.side = Math.random() < 0.5 ? -1 : 1; SP.t0 = now; SP.x0 = 170 + SP.side * (hw - 3); SP.next = now + 2600 + Math.random() * 4400; SP.seed = Math.random(); }
+      if (sim.current.splashNow) { sim.current.splashNow = false; SP.side = -SP.side || 1; SP.t0 = now; SP.x0 = 170 + SP.side * (hw - 3); SP.seed = Math.random(); }
+      const g = r.splash.current;
+      if (g) {
+        const t = (now - SP.t0) / 1000;
+        if (t < 0 || t > 1.1) g.setAttribute("opacity", "0");
+        else {
+          g.setAttribute("opacity", "1");
+          const k = g.children, side = SP.side, x0 = SP.x0;
+          // crown sheet
+          const q = Math.min(1, t / 0.32), hgt = 16 * Math.sin(Math.PI * q) * (0.8 + SP.seed * 0.4);
+          k[0].setAttribute("d", `M${x0 - side * 3} ${WL} Q${x0 + side * 3} ${WL - hgt} ${x0 + side * (7 + 9 * q)} ${WL - hgt * 1.05} Q${x0 + side * (8 + 6 * q)} ${WL - hgt * 0.45} ${x0 + side * (13 + 12 * q)} ${WL}Z`);
+          k[0].setAttribute("opacity", (0.9 * (1 - q * q)).toFixed(3));
+          // splash rings on the surface
+          for (let i = 1; i <= 2; i++) {
+            const qq = (t - (i - 1) * 0.12) / 0.95;
+            if (qq < 0 || qq > 1) { k[i].setAttribute("opacity", "0"); continue; }
+            const rx = 4 + qq * (i === 1 ? 30 : 20), ry = rx * 0.22;
+            k[i].setAttribute("cx", (x0 + side * (8 + qq * 6)).toFixed(1)); k[i].setAttribute("cy", WL + 1);
+            k[i].setAttribute("rx", rx.toFixed(1)); k[i].setAttribute("ry", ry.toFixed(1));
+            k[i].setAttribute("opacity", (0.6 * (1 - qq)).toFixed(3));
+          }
+          // droplets: ballistic, stretched along their velocity, gone when they fall back in
+          for (let i = 3; i < k.length; i++) {
+            const n = i - 3, a = n / (k.length - 4), jit = ((n * 37 + SP.seed * 100) % 10) / 10;
+            const vx = side * (18 + a * 75 + jit * 15), vy = 150 - a * 60 + jit * 30;
+            const tt = t - n * 0.012;
+            const px = x0 + side * 6 + vx * tt, py = WL - 2 - vy * tt + 300 * tt * tt;
+            if (tt < 0 || (tt > 0.15 && py > WL)) { k[i].setAttribute("opacity", "0"); continue; }
+            const ux = vx, uy = -vy + 600 * tt, sp = Math.hypot(ux, uy), rr = 0.9 + (1 - a) * 1.5 + jit * 0.6;
+            k[i].setAttribute("opacity", Math.min(1, 1.6 - tt * 1.4).toFixed(2));
+            k[i].setAttribute("rx", rr.toFixed(2)); k[i].setAttribute("ry", (rr * (1 + sp / 140)).toFixed(2));
+            k[i].setAttribute("transform", `translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${(Math.atan2(-ux, uy) * 180 / Math.PI).toFixed(1)})`);
+          }
+        }
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+  }, [calm]);
+
+  const faceY = role === "doctor" ? 6 : 0;
+
+  return (
+    <svg ref={svgRef} viewBox="0 0 340 340" width={size} height={size} role="img" aria-label={title}
+      onClick={interactive ? () => play("bob") : undefined}
+      style={{ display: "block", overflow: "visible", cursor: interactive ? "pointer" : "default", ...style }}>
+      <title>{title}</title>
+      <defs>
+        <filter id={id("b6")} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" /></filter>
+        <filter id={id("b3")} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" /></filter>
+        <filter id={id("b1")} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2" /></filter>
+        <filter id={id("b05")} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".6" /></filter>
+        <radialGradient id={id("white")} cx="42%" cy="30%" r="72%"><stop offset="0" stopColor="#fff" /><stop offset=".45" stopColor="#F6EFE2" /><stop offset=".8" stopColor="#E4D6BB" /><stop offset="1" stopColor="#BFAC88" /></radialGradient>
+        <radialGradient id={id("or")} cx="34%" cy="8%" r="100%"><stop offset="0" stopColor={BAM.orHi} /><stop offset=".4" stopColor={BAM.orMid} /><stop offset="1" stopColor={BAM.orLo} /></radialGradient>
+        <linearGradient id={id("flange")} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor={BAM.orLo} /><stop offset=".3" stopColor={BAM.orMid} /><stop offset=".7" stopColor={BAM.orMid} /><stop offset="1" stopColor={BAM.orLo} /></linearGradient>
+        <linearGradient id={id("peg")} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor={BAM.orLo} /><stop offset=".3" stopColor={BAM.orHi} /><stop offset=".55" stopColor={BAM.orMid} /><stop offset="1" stopColor={BAM.orLo} /></linearGradient>
+        <linearGradient id={id("brass")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#EBC877" /><stop offset=".45" stopColor={BAM.brass} /><stop offset="1" stopColor="#7E5D17" /></linearGradient>
+        <radialGradient id={id("mirror")} cx="40%" cy="35%" r="70%"><stop offset="0" stopColor="#fff" /><stop offset=".6" stopColor={BAM.chalk} /><stop offset="1" stopColor="#BFB08F" /></radialGradient>
+        <radialGradient id={id("pool")} cx="50%" cy="50%" r="50%"><stop offset="0" stopColor={BAM.water} stopOpacity=".26" /><stop offset=".6" stopColor={BAM.water} stopOpacity=".1" /><stop offset="1" stopColor={BAM.water} stopOpacity="0" /></radialGradient>
+        <radialGradient id={id("drop")} cx="38%" cy="34%" r="62%"><stop offset="0" stopColor="#fff" stopOpacity=".95" /><stop offset=".28" stopColor="#fff" stopOpacity=".35" /><stop offset=".7" stopColor={BAM.water} stopOpacity=".28" /><stop offset="1" stopColor={BAM.water} stopOpacity=".75" /></radialGradient>
+        <linearGradient id={id("sheet")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".85" /><stop offset=".5" stopColor="#fff" stopOpacity=".35" /><stop offset="1" stopColor={BAM.water} stopOpacity=".45" /></linearGradient>
+        <linearGradient id={id("subg")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={BAM.water} stopOpacity=".42" /><stop offset=".4" stopColor={BAM.water} stopOpacity=".55" /><stop offset="1" stopColor={BAM.water} stopOpacity=".7" /></linearGradient>
+        <clipPath id={id("top")}><rect x="0" y="0" width="340" height="182" /></clipPath>
+        <clipPath id={id("bot")}><rect x="0" y="182" width="340" height="200" /></clipPath>
+        <clipPath id={id("ball")}><circle cx="170" cy="178" r="86" /></clipPath>
+      </defs>
+
+      {/* water behind him: a faint pool and the far side of each ripple */}
+      <ellipse cx="170" cy={BAM_WL + 2} rx="128" ry="17" fill={`url(#${id("pool")})`} />
+      <g ref={(el) => { r.rings.current = { ...(r.rings.current || {}), back: el }; }} fill="none" stroke={BAM.water} strokeWidth="1.2" filter={`url(#${id("b05")})`}>
+        <path opacity="0" /><path opacity="0" /><path opacity="0" />
+      </g>
+
+      <g ref={r.body}>
+        {/* peg */}
+        <g transform="rotate(-8 170 96)">
+          <rect x="157" y="70" width="26" height="34" rx="4" fill={`url(#${id("peg")})`} />
+          <ellipse cx="170" cy="71" rx="13" ry="4.5" fill={BAM.orPeg} />
+          <ellipse cx="166" cy="70.5" rx="5" ry="1.6" fill="#fff" opacity=".7" filter={`url(#${id("b05")})`} />
+          <rect x="161" y="78" width="4" height="20" rx="2" fill="#fff" opacity=".45" filter={`url(#${id("b05")})`} />
+        </g>
+        {/* orange lower half */}
+        <g clipPath={`url(#${id("bot")})`}>
+          <circle cx="170" cy="178" r="86" fill={`url(#${id("or")})`} />
+          <g clipPath={`url(#${id("ball")})`}>
+            <ellipse cx="170" cy="192" rx="92" ry="7" fill={BAM.orLo} opacity=".55" filter={`url(#${id("b3")})`} />
+            <path d="M104 236 Q170 276 236 236" fill="none" stroke={BAM.orLip} strokeWidth="5" opacity=".35" filter={`url(#${id("b3")})`} />
+          </g>
+        </g>
+        {/* white upper half */}
+        <g clipPath={`url(#${id("top")})`}>
+          <circle cx="170" cy="178" r="86" fill={`url(#${id("white")})`} />
+          <g clipPath={`url(#${id("ball")})`}><ellipse cx="170" cy="180" rx="86" ry="10" fill={BAM.orMid} opacity=".10" filter={`url(#${id("b6")})`} /></g>
+        </g>
+        {/* lip at the seam */}
+        <path d="M80 177 Q170 183 260 177 A4.5 5 0 0 1 260 187 Q170 193 80 187 A4.5 5 0 0 1 80 177Z" fill={`url(#${id("flange")})`} />
+        <path d="M82 177.5 Q170 183.5 258 177.5" fill="none" stroke={BAM.orLip} strokeWidth="2.2" strokeLinecap="round" opacity=".9" filter={`url(#${id("b05")})`} />
+        {/* glossy highlights */}
+        <path d="M110 140 C112 120 126 106 146 100 C150 99 152 103 149 106 C134 114 124 126 120 142 C118 148 110 147 110 140Z" fill="#fff" opacity=".95" filter={`url(#${id("b1")})`} />
+        <ellipse cx="126" cy="206" rx="9" ry="4" fill="#fff" opacity=".7" transform="rotate(-28 126 206)" filter={`url(#${id("b05")})`} />
+
+        {/* the part below the waterline, seen through the water */}
+        <g clipPath={`url(#${id("ball")})`}>
+          <rect ref={r.sub} x="40" y={BAM_WL} width="260" height="140" fill={`url(#${id("subg")})`} />
+        </g>
+
+        {/* role props */}
+        {role === "doctor" && (
+          <g>
+            <g clipPath={`url(#${id("ball")})`}>
+              <path d="M70 104 Q170 128 270 104 L270 116 Q170 140 70 116Z" fill={BAM.plum} />
+              <path d="M70 104 Q170 128 270 104 L270 107 Q170 131 70 107Z" fill="#fff" opacity=".18" />
+            </g>
+            <circle cx="170" cy="114" r="15" fill={`url(#${id("brass")})`} />
+            <circle cx="170" cy="114" r="11.5" fill={`url(#${id("mirror")})`} />
+            <circle cx="170" cy="114" r="3" fill={BAM.ink} opacity=".55" />
+            <ellipse cx="165" cy="108" rx="4" ry="2.2" fill="#fff" opacity=".9" transform="rotate(-30 165 108)" />
+          </g>
+        )}
+        {role === "agent" && (
+          <g>
+            <circle cx="226" cy="182" r="7.5" fill={`url(#${id("brass")})`} />
+            <circle cx="223.6" cy="179.4" r="2.2" fill="#fff" opacity=".85" />
+          </g>
+        )}
+
+        {/* face */}
+        <g transform={`translate(0 ${faceY})`}>
+          <g ref={r.eyes}><BAMEyes m={expr} y={138} /></g>
+          <BAMMouth m={expr} y={163} />
+        </g>
+
+        <g ref={r.zzz} opacity="0" fontFamily="'Fraunces', Georgia, serif" fontStyle="italic" fill={BAM.plum}>
+          <text x="244" y="104" fontSize="24">z</text>
+          <text x="262" y="84" fontSize="18">z</text>
+          <text x="276" y="68" fontSize="13">z</text>
+        </g>
+      </g>
+      {/* water in front: the line where he meets it, near side of the ripples, splashes */}
+      <g ref={r.men} fill="none" strokeLinecap="round">
+        <path stroke={BAM.water} strokeWidth="2.6" opacity=".35" transform="translate(0 1.8)" filter={`url(#${id("b05")})`} d="" />
+        <path stroke="#fff" strokeWidth="1.3" opacity=".7" filter={`url(#${id("b05")})`} d="" />
+      </g>
+      <g ref={(el) => { r.rings.current = { ...(r.rings.current || {}), front: el }; }} fill="none" stroke={BAM.water} strokeWidth="1.3" filter={`url(#${id("b05")})`}>
+        <path opacity="0" /><path opacity="0" /><path opacity="0" />
+      </g>
+      <g ref={r.splash} opacity="0">
+        <path fill={`url(#${id("sheet")})`} filter={`url(#${id("b05")})`} />
+        <ellipse fill="none" stroke={BAM.water} strokeWidth="1.3" filter={`url(#${id("b05")})`} />
+        <ellipse fill="none" stroke={BAM.water} strokeWidth="1" filter={`url(#${id("b05")})`} />
+        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => <ellipse key={i} fill={`url(#${id("drop")})`} opacity="0" />)}
+      </g>
+    </svg>
+  );
+}
+
+Object.assign(window, { BAMascot, BA_MASCOT_EXPRESSIONS, BA_MASCOT_ROLES, BA_MASCOT_ACTIONS });

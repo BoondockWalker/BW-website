@@ -1,4 +1,4 @@
-/* global React, BW */
+/* global React, BW, BAMascot */
 /* §06 — Brand Triage. Patient-intake form from DS1.
    Left: chalk symptom checklist. Right: ink chart, fills as symptoms get checked. */
 
@@ -20,12 +20,16 @@ function V3Triage() {
 
   const [selected, setSelected] = React.useState(new Set());
 
+  // Dr. Bob reacts to each change: { id, added, n } — n doubles as the mascot's actionKey.
+  const [lastPick, setLastPick] = React.useState(null);
   const toggle = (id) => {
+    const added = !selected.has(id);
     setSelected((prev) => {
       const n = new Set(prev);
       if (n.has(id)) n.delete(id); else n.add(id);
       return n;
     });
+    setLastPick((p) => ({ id, added, n: (p ? p.n : 0) + 1 }));
   };
 
   const VERDICT_COLOR = { WATCH: BW.forest, TREAT: BW.brass, REBUILD: BW.clay };
@@ -39,6 +43,8 @@ function V3Triage() {
   const presentVerdicts = ["WATCH", "TREAT", "REBUILD"].filter((v) =>
     [...selected].some((id) => symptoms.find((s) => s.id === id)?.verdict === v)
   );
+
+  const doc = triageDoctorLine(selected, lastPick, symptoms);
 
   return (
     <section id="triage" style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(56px, 8vw, 100px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, position: "relative", overflow: "hidden" }}>
@@ -163,6 +169,18 @@ function V3Triage() {
                 </div>
               </div>
             )}
+
+            {/* Dr. Bob, on call */}
+            <div style={{ position: "relative", borderTop: `1px solid rgba(244,236,218,0.18)`, display: "flex", alignItems: "flex-end", gap: isNarrow ? 4 : 10, padding: isNarrow ? "8px 16px 0 4px" : "8px 26px 0 10px" }}>
+              <div style={{ flex: "0 0 auto", marginBottom: -4 }}>
+                <BAMascot role="doctor" size={isNarrow ? 112 : 150} expression={doc.expr} action={doc.action} actionKey={lastPick ? lastPick.n : 0} interactive={!isMobile} title="Dr. Bob, the Brand Agent mascot, reading your chart" />
+              </div>
+              <div aria-live="polite" style={{ flex: 1, alignSelf: "center", padding: "14px 0 18px" }}>
+                <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 6 }}>Dr. Bob · On call</div>
+                <p key={lastPick ? lastPick.n : 0} style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: isNarrow ? 16 : 18, lineHeight: 1.3, margin: 0, color: "rgba(244,236,218,0.86)", letterSpacing: "-0.01em", animation: "bodieLine 420ms ease-out" }}>{doc.line}</p>
+              </div>
+              <style>{"@keyframes bodieLine{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion: reduce){@keyframes bodieLine{from{opacity:1}to{opacity:1}}}"}</style>
+            </div>
           </div>
         </Reveal>
 
@@ -203,6 +221,22 @@ function V3Triage() {
       </div>
     </section>
   );
+}
+
+/* What Dr. Bob says and does, given the chart so far. */
+function triageDoctorLine(selected, lastPick, symptoms) {
+  const count = selected.size;
+  if (!lastPick || count === 0) {
+    return lastPick
+      ? { expr: "happy", action: "nod", line: "A clean chart. If anything starts to sound familiar later, I'll be right here." }
+      : { expr: "neutral", action: null, line: "Take your time. Tick anything that sounds familiar, and I'll start the chart as you go." };
+  }
+  if (!lastPick.added) return { expr: "neutral", action: "nod", line: "Crossed that one off. Nothing wrong with changing your mind." };
+  const s = symptoms.find((x) => x.id === lastPick.id);
+  if (count >= 5) return { expr: "thinking", action: "think", line: "That's a fuller chart than most. The full Brand Triage would give you a proper read on how these connect." };
+  if (s.verdict === "REBUILD") return { expr: "thinking", action: "think", line: "Hmm. That one usually points back to the foundation, so I'd look there before treating anything downstream." };
+  if (s.verdict === "TREAT") return { expr: "neutral", action: "write", line: "Noted. That's very treatable, and usually a focused sprint on one surface sorts it out." };
+  return { expr: "happy", action: "write", line: "Worth keeping an eye on, though it isn't what's holding you back today." };
 }
 
 window.V3Triage = V3Triage;
