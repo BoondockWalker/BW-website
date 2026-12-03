@@ -136,7 +136,7 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
   const r = { body: React.useRef(), eyes: React.useRef(), zzz: React.useRef(), sub: React.useRef(), men: React.useRef(), rings: React.useRef(), splash: React.useRef() };
   const sim = React.useRef(null);
   if (!sim.current) {
-    sim.current = { s: {}, timers: [], holding: false, look: { lx: 0, ly: 0 } };
+    sim.current = { s: {}, timers: [], holding: false, look: { lx: 0, ly: 0 }, dir: 1, run: 0, pt: 0 };
     for (const k in BAM_REST) sim.current.s[k] = { x: BAM_REST[k], v: 0, t: BAM_REST[k], k: 180 };
   }
 
@@ -157,9 +157,14 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
     setExprOverride(null);
     const tl = BAM_TIMELINES[name];
     if (!tl) return;
+    // Pick which way he leans this time, so he doesn't always tip the same
+    // way. Mostly random, but never more than twice in a row on one side.
+    const flip = S.run >= 2 ? true : Math.random() < 0.5;
+    if (flip) { S.dir = -S.dir; S.run = 1; } else S.run += 1;
+    const dir = S.dir;
     tl.forEach((step) => {
       S.timers.push(setTimeout(() => {
-        if (step.t) for (const k in step.t) { S.s[k].t = step.t[k]; S.s[k].k = step.k || 180; }
+        if (step.t) for (const k in step.t) { S.s[k].t = (k === "tilt" || k === "lx") ? step.t[k] * dir : step.t[k]; S.s[k].k = step.k || 180; }
         if ("expr" in step) setExprOverride(step.expr);
         if (step.hold) S.holding = true;
         if (step.splash) SS.splashNow = true;
@@ -210,10 +215,14 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
       }
       const v = (k) => S[k].x;
       // A float is never quite still: a slow swell plus a slight rock.
-      const swell = calm ? 0 : Math.sin(time * (sleeping ? 1.0 : 1.7)) * (sleeping ? 2.5 : 4.5) + Math.sin(time * 2.9 + 1.3) * 1.2;
-      const rock = calm ? 0 : Math.sin(time * 1.1 + 0.6) * 2.2;
+      const swell = calm ? 0 : Math.sin(time * (sleeping ? 1.0 : 1.6)) * (sleeping ? 3.5 : 7.5) + Math.sin(time * 2.7 + 1.3) * 2;
+      const rock = calm ? 0 : Math.sin(time * 1.1 + 0.6) * 3.2 + Math.sin(time * 1.9 + 2.1) * 0.8;
+      // The expression's lean follows the side picked for the current action,
+      // and eases over rather than snapping.
+      const SIM = sim.current;
+      SIM.pt += (P.tilt * SIM.dir - SIM.pt) * (calm ? 1 : Math.min(1, dt * 7));
       const y = P.lift + v("y") + swell;
-      const tilt = P.tilt + v("tilt") + rock;
+      const tilt = SIM.pt + v("tilt") + rock;
       r.body.current && r.body.current.setAttribute("transform",
         `translate(0 ${y.toFixed(2)}) rotate(${tilt.toFixed(2)} 170 264) translate(170 264) scale(${v("sx").toFixed(3)} ${v("sy").toFixed(3)}) translate(-170 -264)`);
       r.eyes.current && r.eyes.current.setAttribute("transform",
