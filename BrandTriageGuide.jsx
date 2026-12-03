@@ -4,8 +4,8 @@
    The intake itself is vanilla JS; it fires `bw:triage` CustomEvents on
    window ({ type, ... }) and this component turns them into a line of
    dialogue plus a motion. Wide screens: a rail beside the form (laid out
-   by brand-triage.html), with Bob sticking just below the header as the
-   page scrolls. Narrow screens: an inline strip at the top of the form.
+   by brand-triage.html), with Bob centred in the space below the header
+   as the page scrolls. Narrow screens: an inline strip at the top of the form.
    The speech bubble can be tucked away; that choice is remembered for
    the session. */
 
@@ -84,9 +84,10 @@ function BrandTriageGuide() {
 
   if (isWide) {
     // Rendered into #bodieGuide, which brand-triage.html turns into a rail
-    // beside the form on wide screens; the inner block sticks below the header.
+    // beside the form on wide screens; the inner block stays centred in the
+    // space below the 115px header.
     return (
-      <div style={{ position: "sticky", top: 132, display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
+      <div style={{ position: "sticky", top: 115, height: "calc(100vh - 115px)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4 }}>
         {keyframes}
         {open && <div style={{ alignSelf: "stretch" }}>{bubble}</div>}
         <div style={{ cursor: open ? "default" : "pointer" }}>{mascot}</div>
