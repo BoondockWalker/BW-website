@@ -413,9 +413,11 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
     const onMove = (e) => {
       const el = svgRef.current; if (!el) return;
       const b = el.getBoundingClientRect();
-      const dx = (e.clientX - (b.left + b.width / 2)) / Math.max(240, b.width);
-      const dy = (e.clientY - (b.top + b.height * 0.42)) / Math.max(240, b.height);
-      sim.current.look = { lx: Math.max(-1, Math.min(1, dx)) * 7, ly: Math.max(-1, Math.min(1, dy)) * 4.5 };
+      // Eased so small moves still register; looking down gets more travel
+      // than up, since that's where most of the page is when he's tucked low.
+      const dx = Math.tanh((e.clientX - (b.left + b.width / 2)) / Math.max(200, b.width));
+      const dy = Math.tanh((e.clientY - (b.top + b.height * 0.42)) / Math.max(140, b.height * 0.6));
+      sim.current.look = { lx: dx * 7, ly: dy * (dy > 0 ? 7.5 : 4.5) };
     };
     window.addEventListener("pointermove", onMove);
     return () => window.removeEventListener("pointermove", onMove);
