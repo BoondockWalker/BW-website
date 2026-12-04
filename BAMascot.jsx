@@ -226,7 +226,7 @@ function bamDrawSplash(g, SP, now, WL) {
   }
 }
 
-function BAMascot({ size = 200, role = "bob", expression = "neutral", action, actionKey = 0, interactive = false, still = false, cast = false, tone = "light", headset = false, style, title = "Bob, the Brand Agent mascot" }) {
+function BAMascot({ size = 200, role = "bob", expression = "neutral", action, actionKey = 0, interactive = false, still = false, cast = false, tone = "light", glasses = false, tie = false, style, title = "Bob, the Brand Agent mascot" }) {
   const uid = React.useId().replace(/[^a-zA-Z0-9]/g, "");
   const id = (k) => `${k}${uid}`;
   const [exprOverride, setExprOverride] = React.useState(null);
@@ -516,6 +516,7 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
         </mask>
         <clipPath id={id("top")}><rect x="0" y="0" width="340" height="182" /></clipPath>
         <clipPath id={id("bot")}><rect x="0" y="182" width="340" height="200" /></clipPath>
+        <linearGradient id={id("tie")} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#2E2630" /><stop offset=".55" stopColor="#1A1418" /><stop offset="1" stopColor="#0E0B0C" /></linearGradient>
         <clipPath id={id("ball")}><circle cx="170" cy="178" r="86" /></clipPath>
       </defs>
 
@@ -559,6 +560,19 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
         <path d="M110 140 C112 120 126 106 146 100 C150 99 152 103 149 106 C134 114 124 126 120 142 C118 148 110 147 110 140Z" fill="#fff" opacity=".95" filter={`url(#${id("b1")})`} />
         <ellipse cx="126" cy="206" rx="9" ry="4" fill="#fff" opacity=".7" transform="rotate(-28 126 206)" filter={`url(#${id("b05")})`} />
 
+        {tie && (
+          // A dark tie knotted just under the seam, with the points of a
+          // white collar either side. Drawn before the water tint so it
+          // goes murky like the rest of him when he dips.
+          <g>
+            <path d="M163 191 L151 187.5 L158.5 200 Z" fill="#FBF7EE" />
+            <path d="M177 191 L189 187.5 L181.5 200 Z" fill="#FBF7EE" />
+            <path d="M163.5 191 H176.5 L173.5 202 H166.5 Z" fill={`url(#${id("tie")})`} />
+            <path d="M166.5 202 H173.5 L180.5 233 L170 245 L159.5 233 Z" fill={`url(#${id("tie")})`} />
+            <path d="M168 205 L163.5 231" stroke="#fff" strokeWidth="1.2" strokeLinecap="round" opacity=".18" />
+            <path d="M166.5 202 H173.5" stroke="#000" strokeWidth="1" opacity=".35" />
+          </g>
+        )}
         {/* the part below the waterline, seen through the water */}
         <g clipPath={`url(#${id("ball")})`}>
           <rect ref={r.sub} x="40" y={BAM_WL} width="260" height="140" fill={`url(#${id("subg")})`} />
@@ -593,26 +607,23 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
         <g transform={`translate(0 ${faceY})`}>
           <g ref={r.eyes}><BAMEyes m={expr} y={138} /></g>
           <BAMMouth m={expr} y={163} />
+          {glasses && (
+            // Black-rimmed glasses: two soft-cornered frames, a bridge, and
+            // arms running back along the dome. The eyes move behind them.
+            <g fill="none" stroke={BAM.ink} strokeLinecap="round">
+              <path d="M132 136 Q110 134 96 140" strokeWidth="3.4" />
+              <path d="M208 136 Q230 134 244 140" strokeWidth="3.4" />
+              {[150, 190].map((x) => (
+                <g key={x}>
+                  <rect x={x - 17} y="125" width="34" height="28" rx="9" fill="#fff" fillOpacity=".1" strokeWidth="4.2" />
+                  <path d={`M${x - 10} ${131} L${x - 4} ${127.5}`} stroke="#fff" strokeWidth="1.6" opacity=".55" />
+                </g>
+              ))}
+              <path d="M167 134 Q170 131 173 134" strokeWidth="3.6" />
+            </g>
+          )}
         </g>
 
-        {headset && (
-          // An operator's headset: a band over the top of his dome, a pad on
-          // each side, and a slim boom mic curving round to his mouth.
-          <g>
-            <path d="M92 152 A79 60 0 0 1 248 152" fill="none" stroke={BAM.ink} strokeWidth="7.5" strokeLinecap="round" />
-            <path d="M97 140 A74 54 0 0 1 172 99" fill="none" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" opacity=".28" />
-            {[91, 249].map((x) => (
-              <g key={x}>
-                <ellipse cx={x} cy="156" rx="10" ry="17" fill={BAM.ink} />
-                <ellipse cx={x} cy="156" rx="6.5" ry="12" fill="none" stroke={BAM.brass} strokeWidth="1.6" opacity=".85" />
-                <ellipse cx={x - 2.5} cy="149" rx="2.2" ry="4" fill="#fff" opacity=".25" />
-              </g>
-            ))}
-            <path d="M94 168 Q104 190 142 174" fill="none" stroke={BAM.ink} strokeWidth="3.6" strokeLinecap="round" />
-            <rect x="139" y="167.5" width="13" height="9" rx="4.5" fill={BAM.ink} transform="rotate(-22 145.5 172)" />
-            <rect x="141.5" y="169.2" width="8" height="5.6" rx="2.8" fill={BAM.brass} transform="rotate(-22 145.5 172)" />
-          </g>
-        )}
         <g ref={r.zzz} opacity="0" fontFamily="'Fraunces', Georgia, serif" fontStyle="italic" fill={BAM.plum}>
           <text x="244" y="104" fontSize="24">z</text>
           <text x="262" y="84" fontSize="18">z</text>
