@@ -9,16 +9,46 @@
    The speech bubble can be tucked away; that choice is remembered for
    the session. */
 
+/* Per-category reactions. The index is (count in that category) - 1,
+   so first pick in a category uses lines[0], second pick lines[1],
+   and the last line also covers any later picks. Keeps Bob from
+   repeating himself when a visitor stacks up several in the same
+   bucket. */
 const BT_CATEGORY_LINES = {
-  sales:       "Sales trouble is often a brand question in disguise, so it's good to have that one on the list.",
-  positioning: "Moments like that are a natural time to revisit how you tell the story. Noted.",
-  brand:       "That one is right in my wheelhouse. Noted.",
-  identity:    "The look matters more than most people admit. I've added it.",
-  marketing:   "When the message isn't landing, the foundation is usually where I'd look first.",
-  culture:     "When the team isn't aligned, customers tend to feel it too. Good one to flag.",
+  sales: [
+    { expr: "neutral",   action: "write", line: "Sales trouble is often a brand question in disguise, so it's good to have that one on the list." },
+    { expr: "thinking",  action: "nod",   line: "Uh oh, more sales pressure. These usually share a root cause." },
+    { expr: "surprised", action: "write", line: "Three on the sales side now. The pattern's starting to tell its own story." },
+  ],
+  positioning: [
+    { expr: "neutral",   action: "write", line: "Moments like that are a natural time to revisit how you tell the story. Noted." },
+    { expr: "thinking",  action: "nod",   line: "Another positioning piece. These usually travel together — good instinct to flag both." },
+    { expr: "surprised", action: "write", line: "Three positioning calls now. The story question is probably the real work here." },
+  ],
+  brand: [
+    { expr: "neutral",   action: "write", line: "That one is right in my wheelhouse. Noted." },
+    { expr: "thinking",  action: "nod",   line: "Another brand one. These stack fast if the foundation isn't set." },
+    { expr: "surprised", action: "write", line: "Three brand items. That's enough to tell me where to start." },
+  ],
+  identity: [
+    { expr: "neutral",   action: "write", line: "The look matters more than most people admit. I've added it." },
+    { expr: "thinking",  action: "nod",   line: "Another one about how it looks. There's usually a system question underneath." },
+    { expr: "surprised", action: "write", line: "Three identity calls — your visual language is probably doing less work than it should." },
+  ],
+  marketing: [
+    { expr: "neutral",   action: "write", line: "When the message isn't landing, the foundation is usually where I'd look first." },
+    { expr: "thinking",  action: "nod",   line: "More on the marketing side. Noted — these often share a root cause." },
+    { expr: "surprised", action: "write", line: "Three marketing items. The channels might be doing the right thing, but the story isn't." },
+  ],
+  culture: [
+    { expr: "neutral",   action: "write", line: "When the team isn't aligned, customers tend to feel it too. Good one to flag." },
+    { expr: "thinking",  action: "nod",   line: "Another one on culture. Usually that's the brand showing up internally first." },
+    { expr: "surprised", action: "write", line: "Three culture signals. That's how a brand breaks from the inside out." },
+  ],
 };
 
-function btReact(e) {
+function btReact(e, catCounts) {
+  catCounts = catCounts || {};
   switch (e.type) {
     case "step":
       if (e.step === 0) return { expr: "happy", action: "wave", line: "Hi, I'm Bob. I'll keep you company while you fill this in. It takes about two minutes." };
@@ -32,7 +62,12 @@ function btReact(e) {
       if (e.count >= 6) return { expr: "surprised", action: "write", line: "That's a lot to carry at once. In the next step we'll narrow it down to what hurts most." };
       if (e.id === 27) return { expr: "thinking", action: "think", line: "That's more common than you'd think. We'll figure out what it is together." };
       if (e.id === 28) return { expr: "wink", action: "nod", line: "Fair enough. Leave your details at the end and a real person will give you a call." };
-      return { expr: "neutral", action: "write", line: BT_CATEGORY_LINES[e.category] || "Noted." };
+      const lines = BT_CATEGORY_LINES[e.category];
+      if (lines && lines.length) {
+        const n = catCounts[e.category] || 1;
+        return lines[Math.min(n - 1, lines.length - 1)];
+      }
+      return { expr: "neutral", action: "write", line: "Noted." };
     }
     case "rank":
       if (!e.added) return { expr: "neutral", action: "nod", line: "Taken off the list. Reorder or swap as much as you like." };
@@ -56,12 +91,26 @@ function BrandTriageGuide() {
   const [mull, setMull] = React.useState(0);
   const [open, setOpen] = React.useState(() => { try { return sessionStorage.getItem("bw-bodie-tucked") !== "1"; } catch (e) { return true; } });
 
+  // Running tally of selections per category, so Bob can vary his
+  // line on repeat picks. Ref so updates don't trigger re-renders;
+  // btReact reads it on each select event. Resets when the visitor
+  // moves back to the intro step.
+  const catCountsRef = React.useRef({});
+
   React.useEffect(() => {
     const on = (ev) => {
       const d = ev.detail || {};
       if (d.type === "loading") setOverlay(document.querySelector("#brandTriageApp .loading-overlay"));
-      if (d.type === "step") setOverlay(null);
-      const r = btReact(d);
+      if (d.type === "step") {
+        setOverlay(null);
+        if (d.step === 0) catCountsRef.current = {};
+      }
+      if (d.type === "select" && d.category) {
+        const c = catCountsRef.current;
+        if (d.added) c[d.category] = (c[d.category] || 0) + 1;
+        else         c[d.category] = Math.max(0, (c[d.category] || 0) - 1);
+      }
+      const r = btReact(d, catCountsRef.current);
       if (r) setSay((p) => ({ ...r, n: p.n + 1 }));
     };
     window.addEventListener("bw:triage", on);
