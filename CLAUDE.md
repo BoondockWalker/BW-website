@@ -21,3 +21,8 @@ If a draft sounds like it could be on the back of a B2B brochure or in a startup
 - Email everywhere: **hello@boondockwalker.com**.
 - Don't quantify engagements (avoid "X engagements since 2015"). "12 selected cases" / "12 featured cases" is fine.
 - **Vesper** is an *AI-guided brand foundation builder* (a tool/app). It is not itself a brand foundation.
+
+## Bob (the Brand Agent mascot)
+
+- Bob is a **utility, not the brand**. Show him only at a small size, as a little helper tucked into a corner (the site guide, the team-card Bobs, the hero's lower right).
+- Never make him a hero centrepiece, a large illustration, or a logo-like mark. If a placement makes him the first thing you notice, shrink or tuck him.

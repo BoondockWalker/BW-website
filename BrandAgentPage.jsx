@@ -31,10 +31,10 @@ function BAHero() {
   const isMobile = useMediaQuery("(max-width: 768px)");
   const isWide = useMediaQuery("(min-width: 1024px)");
   const [poke, setPoke] = React.useState(0);
-  // Bob himself, in the water. Click him and he wiggles.
+  // Bob himself, tucked small into the lower right: a utility, not the brand. Click him and he wiggles.
   const bob = (
     <div onClick={() => setPoke((n) => n + 1)} title="Say hello to Bob"
-      style={{ position: "relative", justifySelf: "center", alignSelf: "center", cursor: "pointer", margin: isWide ? "0" : "0 auto 28px", width: isWide ? "min(380px, 30vw)" : isMobile ? 182 : 232 }}>
+      style={{ position: "relative", justifySelf: "end", alignSelf: "end", cursor: "pointer", margin: isWide ? "0 0 -24px" : "36px 0 -16px auto", width: isWide ? "min(285px, 22.5vw)" : isMobile ? 136 : 174 }}>
       <BAMascot role="agent" tone="dark" glasses tie cast interactive size={460} style={{ width: "100%", height: "auto" }} action="wiggle" actionKey={poke} title="Bob, the Brand Agent" />
       <div style={{ textAlign: "center", marginTop: isWide ? "-14%" : "-12%", position: "relative", fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.26em", textTransform: "uppercase", color: BW.brass, fontWeight: 700 }}>
         Meet Bob, your brand agent
@@ -53,7 +53,6 @@ function BAHero() {
       <SiteHeader current="Capabilities" tone="dark" />
 
       <div style={{ position: "relative", padding: "clamp(48px, 8vw, 96px) clamp(20px, 5vw, 64px) clamp(56px, 8vw, 96px)", maxWidth: 1440, margin: "0 auto", zIndex: 3, display: isWide ? "grid" : "block", gridTemplateColumns: isWide ? "minmax(0, 1.45fr) minmax(0, 1fr)" : undefined, gap: isWide ? "clamp(24px, 4vw, 64px)" : undefined, alignItems: "center" }}>
-        {!isWide && bob}
         <div>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 36, flexWrap: "wrap" }}>
           <span>Brand</span>
@@ -79,7 +78,7 @@ function BAHero() {
           </a>
         </div>
         </div>
-        {isWide && bob}
+        {bob}
       </div>
     </section>
   );
@@ -205,15 +204,27 @@ const BA_TEAM_BOB = {
 
 function BATeamCard({ m, tagColor }) {
   const [hi, setHi] = React.useState(0);
+  const [over, setOver] = React.useState(false);
+  const c = tagColor(m.tag);
+  const ease = "cubic-bezier(.2,.8,.2,1)";
+  const still = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   return (
-            <div onMouseEnter={() => setHi((n) => n + 1)} style={{ background: BW.chalk, border: `1px solid ${BW.ink}`, padding: "26px 22px 14px", display: "flex", flexDirection: "column", gap: 12, minHeight: 240 }}>
+            <div
+              onMouseEnter={() => { setHi((n) => n + 1); setOver(true); }}
+              onMouseLeave={() => setOver(false)}
+              className="ba-team-card"
+              style={{ background: over ? BW.chalk50 : BW.chalk, border: `1px solid ${BW.ink}`, padding: "26px 22px 14px", display: "flex", flexDirection: "column", gap: 12, minHeight: 240, position: "relative",
+                transform: over && !still ? "translate(-4px, -4px)" : "none", boxShadow: over ? `6px 6px 0 ${c}` : `0 0 0 ${c}`,
+                transition: `transform 260ms ${ease}, box-shadow 260ms ${ease}, background 260ms ${ease}` }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
-                <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>{m.k}</span>
-                <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: tagColor(m.tag), fontWeight: 700, padding: "4px 10px", border: `1px solid ${tagColor(m.tag)}`, borderRadius: 999 }}>{m.tag}</span>
+                <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: over ? c : BW.ink3, fontWeight: 700, transition: `color 260ms ${ease}` }}>{m.k}</span>
+                <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: over ? BW.chalk50 : c, background: over ? c : "transparent", fontWeight: 700, padding: "4px 10px", border: `1px solid ${c}`, borderRadius: 999, transition: `color 260ms ${ease}, background 260ms ${ease}` }}>{m.tag}</span>
               </div>
-              <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(20px, 2vw, 24px)", lineHeight: 1.1, letterSpacing: "-0.015em", color: BW.ink }}>{m.role}</div>
-              <p style={{ fontFamily: BW.ffSerif, fontSize: 14.5, lineHeight: 1.55, color: BW.ink2, margin: 0 }}>{m.body}</p>
-              {/* his specialist self, bobbing in the corner; waves when you hover */}
+              <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(20px, 2vw, 24px)", lineHeight: 1.1, letterSpacing: "-0.015em", color: BW.ink }}>
+                <span style={{ backgroundImage: `linear-gradient(${c}, ${c})`, backgroundRepeat: "no-repeat", backgroundPosition: "0 100%", backgroundSize: over ? "100% 1.5px" : "0% 1.5px", transition: `background-size 420ms ${ease}`, paddingBottom: 2 }}>{m.role}</span>
+              </div>
+              <p style={{ fontFamily: BW.ffSerif, fontSize: 14.5, lineHeight: 1.55, color: over ? BW.ink : BW.ink2, margin: 0, transition: `color 260ms ${ease}` }}>{m.body}</p>
+              {/* his specialist self, bobbing in the corner; wiggles when you hover */}
               <div aria-hidden style={{ marginTop: "auto", alignSelf: "flex-end", width: 92, marginRight: -8, marginBottom: -10, pointerEvents: "none" }}>
                 <BAMascot role="bob" size={92} bites={false} glance action="wiggle" actionKey={hi} title={`Bob as the ${m.role.toLowerCase()}`} {...BA_TEAM_BOB[m.k]} />
               </div>
