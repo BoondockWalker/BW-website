@@ -1,4 +1,4 @@
-/* global React, BW, SiteHeader, V3Footer */
+/* global React, BW, SiteHeader, V3Footer, BAMascot, useMediaQuery */
 /* Brand Agent — standalone page.
    Sections, in order:
      §01 Hero (ink)
@@ -29,8 +29,20 @@ const BA_INQUIRY_HREF = "contact.html?reason=brand-agent";
    ──────────────────────────────────────────────────────────────────── */
 function BAHero() {
   const isMobile = useMediaQuery("(max-width: 768px)");
+  const isWide = useMediaQuery("(min-width: 1024px)");
+  const [poke, setPoke] = React.useState(0);
+  // Bob himself, in the water. Click him and he wiggles.
+  const bob = (
+    <div onClick={() => setPoke((n) => n + 1)} title="Say hello to Bob"
+      style={{ position: "relative", justifySelf: "center", alignSelf: "center", cursor: "pointer", margin: isWide ? "0" : "0 auto 28px", width: isWide ? "min(460px, 36vw)" : isMobile ? 220 : 280 }}>
+      <BAMascot role="agent" tone="dark" cast interactive size={460} style={{ width: "100%", height: "auto" }} action="wiggle" actionKey={poke} expression={poke ? "happy" : "neutral"} title="Bob, the Brand Agent" />
+      <div style={{ textAlign: "center", marginTop: isWide ? "-14%" : "-12%", position: "relative", fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.26em", textTransform: "uppercase", color: BW.brass, fontWeight: 700 }}>
+        Meet Bob, your brand agent
+      </div>
+    </div>
+  );
   return (
-    <section style={{ position: "relative", background: BW.ink, color: BW.chalk50, fontFamily: BW.ffG, overflow: "hidden", borderBottom: `1.5px solid ${BW.ink}` }}>
+    <section data-bob-hero style={{ position: "relative", background: BW.ink, color: BW.chalk50, fontFamily: BW.ffG, overflow: "hidden", borderBottom: `1.5px solid ${BW.ink}` }}>
       <div aria-hidden style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.025) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "screen", pointerEvents: "none" }} />
       <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none", display: "grid", gridTemplateColumns: "repeat(12, 1fr)", maxWidth: 1440, margin: "0 auto", opacity: 0.5 }}>
         {Array.from({ length: 11 }).map((_, i) => (
@@ -40,14 +52,16 @@ function BAHero() {
 
       <SiteHeader current="Capabilities" tone="dark" />
 
-      <div style={{ position: "relative", padding: "clamp(48px, 8vw, 96px) clamp(20px, 5vw, 64px) clamp(56px, 8vw, 96px)", maxWidth: 1440, margin: "0 auto", zIndex: 3 }}>
+      <div style={{ position: "relative", padding: "clamp(48px, 8vw, 96px) clamp(20px, 5vw, 64px) clamp(56px, 8vw, 96px)", maxWidth: 1440, margin: "0 auto", zIndex: 3, display: isWide ? "grid" : "block", gridTemplateColumns: isWide ? "minmax(0, 1.45fr) minmax(0, 1fr)" : undefined, gap: isWide ? "clamp(24px, 4vw, 64px)" : undefined, alignItems: "center" }}>
+        {!isWide && bob}
+        <div>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 36, flexWrap: "wrap" }}>
           <span>Brand</span>
           <span style={{ width: 28, height: 1, background: BW.brass }} />
           <span>Brand Agent</span>
         </div>
 
-        <h1 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 12vw, 156px)", lineHeight: 0.88, letterSpacing: "-0.04em", margin: 0, color: BW.chalk50, maxWidth: 1180 }}>
+        <h1 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: isWide ? "clamp(80px, 8.6vw, 140px)" : "clamp(56px, 12vw, 156px)", lineHeight: 0.88, letterSpacing: "-0.04em", margin: 0, color: BW.chalk50, maxWidth: 1180 }}>
           Your brand,<br />
           <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "italic" }}>on call.</em>
         </h1>
@@ -64,6 +78,8 @@ function BAHero() {
             See what&rsquo;s in the build →
           </a>
         </div>
+        </div>
+        {isWide && bob}
       </div>
     </section>
   );
