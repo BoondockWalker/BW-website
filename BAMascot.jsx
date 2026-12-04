@@ -611,12 +611,12 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
             // Black-rimmed glasses: two soft-cornered frames, a bridge, and
             // arms running back along the dome. The eyes move behind them.
             <g fill="none" stroke={BAM.ink} strokeLinecap="round">
-              <path d="M132 136 Q110 134 96 140" strokeWidth="3.4" />
-              <path d="M208 136 Q230 134 244 140" strokeWidth="3.4" />
-              {[150, 190].map((x) => (
+              <path d="M129 135 Q121 134.5 115 137" strokeWidth="3.4" />
+              <path d="M211 135 Q219 134.5 225 137" strokeWidth="3.4" />
+              {[148, 192].map((x) => (
                 <g key={x}>
-                  <rect x={x - 17} y="125" width="34" height="28" rx="9" fill="#fff" fillOpacity=".1" strokeWidth="4.2" />
-                  <path d={`M${x - 10} ${131} L${x - 4} ${127.5}`} stroke="#fff" strokeWidth="1.6" opacity=".55" />
+                  <rect x={x - 19} y="123" width="38" height="32" rx="10" fill="#fff" fillOpacity=".1" strokeWidth="4.4" />
+                  <path d={`M${x - 12} ${130} L${x - 5} ${126}`} stroke="#fff" strokeWidth="1.6" opacity=".55" />
                 </g>
               ))}
               <path d="M167 134 Q170 131 173 134" strokeWidth="3.6" />
