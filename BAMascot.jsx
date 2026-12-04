@@ -98,6 +98,24 @@ const BAM_TIMELINES = {
     { at: 180, t: { y: -22, sy: 1.05, sx: 0.97 }, k: 200, splash: true },
     { at: 420, t: { y: 0, sy: 1, sx: 1 }, k: 120 },
   ],
+  // landing after being cast out: surprised by the plunge, then pleased
+  land: [
+    { at: 0,    t: { y: 78, sy: 1.04, sx: 0.97 }, k: 230, bigSplash: 2.8, rings: true, expr: "surprised" },
+    { at: 320,  t: { y: -18, sy: 1.04, sx: 0.97 }, k: 190, bubbles: true },
+    { at: 640,  t: { y: 9, sy: 0.96, sx: 1.04 }, k: 200, splash: true, rings: true },
+    { at: 900,  t: { y: -5, sy: 1, sx: 1 }, k: 170 },
+    { at: 1150, t: { y: 0 }, k: 90 },
+    // then he shakes the water off
+    { at: 1400, t: { tilt: 9, sx: 1.03, sy: 0.98 }, k: 1500, shake: true, expr: "squint" },
+    { at: 1480, t: { tilt: -9 }, k: 1500 },
+    { at: 1560, t: { tilt: 8 }, k: 1500 },
+    { at: 1640, t: { tilt: -7 }, k: 1400 },
+    { at: 1720, t: { tilt: 5 }, k: 1200 },
+    { at: 1800, t: { tilt: -3 }, k: 900 },
+    { at: 1890, t: { tilt: 0, sx: 1, sy: 1 }, k: 300 },
+    { at: 2010, expr: "happy" },
+    { at: 3400, expr: null },
+  ],
   // a real bite: two twitches, then he's pulled right under, bobs back up,
   // bounces on the surface and settles. Also plays on its own now and then.
   bite: [
@@ -208,12 +226,12 @@ function bamDrawSplash(g, SP, now, WL) {
   }
 }
 
-function BAMascot({ size = 200, role = "bob", expression = "neutral", action, actionKey = 0, interactive = false, still = false, style, title = "Bob, the Brand Agent mascot" }) {
+function BAMascot({ size = 200, role = "bob", expression = "neutral", action, actionKey = 0, interactive = false, still = false, cast = false, style, title = "Bob, the Brand Agent mascot" }) {
   const uid = React.useId().replace(/[^a-zA-Z0-9]/g, "");
   const id = (k) => `${k}${uid}`;
   const [exprOverride, setExprOverride] = React.useState(null);
   const svgRef = React.useRef(null);
-  const r = { fling: React.useRef(), bigL: React.useRef(), bigR: React.useRef(), bub: React.useRef(), body: React.useRef(), eyes: React.useRef(), zzz: React.useRef(), sub: React.useRef(), men: React.useRef(), rings: React.useRef(), splash: React.useRef() };
+  const r = { surge: React.useRef({}), fling: React.useRef(), bigL: React.useRef(), bigR: React.useRef(), bub: React.useRef(), body: React.useRef(), eyes: React.useRef(), zzz: React.useRef(), sub: React.useRef(), men: React.useRef(), rings: React.useRef(), splash: React.useRef() };
   const sim = React.useRef(null);
   if (!sim.current) {
     sim.current = { s: {}, timers: [], holding: false, look: { lx: 0, ly: 0 }, dir: 1, run: 0, pt: 0 };
@@ -293,8 +311,13 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
   // Animation loop
   React.useEffect(() => {
     let raf, last = performance.now(), nextBlink = last + 2400;
-    const water = { rings: [-1e9, -1e9, -1e9], ri: 0, nextRing: last + 300, splash: { side: 1, t0: -1e9, x0: 0, next: last + 1500 + Math.random() * 2000, seed: 0 } };
+    const water = { surge: Array.from({ length: 6 }, () => ({ t0: -1e9, m: 1 })), si: 0, rings: [-1e9, -1e9, -1e9], ri: 0, nextRing: last + 300, splash: { side: 1, t0: -1e9, x0: 0, next: last + 1500 + Math.random() * 2000, seed: 0 } };
     const S = sim.current.s;
+    // Cast in: the last moment of a cast, he drops in from just above and plops
+    // into the water.
+    // Hold the idle ripples and splashes until he lands.
+    const castIn = cast && !calm ? { t0: last + 300, dur: 360, landed: 0 } : null;
+    if (castIn) { water.nextRing = Infinity; water.splash.next = Infinity; }
     const frame = (now) => {
       const dt = Math.min(0.033, (now - last) / 1000); last = now;
       const time = now / 1000;
@@ -326,10 +349,33 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
       // moves like the bite's pop-out still go past it.
       let idle = P.lift + swell;
       if (idle < -4) idle = -4 - 3 * Math.tanh((-4 - idle) / 3);
-      const y = idle + v("y");
-      const tilt = SIM.pt + v("tilt") + rock;
+      let cx = 0, cy = 0, ct = 0, settle = 1;
+      if (castIn) {
+        const u = (now - castIn.t0) / castIn.dur;
+        if (u < 1) {
+          const uu = Math.max(0, u);
+          // falling under gravity, drifting in slightly from the left
+          cx = -26 * (1 - uu);
+          cy = -150 * (1 - uu * uu);
+          ct = -14 * (1 - uu);
+          settle = 0;
+          r.body.current && r.body.current.setAttribute("opacity", u < 0 ? "0" : "1");
+        } else {
+          if (!castIn.landed) {
+            castIn.landed = now;
+            play("land");
+            // hit the water moving fast: the spring carries him under and back up
+            S.y.x = 0; S.y.v = 650; S.y.t = 78; S.y.k = 230;
+            S.tilt.x = 0; S.tilt.v = -60;
+            water.nextRing = now + 1600; water.splash.next = now + 5000;
+          }
+          settle = Math.min(1, (now - castIn.landed) / 1800);
+        }
+      }
+      const y = idle * settle + v("y") + cy;
+      const tilt = SIM.pt + v("tilt") + rock * settle + ct;
       r.body.current && r.body.current.setAttribute("transform",
-        `translate(0 ${y.toFixed(2)}) rotate(${tilt.toFixed(2)} 170 264) translate(170 264) scale(${v("sx").toFixed(3)} ${v("sy").toFixed(3)}) translate(-170 -264)`);
+        `translate(${cx.toFixed(2)} ${y.toFixed(2)}) rotate(${tilt.toFixed(2)} 170 264) translate(170 264) scale(${v("sx").toFixed(3)} ${v("sy").toFixed(3)}) translate(-170 -264)`);
       r.eyes.current && r.eyes.current.setAttribute("transform",
         `translate(${v("lx").toFixed(2)} ${v("ly").toFixed(2)}) translate(0 138) scale(1 ${Math.max(0.06, v("blink")).toFixed(3)}) translate(0 -138)`);
       if (r.zzz.current) {
@@ -389,6 +435,23 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
         const seed = Math.random(), half = Math.max(hw, 60) - 6;
         water.bigL = { side: -1, t0: now, x0: 170 - half, seed, m };
         water.bigR = { side: 1, t0: now + 30, x0: 170 + half, seed: (seed + 0.37) % 1, m };
+        // and a surge of big rings races out across the water
+        [0, 170, 360].forEach((dt, j) => { water.surge[water.si] = { t0: now + dt, m, j }; water.si = (water.si + 1) % water.surge.length; });
+      }
+      if (r.surge.current.back && r.surge.current.front) {
+        const back = r.surge.current.back.children, front = r.surge.current.front.children;
+        water.surge.forEach((S2, i) => {
+          const life = 1.9 + S2.m * 0.25, q = (now - S2.t0) / 1000 / life;
+          if (q < 0 || q > 1) { back[i].setAttribute("opacity", "0"); front[i].setAttribute("opacity", "0"); return; }
+          const e = 1 - Math.pow(1 - q, 2.4); // fast at first, easing as it spreads
+          const reach = 55 + S2.m * 42 - S2.j * 14; // plunge rings go farther than the resurfacing ones
+          const rx = 58 + e * reach, ry = rx * 0.14;
+          const o = ((0.85 - S2.j * 0.15) * Math.pow(1 - q, 1.3) * Math.min(1, q * 10)).toFixed(3);
+          const sw = (2.4 - S2.j * 0.5) * (1 - q * 0.6);
+          back[i].setAttribute("d", `M${170 - rx} ${WL} A${rx} ${ry} 0 0 1 ${170 + rx} ${WL}`);
+          front[i].setAttribute("d", `M${170 - rx} ${WL} A${rx} ${ry} 0 0 0 ${170 + rx} ${WL}`);
+          for (const el of [back[i], front[i]]) { el.setAttribute("opacity", o); el.setAttribute("stroke-width", sw.toFixed(2)); }
+        });
       }
       bamDrawSplash(r.splash.current, SP, now, WL);
       bamDrawSplash(r.bigL.current, water.bigL, now, WL);
@@ -456,12 +519,15 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
 
       {/* water behind him: a faint pool and the far side of each ripple */}
       <ellipse cx="170" cy={BAM_WL + 2} rx="128" ry="17" fill={`url(#${id("pool")})`} />
+      <g ref={(el) => { r.surge.current.back = el; }} fill="none" stroke={BAM.water} filter={`url(#${id("b05")})`}>
+        {Array.from({ length: 6 }, (_, i) => <path key={i} opacity="0" />)}
+      </g>
       <g ref={(el) => { r.rings.current = { ...(r.rings.current || {}), back: el }; }} fill="none" stroke={BAM.water} strokeWidth="1.2" filter={`url(#${id("b05")})`}>
         <path opacity="0" /><path opacity="0" /><path opacity="0" />
       </g>
 
       <g mask={`url(#${id("depth")})`}>
-      <g ref={r.body}>
+      <g ref={r.body} opacity={cast && !calm ? 0 : undefined}>
         {/* peg */}
         <g transform="rotate(-8 170 96)">
           {/* Seen nearly side-on, like the float, so the top shows only as a
@@ -541,6 +607,9 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
       <g ref={r.men} fill="none" strokeLinecap="round">
         <path stroke={BAM.water} strokeWidth="2.6" opacity=".35" transform="translate(0 1.8)" filter={`url(#${id("b05")})`} d="" />
         <path stroke="#fff" strokeWidth="1.3" opacity=".7" filter={`url(#${id("b05")})`} d="" />
+      </g>
+      <g ref={(el) => { r.surge.current.front = el; }} fill="none" stroke={BAM.water} filter={`url(#${id("b05")})`}>
+        {Array.from({ length: 6 }, (_, i) => <path key={i} opacity="0" />)}
       </g>
       <g ref={(el) => { r.rings.current = { ...(r.rings.current || {}), front: el }; }} fill="none" stroke={BAM.water} strokeWidth="1.3" filter={`url(#${id("b05")})`}>
         <path opacity="0" /><path opacity="0" /><path opacity="0" />

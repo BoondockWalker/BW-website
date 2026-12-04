@@ -90,7 +90,7 @@ function BrandTriageGuide() {
 
   const mascot = (
     <div onClick={open ? undefined : toggle} title={open ? undefined : "Show Bob's notes"} style={{ flex: "0 0 auto" }}>
-      <BAMascot role="agent" size={isWide ? 190 : 96} expression={say.expr} action={say.action} actionKey={say.n} interactive={isWide && open} title="Bob, the Brand Agent mascot, guiding the Brand Triage" />
+      <BAMascot role="agent" cast size={isWide ? 190 : 96} expression={say.expr} action={say.action} actionKey={say.n} interactive={isWide && open} title="Bob, the Brand Agent mascot, guiding the Brand Triage" />
     </div>
   );
 

@@ -167,7 +167,7 @@ function SiteGuide() {
       <button ref={btnRef} className="bob-guide-btn" onClick={open ? closePanel : openPanel} aria-expanded={open} aria-controls={panelId}
         aria-label={open ? "Close Bob's guide" : "Ask Bob, the site guide, where to find something"} title={open ? undefined : "Ask Bob"}
         style={{ pointerEvents: "auto", border: 0, background: "transparent", padding: 0, cursor: "pointer", lineHeight: 0 }}>
-        <BAMascot role="agent" size={size} expression={mood.expr} action={mood.action} actionKey={mood.n} interactive={open && !isNarrow} title="Bob, the site guide" />
+        <BAMascot role="agent" cast size={size} expression={mood.expr} action={mood.action} actionKey={mood.n} interactive={open && !isNarrow} title="Bob, the site guide" />
       </button>
     </div>
   );
