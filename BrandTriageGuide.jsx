@@ -108,11 +108,21 @@ function BrandTriageGuide() {
     // Rendered into #bodieGuide, which brand-triage.html turns into a rail
     // beside the form on wide screens; the inner block stays centred in the
     // space below the 115px header.
+    //
+    // Bob sits at the rail's vertical centre no matter what. The bubble is
+    // absolute-positioned above him, so opening or tucking it doesn't shift
+    // the mascot — it just appears/disappears above a stationary Bob.
     return (
-      <div style={{ position: "sticky", top: 115, visibility: loadingBob ? "hidden" : "visible", height: "calc(100vh - 115px)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4 }}>
+      <div style={{ position: "sticky", top: 115, visibility: loadingBob ? "hidden" : "visible", height: "calc(100vh - 115px)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
         {keyframes}
-        {open && <div style={{ alignSelf: "stretch" }}>{bubble}</div>}
-        <div style={{ cursor: open ? "default" : "pointer" }}>{mascot}</div>
+        <div style={{ position: "relative", alignSelf: "stretch", display: "flex", justifyContent: "center" }}>
+          {open && (
+            <div style={{ position: "absolute", left: 0, right: 0, bottom: "calc(100% + 16px)" }}>
+              {bubble}
+            </div>
+          )}
+          <div style={{ cursor: open ? "default" : "pointer" }}>{mascot}</div>
+        </div>
         {loadingBob}
       </div>
     );
