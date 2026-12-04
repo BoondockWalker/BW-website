@@ -155,7 +155,7 @@ const BA_TEAM = [
   { k: "01", role: "Brand strategist & researcher", tag: "Brand",  body: "Grounds every output in real customer language and competitive context, and keeps it honest to your positioning, tenets, and audience. Flags the moments a brief would quietly push the brand off-brief." },
   { k: "02", role: "Content manager & writer",    tag: "Brand",  body: "Drafts emails, posts, pages, and sales enablement in your voice. Owns the editorial pipeline so nothing ships without a careful pass." },
   { k: "03", role: "Design director",             tag: "Brand",  body: "Holds the identity system — the way the brand looks, lays out, and sounds visually — so every surface the agent produces still reads as yours." },
-  { k: "04", role: "Web developer",               tag: "Build",  body: "Turns approved copy and design into real pages — landing pages, site sections, and email templates built in your design system. Keeps them fast and accessible, and hands off code your team, or ours, can ship." },
+  { k: "04", role: "Web & app developer",         tag: ["Brand", "Lab"],  body: "Turns approved copy and design into working pages and products — landing pages, site sections, email templates, and app screens built in your design system. Keeps them fast and accessible, and hands off code your team, or ours, can ship." },
   { k: "05", role: "Advertising planner",         tag: "Demand", body: "Shapes paid campaigns from brief to copy to channel. Reads the brand, writes the ad, and picks a hook that lands with the audience it's for." },
   { k: "06", role: "SEO & AI-search specialist",  tag: "Demand", body: "Writes for the searcher and the LLM at the same time. Keeps you findable where buyers actually look now — Google, ChatGPT, Perplexity, and the rest." },
   { k: "07", role: "Nurture & lifecycle operator", tag: "Demand", body: "Owns the stage-by-stage choreography — triggers, sequences, segmentation — so leads warm toward a conversation instead of cooling off in silence." },
@@ -166,7 +166,7 @@ function BATeam() {
   const isMobile = useMediaQuery("(max-width: 768px)");
   const isTablet = useMediaQuery("(max-width: 1100px)");
   const cols = isMobile ? "1fr" : isTablet ? "1fr 1fr" : "repeat(4, 1fr)";
-  const tagColor = (t) => (t === "Brand" ? BW.clay : t === "Build" ? BW.ink : BW.plum);
+  const tagColor = (t) => (t === "Brand" ? BW.clay : t === "Lab" ? BW.forest : BW.plum);
   return (
     <section data-bob-hero style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
       <div style={{ maxWidth: 1440, margin: "0 auto" }}>
@@ -190,22 +190,23 @@ function BATeam() {
   );
 }
 
-/* Which small Bob turns up for each role. */
+/* Which small Bob turns up for each role, and how he moves when you hover. */
 const BA_TEAM_BOB = {
-  "01": { glasses: true, tie: true },
-  "02": { accessory: "writer" },
-  "03": { accessory: "design" },
-  "04": { accessory: "web" },
-  "05": { accessory: "ads" },
-  "06": { accessory: "seo" },
-  "07": { accessory: "nurture" },
-  "08": { accessory: "sales" },
+  "01": { glasses: true, tie: true, move: "nod" },
+  "02": { accessory: "writer", move: "wiggle" },
+  "03": { accessory: "design", move: "spin" },
+  "04": { accessory: "web", glasses: true, move: "leap" },
+  "05": { accessory: "ads", move: "twirl" },
+  "06": { accessory: "seo", move: "dive" },
+  "07": { accessory: "nurture", move: "bob" },
+  "08": { accessory: "sales", move: "wiggle" },
 };
 
 function BATeamCard({ m, tagColor }) {
   const [hi, setHi] = React.useState(0);
   const [over, setOver] = React.useState(false);
-  const c = tagColor(m.tag);
+  const tags = [].concat(m.tag);
+  const c = tagColor(tags[0]);
   const ease = "cubic-bezier(.2,.8,.2,1)";
   const still = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   return (
@@ -218,7 +219,11 @@ function BATeamCard({ m, tagColor }) {
                 transition: `transform 260ms ${ease}, box-shadow 260ms ${ease}, background 260ms ${ease}` }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
                 <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: over ? c : BW.ink3, fontWeight: 700, transition: `color 260ms ${ease}` }}>{m.k}</span>
-                <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: over ? BW.chalk50 : c, background: over ? c : "transparent", fontWeight: 700, padding: "4px 10px", border: `1px solid ${c}`, borderRadius: 999, transition: `color 260ms ${ease}, background 260ms ${ease}` }}>{m.tag}</span>
+                <span style={{ display: "flex", gap: 6 }}>
+                  {tags.map((t) => { const tc = tagColor(t); return (
+                    <span key={t} style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: over ? BW.chalk50 : tc, background: over ? tc : "transparent", fontWeight: 700, padding: "4px 10px", border: `1px solid ${tc}`, borderRadius: 999, transition: `color 260ms ${ease}, background 260ms ${ease}` }}>{t}</span>
+                  ); })}
+                </span>
               </div>
               <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(20px, 2vw, 24px)", lineHeight: 1.1, letterSpacing: "-0.015em", color: BW.ink }}>
                 <span style={{ backgroundImage: `linear-gradient(${c}, ${c})`, backgroundRepeat: "no-repeat", backgroundPosition: "0 100%", backgroundSize: over ? "100% 1.5px" : "0% 1.5px", transition: `background-size 420ms ${ease}`, paddingBottom: 2 }}>{m.role}</span>
@@ -226,7 +231,7 @@ function BATeamCard({ m, tagColor }) {
               <p style={{ fontFamily: BW.ffSerif, fontSize: 14.5, lineHeight: 1.55, color: over ? BW.ink : BW.ink2, margin: 0, transition: `color 260ms ${ease}` }}>{m.body}</p>
               {/* his specialist self, bobbing in the corner; wiggles when you hover */}
               <div aria-hidden style={{ marginTop: "auto", alignSelf: "flex-end", width: 92, marginRight: -8, marginBottom: -10, pointerEvents: "none" }}>
-                <BAMascot role="bob" size={92} bites={false} glance action="wiggle" actionKey={hi} title={`Bob as the ${m.role.toLowerCase()}`} {...BA_TEAM_BOB[m.k]} />
+                {(() => { const { move = "wiggle", ...bob } = BA_TEAM_BOB[m.k] || {}; return <BAMascot role="bob" size={92} bites={false} glance action={move} actionKey={hi} title={`Bob as the ${m.role.toLowerCase()}`} {...bob} />; })()}
               </div>
             </div>
   );
