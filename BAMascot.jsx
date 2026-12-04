@@ -213,7 +213,7 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
   const id = (k) => `${k}${uid}`;
   const [exprOverride, setExprOverride] = React.useState(null);
   const svgRef = React.useRef(null);
-  const r = { fling: React.useRef(), bigL: React.useRef(), bigR: React.useRef(), bub: React.useRef(), body: React.useRef(), eyes: React.useRef(), zzz: React.useRef(), sub: React.useRef(), men: React.useRef(), rings: React.useRef(), splash: React.useRef() };
+  const r = { surge: React.useRef({}), fling: React.useRef(), bigL: React.useRef(), bigR: React.useRef(), bub: React.useRef(), body: React.useRef(), eyes: React.useRef(), zzz: React.useRef(), sub: React.useRef(), men: React.useRef(), rings: React.useRef(), splash: React.useRef() };
   const sim = React.useRef(null);
   if (!sim.current) {
     sim.current = { s: {}, timers: [], holding: false, look: { lx: 0, ly: 0 }, dir: 1, run: 0, pt: 0 };
@@ -293,7 +293,7 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
   // Animation loop
   React.useEffect(() => {
     let raf, last = performance.now(), nextBlink = last + 2400;
-    const water = { rings: [-1e9, -1e9, -1e9], ri: 0, nextRing: last + 300, splash: { side: 1, t0: -1e9, x0: 0, next: last + 1500 + Math.random() * 2000, seed: 0 } };
+    const water = { surge: Array.from({ length: 6 }, () => ({ t0: -1e9, m: 1 })), si: 0, rings: [-1e9, -1e9, -1e9], ri: 0, nextRing: last + 300, splash: { side: 1, t0: -1e9, x0: 0, next: last + 1500 + Math.random() * 2000, seed: 0 } };
     const S = sim.current.s;
     const frame = (now) => {
       const dt = Math.min(0.033, (now - last) / 1000); last = now;
@@ -389,6 +389,23 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
         const seed = Math.random(), half = Math.max(hw, 60) - 6;
         water.bigL = { side: -1, t0: now, x0: 170 - half, seed, m };
         water.bigR = { side: 1, t0: now + 30, x0: 170 + half, seed: (seed + 0.37) % 1, m };
+        // and a surge of big rings races out across the water
+        [0, 170, 360].forEach((dt, j) => { water.surge[water.si] = { t0: now + dt, m, j }; water.si = (water.si + 1) % water.surge.length; });
+      }
+      if (r.surge.current.back && r.surge.current.front) {
+        const back = r.surge.current.back.children, front = r.surge.current.front.children;
+        water.surge.forEach((S2, i) => {
+          const life = 1.9 + S2.m * 0.25, q = (now - S2.t0) / 1000 / life;
+          if (q < 0 || q > 1) { back[i].setAttribute("opacity", "0"); front[i].setAttribute("opacity", "0"); return; }
+          const e = 1 - Math.pow(1 - q, 2.4); // fast at first, easing as it spreads
+          const reach = 55 + S2.m * 42 - S2.j * 14; // plunge rings go farther than the resurfacing ones
+          const rx = 58 + e * reach, ry = rx * 0.14;
+          const o = ((0.85 - S2.j * 0.15) * Math.pow(1 - q, 1.3) * Math.min(1, q * 10)).toFixed(3);
+          const sw = (2.4 - S2.j * 0.5) * (1 - q * 0.6);
+          back[i].setAttribute("d", `M${170 - rx} ${WL} A${rx} ${ry} 0 0 1 ${170 + rx} ${WL}`);
+          front[i].setAttribute("d", `M${170 - rx} ${WL} A${rx} ${ry} 0 0 0 ${170 + rx} ${WL}`);
+          for (const el of [back[i], front[i]]) { el.setAttribute("opacity", o); el.setAttribute("stroke-width", sw.toFixed(2)); }
+        });
       }
       bamDrawSplash(r.splash.current, SP, now, WL);
       bamDrawSplash(r.bigL.current, water.bigL, now, WL);
@@ -456,6 +473,9 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
 
       {/* water behind him: a faint pool and the far side of each ripple */}
       <ellipse cx="170" cy={BAM_WL + 2} rx="128" ry="17" fill={`url(#${id("pool")})`} />
+      <g ref={(el) => { r.surge.current.back = el; }} fill="none" stroke={BAM.water} filter={`url(#${id("b05")})`}>
+        {Array.from({ length: 6 }, (_, i) => <path key={i} opacity="0" />)}
+      </g>
       <g ref={(el) => { r.rings.current = { ...(r.rings.current || {}), back: el }; }} fill="none" stroke={BAM.water} strokeWidth="1.2" filter={`url(#${id("b05")})`}>
         <path opacity="0" /><path opacity="0" /><path opacity="0" />
       </g>
@@ -541,6 +561,9 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
       <g ref={r.men} fill="none" strokeLinecap="round">
         <path stroke={BAM.water} strokeWidth="2.6" opacity=".35" transform="translate(0 1.8)" filter={`url(#${id("b05")})`} d="" />
         <path stroke="#fff" strokeWidth="1.3" opacity=".7" filter={`url(#${id("b05")})`} d="" />
+      </g>
+      <g ref={(el) => { r.surge.current.front = el; }} fill="none" stroke={BAM.water} filter={`url(#${id("b05")})`}>
+        {Array.from({ length: 6 }, (_, i) => <path key={i} opacity="0" />)}
       </g>
       <g ref={(el) => { r.rings.current = { ...(r.rings.current || {}), front: el }; }} fill="none" stroke={BAM.water} strokeWidth="1.3" filter={`url(#${id("b05")})`}>
         <path opacity="0" /><path opacity="0" /><path opacity="0" />
