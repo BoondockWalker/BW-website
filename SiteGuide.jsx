@@ -65,23 +65,27 @@ function SiteGuide() {
   const panelId = "bob-guide-panel";
 
   // Step aside while Dr. Bob's quick check is on screen (homepage), or while
-  // a page's own big Bob is (Brand Agent hero).
+  // a section with its own Bobs is (marked data-bob-hero: the Brand Agent
+  // hero and its team of specialist Bobs).
   React.useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
-    let io = null, tries = 0;
-    // The section is taller than the screen, so measure how much of the
-    // screen it fills rather than how much of it is showing.
-    io = new IntersectionObserver((es) => {
-      const e = es[es.length - 1];
-      const vh = (e.rootBounds && e.rootBounds.height) || window.innerHeight;
-      setHidden(e.isIntersecting && e.intersectionRect.height > vh * 0.3);
+    let tries = 0;
+    const filling = new Map();
+    // Sections can be taller than the screen, so measure how much of the
+    // screen each one fills rather than how much of it is showing.
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) {
+        const vh = (e.rootBounds && e.rootBounds.height) || window.innerHeight;
+        filling.set(e.target, e.isIntersecting && e.intersectionRect.height > vh * 0.3);
+      }
+      setHidden([...filling.values()].some(Boolean));
     }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
-    // The homepage sections render after this script runs, so look for the
-    // quick check for a few seconds before giving up.
+    // Page sections render after this script runs, so keep looking for a few
+    // seconds before giving up.
     const t = setInterval(() => {
-      // (also steps aside for a page's own big Bob, marked data-bob-hero)
-      const el = document.getElementById("triage") || document.querySelector("[data-bob-hero]");
-      if (el) { clearInterval(t); io.observe(el); } else if (++tries > 40) clearInterval(t);
+      const els = document.querySelectorAll("#triage, [data-bob-hero]");
+      els.forEach((el) => { if (!filling.has(el)) { filling.set(el, false); io.observe(el); } });
+      if (++tries > 40) clearInterval(t);
     }, 250);
     return () => { clearInterval(t); io.disconnect(); };
   }, []);

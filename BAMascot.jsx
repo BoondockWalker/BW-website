@@ -239,9 +239,9 @@ function bamAccessory(name) {
           <path d="M256 138 Q262 128 274 126" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".9" />
         </g>
       );
-    case "writer": // a pencil tucked behind his "ear"
+    case "writer": // a pencil held up at his side, point first
       return (
-        <g transform="rotate(-38 92 104)">
+        <g transform="translate(284 160) rotate(-118) translate(-97 -104)">
           <rect x="52" y="96" width="78" height="16" rx="2" fill="#E8B23A" stroke={ink} strokeWidth="3" />
           <rect x="44" y="96" width="12" height="16" rx="3" fill="#E58A8A" stroke={ink} strokeWidth="3" />
           <rect x="54" y="96" width="5" height="16" fill="#B9B4A8" />
@@ -290,10 +290,11 @@ function bamAccessory(name) {
           <path d="M170 196 L150 186 L150 208 Z" fill={ink} />
           <path d="M170 196 L190 186 L190 208 Z" fill={ink} />
           <rect x="164" y="190" width="12" height="12" rx="3" fill="#2E2630" />
-          <path d="M268 186 Q268 174 282 174 Q296 174 296 186" fill="none" stroke={ink} strokeWidth="5" />
-          <rect x="250" y="184" width="64" height="44" rx="6" fill="#7A4A2A" stroke={ink} strokeWidth="4" />
-          <path d="M250 202 H314" stroke={ink} strokeWidth="3" />
-          <rect x="276" y="197" width="12" height="10" rx="2" fill={brass} stroke={ink} strokeWidth="2" />
+          <path d="M268 178 Q268 160 288 160 Q308 160 308 178" fill="none" stroke={ink} strokeWidth="7" />
+          <rect x="240" y="176" width="96" height="66" rx="8" fill="#7A4A2A" stroke={ink} strokeWidth="5" />
+          <path d="M240 203 H336" stroke={ink} strokeWidth="4" />
+          <rect x="278" y="195" width="20" height="16" rx="3" fill={brass} stroke={ink} strokeWidth="3" />
+          <path d="M248 186 H262" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".25" />
         </g>
       );
     default:
@@ -353,6 +354,9 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
       }, calm ? 0 : step.at));
     });
     if (calm) tl.forEach((step) => { if (step.t && step.hold) for (const k in step.t) S.s[k].x = step.t[k]; });
+    // Once the action is over, go back to his usual face (eyes open, so they
+    // can follow the pointer again), unless the action leaves him holding a pose.
+    if (!tl.some((st) => st.hold)) S.timers.push(setTimeout(() => setExprOverride(null), (calm ? 0 : Math.max(...tl.map((st) => st.at))) + 700));
   }, [calm]);
 
   React.useEffect(() => { if (action && actionKey) play(action); }, [actionKey]); // eslint-disable-line
@@ -434,7 +438,12 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
       io.observe(svgRef.current);
     }
     const frame = (now) => {
-      if (sim.current.visible === false) { last = now; raf = requestAnimationFrame(frame); return; }
+      if (sim.current.visible === false) {
+        // stagger blinks for when he comes back on screen, so a row of Bobs
+        // doesn't all blink at once
+        last = now; nextBlink = Math.max(nextBlink, now + 400 + Math.random() * 3000);
+        raf = requestAnimationFrame(frame); return;
+      }
       const dt = Math.min(0.033, (now - last) / 1000); last = now;
       const time = now / 1000;
       const sleeping = sim.current.holding;
