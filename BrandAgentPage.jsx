@@ -35,7 +35,7 @@ function BAHero() {
   const bob = (
     <div onClick={() => setPoke((n) => n + 1)} title="Say hello to Bob"
       style={{ position: "relative", justifySelf: "center", alignSelf: "center", cursor: "pointer", margin: isWide ? "0" : "0 auto 28px", width: isWide ? "min(380px, 30vw)" : isMobile ? 182 : 232 }}>
-      <BAMascot role="agent" tone="dark" glasses tie cast interactive size={460} style={{ width: "100%", height: "auto" }} action="wiggle" actionKey={poke} expression={poke ? "happy" : "neutral"} title="Bob, the Brand Agent" />
+      <BAMascot role="agent" tone="dark" glasses tie cast interactive size={460} style={{ width: "100%", height: "auto" }} action="wiggle" actionKey={poke} title="Bob, the Brand Agent" />
       <div style={{ textAlign: "center", marginTop: isWide ? "-14%" : "-12%", position: "relative", fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.26em", textTransform: "uppercase", color: BW.brass, fontWeight: 700 }}>
         Meet Bob, your brand agent
       </div>
@@ -169,7 +169,7 @@ function BATeam() {
   const cols = isMobile ? "1fr" : isTablet ? "1fr 1fr" : "repeat(4, 1fr)";
   const tagColor = (t) => (t === "Brand" ? BW.clay : BW.plum);
   return (
-    <section style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
+    <section data-bob-hero style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
       <div style={{ maxWidth: 1440, margin: "0 auto" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 24 }}>
           <span>§03</span>
@@ -184,19 +184,40 @@ function BATeam() {
         </p>
 
         <div style={{ display: "grid", gridTemplateColumns: cols, gap: 20 }}>
-          {BA_TEAM.map((m) => (
-            <div key={m.k} style={{ background: BW.chalk, border: `1px solid ${BW.ink}`, padding: "26px 22px 28px", display: "flex", flexDirection: "column", gap: 12, minHeight: 240 }}>
+          {BA_TEAM.map((m) => <BATeamCard key={m.k} m={m} tagColor={tagColor} />)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* Which small Bob turns up for each role. */
+const BA_TEAM_BOB = {
+  "01": { glasses: true, tie: true },
+  "02": { accessory: "research" },
+  "03": { accessory: "writer" },
+  "04": { accessory: "design" },
+  "05": { accessory: "ads" },
+  "06": { accessory: "seo" },
+  "07": { accessory: "nurture" },
+  "08": { accessory: "sales" },
+};
+
+function BATeamCard({ m, tagColor }) {
+  const [hi, setHi] = React.useState(0);
+  return (
+            <div onMouseEnter={() => setHi((n) => n + 1)} style={{ background: BW.chalk, border: `1px solid ${BW.ink}`, padding: "26px 22px 14px", display: "flex", flexDirection: "column", gap: 12, minHeight: 240 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
                 <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>{m.k}</span>
                 <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: tagColor(m.tag), fontWeight: 700, padding: "4px 10px", border: `1px solid ${tagColor(m.tag)}`, borderRadius: 999 }}>{m.tag}</span>
               </div>
               <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(20px, 2vw, 24px)", lineHeight: 1.1, letterSpacing: "-0.015em", color: BW.ink }}>{m.role}</div>
               <p style={{ fontFamily: BW.ffSerif, fontSize: 14.5, lineHeight: 1.55, color: BW.ink2, margin: 0 }}>{m.body}</p>
+              {/* his specialist self, bobbing in the corner; waves when you hover */}
+              <div aria-hidden style={{ marginTop: "auto", alignSelf: "flex-end", width: 92, marginRight: -8, marginBottom: -10, pointerEvents: "none" }}>
+                <BAMascot role="bob" size={92} bites={false} glance action="wiggle" actionKey={hi} title={`Bob as the ${m.role.toLowerCase()}`} {...BA_TEAM_BOB[m.k]} />
+              </div>
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
   );
 }
 
