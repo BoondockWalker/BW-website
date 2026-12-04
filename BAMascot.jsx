@@ -226,7 +226,7 @@ function bamDrawSplash(g, SP, now, WL) {
   }
 }
 
-function BAMascot({ size = 200, role = "bob", expression = "neutral", action, actionKey = 0, interactive = false, still = false, cast = false, style, title = "Bob, the Brand Agent mascot" }) {
+function BAMascot({ size = 200, role = "bob", expression = "neutral", action, actionKey = 0, interactive = false, still = false, cast = false, tone = "light", glasses = false, tie = false, style, title = "Bob, the Brand Agent mascot" }) {
   const uid = React.useId().replace(/[^a-zA-Z0-9]/g, "");
   const id = (k) => `${k}${uid}`;
   const [exprOverride, setExprOverride] = React.useState(null);
@@ -240,6 +240,8 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
 
   const reduced = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const calm = still || reduced;
+  // On a dark background the water needs to be lighter to show up.
+  const WTR = tone === "dark" ? "#8CC4E0" : BAM.water;
   const expr = exprOverride || expression;
   const pose = BAM_POSE[expr] || BAM_POSE.neutral;
   const poseRef = React.useRef(pose);
@@ -502,10 +504,10 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
         <linearGradient id={id("peg")} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor={BAM.orLo} /><stop offset=".3" stopColor={BAM.orHi} /><stop offset=".55" stopColor={BAM.orMid} /><stop offset="1" stopColor={BAM.orLo} /></linearGradient>
         <linearGradient id={id("brass")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#EBC877" /><stop offset=".45" stopColor={BAM.brass} /><stop offset="1" stopColor="#7E5D17" /></linearGradient>
         <radialGradient id={id("mirror")} cx="40%" cy="35%" r="70%"><stop offset="0" stopColor="#fff" /><stop offset=".6" stopColor={BAM.chalk} /><stop offset="1" stopColor="#BFB08F" /></radialGradient>
-        <radialGradient id={id("pool")} cx="50%" cy="50%" r="50%"><stop offset="0" stopColor={BAM.water} stopOpacity=".4" /><stop offset=".6" stopColor={BAM.water} stopOpacity=".17" /><stop offset="1" stopColor={BAM.water} stopOpacity="0" /></radialGradient>
-        <radialGradient id={id("drop")} cx="38%" cy="34%" r="62%"><stop offset="0" stopColor="#fff" stopOpacity=".95" /><stop offset=".28" stopColor="#fff" stopOpacity=".35" /><stop offset=".7" stopColor={BAM.water} stopOpacity=".28" /><stop offset="1" stopColor={BAM.water} stopOpacity=".75" /></radialGradient>
-        <linearGradient id={id("sheet")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".85" /><stop offset=".5" stopColor="#fff" stopOpacity=".35" /><stop offset="1" stopColor={BAM.water} stopOpacity=".45" /></linearGradient>
-        <linearGradient id={id("subg")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={BAM.water} stopOpacity=".42" /><stop offset=".4" stopColor={BAM.water} stopOpacity=".55" /><stop offset="1" stopColor={BAM.water} stopOpacity=".7" /></linearGradient>
+        <radialGradient id={id("pool")} cx="50%" cy="50%" r="50%"><stop offset="0" stopColor={WTR} stopOpacity=".4" /><stop offset=".6" stopColor={WTR} stopOpacity=".17" /><stop offset="1" stopColor={WTR} stopOpacity="0" /></radialGradient>
+        <radialGradient id={id("drop")} cx="38%" cy="34%" r="62%"><stop offset="0" stopColor="#fff" stopOpacity=".95" /><stop offset=".28" stopColor="#fff" stopOpacity=".35" /><stop offset=".7" stopColor={WTR} stopOpacity=".28" /><stop offset="1" stopColor={WTR} stopOpacity=".75" /></radialGradient>
+        <linearGradient id={id("sheet")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".85" /><stop offset=".5" stopColor="#fff" stopOpacity=".35" /><stop offset="1" stopColor={WTR} stopOpacity=".45" /></linearGradient>
+        <linearGradient id={id("subg")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={WTR} stopOpacity=".42" /><stop offset=".4" stopColor={WTR} stopOpacity=".55" /><stop offset="1" stopColor={WTR} stopOpacity=".7" /></linearGradient>
         {/* The water gets murky with depth, so he fades out as he sinks. */}
         <linearGradient id={id("depthg")} gradientUnits="userSpaceOnUse" x1="0" y1={BAM_WL} x2="0" y2={BAM_WL + 75}><stop offset="0" stopColor="#fff" /><stop offset=".22" stopColor="#fff" stopOpacity=".8" /><stop offset=".6" stopColor="#fff" stopOpacity=".25" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
         <mask id={id("depth")} maskUnits="userSpaceOnUse" x="-200" y="-300" width="740" height="900">
@@ -514,15 +516,16 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
         </mask>
         <clipPath id={id("top")}><rect x="0" y="0" width="340" height="182" /></clipPath>
         <clipPath id={id("bot")}><rect x="0" y="182" width="340" height="200" /></clipPath>
+        <linearGradient id={id("tie")} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#2E2630" /><stop offset=".55" stopColor="#1A1418" /><stop offset="1" stopColor="#0E0B0C" /></linearGradient>
         <clipPath id={id("ball")}><circle cx="170" cy="178" r="86" /></clipPath>
       </defs>
 
       {/* water behind him: a faint pool and the far side of each ripple */}
       <ellipse cx="170" cy={BAM_WL + 2} rx="128" ry="17" fill={`url(#${id("pool")})`} />
-      <g ref={(el) => { r.surge.current.back = el; }} fill="none" stroke={BAM.water} filter={`url(#${id("b05")})`}>
+      <g ref={(el) => { r.surge.current.back = el; }} fill="none" stroke={WTR} filter={`url(#${id("b05")})`}>
         {Array.from({ length: 6 }, (_, i) => <path key={i} opacity="0" />)}
       </g>
-      <g ref={(el) => { r.rings.current = { ...(r.rings.current || {}), back: el }; }} fill="none" stroke={BAM.water} strokeWidth="1.2" filter={`url(#${id("b05")})`}>
+      <g ref={(el) => { r.rings.current = { ...(r.rings.current || {}), back: el }; }} fill="none" stroke={WTR} strokeWidth="1.2" filter={`url(#${id("b05")})`}>
         <path opacity="0" /><path opacity="0" /><path opacity="0" />
       </g>
 
@@ -557,6 +560,19 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
         <path d="M110 140 C112 120 126 106 146 100 C150 99 152 103 149 106 C134 114 124 126 120 142 C118 148 110 147 110 140Z" fill="#fff" opacity=".95" filter={`url(#${id("b1")})`} />
         <ellipse cx="126" cy="206" rx="9" ry="4" fill="#fff" opacity=".7" transform="rotate(-28 126 206)" filter={`url(#${id("b05")})`} />
 
+        {tie && (
+          // A dark tie knotted just under the seam, with the points of a
+          // white collar either side. Drawn before the water tint so it
+          // goes murky like the rest of him when he dips.
+          <g>
+            <path d="M163 191 L151 187.5 L158.5 200 Z" fill="#FBF7EE" />
+            <path d="M177 191 L189 187.5 L181.5 200 Z" fill="#FBF7EE" />
+            <path d="M163.5 191 H176.5 L173.5 202 H166.5 Z" fill={`url(#${id("tie")})`} />
+            <path d="M166.5 202 H173.5 L180.5 233 L170 245 L159.5 233 Z" fill={`url(#${id("tie")})`} />
+            <path d="M168 205 L163.5 231" stroke="#fff" strokeWidth="1.2" strokeLinecap="round" opacity=".18" />
+            <path d="M166.5 202 H173.5" stroke="#000" strokeWidth="1" opacity=".35" />
+          </g>
+        )}
         {/* the part below the waterline, seen through the water */}
         <g clipPath={`url(#${id("ball")})`}>
           <rect ref={r.sub} x="40" y={BAM_WL} width="260" height="140" fill={`url(#${id("subg")})`} />
@@ -591,6 +607,21 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
         <g transform={`translate(0 ${faceY})`}>
           <g ref={r.eyes}><BAMEyes m={expr} y={138} /></g>
           <BAMMouth m={expr} y={163} />
+          {glasses && (
+            // Black-rimmed glasses: two soft-cornered frames, a bridge, and
+            // arms running back along the dome. The eyes move behind them.
+            <g fill="none" stroke={BAM.ink} strokeLinecap="round">
+              <path d="M132 136 Q110 134 96 140" strokeWidth="3.4" />
+              <path d="M208 136 Q230 134 244 140" strokeWidth="3.4" />
+              {[150, 190].map((x) => (
+                <g key={x}>
+                  <rect x={x - 17} y="125" width="34" height="28" rx="9" fill="#fff" fillOpacity=".1" strokeWidth="4.2" />
+                  <path d={`M${x - 10} ${131} L${x - 4} ${127.5}`} stroke="#fff" strokeWidth="1.6" opacity=".55" />
+                </g>
+              ))}
+              <path d="M167 134 Q170 131 173 134" strokeWidth="3.6" />
+            </g>
+          )}
         </g>
 
         <g ref={r.zzz} opacity="0" fontFamily="'Fraunces', Georgia, serif" fontStyle="italic" fill={BAM.plum}>
@@ -605,19 +636,19 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
       </g>
       {/* water in front: the line where he meets it, near side of the ripples, splashes */}
       <g ref={r.men} fill="none" strokeLinecap="round">
-        <path stroke={BAM.water} strokeWidth="2.6" opacity=".35" transform="translate(0 1.8)" filter={`url(#${id("b05")})`} d="" />
+        <path stroke={WTR} strokeWidth="2.6" opacity=".35" transform="translate(0 1.8)" filter={`url(#${id("b05")})`} d="" />
         <path stroke="#fff" strokeWidth="1.3" opacity=".7" filter={`url(#${id("b05")})`} d="" />
       </g>
-      <g ref={(el) => { r.surge.current.front = el; }} fill="none" stroke={BAM.water} filter={`url(#${id("b05")})`}>
+      <g ref={(el) => { r.surge.current.front = el; }} fill="none" stroke={WTR} filter={`url(#${id("b05")})`}>
         {Array.from({ length: 6 }, (_, i) => <path key={i} opacity="0" />)}
       </g>
-      <g ref={(el) => { r.rings.current = { ...(r.rings.current || {}), front: el }; }} fill="none" stroke={BAM.water} strokeWidth="1.3" filter={`url(#${id("b05")})`}>
+      <g ref={(el) => { r.rings.current = { ...(r.rings.current || {}), front: el }; }} fill="none" stroke={WTR} strokeWidth="1.3" filter={`url(#${id("b05")})`}>
         <path opacity="0" /><path opacity="0" /><path opacity="0" />
       </g>
       <g ref={r.splash} opacity="0">
         <path fill={`url(#${id("sheet")})`} filter={`url(#${id("b05")})`} />
-        <ellipse fill="none" stroke={BAM.water} strokeWidth="1.3" filter={`url(#${id("b05")})`} />
-        <ellipse fill="none" stroke={BAM.water} strokeWidth="1" filter={`url(#${id("b05")})`} />
+        <ellipse fill="none" stroke={WTR} strokeWidth="1.3" filter={`url(#${id("b05")})`} />
+        <ellipse fill="none" stroke={WTR} strokeWidth="1" filter={`url(#${id("b05")})`} />
         {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => <ellipse key={i} fill={`url(#${id("drop")})`} opacity="0" />)}
       </g>
       <g ref={r.fling}>
@@ -626,8 +657,8 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
       {[r.bigL, r.bigR].map((ref, j) => (
         <g key={j} ref={ref} opacity="0">
           <path fill={`url(#${id("sheet")})`} filter={`url(#${id("b05")})`} />
-          <ellipse fill="none" stroke={BAM.water} strokeWidth="1.5" filter={`url(#${id("b05")})`} />
-          <ellipse fill="none" stroke={BAM.water} strokeWidth="1.2" filter={`url(#${id("b05")})`} />
+          <ellipse fill="none" stroke={WTR} strokeWidth="1.5" filter={`url(#${id("b05")})`} />
+          <ellipse fill="none" stroke={WTR} strokeWidth="1.2" filter={`url(#${id("b05")})`} />
           {Array.from({ length: 24 }, (_, i) => <ellipse key={i} fill={`url(#${id("drop")})`} opacity="0" />)}
         </g>
       ))}

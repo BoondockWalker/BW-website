@@ -64,7 +64,8 @@ function SiteGuide() {
   const btnRef = React.useRef(null);
   const panelId = "bob-guide-panel";
 
-  // Step aside while Dr. Bob's quick check is on screen (homepage).
+  // Step aside while Dr. Bob's quick check is on screen (homepage), or while
+  // a page's own big Bob is (Brand Agent hero).
   React.useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
     let io = null, tries = 0;
@@ -78,7 +79,8 @@ function SiteGuide() {
     // The homepage sections render after this script runs, so look for the
     // quick check for a few seconds before giving up.
     const t = setInterval(() => {
-      const el = document.getElementById("triage");
+      // (also steps aside for a page's own big Bob, marked data-bob-hero)
+      const el = document.getElementById("triage") || document.querySelector("[data-bob-hero]");
       if (el) { clearInterval(t); io.observe(el); } else if (++tries > 40) clearInterval(t);
     }, 250);
     return () => { clearInterval(t); io.disconnect(); };
