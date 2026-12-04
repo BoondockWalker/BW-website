@@ -1,6 +1,55 @@
 /* global React, BW, BW_LAB, useMediaQuery */
 /* Lab — In Production, Specimens, Receipts, CTA. */
 
+/* Hover affordances for the §04 production tiles, the "See the
+   demo" button, and the §05 specimen cards. Uses the shared
+   --bw-ease / --bw-dur-* tokens from colors_and_type.css. All
+   suppressed under prefers-reduced-motion. */
+const LAB_HOVER_CSS = `
+.bdw-lab-tile {
+  transition: background var(--bw-dur-base, 240ms) var(--bw-ease, cubic-bezier(.2,.7,.2,1)),
+              transform var(--bw-dur-base, 240ms) var(--bw-ease, cubic-bezier(.2,.7,.2,1));
+}
+.bdw-lab-tile:hover { background: #FBF7EE; transform: translateY(-2px); }
+
+.bdw-lab-demo-btn {
+  transition: background var(--bw-dur-base, 240ms) var(--bw-ease, cubic-bezier(.2,.7,.2,1)),
+              color var(--bw-dur-base, 240ms) var(--bw-ease, cubic-bezier(.2,.7,.2,1)),
+              border-color var(--bw-dur-base, 240ms) var(--bw-ease, cubic-bezier(.2,.7,.2,1));
+}
+.bdw-lab-demo-btn:hover,
+.bdw-lab-demo-btn:focus-visible {
+  background: #14100C;
+  color: #FBF7EE;
+  border-color: #14100C;
+}
+.bdw-lab-demo-arrow {
+  transition: transform var(--bw-dur-base, 240ms) var(--bw-ease, cubic-bezier(.2,.7,.2,1));
+}
+.bdw-lab-demo-btn:hover .bdw-lab-demo-arrow,
+.bdw-lab-demo-btn:focus-visible .bdw-lab-demo-arrow { transform: translateX(4px); }
+
+.bdw-lab-specimen {
+  transition: transform var(--bw-dur-base, 240ms) var(--bw-ease, cubic-bezier(.2,.7,.2,1)),
+              box-shadow var(--bw-dur-base, 240ms) var(--bw-ease, cubic-bezier(.2,.7,.2,1));
+}
+.bdw-lab-specimen:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -14px rgba(20,16,12,0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bdw-lab-tile,
+  .bdw-lab-demo-btn,
+  .bdw-lab-demo-arrow,
+  .bdw-lab-specimen { transition: none !important; }
+  .bdw-lab-tile:hover,
+  .bdw-lab-specimen:hover,
+  .bdw-lab-demo-btn:hover .bdw-lab-demo-arrow,
+  .bdw-lab-demo-btn:focus-visible .bdw-lab-demo-arrow { transform: none !important; }
+}
+`;
+
 /* §04 — In Production. Chalk surface. The shipped tools.
    Quiet, factual cards. One number per card. Each tile has a
    "See the demo" link that opens a lightbox-style modal with the
@@ -36,6 +85,7 @@ function LabProduction() {
 
   return (
     <section id="production" style={{ background: BW.chalk50, color: BW.ink, fontFamily: BW.ffG, borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
+      <style>{LAB_HOVER_CSS}</style>
       <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.04) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
       <div style={{ position: "relative", maxWidth: 1440, margin: "0 auto", padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.forest, fontWeight: 700, marginBottom: 28, flexWrap: "wrap" }}>
@@ -55,7 +105,7 @@ function LabProduction() {
 
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", borderTop: `1.5px solid ${BW.ink}`, borderBottom: `1.5px solid ${BW.ink}` }}>
           {d.items.map((it, i) => (
-            <article key={it.n} style={{
+            <article key={it.n} className="bdw-lab-tile" style={{
               borderRight: !isMobile && i < d.items.length - 1 ? `1px solid ${BW.ruleL}` : "none",
               borderBottom: isMobile && i < d.items.length - 1 ? `1px solid ${BW.ruleL}` : "none",
               padding: "32px clamp(18px, 3vw, 32px) 36px",
@@ -87,7 +137,7 @@ function LabProduction() {
               </div>
 
               {it.demo && (
-                <button type="button" onClick={() => openTool(it.slug)} style={{
+                <button type="button" className="bdw-lab-demo-btn" onClick={() => openTool(it.slug)} style={{
                   marginTop: "auto",
                   alignSelf: "flex-start",
                   background: "transparent",
@@ -102,7 +152,7 @@ function LabProduction() {
                   fontWeight: 700,
                   cursor: "pointer",
                 }}>
-                  See the demo →
+                  See the demo <span className="bdw-lab-demo-arrow" style={{ display: "inline-block" }}>→</span>
                 </button>
               )}
             </article>
@@ -285,6 +335,7 @@ function LabSpecimens() {
 
   return (
     <section id="specimens" style={{ background: BW.plum, color: BW.chalk50, fontFamily: BW.ffG, borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
+      <style>{LAB_HOVER_CSS}</style>
       <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.035) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "screen", pointerEvents: "none" }} />
       <div style={{ position: "relative", maxWidth: 1440, margin: "0 auto", padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 28, flexWrap: "wrap" }}>
@@ -328,7 +379,7 @@ function LabSpecimens() {
             const accentColor = BW[accentKey] || BW.brass;
             const statusDot = statusColor(it.status);
             return (
-              <article key={it.n} style={{
+              <article key={it.n} className="bdw-lab-specimen" style={{
                 padding: "32px clamp(16px, 2.4vw, 32px) 36px",
                 borderRight: isRightEdge ? "none" : `1px solid rgba(244,236,218,0.18)`,
                 borderBottom: isLastRow ? "none" : `1px solid rgba(244,236,218,0.18)`,
