@@ -105,8 +105,16 @@ const BAM_TIMELINES = {
     { at: 640,  t: { y: 9, sy: 0.96, sx: 1.04 }, k: 200, splash: true, rings: true },
     { at: 900,  t: { y: -5, sy: 1, sx: 1 }, k: 170 },
     { at: 1150, t: { y: 0 }, k: 90 },
-    { at: 1300, expr: "happy" },
-    { at: 2600, expr: null },
+    // then he shakes the water off
+    { at: 1400, t: { tilt: 9, sx: 1.03, sy: 0.98 }, k: 1500, shake: true, expr: "squint" },
+    { at: 1480, t: { tilt: -9 }, k: 1500 },
+    { at: 1560, t: { tilt: 8 }, k: 1500 },
+    { at: 1640, t: { tilt: -7 }, k: 1400 },
+    { at: 1720, t: { tilt: 5 }, k: 1200 },
+    { at: 1800, t: { tilt: -3 }, k: 900 },
+    { at: 1890, t: { tilt: 0, sx: 1, sy: 1 }, k: 300 },
+    { at: 2010, expr: "happy" },
+    { at: 3400, expr: null },
   ],
   // a real bite: two twitches, then he's pulled right under, bobs back up,
   // bounces on the surface and settles. Also plays on its own now and then.
