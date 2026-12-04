@@ -145,13 +145,6 @@ function V3Lab() {
             rotation so the two transforms don't conflict. */}
         <Reveal kind="rise" delay={200} style={{ position: "absolute", left: isMobile ? "auto" : "50%", right: isMobile ? "4%" : "auto", top: isMobile ? "auto" : "clamp(205px, calc(17vw - 15px), 245px)", bottom: isMobile ? 28 : "auto", width: isMobile ? "84%" : "clamp(420px, 38vw, 580px)", aspectRatio: "801 / 1136", zIndex: 3 }}>
           <div style={{ position: "relative", width: "100%", height: "100%", transform: isMobile ? "rotate(-1deg)" : "rotate(-3deg)", transformOrigin: isMobile ? "bottom right" : "top left" }}>
-            {/* Bob, our AI agent, peeking over the top edge of the journal page.
-                He sits behind the sheet with the paper's edge just under his
-                mouth, so his float, the water and any splashes stay hidden.
-                When a fish bites he ducks out of sight and pops back up. */}
-            <div aria-hidden="true" style={{ position: "absolute", right: "13%", top: 0, width: "21%", transform: "translateY(-56%)", pointerEvents: "none" }}>
-              <BAMascot role="bob" glasses interactive size={120} style={{ width: "100%", height: "auto", display: "block" }} title="Bob, peeking over the Lab journal" />
-            </div>
             <img src="assets/paper.png?v=2" alt="" aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", filter: "drop-shadow(-3px 5px 4px rgba(8,4,4,0.45)) drop-shadow(0 18px 32px rgba(8,4,4,0.30))" }} />
             {/* journal content — sits inside the paper's writing area. The
                 page bleeds heavily into the next section, so on desktop we
@@ -166,10 +159,18 @@ function V3Lab() {
                   {cur.q}
                 </p>
               </div>
-              <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: "rgba(20,16,12,0.6)", fontWeight: 700 }}>
+              <div style={{ position: "relative", display: "flex", justifyContent: "flex-end", alignItems: "center", fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: "rgba(20,16,12,0.6)", fontWeight: 700 }}>
                 <a href="lab.html" style={{ color: BW.plum, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6, borderBottom: `1px solid ${BW.plum}`, paddingBottom: 2 }}>
                   Read this issue →
                 </a>
+                {/* Bob, our AI agent, floating small in the lower right of the
+                    page, in front of it. He's tied to this link so he keeps
+                    clear of the prompt however it wraps: just below it on
+                    desktop (where the sheet's bottom runs into the next
+                    section), just above it on phones. */}
+                <div aria-hidden="true" style={{ position: "absolute", right: 0, top: isMobile ? "auto" : "calc(100% + 18px)", bottom: isMobile ? "calc(100% + 4px)" : "auto", width: isMobile ? 64 : "clamp(76px, 7vw, 104px)", pointerEvents: "none" }}>
+                  <BAMascot role="bob" glasses interactive bites={false} size={110} style={{ width: "100%", height: "auto", display: "block" }} title="Bob, on the Lab journal" />
+                </div>
               </div>
             </div>
             {/* prompt index dots — tucked at the bottom of the page, riding the rotation */}
