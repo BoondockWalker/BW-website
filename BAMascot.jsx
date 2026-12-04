@@ -98,7 +98,7 @@ const BAM_TIMELINES = {
     { at: 120,  t: { y: 0 }, k: 500 },
     { at: 420,  t: { y: 9, tilt: 3 }, expr: "surprised", k: 600 },
     { at: 540,  t: { y: 0, tilt: 0 }, k: 500 },
-    { at: 900,  t: { y: 190, sy: 1.04, sx: 0.97 }, k: 150, splash: true, rings: true },
+    { at: 900,  t: { y: 225, sy: 1.04, sx: 0.97 }, k: 150, bigSplash: true, rings: true },
     { at: 1250, bubbles: true },
     { at: 1900, t: { y: -30, sy: 1.06, sx: 0.96, tilt: -5 }, k: 140 },
     { at: 2230, t: { y: 12, sy: 0.95, sx: 1.04, tilt: 4 }, k: 220, splash: true, rings: true },
@@ -144,12 +144,59 @@ BAM_TIMELINES.hop = BAM_TIMELINES.bob;
 BAM_TIMELINES.write = BAM_TIMELINES.nibble;
 BAM_TIMELINES.wave = BAM_TIMELINES.wiggle;
 
+/* Draws one splash into a <g> holding a crown sheet, two rings and droplets.
+   SP: { side, t0, x0, seed, m } where m scales the whole thing (1 = the small
+   idle splash). Bigger splashes rise higher, spread wider and last longer. */
+function bamDrawSplash(g, SP, now, WL) {
+  if (!g) return;
+  if (!SP) { g.setAttribute("opacity", "0"); return; }
+  const m = SP.m || 1, life = 1.1 * Math.sqrt(m);
+  const t = (now - SP.t0) / 1000;
+  if (t < 0 || t > life) { g.setAttribute("opacity", "0"); return; }
+  g.setAttribute("opacity", "1");
+  const k = g.children, side = SP.side, x0 = SP.x0;
+  // crown sheet
+  const q = Math.min(1, t / (0.32 * Math.sqrt(m))), hgt = 16 * m * Math.sin(Math.PI * q) * (0.8 + SP.seed * 0.4);
+  const w = Math.sqrt(m);
+  k[0].setAttribute("d", `M${x0 - side * 3 * w} ${WL} Q${x0 + side * 3 * w} ${WL - hgt} ${x0 + side * (7 + 9 * q) * w} ${WL - hgt * 1.05} Q${x0 + side * (8 + 6 * q) * w} ${WL - hgt * 0.45} ${x0 + side * (13 + 12 * q) * w} ${WL}Z`);
+  k[0].setAttribute("opacity", (Math.min(1, 0.9 * Math.sqrt(m)) * (1 - q * q)).toFixed(3));
+  // splash rings on the surface
+  for (let i = 1; i <= 2; i++) {
+    const qq = (t - (i - 1) * 0.12) / (0.95 * Math.sqrt(m));
+    if (qq < 0 || qq > 1) { k[i].setAttribute("opacity", "0"); continue; }
+    const rx = (4 + qq * (i === 1 ? 30 : 20)) * w, ry = rx * 0.22;
+    k[i].setAttribute("cx", (x0 + side * (8 + qq * 6) * w).toFixed(1)); k[i].setAttribute("cy", WL + 1);
+    k[i].setAttribute("rx", rx.toFixed(1)); k[i].setAttribute("ry", ry.toFixed(1));
+    k[i].setAttribute("opacity", (Math.min(0.85, 0.6 * Math.sqrt(m)) * (1 - qq)).toFixed(3));
+  }
+  // droplets: ballistic, stretched along their velocity, gone when they fall back in
+  const v = Math.sqrt(m);
+  for (let i = 3; i < k.length; i++) {
+    const n = i - 3;
+    let a = n / (k.length - 4), jit = ((n * 37 + SP.seed * 100) % 10) / 10, vx, vy, tt;
+    if (m > 1) {
+      // A big splash throws water every which way, so scatter each drop.
+      const h = (o) => { const x = Math.sin(n * 12.9898 + SP.seed * 78.233 + o * 37.719) * 43758.5453; return x - Math.floor(x); };
+      a = h(1); jit = h(4);
+      vx = side * (6 + a * 95) * v; vy = (70 + h(2) * 120) * v; tt = t - h(3) * 0.09;
+    } else {
+      vx = side * (18 + a * 75 + jit * 15) * v; vy = (150 - a * 60 + jit * 30) * v; tt = t - n * 0.012;
+    }
+    const px = x0 + side * 6 + vx * tt, py = WL - 2 - vy * tt + 300 * tt * tt;
+    if (tt < 0 || (tt > 0.15 && py > WL)) { k[i].setAttribute("opacity", "0"); continue; }
+    const ux = vx, uy = -vy + 600 * tt, sp = Math.hypot(ux, uy), rr = (0.9 + (1 - a) * 1.5 + jit * 0.6) * (m > 1 ? 1.25 : 1);
+    k[i].setAttribute("opacity", Math.min(1, 1.6 - tt * 1.4 / v).toFixed(2));
+    k[i].setAttribute("rx", rr.toFixed(2)); k[i].setAttribute("ry", (rr * (1 + sp / 140)).toFixed(2));
+    k[i].setAttribute("transform", `translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${(Math.atan2(-ux, uy) * 180 / Math.PI).toFixed(1)})`);
+  }
+}
+
 function BAMascot({ size = 200, role = "bob", expression = "neutral", action, actionKey = 0, interactive = false, still = false, style, title = "Bob, the Brand Agent mascot" }) {
   const uid = React.useId().replace(/[^a-zA-Z0-9]/g, "");
   const id = (k) => `${k}${uid}`;
   const [exprOverride, setExprOverride] = React.useState(null);
   const svgRef = React.useRef(null);
-  const r = { bub: React.useRef(), body: React.useRef(), eyes: React.useRef(), zzz: React.useRef(), sub: React.useRef(), men: React.useRef(), rings: React.useRef(), splash: React.useRef() };
+  const r = { bigL: React.useRef(), bigR: React.useRef(), bub: React.useRef(), body: React.useRef(), eyes: React.useRef(), zzz: React.useRef(), sub: React.useRef(), men: React.useRef(), rings: React.useRef(), splash: React.useRef() };
   const sim = React.useRef(null);
   if (!sim.current) {
     sim.current = { s: {}, timers: [], holding: false, look: { lx: 0, ly: 0 }, dir: 1, run: 0, pt: 0 };
@@ -185,6 +232,7 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
         if ("expr" in step) setExprOverride(step.expr);
         if (step.hold) S.holding = true;
         if (step.splash) SS.splashNow = true;
+        if (step.bigSplash) SS.bigSplashNow = true;
         if (step.rings) SS.ringsNow = true;
         if (step.bubbles) SS.bubblesNow = true;
       }, calm ? 0 : step.at));
@@ -310,40 +358,16 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
           c.setAttribute("cy", by.toFixed(1));
         });
       }
-      const g = r.splash.current;
-      if (g) {
-        const t = (now - SP.t0) / 1000;
-        if (t < 0 || t > 1.1) g.setAttribute("opacity", "0");
-        else {
-          g.setAttribute("opacity", "1");
-          const k = g.children, side = SP.side, x0 = SP.x0;
-          // crown sheet
-          const q = Math.min(1, t / 0.32), hgt = 16 * Math.sin(Math.PI * q) * (0.8 + SP.seed * 0.4);
-          k[0].setAttribute("d", `M${x0 - side * 3} ${WL} Q${x0 + side * 3} ${WL - hgt} ${x0 + side * (7 + 9 * q)} ${WL - hgt * 1.05} Q${x0 + side * (8 + 6 * q)} ${WL - hgt * 0.45} ${x0 + side * (13 + 12 * q)} ${WL}Z`);
-          k[0].setAttribute("opacity", (0.9 * (1 - q * q)).toFixed(3));
-          // splash rings on the surface
-          for (let i = 1; i <= 2; i++) {
-            const qq = (t - (i - 1) * 0.12) / 0.95;
-            if (qq < 0 || qq > 1) { k[i].setAttribute("opacity", "0"); continue; }
-            const rx = 4 + qq * (i === 1 ? 30 : 20), ry = rx * 0.22;
-            k[i].setAttribute("cx", (x0 + side * (8 + qq * 6)).toFixed(1)); k[i].setAttribute("cy", WL + 1);
-            k[i].setAttribute("rx", rx.toFixed(1)); k[i].setAttribute("ry", ry.toFixed(1));
-            k[i].setAttribute("opacity", (0.6 * (1 - qq)).toFixed(3));
-          }
-          // droplets: ballistic, stretched along their velocity, gone when they fall back in
-          for (let i = 3; i < k.length; i++) {
-            const n = i - 3, a = n / (k.length - 4), jit = ((n * 37 + SP.seed * 100) % 10) / 10;
-            const vx = side * (18 + a * 75 + jit * 15), vy = 150 - a * 60 + jit * 30;
-            const tt = t - n * 0.012;
-            const px = x0 + side * 6 + vx * tt, py = WL - 2 - vy * tt + 300 * tt * tt;
-            if (tt < 0 || (tt > 0.15 && py > WL)) { k[i].setAttribute("opacity", "0"); continue; }
-            const ux = vx, uy = -vy + 600 * tt, sp = Math.hypot(ux, uy), rr = 0.9 + (1 - a) * 1.5 + jit * 0.6;
-            k[i].setAttribute("opacity", Math.min(1, 1.6 - tt * 1.4).toFixed(2));
-            k[i].setAttribute("rx", rr.toFixed(2)); k[i].setAttribute("ry", (rr * (1 + sp / 140)).toFixed(2));
-            k[i].setAttribute("transform", `translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${(Math.atan2(-ux, uy) * 180 / Math.PI).toFixed(1)})`);
-          }
-        }
+      // When he's pulled under, a big splash goes up on both sides at once.
+      if (sim.current.bigSplashNow) {
+        sim.current.bigSplashNow = false;
+        const seed = Math.random();
+        water.bigL = { side: -1, t0: now, x0: 170 - (hw - 6), seed, m: 3.4 };
+        water.bigR = { side: 1, t0: now + 30, x0: 170 + (hw - 6), seed: (seed + 0.37) % 1, m: 3.4 };
       }
+      bamDrawSplash(r.splash.current, SP, now, WL);
+      bamDrawSplash(r.bigL.current, water.bigL, now, WL);
+      bamDrawSplash(r.bigR.current, water.bigR, now, WL);
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
@@ -487,6 +511,14 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
         <ellipse fill="none" stroke={BAM.water} strokeWidth="1" filter={`url(#${id("b05")})`} />
         {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => <ellipse key={i} fill={`url(#${id("drop")})`} opacity="0" />)}
       </g>
+      {[r.bigL, r.bigR].map((ref, j) => (
+        <g key={j} ref={ref} opacity="0">
+          <path fill={`url(#${id("sheet")})`} filter={`url(#${id("b05")})`} />
+          <ellipse fill="none" stroke={BAM.water} strokeWidth="1.5" filter={`url(#${id("b05")})`} />
+          <ellipse fill="none" stroke={BAM.water} strokeWidth="1.2" filter={`url(#${id("b05")})`} />
+          {Array.from({ length: 24 }, (_, i) => <ellipse key={i} fill={`url(#${id("drop")})`} opacity="0" />)}
+        </g>
+      ))}
     </svg>
   );
 }
