@@ -226,7 +226,82 @@ function bamDrawSplash(g, SP, now, WL) {
   }
 }
 
-function BAMascot({ size = 200, role = "bob", expression = "neutral", action, actionKey = 0, interactive = false, still = false, cast = false, tone = "light", glasses = false, tie = false, style, title = "Bob, the Brand Agent mascot" }) {
+/* Role props for the team of specialist Bobs. Drawn big and simple so they
+   still read when he's small. */
+function bamAccessory(name) {
+  const ink = BAM.ink, brass = BAM.brass;
+  switch (name) {
+    case "research": // a magnifying glass held up at his side
+      return (
+        <g>
+          <path d="M291 176 L316 210" stroke={ink} strokeWidth="12" strokeLinecap="round" />
+          <circle cx="272" cy="150" r="30" fill="#fff" fillOpacity=".35" stroke={ink} strokeWidth="8" />
+          <path d="M256 138 Q262 128 274 126" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".9" />
+        </g>
+      );
+    case "writer": // a pencil tucked behind his "ear"
+      return (
+        <g transform="rotate(-38 92 104)">
+          <rect x="52" y="96" width="78" height="16" rx="2" fill="#E8B23A" stroke={ink} strokeWidth="3" />
+          <rect x="44" y="96" width="12" height="16" rx="3" fill="#E58A8A" stroke={ink} strokeWidth="3" />
+          <rect x="54" y="96" width="5" height="16" fill="#B9B4A8" />
+          <path d="M130 96 L150 104 L130 112 Z" fill="#F1D3A2" stroke={ink} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M143 101.3 L150 104 L143 106.7 Z" fill={ink} />
+        </g>
+      );
+    case "design": // a beret, with his peg for the stalk
+      return (
+        <g>
+          <path d="M98 122 Q100 88 160 82 Q226 78 246 112 Q226 128 170 126 Q120 126 98 122 Z" fill={BAM.plum} stroke={ink} strokeWidth="3" />
+          <path d="M112 112 Q140 92 188 90" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".25" />
+        </g>
+      );
+    case "ads": // a megaphone
+      return (
+        <g transform="rotate(-14 270 150)">
+          <rect x="236" y="140" width="18" height="22" rx="3" fill={ink} />
+          <path d="M252 140 L304 116 L304 186 L252 162 Z" fill={brass} stroke={ink} strokeWidth="4" strokeLinejoin="round" />
+          <ellipse cx="304" cy="151" rx="8" ry="35" fill="#7A5A16" stroke={ink} strokeWidth="4" />
+          <path d="M318 126 Q326 151 318 176" fill="none" stroke={ink} strokeWidth="3.5" strokeLinecap="round" opacity=".6" />
+        </g>
+      );
+    case "seo": // an antenna on his peg, picking up signals
+      return (
+        <g>
+          <path d="M168 72 L176 34" stroke={ink} strokeWidth="5" strokeLinecap="round" />
+          <circle cx="177" cy="30" r="9" fill={brass} stroke={ink} strokeWidth="3.5" />
+          <path d="M193 18 Q202 30 193 42" fill="none" stroke={ink} strokeWidth="4" strokeLinecap="round" />
+          <path d="M204 10 Q218 30 204 50" fill="none" stroke={ink} strokeWidth="4" strokeLinecap="round" opacity=".55" />
+          <path d="M161 18 Q152 30 161 42" fill="none" stroke={ink} strokeWidth="4" strokeLinecap="round" />
+          <path d="M150 10 Q136 30 150 50" fill="none" stroke={ink} strokeWidth="4" strokeLinecap="round" opacity=".55" />
+        </g>
+      );
+    case "nurture": // a little sprout growing out of his peg
+      return (
+        <g>
+          <path d="M169 72 Q166 52 172 36" fill="none" stroke="#3E6B4A" strokeWidth="5" strokeLinecap="round" />
+          <path d="M171 50 Q148 34 136 44 Q150 60 171 50 Z" fill="#5E9A5A" stroke="#2F5238" strokeWidth="3" />
+          <path d="M172 40 Q190 18 208 24 Q198 46 172 40 Z" fill="#76B36A" stroke="#2F5238" strokeWidth="3" />
+        </g>
+      );
+    case "sales": // a bow tie and a briefcase
+      return (
+        <g>
+          <path d="M170 196 L150 186 L150 208 Z" fill={ink} />
+          <path d="M170 196 L190 186 L190 208 Z" fill={ink} />
+          <rect x="164" y="190" width="12" height="12" rx="3" fill="#2E2630" />
+          <path d="M268 186 Q268 174 282 174 Q296 174 296 186" fill="none" stroke={ink} strokeWidth="5" />
+          <rect x="250" y="184" width="64" height="44" rx="6" fill="#7A4A2A" stroke={ink} strokeWidth="4" />
+          <path d="M250 202 H314" stroke={ink} strokeWidth="3" />
+          <rect x="276" y="197" width="12" height="10" rx="2" fill={brass} stroke={ink} strokeWidth="2" />
+        </g>
+      );
+    default:
+      return null;
+  }
+}
+
+function BAMascot({ size = 200, role = "bob", expression = "neutral", action, actionKey = 0, interactive = false, still = false, cast = false, tone = "light", glasses = false, tie = false, accessory = null, bites = true, glance = false, style, title = "Bob, the Brand Agent mascot" }) {
   const uid = React.useId().replace(/[^a-zA-Z0-9]/g, "");
   const id = (k) => `${k}${uid}`;
   const [exprOverride, setExprOverride] = React.useState(null);
@@ -287,7 +362,7 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
   // Roughly every 12 to 25 seconds, but never in the middle of another
   // reaction or while he's asleep.
   React.useEffect(() => {
-    if (calm) return;
+    if (calm || !bites) return;
     let t;
     const arm = () => { t = setTimeout(() => {
       const S = sim.current;
@@ -296,7 +371,37 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
     }, 12000 + Math.random() * 13000); };
     arm();
     return () => clearTimeout(t);
-  }, [calm, play]);
+  }, [calm, play, bites]);
+
+  // Glancing: every so often he looks over at one of the other Bobs on the
+  // page (wherever they actually are), or up, down or around, then back.
+  React.useEffect(() => {
+    if (!glance || calm) return;
+    const reg = (window.__bamGlancers = window.__bamGlancers || new Set());
+    const me = svgRef.current;
+    if (me) reg.add(me);
+    let t;
+    const next = () => { t = setTimeout(() => {
+      const S = sim.current, roll = Math.random();
+      if (S.visible !== false && me) {
+        const others = [...reg].filter((o) => o !== me && o.isConnected);
+        let look = { lx: 0, ly: 0 };
+        if (roll < 0.6 && others.length) {
+          const a = me.getBoundingClientRect(), o = others[Math.floor(Math.random() * others.length)].getBoundingClientRect();
+          const dx = o.left + o.width / 2 - (a.left + a.width / 2), dy = o.top + o.height / 2 - (a.top + a.height / 2);
+          const d = Math.hypot(dx, dy) || 1;
+          look = { lx: (dx / d) * 7, ly: (dy / d) * 4.5 };
+        } else if (roll < 0.85) {
+          const ang = Math.random() * Math.PI * 2;
+          look = { lx: Math.cos(ang) * 7, ly: Math.sin(ang) * 4.5 };
+        }
+        S.look = look;
+      }
+      next();
+    }, 1500 + Math.random() * 2800); };
+    next();
+    return () => { clearTimeout(t); me && reg.delete(me); };
+  }, [glance, calm]);
 
   // Eyes follow the pointer a little.
   React.useEffect(() => {
@@ -322,7 +427,14 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
     // Hold the idle ripples and splashes until he lands.
     const castIn = cast && !calm ? { t0: last + 300, dur: 360, landed: 0 } : null;
     if (castIn) { water.nextRing = Infinity; water.splash.next = Infinity; }
+    // Don't animate while he's off screen.
+    let io = null;
+    if ("IntersectionObserver" in window && svgRef.current) {
+      io = new IntersectionObserver((es) => { sim.current.visible = es[es.length - 1].isIntersecting; });
+      io.observe(svgRef.current);
+    }
     const frame = (now) => {
+      if (sim.current.visible === false) { last = now; raf = requestAnimationFrame(frame); return; }
       const dt = Math.min(0.033, (now - last) / 1000); last = now;
       const time = now / 1000;
       const sleeping = sim.current.holding;
@@ -489,7 +601,7 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    return () => cancelAnimationFrame(raf);
+    return () => { cancelAnimationFrame(raf); io && io.disconnect(); };
   }, [calm]);
 
   const faceY = role === "doctor" ? 6 : 0;
@@ -630,6 +742,7 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
           )}
         </g>
 
+        {accessory && bamAccessory(accessory)}
         <g ref={r.zzz} opacity="0" fontFamily="'Fraunces', Georgia, serif" fontStyle="italic" fill={BAM.plum}>
           <text x="244" y="104" fontSize="24">z</text>
           <text x="262" y="84" fontSize="18">z</text>
