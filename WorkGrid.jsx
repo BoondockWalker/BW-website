@@ -1,6 +1,45 @@
 /* global React, BW */
 /* Work index — Archive grid + ledger row + footer extras */
 
+/* Case-card hover affordance. The <a> was shipped with a dead
+   `transition: transform 0.24s ease` and no :hover rule, so cards
+   were inert. Lift 2px, swap border to brass, warm the Read → arrow.
+   Honors prefers-reduced-motion. */
+const WORK_CARD_HOVER_CSS = `
+.bdw-case-card {
+  transition: transform var(--bw-dur-base, 240ms) var(--bw-ease, cubic-bezier(.2,.7,.2,1)),
+              border-color var(--bw-dur-base, 240ms) var(--bw-ease, cubic-bezier(.2,.7,.2,1)),
+              box-shadow var(--bw-dur-base, 240ms) var(--bw-ease, cubic-bezier(.2,.7,.2,1));
+}
+.bdw-case-card:hover,
+.bdw-case-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: #C8962B;
+  box-shadow: 0 10px 26px -14px rgba(20,16,12,0.28);
+}
+.bdw-case-card .bdw-case-arrow {
+  transition: transform var(--bw-dur-base, 240ms) var(--bw-ease, cubic-bezier(.2,.7,.2,1));
+}
+.bdw-case-card:hover .bdw-case-arrow,
+.bdw-case-card:focus-visible .bdw-case-arrow {
+  transform: translateX(4px);
+}
+.bdw-case-card .bdw-case-read {
+  transition: color var(--bw-dur-fast, 180ms) var(--bw-ease, cubic-bezier(.2,.7,.2,1));
+}
+.bdw-case-card:hover .bdw-case-read,
+.bdw-case-card:focus-visible .bdw-case-read { color: #C8962B; }
+@media (prefers-reduced-motion: reduce) {
+  .bdw-case-card,
+  .bdw-case-card .bdw-case-arrow,
+  .bdw-case-card .bdw-case-read { transition: none !important; }
+  .bdw-case-card:hover,
+  .bdw-case-card:focus-visible { transform: none !important; }
+  .bdw-case-card:hover .bdw-case-arrow,
+  .bdw-case-card:focus-visible .bdw-case-arrow { transform: none !important; }
+}
+`;
+
 /* Card thumbnail variants — abstract / photo / screenshot.
    When the case has a real heroImage in WorkData, that image fills the
    thumb and the decorative kind-based mockups are suppressed. The
@@ -73,7 +112,7 @@ function CaseThumb({ c, kind }) {
 
 function CaseCard({ c }) {
   return (
-    <a href={c.href || `case.html?id=${c.slug}`} style={{ display: "flex", flexDirection: "column", textDecoration: "none", color: BW.ink, border: `1px solid ${BW.ink}`, background: BW.chalk50, transition: "transform 0.24s ease", cursor: "pointer" }}>
+    <a className="bdw-case-card" href={c.href || `case.html?id=${c.slug}`} style={{ display: "flex", flexDirection: "column", textDecoration: "none", color: BW.ink, border: `1px solid ${BW.ink}`, background: BW.chalk50, cursor: "pointer" }}>
       <CaseThumb c={c} />
       <div style={{ padding: "22px 24px 24px", flex: 1, display: "flex", flexDirection: "column", gap: 16 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(20,16,12,0.55)", fontWeight: 600 }}>
@@ -91,8 +130,8 @@ function CaseCard({ c }) {
               <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(20,16,12,0.55)", fontWeight: 600 }}>{m.k}</div>
             </div>
           ))}
-          <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", fontFamily: BW.ffG, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink, fontWeight: 700 }}>
-            Read →
+          <div className="bdw-case-read" style={{ marginLeft: "auto", display: "flex", alignItems: "center", fontFamily: BW.ffG, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink, fontWeight: 700 }}>
+            Read <span className="bdw-case-arrow" style={{ display: "inline-block", marginLeft: 6 }}>→</span>
           </div>
         </div>
       </div>
@@ -172,6 +211,7 @@ function ArchiveGrid({ cases, view, pillar = "All" }) {
   // On mobile, list view falls back to grid
   return (
     <section style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(56px, 8vw, 72px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
+      <style>{WORK_CARD_HOVER_CSS}</style>
       <div style={{ maxWidth: 1440, margin: "0 auto" }}>
         <div style={{ display: "flex", flexDirection: isNarrow ? "column" : "row", justifyContent: "space-between", alignItems: isNarrow ? "flex-start" : "baseline", gap: isNarrow ? 12 : 0, marginBottom: 36 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, flexWrap: "wrap" }}>
