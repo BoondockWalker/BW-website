@@ -31,10 +31,10 @@ function BAHero() {
   const isMobile = useMediaQuery("(max-width: 768px)");
   const isWide = useMediaQuery("(min-width: 1024px)");
   const [poke, setPoke] = React.useState(0);
-  // Bob himself, in the water. Click him and he wiggles.
+  // Bob himself, tucked small into the lower right: a utility, not the brand. Click him and he wiggles.
   const bob = (
     <div onClick={() => setPoke((n) => n + 1)} title="Say hello to Bob"
-      style={{ position: "relative", justifySelf: "center", alignSelf: "center", cursor: "pointer", margin: isWide ? "0" : "0 auto 28px", width: isWide ? "min(380px, 30vw)" : isMobile ? 182 : 232 }}>
+      style={{ position: "relative", justifySelf: "end", alignSelf: "end", cursor: "pointer", margin: isWide ? "0 0 -24px" : "36px 0 -16px auto", width: isWide ? "min(285px, 22.5vw)" : isMobile ? 136 : 174 }}>
       <BAMascot role="agent" tone="dark" glasses tie cast interactive size={460} style={{ width: "100%", height: "auto" }} action="wiggle" actionKey={poke} title="Bob, the Brand Agent" />
       <div style={{ textAlign: "center", marginTop: isWide ? "-14%" : "-12%", position: "relative", fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.26em", textTransform: "uppercase", color: BW.brass, fontWeight: 700 }}>
         Meet Bob, your brand agent
@@ -53,7 +53,6 @@ function BAHero() {
       <SiteHeader current="Capabilities" tone="dark" />
 
       <div style={{ position: "relative", padding: "clamp(48px, 8vw, 96px) clamp(20px, 5vw, 64px) clamp(56px, 8vw, 96px)", maxWidth: 1440, margin: "0 auto", zIndex: 3, display: isWide ? "grid" : "block", gridTemplateColumns: isWide ? "minmax(0, 1.45fr) minmax(0, 1fr)" : undefined, gap: isWide ? "clamp(24px, 4vw, 64px)" : undefined, alignItems: "center" }}>
-        {!isWide && bob}
         <div>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 36, flexWrap: "wrap" }}>
           <span>Brand</span>
@@ -79,7 +78,7 @@ function BAHero() {
           </a>
         </div>
         </div>
-        {isWide && bob}
+        {bob}
       </div>
     </section>
   );
