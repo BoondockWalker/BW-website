@@ -152,10 +152,10 @@ function BABuild() {
    §04 · THE TEAM OF AGENTS
    ──────────────────────────────────────────────────────────────────── */
 const BA_TEAM = [
-  { k: "01", role: "Brand strategist",            tag: "Brand",  body: "Keeps every output honest to your positioning, tenets, and audience. Flags the moments where a brief would quietly push the brand off-brief." },
-  { k: "02", role: "Research analyst",            tag: "Brand",  body: "Pulls competitive context, customer language, and category signals so the rest of the team isn't working from memory or guesswork." },
-  { k: "03", role: "Content manager & writer",    tag: "Brand",  body: "Drafts emails, posts, pages, and sales enablement in your voice. Owns the editorial pipeline so nothing ships without a careful pass." },
-  { k: "04", role: "Design director",             tag: "Brand",  body: "Holds the identity system — the way the brand looks, lays out, and sounds visually — so every surface the agent produces still reads as yours." },
+  { k: "01", role: "Brand strategist & researcher", tag: "Brand",  body: "Grounds every output in real customer language and competitive context, and keeps it honest to your positioning, tenets, and audience. Flags the moments a brief would quietly push the brand off-brief." },
+  { k: "02", role: "Content manager & writer",    tag: "Brand",  body: "Drafts emails, posts, pages, and sales enablement in your voice. Owns the editorial pipeline so nothing ships without a careful pass." },
+  { k: "03", role: "Design director",             tag: "Brand",  body: "Holds the identity system — the way the brand looks, lays out, and sounds visually — so every surface the agent produces still reads as yours." },
+  { k: "04", role: "Web developer",               tag: "Build",  body: "Turns approved copy and design into real pages — landing pages, site sections, and email templates built in your design system. Keeps them fast and accessible, and hands off code your team, or ours, can ship." },
   { k: "05", role: "Advertising planner",         tag: "Demand", body: "Shapes paid campaigns from brief to copy to channel. Reads the brand, writes the ad, and picks a hook that lands with the audience it's for." },
   { k: "06", role: "SEO & AI-search specialist",  tag: "Demand", body: "Writes for the searcher and the LLM at the same time. Keeps you findable where buyers actually look now — Google, ChatGPT, Perplexity, and the rest." },
   { k: "07", role: "Nurture & lifecycle operator", tag: "Demand", body: "Owns the stage-by-stage choreography — triggers, sequences, segmentation — so leads warm toward a conversation instead of cooling off in silence." },
@@ -166,7 +166,7 @@ function BATeam() {
   const isMobile = useMediaQuery("(max-width: 768px)");
   const isTablet = useMediaQuery("(max-width: 1100px)");
   const cols = isMobile ? "1fr" : isTablet ? "1fr 1fr" : "repeat(4, 1fr)";
-  const tagColor = (t) => (t === "Brand" ? BW.clay : BW.plum);
+  const tagColor = (t) => (t === "Brand" ? BW.clay : t === "Build" ? BW.ink : BW.plum);
   return (
     <section data-bob-hero style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
       <div style={{ maxWidth: 1440, margin: "0 auto" }}>
@@ -193,9 +193,9 @@ function BATeam() {
 /* Which small Bob turns up for each role. */
 const BA_TEAM_BOB = {
   "01": { glasses: true, tie: true },
-  "02": { accessory: "research" },
-  "03": { accessory: "writer" },
-  "04": { accessory: "design" },
+  "02": { accessory: "writer" },
+  "03": { accessory: "design" },
+  "04": { accessory: "web" },
   "05": { accessory: "ads" },
   "06": { accessory: "seo" },
   "07": { accessory: "nurture" },

@@ -284,6 +284,16 @@ function bamAccessory(name) {
           <path d="M172 40 Q190 18 208 24 Q198 46 172 40 Z" fill="#76B36A" stroke="#2F5238" strokeWidth="3" />
         </g>
       );
+    case "web": // a little laptop with code on the screen
+      return (
+        <g>
+          <rect x="236" y="150" width="92" height="64" rx="7" fill="#2E2630" stroke={ink} strokeWidth="5" />
+          <rect x="245" y="159" width="74" height="46" rx="3" fill="#1B3A4A" />
+          <text x="282" y="190" textAnchor="middle" fontFamily="'JetBrains Mono', 'Space Mono', monospace" fontWeight="700" fontSize="22" fill="#8CC4E0">&lt;/&gt;</text>
+          <path d="M222 216 H342 L334 230 H230 Z" fill="#4A4250" stroke={ink} strokeWidth="5" strokeLinejoin="round" />
+          <path d="M270 222 H294" stroke={brass} strokeWidth="3" strokeLinecap="round" />
+        </g>
+      );
     case "sales": // a bow tie and a briefcase
       return (
         <g>
@@ -413,9 +423,11 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
     const onMove = (e) => {
       const el = svgRef.current; if (!el) return;
       const b = el.getBoundingClientRect();
-      const dx = (e.clientX - (b.left + b.width / 2)) / Math.max(240, b.width);
-      const dy = (e.clientY - (b.top + b.height * 0.42)) / Math.max(240, b.height);
-      sim.current.look = { lx: Math.max(-1, Math.min(1, dx)) * 7, ly: Math.max(-1, Math.min(1, dy)) * 4.5 };
+      // Eased so small moves still register; looking down gets more travel
+      // than up, since that's where most of the page is when he's tucked low.
+      const dx = Math.tanh((e.clientX - (b.left + b.width / 2)) / Math.max(200, b.width));
+      const dy = Math.tanh((e.clientY - (b.top + b.height * 0.42)) / Math.max(140, b.height * 0.6));
+      sim.current.look = { lx: dx * 7, ly: dy * (dy > 0 ? 7.5 : 4.5) };
     };
     window.addEventListener("pointermove", onMove);
     return () => window.removeEventListener("pointermove", onMove);
