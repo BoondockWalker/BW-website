@@ -284,6 +284,16 @@ function bamAccessory(name) {
           <path d="M172 40 Q190 18 208 24 Q198 46 172 40 Z" fill="#76B36A" stroke="#2F5238" strokeWidth="3" />
         </g>
       );
+    case "web": // a little laptop with code on the screen
+      return (
+        <g>
+          <rect x="236" y="150" width="92" height="64" rx="7" fill="#2E2630" stroke={ink} strokeWidth="5" />
+          <rect x="245" y="159" width="74" height="46" rx="3" fill="#1B3A4A" />
+          <text x="282" y="190" textAnchor="middle" fontFamily="'JetBrains Mono', 'Space Mono', monospace" fontWeight="700" fontSize="22" fill="#8CC4E0">&lt;/&gt;</text>
+          <path d="M222 216 H342 L334 230 H230 Z" fill="#4A4250" stroke={ink} strokeWidth="5" strokeLinejoin="round" />
+          <path d="M270 222 H294" stroke={brass} strokeWidth="3" strokeLinecap="round" />
+        </g>
+      );
     case "sales": // a bow tie and a briefcase
       return (
         <g>
