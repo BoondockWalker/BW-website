@@ -1,4 +1,4 @@
-/* global React, BW */
+/* global React, BW, BAMascot */
 /* Homepage v3 — Cases, Lab, Trust, CTA, Footer */
 
 /* §04 — Selected receipts (case studies) on chalk paper */
@@ -108,7 +108,7 @@ function V3Lab() {
   const issueNo = String(idx + 1).padStart(2, "0");
   const cur = prompts[idx];
   return (
-    <section id="the-lab" style={{ background: BW.plum, color: BW.chalk50, padding: isMobile ? "clamp(56px, 8vw, 100px) clamp(20px, 5vw, 64px)" : "clamp(56px, 8vw, 100px) 0 clamp(40px, 6vw, 80px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, position: "relative", clipPath: isMobile ? undefined : "inset(0 0 -200% 0)" }}>
+    <section id="the-lab" data-bob-hero style={{ background: BW.plum, color: BW.chalk50, padding: isMobile ? "clamp(56px, 8vw, 100px) clamp(20px, 5vw, 64px)" : "clamp(56px, 8vw, 100px) 0 clamp(40px, 6vw, 80px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, position: "relative", clipPath: isMobile ? undefined : "inset(0 0 -200% 0)" }}>
       {/* faint grid */}
       <div style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(${BW.chalk50} 1px, transparent 1px), linear-gradient(90deg, ${BW.chalk50} 1px, transparent 1px)`, backgroundSize: "60px 60px", opacity: 0.04, pointerEvents: "none" }} />
       <div style={{ maxWidth: 1440, margin: "0 auto", position: "relative" }}>
@@ -145,6 +145,13 @@ function V3Lab() {
             rotation so the two transforms don't conflict. */}
         <Reveal kind="rise" delay={200} style={{ position: "absolute", left: isMobile ? "auto" : "50%", right: isMobile ? "4%" : "auto", top: isMobile ? "auto" : "clamp(205px, calc(17vw - 15px), 245px)", bottom: isMobile ? 28 : "auto", width: isMobile ? "84%" : "clamp(420px, 38vw, 580px)", aspectRatio: "801 / 1136", zIndex: 3 }}>
           <div style={{ position: "relative", width: "100%", height: "100%", transform: isMobile ? "rotate(-1deg)" : "rotate(-3deg)", transformOrigin: isMobile ? "bottom right" : "top left" }}>
+            {/* Bob, our AI agent, peeking over the top edge of the journal page.
+                He sits behind the sheet with the paper's edge just under his
+                mouth, so his float, the water and any splashes stay hidden.
+                When a fish bites he ducks out of sight and pops back up. */}
+            <div aria-hidden="true" style={{ position: "absolute", right: "13%", top: 0, width: "21%", transform: "translateY(-56%)", pointerEvents: "none" }}>
+              <BAMascot role="bob" glasses interactive size={120} style={{ width: "100%", height: "auto", display: "block" }} title="Bob, peeking over the Lab journal" />
+            </div>
             <img src="assets/paper.png?v=2" alt="" aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", filter: "drop-shadow(-3px 5px 4px rgba(8,4,4,0.45)) drop-shadow(0 18px 32px rgba(8,4,4,0.30))" }} />
             {/* journal content — sits inside the paper's writing area. The
                 page bleeds heavily into the next section, so on desktop we
