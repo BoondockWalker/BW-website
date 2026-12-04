@@ -393,9 +393,11 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
       <g ref={r.body}>
         {/* peg */}
         <g transform="rotate(-8 170 96)">
-          <rect x="157" y="70" width="26" height="34" rx="4" fill={`url(#${id("peg")})`} />
-          <ellipse cx="170" cy="71" rx="13" ry="4.5" fill={BAM.orPeg} />
-          <ellipse cx="166" cy="70.5" rx="5" ry="1.6" fill="#fff" opacity=".7" filter={`url(#${id("b05")})`} />
+          {/* Seen nearly side-on, like the float, so the top shows only as a
+              gently rounded end rather than an open oval. */}
+          <path d="M157 104 V74 Q157 71 160 70.6 Q170 69 180 70.6 Q183 71 183 74 V104 Z" fill={`url(#${id("peg")})`} />
+          <path d="M159 72.4 Q170 69.6 181 72.4 Q170 71.1 159 72.4 Z" fill={BAM.orPeg} opacity=".9" />
+          <path d="M161 72 Q166 70.8 171 70.7" fill="none" stroke="#fff" strokeWidth="1.1" strokeLinecap="round" opacity=".6" filter={`url(#${id("b05")})`} />
           <rect x="161" y="78" width="4" height="20" rx="2" fill="#fff" opacity=".45" filter={`url(#${id("b05")})`} />
         </g>
         {/* orange lower half */}
