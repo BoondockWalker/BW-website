@@ -252,6 +252,8 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
     S.lastPlay = performance.now();
     S.timers.forEach(clearTimeout);
     S.timers = [];
+    // he's busy until the last step of this action has played
+    S.busyUntil = performance.now() + (calm ? 0 : Math.max(0, ...(BAM_TIMELINES[name] || []).map((st) => st.at))) + 300;
     const SS = S;
     for (const k in BAM_REST) if (k !== "lx" && k !== "ly" && k !== "blink") { S.s[k].t = BAM_REST[k]; S.s[k].k = 160; }
     S.holding = false;
@@ -304,7 +306,7 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
       const b = el.getBoundingClientRect();
       const dx = (e.clientX - (b.left + b.width / 2)) / Math.max(240, b.width);
       const dy = (e.clientY - (b.top + b.height * 0.42)) / Math.max(240, b.height);
-      sim.current.look = { lx: Math.max(-1, Math.min(1, dx)) * 6, ly: Math.max(-1, Math.min(1, dy)) * 4 };
+      sim.current.look = { lx: Math.max(-1, Math.min(1, dx)) * 7, ly: Math.max(-1, Math.min(1, dy)) * 4.5 };
     };
     window.addEventListener("pointermove", onMove);
     return () => window.removeEventListener("pointermove", onMove);
@@ -327,7 +329,8 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
       const P = poseRef.current;
       if (!calm) {
         const look = sleeping ? { lx: 0, ly: 0 } : sim.current.look;
-        if (!sim.current.timers.length || S.lx.t === 0) { S.lx.t = look.lx; S.ly.t = look.ly; }
+        // Eyes follow the pointer whenever he isn't in the middle of an action.
+        if (now > (sim.current.busyUntil || 0)) { S.lx.t = look.lx; S.ly.t = look.ly; }
         const blinkable = !sleeping;
         if (now > nextBlink && blinkable) { S.blink.t = 0.08; S.blink.k = 900; setTimeout(() => { S.blink.t = 1; }, 110); nextBlink = now + 2600 + Math.random() * 3400; }
         const steps = 3, h = dt / steps;
@@ -346,6 +349,9 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
       // and eases over rather than snapping.
       const SIM = sim.current;
       SIM.pt += (P.tilt * SIM.dir - SIM.pt) * (calm ? 1 : Math.min(1, dt * 7));
+      // and his whole body leans a little toward the pointer
+      const leanTo = calm || sleeping ? 0 : (sim.current.look.lx / 7) * 5;
+      SIM.lean = (SIM.lean || 0) + (leanTo - (SIM.lean || 0)) * Math.min(1, dt * 3);
       // Idle float (pose lift + swell) is soft-capped so he never rides up out
       // of the water: at least ~11px of him always stays under. Deliberate
       // moves like the bite's pop-out still go past it.
@@ -375,7 +381,7 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
         }
       }
       const y = idle * settle + v("y") + cy;
-      const tilt = SIM.pt + v("tilt") + rock * settle + ct;
+      const tilt = SIM.pt + v("tilt") + rock * settle + ct + SIM.lean;
       r.body.current && r.body.current.setAttribute("transform",
         `translate(${cx.toFixed(2)} ${y.toFixed(2)}) rotate(${tilt.toFixed(2)} 170 264) translate(170 264) scale(${v("sx").toFixed(3)} ${v("sy").toFixed(3)}) translate(-170 -264)`);
       r.eyes.current && r.eyes.current.setAttribute("transform",
@@ -611,12 +617,12 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
             // Black-rimmed glasses: two soft-cornered frames, a bridge, and
             // arms running back along the dome. The eyes move behind them.
             <g fill="none" stroke={BAM.ink} strokeLinecap="round">
-              <path d="M132 136 Q110 134 96 140" strokeWidth="3.4" />
-              <path d="M208 136 Q230 134 244 140" strokeWidth="3.4" />
-              {[150, 190].map((x) => (
+              <path d="M129 135 Q121 134.5 115 137" strokeWidth="3.4" />
+              <path d="M211 135 Q219 134.5 225 137" strokeWidth="3.4" />
+              {[148, 192].map((x) => (
                 <g key={x}>
-                  <rect x={x - 17} y="125" width="34" height="28" rx="9" fill="#fff" fillOpacity=".1" strokeWidth="4.2" />
-                  <path d={`M${x - 10} ${131} L${x - 4} ${127.5}`} stroke="#fff" strokeWidth="1.6" opacity=".55" />
+                  <rect x={x - 19} y="123" width="38" height="32" rx="10" fill="#fff" fillOpacity=".1" strokeWidth="4.4" />
+                  <path d={`M${x - 12} ${130} L${x - 5} ${126}`} stroke="#fff" strokeWidth="1.6" opacity=".55" />
                 </g>
               ))}
               <path d="M167 134 Q170 131 173 134" strokeWidth="3.6" />
