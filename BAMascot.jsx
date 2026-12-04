@@ -89,7 +89,7 @@ function BAMMouth({ m, y }) {
 }
 
 /* ── Motion ───────────────────────────────────────────────────────── */
-const BAM_REST = { y: 0, tilt: 0, sx: 1, sy: 1, blink: 1, lx: 0, ly: 0, z: 0 };
+const BAM_REST = { y: 0, tilt: 0, sx: 1, sy: 1, blink: 1, lx: 0, ly: 0, z: 0, spin: 0 };
 /* Each step sets spring targets (added on top of the expression pose). */
 const BAM_TIMELINES = {
   // a fish tugs, he dips, then pops back up
@@ -165,6 +165,42 @@ const BAM_TIMELINES = {
     { at: 600, t: { tilt: 6 }, k: 260 },
     { at: 800, t: { tilt: 0, y: 0 }, k: 140 },
     { at: 1400, expr: null },
+  ],
+  // a hop clean out of the water and a splashy landing
+  leap: [
+    { at: 0,   t: { y: 10, sy: 0.9, sx: 1.08 }, expr: "happy", k: 420 },
+    { at: 150, t: { y: -74, sy: 1.08, sx: 0.94 }, k: 340, splash: true },
+    { at: 430, t: { y: 0, sy: 1, sx: 1 }, k: 210 },
+    { at: 560, t: { sy: 0.92, sx: 1.07 }, k: 500, bigSplash: 1.7, rings: true },
+    { at: 700, t: { sy: 1, sx: 1 }, k: 220 },
+    { at: 1300, expr: null },
+  ],
+  // a full turn on the spot, about his middle
+  spin: [
+    { at: 0,    t: { y: -8, spin: 360 }, z: { spin: 0.85 }, expr: "happy", k: 34 },
+    { at: 900,  t: { y: 0 }, k: 160, rings: true },
+    { at: 1500, snap: { spin: 0 } },
+    { at: 1600, expr: null },
+  ],
+  // a hop with a full turn in the air
+  twirl: [
+    { at: 0,    t: { y: 10, sy: 0.9, sx: 1.08 }, expr: "happy", k: 420 },
+    { at: 150,  t: { y: -80, sy: 1.06, sx: 0.95, spin: 360 }, z: { spin: 0.9 }, k: 300, splash: true },
+    { at: 160,  t: { spin: 360 }, k: 110 },
+    { at: 560,  t: { y: 0, sy: 1, sx: 1 }, k: 210 },
+    { at: 690,  t: { sy: 0.92, sx: 1.07 }, k: 500, bigSplash: 2, rings: true },
+    { at: 830,  t: { sy: 1, sx: 1 }, k: 220 },
+    { at: 1500, snap: { spin: 0 } },
+    { at: 1600, expr: null },
+  ],
+  // a quick duck under the surface and back up with bubbles
+  dive: [
+    { at: 0,    t: { y: 8, sy: 0.95 }, expr: "surprised", k: 500 },
+    { at: 120,  t: { y: 150, sy: 1.04, sx: 0.97 }, k: 260, bigSplash: 2, rings: true },
+    { at: 380,  bubbles: true },
+    { at: 650,  t: { y: -18, sy: 1.05, sx: 0.96 }, k: 220, bigSplash: 1.6, rings: true, expr: "happy" },
+    { at: 900,  t: { y: 0, sy: 1, sx: 1 }, k: 150, splash: true },
+    { at: 1600, expr: null },
   ],
   think: [
     { at: 0,    t: { tilt: 3, ly: -3, lx: 3 }, expr: "thinking", k: 90 },
@@ -284,9 +320,13 @@ function bamAccessory(name) {
           <path d="M172 40 Q190 18 208 24 Q198 46 172 40 Z" fill="#76B36A" stroke="#2F5238" strokeWidth="3" />
         </g>
       );
-    case "web": // a little laptop with code on the screen
+    case "web": // a ball cap, brim to the side, and a little laptop with code on the screen
       return (
         <g>
+          <path d="M104 116 Q104 80 170 76 Q236 80 236 116 Q170 108 104 116 Z" fill="#2F4A3A" stroke={ink} strokeWidth="3.5" strokeLinejoin="round" />
+          <path d="M170 77 Q164 96 166 111 M134 86 Q128 100 130 114 M206 86 Q212 100 210 113" fill="none" stroke="#1E3328" strokeWidth="2.2" />
+          <path d="M212 110 Q252 100 280 114 Q256 126 214 121 Z" fill="#26402F" stroke={ink} strokeWidth="3.5" strokeLinejoin="round" />
+          <path d="M120 100 Q140 86 176 84" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".22" />
           <rect x="236" y="150" width="92" height="64" rx="7" fill="#2E2630" stroke={ink} strokeWidth="5" />
           <rect x="245" y="159" width="74" height="46" rx="3" fill="#1B3A4A" />
           <text x="282" y="190" textAnchor="middle" fontFamily="'JetBrains Mono', 'Space Mono', monospace" fontWeight="700" fontSize="22" fill="#8CC4E0">&lt;/&gt;</text>
@@ -341,7 +381,9 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
     // he's busy until the last step of this action has played
     S.busyUntil = performance.now() + (calm ? 0 : Math.max(0, ...(BAM_TIMELINES[name] || []).map((st) => st.at))) + 300;
     const SS = S;
-    for (const k in BAM_REST) if (k !== "lx" && k !== "ly" && k !== "blink") { S.s[k].t = BAM_REST[k]; S.s[k].k = 160; }
+    for (const k in BAM_REST) if (k !== "lx" && k !== "ly" && k !== "blink") { S.s[k].t = BAM_REST[k]; S.s[k].k = 160; S.s[k].z = 0; }
+    // a turn cut short: shift by whole turns so he finishes the way he was going
+    { const sp = S.s.spin, off = Math.round(sp.x / 360) * 360; sp.x -= off; }
     S.holding = false;
     setExprOverride(null);
     const tl = BAM_TIMELINES[name];
@@ -353,7 +395,10 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
     const dir = S.dir;
     tl.forEach((step) => {
       S.timers.push(setTimeout(() => {
-        if (step.t) for (const k in step.t) { S.s[k].t = (k === "tilt" || k === "lx") ? step.t[k] * dir : step.t[k]; S.s[k].k = step.k || 180; }
+        if (step.z) for (const k in step.z) S.s[k].z = step.z[k];
+        if (step.t) for (const k in step.t) { S.s[k].t = (k === "tilt" || k === "lx" || k === "spin") ? step.t[k] * dir : step.t[k]; S.s[k].k = step.k || 180; }
+        // jump a spring straight to a value (a full turn back to 0 looks the same)
+        if (step.snap) for (const k in step.snap) { S.s[k].x = S.s[k].t = step.snap[k]; S.s[k].v = 0; }
         if ("expr" in step) setExprOverride(step.expr);
         if (step.hold) S.holding = true;
         if (step.splash) SS.splashNow = true;
@@ -469,7 +514,7 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
         const steps = 3, h = dt / steps;
         for (let i = 0; i < steps; i++) for (const key in S) {
           const sp = S[key];
-          const damp = 2 * Math.sqrt(sp.k) * 0.45;
+          const damp = 2 * Math.sqrt(sp.k) * (sp.z || 0.45);
           sp.v += ((sp.t - sp.x) * sp.k - sp.v * damp) * h;
           sp.x += sp.v * h;
         }
@@ -516,7 +561,7 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
       const y = idle * settle + v("y") + cy;
       const tilt = SIM.pt + v("tilt") + rock * settle + ct + SIM.lean;
       r.body.current && r.body.current.setAttribute("transform",
-        `translate(${cx.toFixed(2)} ${y.toFixed(2)}) rotate(${tilt.toFixed(2)} 170 264) translate(170 264) scale(${v("sx").toFixed(3)} ${v("sy").toFixed(3)}) translate(-170 -264)`);
+        `translate(${cx.toFixed(2)} ${y.toFixed(2)}) rotate(${tilt.toFixed(2)} 170 264) rotate(${v("spin").toFixed(2)} 170 178) translate(170 264) scale(${v("sx").toFixed(3)} ${v("sy").toFixed(3)}) translate(-170 -264)`);
       r.eyes.current && r.eyes.current.setAttribute("transform",
         `translate(${v("lx").toFixed(2)} ${v("ly").toFixed(2)}) translate(0 138) scale(1 ${Math.max(0.06, v("blink")).toFixed(3)}) translate(0 -138)`);
       if (r.zzz.current) {
@@ -530,7 +575,7 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
       const hw = Math.abs(d) < 86 ? Math.sqrt(86 * 86 - d * d) : 0;
       if (r.sub.current) {
         r.sub.current.setAttribute("y", (WL - y).toFixed(2));
-        r.sub.current.setAttribute("transform", `rotate(${(-tilt).toFixed(2)} 170 264)`);
+        r.sub.current.setAttribute("transform", `rotate(${(-v("spin")).toFixed(2)} 170 178) rotate(${(-tilt).toFixed(2)} 170 264)`);
       }
       if (r.men.current) {
         const dd = `M${(170 - hw).toFixed(1)} ${WL} Q170 ${(WL + hw * 0.13).toFixed(1)} ${(170 + hw).toFixed(1)} ${WL}`;

@@ -190,16 +190,16 @@ function BATeam() {
   );
 }
 
-/* Which small Bob turns up for each role. */
+/* Which small Bob turns up for each role, and how he moves when you hover. */
 const BA_TEAM_BOB = {
-  "01": { glasses: true, tie: true },
-  "02": { accessory: "writer" },
-  "03": { accessory: "design" },
-  "04": { accessory: "web" },
-  "05": { accessory: "ads" },
-  "06": { accessory: "seo" },
-  "07": { accessory: "nurture" },
-  "08": { accessory: "sales" },
+  "01": { glasses: true, tie: true, move: "nod" },
+  "02": { accessory: "writer", move: "wiggle" },
+  "03": { accessory: "design", move: "spin" },
+  "04": { accessory: "web", glasses: true, move: "leap" },
+  "05": { accessory: "ads", move: "twirl" },
+  "06": { accessory: "seo", move: "dive" },
+  "07": { accessory: "nurture", move: "bob" },
+  "08": { accessory: "sales", move: "wiggle" },
 };
 
 function BATeamCard({ m, tagColor }) {
@@ -231,7 +231,7 @@ function BATeamCard({ m, tagColor }) {
               <p style={{ fontFamily: BW.ffSerif, fontSize: 14.5, lineHeight: 1.55, color: over ? BW.ink : BW.ink2, margin: 0, transition: `color 260ms ${ease}` }}>{m.body}</p>
               {/* his specialist self, bobbing in the corner; wiggles when you hover */}
               <div aria-hidden style={{ marginTop: "auto", alignSelf: "flex-end", width: 92, marginRight: -8, marginBottom: -10, pointerEvents: "none" }}>
-                <BAMascot role="bob" size={92} bites={false} glance action="wiggle" actionKey={hi} title={`Bob as the ${m.role.toLowerCase()}`} {...BA_TEAM_BOB[m.k]} />
+                {(() => { const { move = "wiggle", ...bob } = BA_TEAM_BOB[m.k] || {}; return <BAMascot role="bob" size={92} bites={false} glance action={move} actionKey={hi} title={`Bob as the ${m.role.toLowerCase()}`} {...bob} />; })()}
               </div>
             </div>
   );
