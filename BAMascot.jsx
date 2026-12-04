@@ -196,8 +196,8 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
   React.useEffect(() => () => sim.current.timers.forEach(clearTimeout), []);
 
   // Every so often something bites: he's pulled under and pops back up.
-  // Rare on purpose (roughly once a minute or two), and never in the
-  // middle of another reaction or while he's asleep.
+  // Roughly every 20 to 45 seconds, but never in the middle of another
+  // reaction or while he's asleep.
   React.useEffect(() => {
     if (calm) return;
     let t;
@@ -205,7 +205,7 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
       const S = sim.current;
       if (!S.holding && !document.hidden && performance.now() - (S.lastPlay || 0) > 6000) play("bite");
       arm();
-    }, 45000 + Math.random() * 75000); };
+    }, 20000 + Math.random() * 25000); };
     arm();
     return () => clearTimeout(t);
   }, [calm, play]);
