@@ -155,7 +155,7 @@ const BA_TEAM = [
   { k: "01", role: "Brand strategist & researcher", tag: "Brand",  body: "Grounds every output in real customer language and competitive context, and keeps it honest to your positioning, tenets, and audience. Flags the moments a brief would quietly push the brand off-brief." },
   { k: "02", role: "Content manager & writer",    tag: "Brand",  body: "Drafts emails, posts, pages, and sales enablement in your voice. Owns the editorial pipeline so nothing ships without a careful pass." },
   { k: "03", role: "Design director",             tag: "Brand",  body: "Holds the identity system — the way the brand looks, lays out, and sounds visually — so every surface the agent produces still reads as yours." },
-  { k: "04", role: "Web & app developer",         tag: ["Brand", "Lab"],  body: "Turns approved copy and design into working pages and products — landing pages, site sections, email templates, and app screens built in your design system. Keeps them fast and accessible, and hands off code your team, or ours, can ship." },
+  { k: "04", role: "Web & app developer",         tag: ["Brand", "Lab"], accent: "Lab", body: "Turns approved copy and design into working pages and products — landing pages, site sections, email templates, and app screens built in your design system. Keeps them fast and accessible, and hands off code your team, or ours, can ship." },
   { k: "05", role: "Advertising planner",         tag: "Demand", body: "Shapes paid campaigns from brief to copy to channel. Reads the brand, writes the ad, and picks a hook that lands with the audience it's for." },
   { k: "06", role: "SEO & AI-search specialist",  tag: "Demand", body: "Writes for the searcher and the LLM at the same time. Keeps you findable where buyers actually look now — Google, ChatGPT, Perplexity, and the rest." },
   { k: "07", role: "Nurture & lifecycle operator", tag: "Demand", body: "Owns the stage-by-stage choreography — triggers, sequences, segmentation — so leads warm toward a conversation instead of cooling off in silence." },
@@ -206,7 +206,7 @@ function BATeamCard({ m, tagColor }) {
   const [hi, setHi] = React.useState(0);
   const [over, setOver] = React.useState(false);
   const tags = [].concat(m.tag);
-  const c = tagColor(tags[0]);
+  const c = tagColor(m.accent || tags[0]); // hover shadow, number and underline
   const ease = "cubic-bezier(.2,.8,.2,1)";
   const still = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   return (
