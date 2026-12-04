@@ -226,7 +226,7 @@ function bamDrawSplash(g, SP, now, WL) {
   }
 }
 
-function BAMascot({ size = 200, role = "bob", expression = "neutral", action, actionKey = 0, interactive = false, still = false, cast = false, tone = "light", style, title = "Bob, the Brand Agent mascot" }) {
+function BAMascot({ size = 200, role = "bob", expression = "neutral", action, actionKey = 0, interactive = false, still = false, cast = false, tone = "light", headset = false, style, title = "Bob, the Brand Agent mascot" }) {
   const uid = React.useId().replace(/[^a-zA-Z0-9]/g, "");
   const id = (k) => `${k}${uid}`;
   const [exprOverride, setExprOverride] = React.useState(null);
@@ -595,6 +595,24 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
           <BAMMouth m={expr} y={163} />
         </g>
 
+        {headset && (
+          // An operator's headset: a band over the top of his dome, a pad on
+          // each side, and a slim boom mic curving round to his mouth.
+          <g>
+            <path d="M92 152 A79 60 0 0 1 248 152" fill="none" stroke={BAM.ink} strokeWidth="7.5" strokeLinecap="round" />
+            <path d="M97 140 A74 54 0 0 1 172 99" fill="none" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" opacity=".28" />
+            {[91, 249].map((x) => (
+              <g key={x}>
+                <ellipse cx={x} cy="156" rx="10" ry="17" fill={BAM.ink} />
+                <ellipse cx={x} cy="156" rx="6.5" ry="12" fill="none" stroke={BAM.brass} strokeWidth="1.6" opacity=".85" />
+                <ellipse cx={x - 2.5} cy="149" rx="2.2" ry="4" fill="#fff" opacity=".25" />
+              </g>
+            ))}
+            <path d="M94 168 Q104 190 142 174" fill="none" stroke={BAM.ink} strokeWidth="3.6" strokeLinecap="round" />
+            <rect x="139" y="167.5" width="13" height="9" rx="4.5" fill={BAM.ink} transform="rotate(-22 145.5 172)" />
+            <rect x="141.5" y="169.2" width="8" height="5.6" rx="2.8" fill={BAM.brass} transform="rotate(-22 145.5 172)" />
+          </g>
+        )}
         <g ref={r.zzz} opacity="0" fontFamily="'Fraunces', Georgia, serif" fontStyle="italic" fill={BAM.plum}>
           <text x="244" y="104" fontSize="24">z</text>
           <text x="262" y="84" fontSize="18">z</text>
