@@ -372,12 +372,27 @@ function NoteBlock({ block, idx, drop }) {
   );
   if (block.kind === "ol") return (
     <ol style={{ fontFamily: BW.ffSerif, fontSize: 18, lineHeight: 1.55, color: BW.ink, margin: "0 0 28px", paddingLeft: 0, listStyle: "none", counterReset: "li" }}>
-      {block.items.map((it, i) => (
-        <li key={i} style={{ display: "grid", gridTemplateColumns: "44px 1fr", gap: 12, padding: "14px 0", borderBottom: `0.75px dotted ${BW.ruleL}` }}>
-          <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.18em", color: BW.clay, fontWeight: 700, paddingTop: 4 }}>{String(i + 1).padStart(2, "0")}</span>
-          <span>{it}</span>
-        </li>
-      ))}
+      {block.items.map((it, i) => {
+        // Bold the leading label when the item is in one of our
+        // two editorial list patterns:
+        //   "Gather. Discovery — ..."     → bold "Gather."
+        //   "Internal Identity — vision…" → bold "Internal Identity"
+        let lead = null, rest = null;
+        if (typeof it === "string") {
+          let m = it.match(/^([A-Z][a-z]+)\.\s+(.*)$/);
+          if (m) { lead = m[1] + "."; rest = " " + m[2]; }
+          else {
+            m = it.match(/^([A-Z][a-zA-Z ]+?)\s+—\s+(.*)$/);
+            if (m) { lead = m[1]; rest = " — " + m[2]; }
+          }
+        }
+        return (
+          <li key={i} style={{ display: "grid", gridTemplateColumns: "44px 1fr", gap: 12, padding: "14px 0", borderBottom: `0.75px dotted ${BW.ruleL}` }}>
+            <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.18em", color: BW.clay, fontWeight: 700, paddingTop: 4 }}>{String(i + 1).padStart(2, "0")}</span>
+            <span>{lead ? <><strong style={{ fontWeight: 700 }}>{lead}</strong>{rest}</> : it}</span>
+          </li>
+        );
+      })}
     </ol>
   );
   if (block.kind === "endnote") return (
