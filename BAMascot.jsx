@@ -305,9 +305,10 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
     let raf, last = performance.now(), nextBlink = last + 2400;
     const water = { surge: Array.from({ length: 6 }, () => ({ t0: -1e9, m: 1 })), si: 0, rings: [-1e9, -1e9, -1e9], ri: 0, nextRing: last + 300, splash: { side: 1, t0: -1e9, x0: 0, next: last + 1500 + Math.random() * 2000, seed: 0 } };
     const S = sim.current.s;
-    // Cast in: he flies in on an arc from the left and plops into the water.
+    // Cast in: the last moment of a cast, he drops in from just above and plops
+    // into the water.
     // Hold the idle ripples and splashes until he lands.
-    const castIn = cast && !calm ? { t0: last + 300, dur: 680, landed: 0 } : null;
+    const castIn = cast && !calm ? { t0: last + 300, dur: 360, landed: 0 } : null;
     if (castIn) { water.nextRing = Infinity; water.splash.next = Infinity; }
     const frame = (now) => {
       const dt = Math.min(0.033, (now - last) / 1000); last = now;
@@ -345,9 +346,10 @@ function BAMascot({ size = 200, role = "bob", expression = "neutral", action, ac
         const u = (now - castIn.t0) / castIn.dur;
         if (u < 1) {
           const uu = Math.max(0, u);
-          cx = -170 * (1 - uu);
-          cy = -240 * (1 - uu) - 150 * Math.sin(Math.PI * uu);
-          ct = -65 * (1 - uu) * (1 - uu);
+          // falling under gravity, drifting in slightly from the left
+          cx = -26 * (1 - uu);
+          cy = -150 * (1 - uu * uu);
+          ct = -14 * (1 - uu);
           settle = 0;
           r.body.current && r.body.current.setAttribute("opacity", u < 0 ? "0" : "1");
         } else {
