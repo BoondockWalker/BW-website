@@ -8,7 +8,24 @@
 <link rel="stylesheet" href="colors_and_type.css">
 <style>
   html, body { margin: 0; background: #FBF7EE; color: #14100C; }
-  body { font-family: 'Space Grotesk', system-ui, sans-serif; }
+  body {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    position: relative;
+    min-height: 100vh;
+  }
+  /* Hatch overlay lives on the body so it spans the full viewport
+     width, not just the 1100/1340px centred brandTriageApp
+     container. Pointer-events: none so the diagonal stripes don't
+     intercept clicks on anything beneath. */
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(45deg, rgba(20,16,12,0.04) 0 1px, transparent 1px 5px);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 0;
+  }
   a { cursor: pointer; }
   a:hover { opacity: 0.92; }
   ::selection { background: #C44A2A; color: #FBF7EE; }
@@ -23,15 +40,7 @@
        large display italics, mono labels.
      ========================================================================= */
   #brandTriageApp *, #brandTriageApp *::before, #brandTriageApp *::after { box-sizing: border-box; }
-  #brandTriageApp { max-width: 1100px; margin: 0 auto; padding: clamp(56px, 9vw, 110px) clamp(20px, 5vw, 56px); position: relative; }
-
-  /* hatch overlay matches site rhythm */
-  #brandTriageApp::before {
-    content: ""; position: absolute; inset: 0;
-    background: repeating-linear-gradient(45deg, rgba(20,16,12,0.04) 0 1px, transparent 1px 5px);
-    mix-blend-mode: multiply; pointer-events: none;
-  }
-  #brandTriageApp > * { position: relative; z-index: 1; }
+  #brandTriageApp { max-width: 1100px; margin: 0 auto; padding: clamp(56px, 9vw, 110px) clamp(20px, 5vw, 56px); position: relative; z-index: 1; }
 
   /* Wide screens: Bob gets his own rail to the right of the form and stays
      centred in the space below the header as the page scrolls. */
