@@ -154,9 +154,67 @@ function FNNewsletterRail() {
   );
 }
 
+/* FNLeaf — an occasional ambient drift. Once per session a small
+   muted leaf crosses the viewport diagonally while rotating slowly,
+   as if blown off the edge of the page. Mounted at the hero level
+   so it reads as weather rather than content. Suppressed under
+   prefers-reduced-motion. */
+function FNLeaf() {
+  const [play, setPlay] = React.useState(false);
+  React.useEffect(() => {
+    if (typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try { if (sessionStorage.getItem("bw-fn-leaf") === "1") return; } catch (e) {}
+    const t = setTimeout(() => {
+      setPlay(true);
+      try { sessionStorage.setItem("bw-fn-leaf", "1"); } catch (e) {}
+    }, 4500);
+    return () => clearTimeout(t);
+  }, []);
+
+  if (!play) return null;
+  return (
+    <>
+      <style>{`
+        @keyframes bdw-fn-leaf-drift {
+          0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+          6%   { opacity: 1; }
+          25%  { transform: translate3d(-28vw, 7vh, 0) rotate(-150deg); }
+          50%  { transform: translate3d(-54vw, 18vh, 0) rotate(-290deg); }
+          75%  { transform: translate3d(-82vw, 28vh, 0) rotate(-430deg); }
+          92%  { opacity: 1; }
+          100% { transform: translate3d(calc(-100vw - 120px), 36vh, 0) rotate(-560deg); opacity: 0; }
+        }
+      `}</style>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 60"
+        width="34"
+        height="85"
+        style={{
+          position: "fixed",
+          top: "14vh",
+          right: "-80px",
+          pointerEvents: "none",
+          zIndex: 1,
+          animation: "bdw-fn-leaf-drift 22s cubic-bezier(.4,.05,.6,.95) forwards",
+          willChange: "transform, opacity",
+        }}
+      >
+        <path d="M12 2 C 20 10, 22 30, 12 58 C 2 30, 4 10, 12 2 Z" fill="#8C7355" opacity="0.42" />
+        <path d="M12 4 L12 56" stroke="#5A4A33" strokeWidth="0.6" opacity="0.55" />
+        <path d="M12 18 L18.5 22"   stroke="#5A4A33" strokeWidth="0.45" opacity="0.45" />
+        <path d="M12 27 L5.5 31"    stroke="#5A4A33" strokeWidth="0.45" opacity="0.45" />
+        <path d="M12 37 L18 40"     stroke="#5A4A33" strokeWidth="0.45" opacity="0.45" />
+        <path d="M12 47 L6.5 49"    stroke="#5A4A33" strokeWidth="0.4"  opacity="0.4" />
+      </svg>
+    </>
+  );
+}
+
 window.FNArt = FNArt;
 window.FNMasthead = FNMasthead;
 window.FNFilterRail = FNFilterRail;
 window.FNFeatured = FNFeatured;
 window.FNNewsletterRail = FNNewsletterRail;
+window.FNLeaf = FNLeaf;
 window.fnTagColor = tagColor;
