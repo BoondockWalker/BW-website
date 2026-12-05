@@ -461,7 +461,99 @@ function LabCTA() {
   );
 }
 
+/* LabFrog — a quiet one-off: after settling on the Lab page a
+   small muted frog hops across the bottom of the viewport in six
+   discrete hops with pauses between, then disappears off the
+   right edge. Once per session, suppressed under prefers-reduced-
+   motion. Reads as a knowing wink, not a show. */
+function LabFrog() {
+  const [play, setPlay] = React.useState(false);
+  React.useEffect(() => {
+    if (typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try { if (sessionStorage.getItem("bw-lab-frog") === "1") return; } catch (e) {}
+    const t = setTimeout(() => {
+      setPlay(true);
+      try { sessionStorage.setItem("bw-lab-frog", "1"); } catch (e) {}
+    }, 5000);
+    return () => clearTimeout(t);
+  }, []);
+
+  if (!play) return null;
+  return (
+    <>
+      <style>{`
+        /* Six discrete hops across the viewport. Each hop: ascent
+           ~4%, descent ~4%, brief pause ~4%. Horizontal step after
+           each hop is ~16vw, so the frog traverses in ~96vw and
+           then slides offscreen. Vertical peak ~28px. */
+        @keyframes bdw-lab-frog-cross {
+          0%   { transform: translate(-60px, 0); opacity: 0; }
+          4%   { opacity: 1; }
+          /* Hop 1 */
+          8%   { transform: translate(8vw,  -28px); }
+          12%  { transform: translate(16vw, 0); }
+          17%  { transform: translate(16vw, 0); }
+          /* Hop 2 */
+          21%  { transform: translate(24vw, -28px); }
+          25%  { transform: translate(32vw, 0); }
+          30%  { transform: translate(32vw, 0); }
+          /* Hop 3 */
+          34%  { transform: translate(40vw, -28px); }
+          38%  { transform: translate(48vw, 0); }
+          43%  { transform: translate(48vw, 0); }
+          /* Hop 4 */
+          47%  { transform: translate(56vw, -28px); }
+          51%  { transform: translate(64vw, 0); }
+          56%  { transform: translate(64vw, 0); }
+          /* Hop 5 */
+          60%  { transform: translate(72vw, -28px); }
+          64%  { transform: translate(80vw, 0); }
+          69%  { transform: translate(80vw, 0); }
+          /* Hop 6 */
+          73%  { transform: translate(88vw, -28px); }
+          77%  { transform: translate(96vw, 0); }
+          92%  { transform: translate(96vw, 0); opacity: 1; }
+          100% { transform: translate(calc(100vw + 60px), 0); opacity: 0; }
+        }
+      `}</style>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 54 32"
+        width="42"
+        height="25"
+        style={{
+          position: "fixed",
+          left: 0,
+          bottom: 14,
+          pointerEvents: "none",
+          zIndex: 1,
+          animation: "bdw-lab-frog-cross 17s cubic-bezier(.35,.0,.65,1) forwards",
+          willChange: "transform, opacity",
+        }}
+      >
+        {/* Body + head blob, right-facing */}
+        <path
+          d="M 6 28 Q 2 22 6 16 Q 14 10 24 11 Q 36 10 44 12 Q 52 15 52 22 Q 50 30 42 30 L 10 30 Q 2 30 6 28 Z"
+          fill="#6B8E6B"
+          opacity="0.58"
+        />
+        {/* Rear leg tuck */}
+        <path d="M2 21 Q-1 24 2 28 Q6 30 8 26 Q7 23 2 21 Z" fill="#6B8E6B" opacity="0.5" />
+        {/* Eye bump */}
+        <ellipse cx="42" cy="9" rx="4" ry="3.6" fill="#6B8E6B" opacity="0.58" />
+        {/* Eye white */}
+        <ellipse cx="42" cy="8.5" rx="2.1" ry="1.9" fill="#F4ECDA" opacity="0.6" />
+        {/* Pupil */}
+        <circle cx="43" cy="8.5" r="1.1" fill="#2A3E2A" opacity="0.85" />
+        {/* Nostril */}
+        <circle cx="50" cy="17" r="0.55" fill="#2A3E2A" opacity="0.5" />
+      </svg>
+    </>
+  );
+}
+
 window.LabProduction = LabProduction;
 window.LabSpecimens = LabSpecimens;
 window.LabReceipts = LabReceipts;
 window.LabCTA = LabCTA;
+window.LabFrog = LabFrog;
