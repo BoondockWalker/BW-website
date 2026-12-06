@@ -185,28 +185,24 @@ function FNLeaf() {
           100% { transform: translate3d(calc(-100vw - 120px), 36vh, 0) rotate(-560deg); opacity: 0; }
         }
       `}</style>
-      <svg
+      <img
         aria-hidden="true"
-        viewBox="0 0 24 60"
-        width="34"
-        height="85"
+        src="assets/field-notes/leaf.png"
+        alt=""
+        width="68"
+        height="69"
         style={{
           position: "fixed",
-          top: "14vh",
+          top: "12vh",
           right: "-80px",
           pointerEvents: "none",
           zIndex: 1,
+          opacity: 0.72,
+          filter: "drop-shadow(0 2px 3px rgba(20,16,12,0.08))",
           animation: "bdw-fn-leaf-drift 22s cubic-bezier(.4,.05,.6,.95) forwards",
           willChange: "transform, opacity",
         }}
-      >
-        <path d="M12 2 C 20 10, 22 30, 12 58 C 2 30, 4 10, 12 2 Z" fill="#8C7355" opacity="0.42" />
-        <path d="M12 4 L12 56" stroke="#5A4A33" strokeWidth="0.6" opacity="0.55" />
-        <path d="M12 18 L18.5 22"   stroke="#5A4A33" strokeWidth="0.45" opacity="0.45" />
-        <path d="M12 27 L5.5 31"    stroke="#5A4A33" strokeWidth="0.45" opacity="0.45" />
-        <path d="M12 37 L18 40"     stroke="#5A4A33" strokeWidth="0.45" opacity="0.45" />
-        <path d="M12 47 L6.5 49"    stroke="#5A4A33" strokeWidth="0.4"  opacity="0.4" />
-      </svg>
+      />
     </>
   );
 }
