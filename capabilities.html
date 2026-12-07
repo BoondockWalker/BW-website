@@ -59,6 +59,7 @@ function CapabilitiesApp() {
       <SiteHeader current="Capabilities" sticky={true} bisect={false} tone="dark" />
       <CapHero />
       {orderedPillars.map((p, i) => <CapPillarSection key={p.key} pillar={p} idx={i} />)}
+      <CapGrowthLoop />
       {tweaks.showCatalog && <CapCatalog />}
       {tweaks.showEvidence && <CapEvidence />}
       {tweaks.showProcess && <CapProcess />}

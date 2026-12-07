@@ -1,7 +1,69 @@
 /* global React, BW, BW_CAPABILITIES */
-/* Capabilities — Catalog, Evidence, Process, CTA. */
+/* Capabilities — Growth Loop, Catalog, Evidence, Process, CTA. */
 
-/* §04 — Service catalog. Three columns, dense. Newspaper-classifieds vibe. */
+/* §04 — The engagement loop. A quiet horizontal five-step strip
+   framing BW across the whole modern-buyer arc, not just the top
+   of the funnel. One editorial line + Discover → Attract → Engage
+   → Convert → Retain. Chalk surface, clay step numbers. */
+function CapGrowthLoop() {
+  const isMobile = useMediaQuery("(max-width: 900px)");
+  const d = BW_CAPABILITIES.growthLoop;
+  const stepColors = [BW.clay, BW.clay, BW.plum, BW.plum, BW.forest];
+  return (
+    <section style={{ background: BW.chalk, color: BW.ink, fontFamily: BW.ffG, borderBottom: `1.5px solid ${BW.ink}` }}>
+      <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)" }}>
+        <Reveal kind="rise" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 28, flexWrap: "wrap" }}>
+          <span>{d.eyebrow.split(" / ")[0]}</span>
+          <span style={{ width: 28, height: 1, background: BW.clay }} />
+          <span>{d.eyebrow.split(" / ")[1]}</span>
+        </Reveal>
+
+        <Reveal kind="rise" delay={120} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.4fr 1fr", gap: isMobile ? 24 : 80, alignItems: "end", marginBottom: 56 }}>
+          <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 80px)", lineHeight: 0.98, letterSpacing: "-0.02em", margin: 0, color: BW.ink }}>
+            {d.title} <em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>{d.italic}</em>
+          </h2>
+          <p style={{ fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.6, color: BW.ink2, margin: 0, maxWidth: "42ch" }}>
+            {d.standfirst}
+          </p>
+        </Reveal>
+
+        <Reveal kind="cascade" delay={240} stagger={80} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(5, 1fr)", gap: isMobile ? 16 : 0, borderTop: `1.5px solid ${BW.ink}`, borderBottom: `1.5px solid ${BW.ink}` }}>
+          {d.steps.map((s, i) => {
+            const c = stepColors[i] || BW.clay;
+            const last = i === d.steps.length - 1;
+            return (
+              <div key={s.n} style={{
+                position: "relative",
+                padding: "28px clamp(16px, 2.5vw, 28px) 32px",
+                borderRight: !isMobile && !last ? `1px solid ${BW.ruleL}` : "none",
+                borderBottom: isMobile && !last ? `1px solid ${BW.ruleL}` : "none",
+                display: "flex", flexDirection: "column", gap: 10,
+              }}>
+                {/* Top accent — gives each step its colour family */}
+                <span aria-hidden style={{ position: "absolute", top: 0, left: 0, width: 56, height: 3, background: c }} />
+                <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
+                  <span style={{ fontFamily: BW.ffG, fontSize: 26, fontWeight: 700, color: c, letterSpacing: "-0.02em", lineHeight: 0.9 }}>{s.n}</span>
+                  {/* Arrow to next step — hidden on last and on mobile (ring already stacked) */}
+                  {!last && !isMobile && (
+                    <span aria-hidden style={{ fontFamily: BW.ffM, fontSize: 18, color: BW.ink3, lineHeight: 1 }}>→</span>
+                  )}
+                </div>
+                <h3 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: 28, lineHeight: 1.05, letterSpacing: "-0.02em", margin: "6px 0 0", color: BW.ink }}>
+                  {s.t}.
+                </h3>
+                <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>
+                  {s.sub}
+                </div>
+              </div>
+            );
+          })}
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* §05 — Service catalog. Three columns, dense. Newspaper-classifieds vibe. */
 function CapCatalog() {
   const isMobile = useMediaQuery("(max-width: 900px)");
   const d = BW_CAPABILITIES.catalog;
@@ -325,6 +387,7 @@ function CapCTA() {
   );
 }
 
+window.CapGrowthLoop = CapGrowthLoop;
 window.CapCatalog = CapCatalog;
 window.CapEvidence = CapEvidence;
 window.CapProcess = CapProcess;
