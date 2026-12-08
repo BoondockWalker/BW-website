@@ -42,6 +42,23 @@ const CAP_DEFAULTS = /*EDITMODE-BEGIN*/{
 function CapabilitiesApp() {
   const [tweaks, setTweak] = useTweaks(CAP_DEFAULTS);
 
+  // Hash navigation — this page is client-rendered, so the browser's
+  // own scroll-to-anchor fires before React mounts the pillar sections
+  // and doesn't find the target. Jump to it ourselves after mount.
+  // (The pillar sections carry scrollMarginTop so the sticky header
+  // doesn't cover the target.) Repeat the scroll in a few frames to
+  // absorb layout shifts from reveal animations and font loading.
+  React.useEffect(() => {
+    const hash = window.location.hash?.slice(1);
+    if (!hash) return;
+    const tryScroll = () => {
+      const el = document.getElementById(hash);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    const timers = [50, 180, 420, 900].map(ms => setTimeout(tryScroll, ms));
+    return () => timers.forEach(clearTimeout);
+  }, []);
+
   // Reorder pillars based on tweak
   const orderMap = {
     "Brand · Demand · Lab": ["Brand", "Demand", "Lab"],
