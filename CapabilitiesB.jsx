@@ -4,13 +4,70 @@
 /* §04 — The engagement loop. A quiet horizontal five-step strip
    framing BW across the whole modern-buyer arc, not just the top
    of the funnel. One editorial line + Discover → Attract → Engage
-   → Convert → Retain. Chalk surface, clay step numbers. */
+   → Convert → Retain. Chalk surface, clay step numbers.
+
+   Animation: a light continuously pulses through 01 → 02 → 03 → 04
+   → 05 on ~5s loop, so the "loop" visibly loops. Top accent bar
+   brightens, number swells, arrow glides. Pauses on prefers-reduced-
+   motion. */
 function CapGrowthLoop() {
   const isMobile = useMediaQuery("(max-width: 900px)");
   const d = BW_CAPABILITIES.growthLoop;
   const stepColors = [BW.clay, BW.clay, BW.plum, BW.plum, BW.forest];
+  const steps = d.steps.length;
+  const loopDur = 5000;             // ms for a full lap
+  const perStep = loopDur / steps;  // 1000ms per station
   return (
     <section style={{ background: BW.chalk, color: BW.ink, fontFamily: BW.ffG, borderBottom: `1.5px solid ${BW.ink}` }}>
+      <style>{`
+        /* Each step wears a shared pulse animation, delayed so the
+           light hands off round the loop. Base state is quiet; the
+           lit keyframe brightens the top bar, lifts the numeral, and
+           drags a glint across the bottom rule. */
+        .bdw-loop-step { position: relative; }
+        .bdw-loop-step .bdw-loop-bar   { transition: transform 420ms cubic-bezier(.2,.7,.2,1), filter 420ms; transform-origin: left; }
+        .bdw-loop-step .bdw-loop-num   { transition: transform 420ms cubic-bezier(.2,.7,.2,1); }
+        .bdw-loop-step .bdw-loop-arrow { transition: transform 420ms cubic-bezier(.2,.7,.2,1), opacity 420ms; }
+        .bdw-loop-step .bdw-loop-glint {
+          position: absolute; left: 0; bottom: -1.5px; height: 2px;
+          width: 100%; background: linear-gradient(90deg, transparent 0%, currentColor 50%, transparent 100%);
+          opacity: 0; transform: translateX(-30%);
+        }
+        .bdw-loop-step.lit .bdw-loop-bar   { transform: scaleX(1.18); filter: brightness(1.12) saturate(1.1); }
+        .bdw-loop-step.lit .bdw-loop-num   { transform: translateY(-3px); }
+        .bdw-loop-step.lit .bdw-loop-arrow { transform: translateX(6px); opacity: 1; }
+        .bdw-loop-step.lit .bdw-loop-glint { animation: bdw-loop-glint 900ms cubic-bezier(.4,0,.2,1) forwards; }
+
+        @keyframes bdw-loop-glint {
+          0%   { opacity: 0; transform: translateX(-30%); }
+          40%  { opacity: 0.9; }
+          100% { opacity: 0; transform: translateX(40%); }
+        }
+
+        /* Runner — tiny dot slides across the top rule, so the pulse
+           is visible between stations too. */
+        .bdw-loop-runner {
+          position: absolute; top: -4px; left: 0; width: 8px; height: 8px;
+          border-radius: 50%; background: currentColor;
+          box-shadow: 0 0 0 4px rgba(196, 74, 42, 0.14);
+          animation: bdw-loop-runner ${loopDur}ms linear infinite;
+          pointer-events: none;
+        }
+        @keyframes bdw-loop-runner {
+          0%   { left: 0%;    background: #C44A2A; box-shadow: 0 0 0 4px rgba(196,74,42,0.14); }
+          20%  { left: 20%;   background: #C44A2A; box-shadow: 0 0 0 4px rgba(196,74,42,0.14); }
+          40%  { left: 40%;   background: #5E2638; box-shadow: 0 0 0 4px rgba(94,38,56,0.14); }
+          60%  { left: 60%;   background: #5E2638; box-shadow: 0 0 0 4px rgba(94,38,56,0.14); }
+          80%  { left: 80%;   background: #2E4626; box-shadow: 0 0 0 4px rgba(46,70,38,0.14); }
+          100% { left: 100%;  background: #2E4626; box-shadow: 0 0 0 4px rgba(46,70,38,0.14); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .bdw-loop-step, .bdw-loop-step .bdw-loop-bar, .bdw-loop-step .bdw-loop-num, .bdw-loop-step .bdw-loop-arrow { transition: none; transform: none; }
+          .bdw-loop-step .bdw-loop-glint, .bdw-loop-runner { animation: none; opacity: 0; }
+        }
+      `}</style>
+
       <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)" }}>
         <Reveal kind="rise" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 28, flexWrap: "wrap" }}>
           <span>{d.eyebrow.split(" / ")[0]}</span>
@@ -27,39 +84,68 @@ function CapGrowthLoop() {
           </p>
         </Reveal>
 
-        <Reveal kind="cascade" delay={240} stagger={80} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(5, 1fr)", gap: isMobile ? 16 : 0, borderTop: `1.5px solid ${BW.ink}`, borderBottom: `1.5px solid ${BW.ink}` }}>
-          {d.steps.map((s, i) => {
-            const c = stepColors[i] || BW.clay;
-            const last = i === d.steps.length - 1;
-            return (
-              <div key={s.n} style={{
-                position: "relative",
-                padding: "28px clamp(16px, 2.5vw, 28px) 32px",
-                borderRight: !isMobile && !last ? `1px solid ${BW.ruleL}` : "none",
-                borderBottom: isMobile && !last ? `1px solid ${BW.ruleL}` : "none",
-                display: "flex", flexDirection: "column", gap: 10,
-              }}>
-                {/* Top accent — gives each step its colour family */}
-                <span aria-hidden style={{ position: "absolute", top: 0, left: 0, width: 56, height: 3, background: c }} />
-                <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
-                  <span style={{ fontFamily: BW.ffG, fontSize: 26, fontWeight: 700, color: c, letterSpacing: "-0.02em", lineHeight: 0.9 }}>{s.n}</span>
-                  {/* Arrow to next step — hidden on last and on mobile (ring already stacked) */}
-                  {!last && !isMobile && (
-                    <span aria-hidden style={{ fontFamily: BW.ffM, fontSize: 18, color: BW.ink3, lineHeight: 1 }}>→</span>
-                  )}
-                </div>
-                <h3 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: 28, lineHeight: 1.05, letterSpacing: "-0.02em", margin: "6px 0 0", color: BW.ink }}>
-                  {s.t}.
-                </h3>
-                <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>
-                  {s.sub}
-                </div>
-              </div>
-            );
-          })}
-        </Reveal>
+        <LoopBand steps={d.steps} stepColors={stepColors} isMobile={isMobile} perStep={perStep} loopDur={loopDur} />
       </div>
     </section>
+  );
+}
+
+/* LoopBand — the animated row. Keeps the active index in a state
+   that ticks through the stations, which drives the `.lit` class. */
+function LoopBand({ steps, stepColors, isMobile, perStep, loopDur }) {
+  const [lit, setLit] = React.useState(0);
+  React.useEffect(() => {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => setLit(a => (a + 1) % steps.length), perStep);
+    return () => clearInterval(id);
+  }, [steps.length, perStep]);
+
+  return (
+    <Reveal kind="cascade" delay={240} stagger={80} style={{
+      position: "relative",
+      display: "grid",
+      gridTemplateColumns: isMobile ? "1fr" : "repeat(5, 1fr)",
+      gap: isMobile ? 16 : 0,
+      borderTop: `1.5px solid ${BW.ink}`,
+      borderBottom: `1.5px solid ${BW.ink}`,
+    }}>
+      {/* The traveling runner — rides along the top rule; desktop only. */}
+      {!isMobile && <span aria-hidden className="bdw-loop-runner" />}
+
+      {steps.map((s, i) => {
+        const c = stepColors[i] || BW.clay;
+        const last = i === steps.length - 1;
+        const on = i === lit;
+        return (
+          <div
+            key={s.n}
+            className={`bdw-loop-step${on ? " lit" : ""}`}
+            style={{
+              color: c, // used by glint + runner currentColor
+              padding: "28px clamp(16px, 2.5vw, 28px) 32px",
+              borderRight: !isMobile && !last ? `1px solid ${BW.ruleL}` : "none",
+              borderBottom: isMobile && !last ? `1px solid ${BW.ruleL}` : "none",
+              display: "flex", flexDirection: "column", gap: 10,
+            }}
+          >
+            <span aria-hidden className="bdw-loop-bar" style={{ position: "absolute", top: 0, left: 0, width: 56, height: 3, background: c }} />
+            <span aria-hidden className="bdw-loop-glint" />
+            <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
+              <span className="bdw-loop-num" style={{ fontFamily: BW.ffG, fontSize: 26, fontWeight: 700, color: c, letterSpacing: "-0.02em", lineHeight: 0.9, display: "inline-block" }}>{s.n}</span>
+              {!last && !isMobile && (
+                <span aria-hidden className="bdw-loop-arrow" style={{ fontFamily: BW.ffM, fontSize: 18, color: on ? c : BW.ink3, lineHeight: 1, opacity: on ? 1 : 0.6, display: "inline-block" }}>→</span>
+              )}
+            </div>
+            <h3 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: 28, lineHeight: 1.05, letterSpacing: "-0.02em", margin: "6px 0 0", color: BW.ink }}>
+              {s.t}.
+            </h3>
+            <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>
+              {s.sub}
+            </div>
+          </div>
+        );
+      })}
+    </Reveal>
   );
 }
 
@@ -124,6 +210,20 @@ function CapCatalog() {
   );
 }
 
+/* AnimatedStat — parse a stat string ("3×", "+180%", "10") into
+   prefix / number / suffix and hand the numeric part to CountUp.
+   Falls back to the raw value when no number is found. */
+function AnimatedStat({ value }) {
+  const m = String(value).match(/^([^\d\-.]*)(-?[\d.,]+)(.*)$/);
+  if (!m) return <>{value}</>;
+  const prefix = m[1] || "";
+  const num = parseFloat(m[2].replace(/,/g, ""));
+  const suffix = m[3] || "";
+  if (!isFinite(num)) return <>{value}</>;
+  const decimals = (m[2].split(".")[1] || "").length;
+  return <CountUp to={num} prefix={prefix} suffix={suffix} decimals={decimals} duration={1600} />;
+}
+
 /* §05 — Evidence. Stats + pull-quote on ink. */
 function CapEvidence() {
   const isMobile = useMediaQuery("(max-width: 900px)");
@@ -145,10 +245,27 @@ function CapEvidence() {
           </h2>
         </Reveal>
 
+        <style>{`
+          .bdw-stat { position: relative; overflow: hidden; }
+          .bdw-stat::after {
+            content: "";
+            position: absolute; left: 0; bottom: 0; height: 2px;
+            width: 100%;
+            background: linear-gradient(90deg, transparent 0%, #C8962B 50%, transparent 100%);
+            transform: translateX(-110%);
+            transition: transform 1400ms cubic-bezier(.22,.61,.36,1);
+          }
+          [data-rv].on .bdw-stat::after { transform: translateX(110%); }
+          @media (prefers-reduced-motion: reduce) {
+            .bdw-stat::after { display: none; }
+          }
+        `}</style>
         <Reveal kind="rise" delay={140} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", borderTop: `1px solid rgba(244,236,218,0.18)`, borderBottom: `1px solid rgba(244,236,218,0.18)` }}>
           {d.stats.map((s, i) => (
-            <div key={i} style={{ borderRight: !isMobile && i < d.stats.length - 1 ? `1px solid rgba(244,236,218,0.18)` : "none", borderBottom: isMobile && i < d.stats.length - 1 ? `1px solid rgba(244,236,218,0.18)` : "none", padding: "44px clamp(16px, 3vw, 28px)", display: "flex", flexDirection: "column", gap: 16 }}>
-              <div style={{ fontFamily: BW.ffG, fontSize: "clamp(72px, 12vw, 144px)", fontWeight: 700, color: colors[s.c] || BW.clay300, letterSpacing: "-0.05em", lineHeight: 0.85 }}>{s.v}</div>
+            <div key={i} className="bdw-stat" style={{ borderRight: !isMobile && i < d.stats.length - 1 ? `1px solid rgba(244,236,218,0.18)` : "none", borderBottom: isMobile && i < d.stats.length - 1 ? `1px solid rgba(244,236,218,0.18)` : "none", padding: "44px clamp(16px, 3vw, 28px)", display: "flex", flexDirection: "column", gap: 16 }}>
+              <div style={{ fontFamily: BW.ffG, fontSize: "clamp(72px, 12vw, 144px)", fontWeight: 700, color: colors[s.c] || BW.clay300, letterSpacing: "-0.05em", lineHeight: 0.85 }}>
+                <AnimatedStat value={s.v} />
+              </div>
               <div style={{ fontFamily: BW.ffSerif, fontSize: 16, lineHeight: 1.5, color: BW.chalk2, maxWidth: "32ch" }}>{s.k}</div>
             </div>
           ))}
