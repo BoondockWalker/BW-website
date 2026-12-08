@@ -129,9 +129,9 @@ function CapHero() {
 
         <Reveal kind="rise" delay={180} style={{ marginTop: 56, display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", borderTop: `1px solid rgba(244,236,218,0.18)`, borderBottom: `1px solid rgba(244,236,218,0.18)` }}>
           {[
-            { n: "01", k: "Brand",  slug: "brand",  c: BW.clay,   t: "Story architecture",    img: "assets/field-journal.png?v=3",    imgAlt: "Field journal" },
-            { n: "02", k: "Demand", slug: "demand", c: "#A74F6E", t: "Nurture & engagement",  img: "assets/coffee-napkin-burg.png?v=3", imgAlt: "Coffee & napkin" },
-            { n: "03", k: "Lab",    slug: "lab",    c: "#5F9148", t: "Applied AI",             img: "assets/brain.png",                 imgAlt: "Cortex" },
+            { n: "01", k: "Brand",  slug: "brand",  c: BW.clay,      t: "Story architecture",    img: "assets/field-journal.png?v=3",    imgAlt: "Field journal" },
+            { n: "02", k: "Demand", slug: "demand", c: BW.plum300,   t: "Nurture & engagement",  img: "assets/coffee-napkin-burg.png?v=3", imgAlt: "Coffee & napkin" },
+            { n: "03", k: "Lab",    slug: "lab",    c: BW.forest300, t: "Applied AI",            img: "assets/brain.png",                 imgAlt: "Cortex" },
           ].map((p, i) => (
             <a
               key={p.n}
