@@ -82,7 +82,7 @@ function CaseCard({ c }) {
         </div>
         <div>
           <h3 style={{ fontFamily: BW.ffG, fontSize: 26, fontWeight: 700, letterSpacing: "-0.02em", margin: "0 0 10px", color: BW.ink, textTransform: "uppercase" }}>{c.client}</h3>
-          <p style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 19, lineHeight: 1.25, color: BW.ink, margin: 0, fontWeight: 400, letterSpacing: "-0.01em" }}>{c.pull}</p>
+          <p style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 19, lineHeight: 1.25, color: BW.inkH, margin: 0, fontWeight: 400, letterSpacing: "-0.01em" }}>{c.pull}</p>
         </div>
         <div style={{ marginTop: "auto", display: "flex", gap: 24, paddingTop: 16, borderTop: `1px solid ${BW.ruleL}` }}>
           {c.metrics.slice(0, 2).map(m => (

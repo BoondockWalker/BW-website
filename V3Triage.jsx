@@ -58,7 +58,7 @@ function V3Triage() {
 
         {/* Headline + intro side-by-side */}
         <Reveal kind="rise" style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.4fr 1fr", gap: isMobile ? 32 : 64, alignItems: "start", marginBottom: 44 }}>
-          <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(48px, 9vw, 84px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.96, margin: 0, color: BW.ink, fontStyle: "normal" }}>
+          <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(48px, 9vw, 84px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.96, margin: 0, color: BW.inkH, fontStyle: "normal" }}>
             What's actually <em style={{ color: BW.clay, fontStyle: "normal", fontWeight: 400 }}>wrong</em> with your brand?
           </h2>
           <div>
@@ -191,7 +191,7 @@ function V3Triage() {
               <div style={{ background: BW.clay, height: 6 }} />
               <div style={{ padding: "20px 22px 12px" }}>
                 <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 6 }}>Beyond the quick check</div>
-                <p style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 19, lineHeight: 1.3, margin: "0 0 14px", color: BW.ink, fontWeight: 400, letterSpacing: "-0.01em" }}>
+                <p style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 19, lineHeight: 1.3, margin: "0 0 14px", color: BW.inkH, fontWeight: 400, letterSpacing: "-0.01em" }}>
                   The <em style={{ fontWeight: 700, fontStyle: "italic" }}>Brand Triage</em> is a guided intake that returns a personalized written report — naming the specific pain points and a recommended path to address them.
                 </p>
                 <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(20,16,12,0.6)", fontWeight: 600 }}>Free · No call required</div>
@@ -205,7 +205,7 @@ function V3Triage() {
               <div style={{ background: BW.clay, alignSelf: "stretch" }} />
               <div style={{ padding: "20px 22px" }}>
                 <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 6 }}>Beyond the quick check</div>
-                <p style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 19, lineHeight: 1.3, margin: 0, color: BW.ink, fontWeight: 400, letterSpacing: "-0.01em" }}>
+                <p style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 19, lineHeight: 1.3, margin: 0, color: BW.inkH, fontWeight: 400, letterSpacing: "-0.01em" }}>
                   The <em style={{ fontWeight: 700, fontStyle: "italic" }}>Brand Triage</em> is a guided intake that returns a personalized written report — naming the specific pain points and a recommended path to address them.
                 </p>
               </div>

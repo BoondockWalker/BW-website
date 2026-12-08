@@ -30,7 +30,7 @@ function LabVesperFeature() {
               <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(20,16,12,0.55)", fontWeight: 600 }}>Early access · rolling</span>
             </div>
 
-            <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(36px, 6vw, 64px)", lineHeight: 0.98, letterSpacing: "-0.02em", margin: 0, color: BW.ink }}>
+            <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(36px, 6vw, 64px)", lineHeight: 0.98, letterSpacing: "-0.02em", margin: 0, color: BW.inkH }}>
               Introducing <em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>Vesper.</em>
               <br />Build a living brand foundation, AI-guided — <em style={{ color: BW.ink, fontStyle: "italic", fontWeight: 400 }}>for founders and small businesses.</em>
             </h2>
@@ -53,7 +53,7 @@ function LabVesperFeature() {
               ].map((s, i) => (
                 <div key={s.k} style={{ paddingRight: i < 2 ? 14 : 0, paddingLeft: i > 0 && !isNarrow ? 14 : 0 }}>
                   <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 4 }}>{s.k}</div>
-                  <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 14, lineHeight: 1.3, color: BW.ink, fontWeight: 400, letterSpacing: "-0.005em" }}>{s.v}</div>
+                  <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 14, lineHeight: 1.3, color: BW.inkH, fontWeight: 400, letterSpacing: "-0.005em" }}>{s.v}</div>
                 </div>
               ))}
             </div>
@@ -64,7 +64,7 @@ function LabVesperFeature() {
             <VesperMark size={isMobile ? 140 : 180} />
             <div style={{ textAlign: "center" }}>
               <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(20,16,12,0.55)", fontWeight: 600, marginBottom: 6 }}>From the Lab · Vol I · No 01</div>
-              <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 17, lineHeight: 1.3, color: BW.ink, maxWidth: "26ch", margin: "0 auto" }}>
+              <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 17, lineHeight: 1.3, color: BW.inkH, maxWidth: "26ch", margin: "0 auto" }}>
                 Our first Lab project to launch as a product.
               </div>
             </div>

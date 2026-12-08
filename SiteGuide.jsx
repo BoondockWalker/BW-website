@@ -135,7 +135,7 @@ function SiteGuide() {
       <button onClick={closePanel} aria-label="Close Bob's guide" style={{ position: "absolute", top: 8, right: 8, width: 32, height: 32, border: 0, background: "transparent", color: BW.ink3, fontSize: 20, lineHeight: 1, cursor: "pointer" }}>×</button>
 
       {answer && answer.asked && !answer.preset && <div style={{ fontFamily: BW.ffG, fontSize: 13, color: BW.ink3 || "rgba(20,16,12,0.6)", margin: "0 0 6px" }}>You asked: “{answer.asked}”</div>}
-      <p aria-live="polite" key={answer ? answer.asked + answer.line : "hello"} style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 17, lineHeight: 1.32, margin: "0 0 12px", color: BW.ink, letterSpacing: "-0.01em", animation: "bobGuideLine 360ms ease-out" }}>
+      <p aria-live="polite" key={answer ? answer.asked + answer.line : "hello"} style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 17, lineHeight: 1.32, margin: "0 0 12px", color: BW.inkH, letterSpacing: "-0.01em", animation: "bobGuideLine 360ms ease-out" }}>
         {answer ? answer.line : G.greeting}
       </p>
 

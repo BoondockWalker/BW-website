@@ -126,7 +126,7 @@ function BMArchiveMasthead({ totalCount, filteredCount }) {
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.5fr 1fr", gap: isMobile ? 32 : 80, alignItems: "end" }}>
-          <h1 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(56px, 12vw, 144px)", lineHeight: 0.9, letterSpacing: "-0.015em", margin: 0, color: BW.ink }}>
+          <h1 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(56px, 12vw, 144px)", lineHeight: 0.9, letterSpacing: "-0.015em", margin: 0, color: BW.inkH }}>
             Everything<br/>on the desk.
           </h1>
           <div style={{ paddingBottom: isMobile ? 0 : 16 }}>
@@ -313,7 +313,7 @@ function BMArchiveEmpty({ onClear }) {
   return (
     <div style={{ border: `1.5px dashed ${BW.ruleL}`, padding: "64px 32px", textAlign: "center", background: BW.chalk50 }}>
       <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700, marginBottom: 14 }}>Nothing on the desk</div>
-      <h3 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(28px, 4vw, 40px)", lineHeight: 1.04, letterSpacing: "-0.02em", margin: "0 0 16px", color: BW.ink }}>
+      <h3 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(28px, 4vw, 40px)", lineHeight: 1.04, letterSpacing: "-0.02em", margin: "0 0 16px", color: BW.inkH }}>
         No artifacts match these filters.
       </h3>
       <p style={{ fontFamily: BW.ffSerif, fontSize: 16, lineHeight: 1.55, margin: "0 auto 24px", color: BW.ink2, maxWidth: "44ch" }}>

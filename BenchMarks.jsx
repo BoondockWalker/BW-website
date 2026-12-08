@@ -161,7 +161,7 @@ function BMMasthead() {
         </div>
 
         {/* Wordmark */}
-        <h1 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 12vw, 156px)", lineHeight: 0.88, letterSpacing: "-0.015em", margin: "clamp(28px,4vw,44px) 0 clamp(20px,3vw,32px)", color: BW.ink }}>
+        <h1 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 12vw, 156px)", lineHeight: 0.88, letterSpacing: "-0.015em", margin: "clamp(28px,4vw,44px) 0 clamp(20px,3vw,32px)", color: BW.inkH }}>
           Bench<em style={{ color: BW.clay, fontStyle: "normal", fontWeight: 400 }}>Marks.</em>
         </h1>
 
@@ -234,7 +234,7 @@ function BMToday({ artifact, isArchive, onPrev, onNext, onShare, sharing, shareT
         <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(56px, 8vw, 96px) clamp(20px, 5vw, 64px)" }}>
           <Eyebrow>§02 · Today</Eyebrow>
           <div style={{ marginTop: 28, padding: "64px 32px", border: `1.5px dashed ${BW.ruleL}`, textAlign: "center" }}>
-            <h2 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(36px, 6vw, 64px)", lineHeight: 1.04, letterSpacing: "-0.02em", margin: "0 0 14px", color: BW.ink }}>
+            <h2 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(36px, 6vw, 64px)", lineHeight: 1.04, letterSpacing: "-0.02em", margin: "0 0 14px", color: BW.inkH }}>
               First artifact lands soon.
             </h2>
             <p style={{ fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.55, margin: 0, color: BW.ink2, maxWidth: "44ch", marginInline: "auto" }}>
@@ -665,7 +665,7 @@ function BMHeroLink({ s }) {
 
       {/* Middle — link title */}
       <a href={s.linkUrl} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none", color: BW.ink, display: "block" }}>
-        <h3 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(24px, 6%, 52px)", lineHeight: 1.06, letterSpacing: "-0.02em", margin: 0, color: BW.ink, maxWidth: "18ch" }}>
+        <h3 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(24px, 6%, 52px)", lineHeight: 1.06, letterSpacing: "-0.02em", margin: 0, color: BW.inkH, maxWidth: "18ch" }}>
           {s.linkTitle}
         </h3>
       </a>
@@ -870,7 +870,7 @@ function BMDesk({ desk }) {
           <span style={{ flex: 1, height: 1, background: BW.ruleL, minWidth: 32 }} />
         </div>
 
-        <h2 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(36px, 5vw, 64px)", lineHeight: 1, letterSpacing: "-0.02em", margin: "0 0 36px", color: BW.ink, maxWidth: "26ch" }}>
+        <h2 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(36px, 5vw, 64px)", lineHeight: 1, letterSpacing: "-0.02em", margin: "0 0 36px", color: BW.inkH, maxWidth: "26ch" }}>
           What the operator's reading, listening to, and arguing with this week.
         </h2>
 
@@ -890,7 +890,7 @@ function BMDesk({ desk }) {
                 </div>
                 {item ? (
                   <>
-                    <h3 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(24px, 2.4vw, 30px)", lineHeight: 1.08, letterSpacing: "-0.02em", margin: 0, color: BW.ink }}>
+                    <h3 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(24px, 2.4vw, 30px)", lineHeight: 1.08, letterSpacing: "-0.02em", margin: 0, color: BW.inkH }}>
                       {item.title}
                     </h3>
                     {item.by && (
@@ -1113,7 +1113,7 @@ function BMCard({ artifact }) {
         <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>
           {date}
         </div>
-        <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: 19, lineHeight: 1.18, letterSpacing: "-0.015em", color: BW.ink, flex: 1, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+        <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: 19, lineHeight: 1.18, letterSpacing: "-0.015em", color: BW.inkH, flex: 1, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
           {teaser}
         </div>
         {tags.length > 0 && (

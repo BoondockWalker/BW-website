@@ -3,6 +3,9 @@
 
 const BW = {
   ink:     "#14100C",
+  inkH:    "#2A221B",             /* ~87% black, warm — for display headlines on light surfaces (chalk).
+                                     Softer than full ink so set type doesn't read as jet-black. */
+  inkH2:   "#3D3027",             /* Companion for second-tier display type (practice names, stat labels). */
   ink2:    "rgba(20,16,12,0.72)",
   ink3:    "rgba(20,16,12,0.50)",
   chalk:   "#F4ECDA",
