@@ -316,7 +316,7 @@ function AboutCodes({ codes }) {
           <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700 }}>{codes.length} principles · revised yearly</span>
         </div>
         <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "normal", fontSize: "clamp(36px, 5.5vw, 72px)", lineHeight: 0.98, letterSpacing: "-0.015em", margin: "0 0 clamp(36px, 4vw, 56px)", color: BW.inkH, maxWidth: "20ch" }}>
-          Not a manifesto. Just the rules of the bench.
+          Rules of the <em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>Boondock Bench.</em>
         </h2>
         <ol style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 0, borderTop: `0.75px solid ${BW.ink}`, borderLeft: `0.75px solid ${BW.ink}` }}>
           {codes.map((c, i) => (
