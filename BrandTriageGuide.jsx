@@ -131,7 +131,7 @@ function BrandTriageGuide() {
   const bubble = (
     <div style={{ position: "relative", background: BW.chalk50, border: `1.5px solid ${BW.ink}`, padding: "14px 36px 16px 16px", boxShadow: isWide ? "6px 6px 0 rgba(20,16,12,0.12)" : "none", maxWidth: "none" }}>
       <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 6 }}>Bob · Brand agent</div>
-      <p key={say.n} aria-live="polite" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 17, lineHeight: 1.32, margin: 0, color: BW.ink, letterSpacing: "-0.01em", animation: "bodieLine 420ms ease-out" }}>{say.line}</p>
+      <p key={say.n} aria-live="polite" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 17, lineHeight: 1.32, margin: 0, color: BW.inkH, letterSpacing: "-0.01em", animation: "bodieLine 420ms ease-out" }}>{say.line}</p>
       <button onClick={toggle} aria-label="Tuck Bob's notes away" style={{ position: "absolute", top: 6, right: 6, width: 28, height: 28, border: 0, background: "transparent", color: BW.ink3, fontSize: 18, lineHeight: 1, cursor: "pointer" }}>×</button>
       {isWide && <span aria-hidden style={{ position: "absolute", right: "calc(50% - 9px)", bottom: -11, width: 18, height: 18, background: BW.chalk50, borderRight: `1.5px solid ${BW.ink}`, borderBottom: `1.5px solid ${BW.ink}`, transform: "rotate(45deg)" }} />}
     </div>
@@ -147,7 +147,7 @@ function BrandTriageGuide() {
 
   const loadingBob = overlay && overlay.isConnected && ReactDOM.createPortal(
     <div style={{ order: -1, display: "flex", flexDirection: "column", alignItems: "center", gap: 2, marginBottom: 18, maxWidth: 320, padding: "0 20px" }}>
-      <p aria-live="polite" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 18, lineHeight: 1.32, margin: 0, color: BW.ink, letterSpacing: "-0.01em", textAlign: "center" }}>{say.line}</p>
+      <p aria-live="polite" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 18, lineHeight: 1.32, margin: 0, color: BW.inkH, letterSpacing: "-0.01em", textAlign: "center" }}>{say.line}</p>
       <BAMascot role="agent" size={180} expression="thinking" action="think" actionKey={mull + 1} title="Bob, the Brand Agent mascot, writing up your report" />
     </div>,
     overlay

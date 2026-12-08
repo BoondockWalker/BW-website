@@ -24,7 +24,7 @@ function CaseHero({ d }) {
           </div>
         </Reveal>
         <Reveal kind="rise" delay={140}>
-          <h1 style={{ fontFamily: BW.ffD, fontSize: "clamp(56px, 8vw, 120px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.95, margin: "0 0 56px", color: BW.ink, fontStyle: "normal" }}>
+          <h1 style={{ fontFamily: BW.ffD, fontSize: "clamp(56px, 8vw, 120px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.95, margin: "0 0 56px", color: BW.inkH, fontStyle: "normal" }}>
             {d.hero.title}
           </h1>
         </Reveal>
@@ -272,7 +272,7 @@ function ProseBlock({ block }) {
         )}
         {title && (
           <Reveal kind="rise" delay={120}>
-            <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(36px, 4.4vw, 64px)", fontWeight: 400, fontStyle: "normal", letterSpacing: "-0.015em", lineHeight: 1.05, margin: "0 0 48px", color: BW.ink, maxWidth: align === "center" ? "none" : "22ch", marginLeft: align === "center" ? "auto" : 0, marginRight: align === "center" ? "auto" : 0 }}>
+            <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(36px, 4.4vw, 64px)", fontWeight: 400, fontStyle: "normal", letterSpacing: "-0.015em", lineHeight: 1.05, margin: "0 0 48px", color: BW.inkH, maxWidth: align === "center" ? "none" : "22ch", marginLeft: align === "center" ? "auto" : 0, marginRight: align === "center" ? "auto" : 0 }}>
               {title}
             </h2>
           </Reveal>
@@ -384,7 +384,7 @@ function FloatingImage({ block }) {
         )}
         {title && (
           <Reveal kind="rise" delay={120}>
-            <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(32px, 5vw, 48px)", fontWeight: 400, fontStyle: "normal", letterSpacing: "-0.015em", lineHeight: 1.05, margin: standfirst ? "0 0 20px" : "0 0 40px", color: BW.ink }}>{title}</h2>
+            <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(32px, 5vw, 48px)", fontWeight: 400, fontStyle: "normal", letterSpacing: "-0.015em", lineHeight: 1.05, margin: standfirst ? "0 0 20px" : "0 0 40px", color: BW.inkH }}>{title}</h2>
           </Reveal>
         )}
         {standfirst && (
@@ -442,7 +442,7 @@ function ImageTextBlock({ block }) {
           )}
           {title && (
             <Reveal kind="rise" delay={120}>
-              <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(32px, 5vw, 48px)", fontWeight: 400, fontStyle: "normal", letterSpacing: "-0.015em", lineHeight: 1.08, margin: "0 0 32px", color: BW.ink, maxWidth: "16ch" }}>
+              <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(32px, 5vw, 48px)", fontWeight: 400, fontStyle: "normal", letterSpacing: "-0.015em", lineHeight: 1.08, margin: "0 0 32px", color: BW.inkH, maxWidth: "16ch" }}>
                 {title}
               </h2>
             </Reveal>
@@ -599,7 +599,7 @@ function SliderBlock({ block }) {
           )}
           {title && (
             <Reveal kind="rise" delay={120}>
-              <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(36px, 5.5vw, 56px)", fontWeight: 400, fontStyle: "normal", letterSpacing: "-0.015em", lineHeight: 1.05, margin: 0, color: BW.ink, maxWidth: "22ch" }}>{title}</h2>
+              <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(36px, 5.5vw, 56px)", fontWeight: 400, fontStyle: "normal", letterSpacing: "-0.015em", lineHeight: 1.05, margin: 0, color: BW.inkH, maxWidth: "22ch" }}>{title}</h2>
             </Reveal>
           )}
         </div>
@@ -725,7 +725,7 @@ function StagesBlock({ block }) {
             )}
             {title && (
               <Reveal kind="rise" delay={120}>
-                <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(36px, 5.5vw, 56px)", fontWeight: 400, fontStyle: "normal", letterSpacing: "-0.015em", lineHeight: 1.05, margin: 0, color: BW.ink }}>{title}</h2>
+                <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(36px, 5.5vw, 56px)", fontWeight: 400, fontStyle: "normal", letterSpacing: "-0.015em", lineHeight: 1.05, margin: 0, color: BW.inkH }}>{title}</h2>
               </Reveal>
             )}
             {standfirst && (
@@ -789,7 +789,7 @@ function StatRowBlock({ block }) {
             )}
             {title && (
               <Reveal kind="rise" delay={120}>
-                <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(36px, 5.5vw, 56px)", fontWeight: 400, fontStyle: "normal", letterSpacing: "-0.015em", lineHeight: 1.05, margin: 0, color: BW.ink, maxWidth: "22ch" }}>{title}</h2>
+                <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(36px, 5.5vw, 56px)", fontWeight: 400, fontStyle: "normal", letterSpacing: "-0.015em", lineHeight: 1.05, margin: 0, color: BW.inkH, maxWidth: "22ch" }}>{title}</h2>
               </Reveal>
             )}
           </div>
@@ -1023,7 +1023,7 @@ function OverlapBlock({ block }) {
             )}
             {title && (
               <Reveal kind="rise" delay={120}>
-                <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(36px, 5.5vw, 56px)", fontWeight: 400, fontStyle: "normal", letterSpacing: "-0.015em", lineHeight: 1.05, margin: 0, color: BW.ink, maxWidth: "22ch" }}>{title}</h2>
+                <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(36px, 5.5vw, 56px)", fontWeight: 400, fontStyle: "normal", letterSpacing: "-0.015em", lineHeight: 1.05, margin: 0, color: BW.inkH, maxWidth: "22ch" }}>{title}</h2>
               </Reveal>
             )}
           </div>
@@ -1100,7 +1100,7 @@ function AiToolsBlock({ block }) {
           </div>
         )}
         {b.title && (
-          <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(36px, 5.6vw, 64px)", lineHeight: 1.0, letterSpacing: "-0.02em", margin: "0 0 20px", color: BW.ink, maxWidth: 900 }}>
+          <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(36px, 5.6vw, 64px)", lineHeight: 1.0, letterSpacing: "-0.02em", margin: "0 0 20px", color: BW.inkH, maxWidth: 900 }}>
             {b.title.pre}{b.title.italic && <em style={{ color: BW.forest, fontStyle: "normal", fontWeight: 400 }}>{b.title.italic}</em>}{b.title.post}
           </h2>
         )}
@@ -1122,7 +1122,7 @@ function AiToolsBlock({ block }) {
               <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.forest, fontWeight: 700 }}>
                 Tool · 0{i + 1}
               </div>
-              <h3 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(22px, 2.4vw, 28px)", lineHeight: 1.1, letterSpacing: "-0.015em", margin: 0, color: BW.ink }}>
+              <h3 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(22px, 2.4vw, 28px)", lineHeight: 1.1, letterSpacing: "-0.015em", margin: 0, color: BW.inkH }}>
                 {it.name}.
               </h3>
               <p style={{ fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.55, color: BW.ink2, margin: 0, flex: 1 }}>

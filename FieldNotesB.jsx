@@ -19,7 +19,7 @@ function FNCard({ note, size, themed }) {
             <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: c, fontWeight: 700, marginBottom: 14, display: "flex", gap: 10, alignItems: "center" }}>
               <span>{note.tag}</span><span style={{ width: 14, height: 1, background: c }} /><span>{note.issue} · {note.date}</span>
             </div>
-            <h3 style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "italic", fontSize: "clamp(28px, 3.4vw, 40px)", lineHeight: 0.98, letterSpacing: "-0.02em", margin: "0 0 14px", color: BW.ink }}>{note.title}</h3>
+            <h3 style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "italic", fontSize: "clamp(28px, 3.4vw, 40px)", lineHeight: 0.98, letterSpacing: "-0.02em", margin: "0 0 14px", color: BW.inkH }}>{note.title}</h3>
             <p style={{ fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.55, margin: 0, color: BW.ink2 }}>{note.dek}</p>
           </div>
           <FNCardFoot author={note.author} initials={a.initials} minutes={note.minutes} />
@@ -35,7 +35,7 @@ function FNCard({ note, size, themed }) {
           <div style={{ fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.24em", textTransform: "uppercase", color: c, fontWeight: 700, marginBottom: 14, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
             <span>{note.tag}</span><span style={{ width: 12, height: 1, background: c }} /><span>{note.issue}</span>
           </div>
-          <h3 style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "italic", fontSize: 24, lineHeight: 1.04, letterSpacing: "-0.02em", margin: "0 0 12px", color: BW.ink }}>{note.title}</h3>
+          <h3 style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "italic", fontSize: 24, lineHeight: 1.04, letterSpacing: "-0.02em", margin: "0 0 12px", color: BW.inkH }}>{note.title}</h3>
           <p style={{ fontFamily: BW.ffSerif, fontSize: 14, lineHeight: 1.5, margin: 0, color: BW.ink2 }}>{note.dek}</p>
         </div>
         <FNCardFoot author={note.author} initials={a.initials} minutes={note.minutes} compact />
@@ -54,7 +54,7 @@ function FNCard({ note, size, themed }) {
           <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: c, fontWeight: 700, marginBottom: 12, display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
             <span>{note.tag}</span><span style={{ width: 14, height: 1, background: c }} /><span>{note.issue} · {note.date}</span>
           </div>
-          <h3 style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "italic", fontSize: 26, lineHeight: 1.02, letterSpacing: "-0.02em", margin: "0 0 12px", color: BW.ink }}>{note.title}</h3>
+          <h3 style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "italic", fontSize: 26, lineHeight: 1.02, letterSpacing: "-0.02em", margin: "0 0 12px", color: BW.inkH }}>{note.title}</h3>
           <p style={{ fontFamily: BW.ffSerif, fontSize: 14.5, lineHeight: 1.55, margin: 0, color: BW.ink2 }}>{note.dek}</p>
         </div>
         <FNCardFoot author={note.author} initials={a.initials} minutes={note.minutes} />
@@ -137,7 +137,7 @@ function FNEndCard() {
   return (
     <div style={{ border: `0.75px solid ${BW.ink}`, padding: "32px 28px", background: BW.chalk, display: "flex", flexDirection: "column", gap: 16, alignItems: "flex-start" }}>
       <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700 }}>— End of file</div>
-      <h3 style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "italic", fontSize: 32, lineHeight: 1.04, letterSpacing: "-0.02em", margin: 0, color: BW.ink, maxWidth: "20ch" }}>That's the archive — for now.</h3>
+      <h3 style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "italic", fontSize: 32, lineHeight: 1.04, letterSpacing: "-0.02em", margin: 0, color: BW.inkH, maxWidth: "20ch" }}>That's the archive — for now.</h3>
       <p style={{ fontFamily: BW.ffSerif, fontSize: 15.5, lineHeight: 1.55, margin: 0, color: BW.ink2, maxWidth: "44ch" }}>New notes ship the 2nd and 4th Tuesday of each month. Older posts (pre-2025) are still in the binder — drop a line if you want a copy.</p>
       <a href="index.html#contact" style={{ marginTop: 4, fontFamily: BW.ffG, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 700, color: BW.ink, textDecoration: "none", borderBottom: `1.5px solid ${BW.ink}`, paddingBottom: 3 }}>Request the binder →</a>
     </div>

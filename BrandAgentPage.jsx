@@ -130,7 +130,7 @@ function BABuild() {
           <span style={{ width: 28, height: 1, background: BW.clay }} />
           <span>What&rsquo;s in the build</span>
         </div>
-        <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 56px", color: BW.ink, maxWidth: 900 }}>
+        <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 56px", color: BW.inkH, maxWidth: 900 }}>
           Five pieces. <em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>Shipped together.</em>
         </h2>
 
@@ -138,7 +138,7 @@ function BABuild() {
           {BA_BUILD.map((c) => (
             <div key={c.n} style={{ background: BW.chalk50, border: `1px solid ${BW.ink}`, padding: "28px 24px 32px", display: "flex", flexDirection: "column", gap: 14, minHeight: 240 }}>
               <div style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.clay, fontWeight: 700 }}>{c.n}</div>
-              <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(22px, 2.2vw, 26px)", lineHeight: 1.1, letterSpacing: "-0.015em", color: BW.ink }}>{c.t}</div>
+              <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(22px, 2.2vw, 26px)", lineHeight: 1.1, letterSpacing: "-0.015em", color: BW.inkH }}>{c.t}</div>
               <p style={{ fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.55, color: BW.ink2, margin: 0 }}>{c.body}</p>
             </div>
           ))}
@@ -175,7 +175,7 @@ function BATeam() {
           <span style={{ width: 28, height: 1, background: BW.clay }} />
           <span>The team</span>
         </div>
-        <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 24px", color: BW.ink, maxWidth: 1000 }}>
+        <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 24px", color: BW.inkH, maxWidth: 1000 }}>
           You&rsquo;re not hiring one agent. <em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>You&rsquo;re hiring a team.</em>
         </h2>
         <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2vw, 20px)", lineHeight: 1.55, color: BW.ink2, margin: "0 0 48px", maxWidth: 820 }}>
@@ -225,7 +225,7 @@ function BATeamCard({ m, tagColor }) {
                   ); })}
                 </span>
               </div>
-              <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(20px, 2vw, 24px)", lineHeight: 1.1, letterSpacing: "-0.015em", color: BW.ink }}>
+              <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(20px, 2vw, 24px)", lineHeight: 1.1, letterSpacing: "-0.015em", color: BW.inkH }}>
                 <span style={{ backgroundImage: `linear-gradient(${c}, ${c})`, backgroundRepeat: "no-repeat", backgroundPosition: "0 100%", backgroundSize: over ? "100% 1.5px" : "0% 1.5px", transition: `background-size 420ms ${ease}`, paddingBottom: 2 }}>{m.role}</span>
               </div>
               <p style={{ fontFamily: BW.ffSerif, fontSize: 14.5, lineHeight: 1.55, color: over ? BW.ink : BW.ink2, margin: 0, transition: `color 260ms ${ease}` }}>{m.body}</p>
@@ -319,7 +319,7 @@ function BAFit() {
           <span style={{ width: 28, height: 1, background: BW.clay }} />
           <span>Fit check</span>
         </div>
-        <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 56px", color: BW.ink, maxWidth: 900 }}>
+        <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 56px", color: BW.inkH, maxWidth: 900 }}>
           Who it&rsquo;s for, <em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>and who it isn&rsquo;t.</em>
         </h2>
 
@@ -392,12 +392,12 @@ function BAFaq() {
           <span style={{ width: 28, height: 1, background: BW.clay }} />
           <span>Common questions</span>
         </div>
-        <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 64px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 48px", color: BW.ink }}>
+        <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 64px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 48px", color: BW.inkH }}>
           FAQ.
         </h2>
         {BA_FAQ.map((f, i) => (
           <details key={i}>
-            <summary style={{ display: "flex", alignItems: "center", gap: 16, padding: "22px 0", fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(22px, 2.6vw, 28px)", lineHeight: 1.2, letterSpacing: "-0.015em", color: BW.ink }}>
+            <summary style={{ display: "flex", alignItems: "center", gap: 16, padding: "22px 0", fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(22px, 2.6vw, 28px)", lineHeight: 1.2, letterSpacing: "-0.015em", color: BW.inkH }}>
               <span style={{ flex: 1 }}>{f.q}</span>
             </summary>
             <div style={{ padding: "0 0 24px", fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.55, color: BW.ink2, maxWidth: "60ch" }}>
@@ -422,7 +422,7 @@ function BARelated() {
       <div style={{ maxWidth: 980, margin: "0 auto", display: "flex", alignItems: "baseline", gap: 20, flexWrap: "wrap", justifyContent: "space-between" }}>
         <div style={{ display: "flex", alignItems: "baseline", gap: 20, flexWrap: "wrap" }}>
           <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.clay, fontWeight: 700 }}>Related reading</span>
-          <a href="note.html?slug=brand-foundations-fail-tuesday" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(20px, 2.4vw, 26px)", lineHeight: 1.2, letterSpacing: "-0.015em", color: BW.ink, textDecoration: "none", borderBottom: `1px solid ${BW.clay}`, paddingBottom: 2 }}>
+          <a href="note.html?slug=brand-foundations-fail-tuesday" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(20px, 2.4vw, 26px)", lineHeight: 1.2, letterSpacing: "-0.015em", color: BW.inkH, textDecoration: "none", borderBottom: `1px solid ${BW.clay}`, paddingBottom: 2 }}>
             Most brand foundations fail on a Tuesday. →
           </a>
         </div>

@@ -63,7 +63,7 @@ function ContactMasthead() {
           <span>Start a Conversation</span>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.5fr 1fr", gap: isMobile ? 32 : 80, alignItems: "end" }}>
-          <h1 style={{ fontFamily: BW.ffD, fontSize: "clamp(72px, 15vw, 148px)", fontWeight: 400, letterSpacing: "-0.015em", lineHeight: 0.9, margin: 0, color: BW.ink }}>
+          <h1 style={{ fontFamily: BW.ffD, fontSize: "clamp(72px, 15vw, 148px)", fontWeight: 400, letterSpacing: "-0.015em", lineHeight: 0.9, margin: 0, color: BW.inkH }}>
             Say <em style={{ color: BW.clay, fontStyle: "normal", fontWeight: 400 }}>hello.</em>
           </h1>
           <div style={{ paddingBottom: isMobile ? 0 : 24 }}>
@@ -167,7 +167,7 @@ function ContactForm() {
           {state === "success" ? (
             <div style={{ padding: "48px 40px", background: BW.chalk50, border: `1px solid ${BW.ruleL}`, borderRadius: 4 }}>
               <div style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 18 }}>Message received</div>
-              <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(30px, 5vw, 44px)", fontWeight: 400, fontStyle: "normal", letterSpacing: "-0.015em", lineHeight: 1.1, margin: "0 0 20px", color: BW.ink }}>Thanks — we've got it.</h2>
+              <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(30px, 5vw, 44px)", fontWeight: 400, fontStyle: "normal", letterSpacing: "-0.015em", lineHeight: 1.1, margin: "0 0 20px", color: BW.inkH }}>Thanks — we've got it.</h2>
               <p style={{ fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.55, color: BW.ink2, margin: "0 0 8px" }}>
                 Every message reaches Mark directly. You'll hear back within one business day.
               </p>
@@ -272,12 +272,12 @@ function ContactForm() {
 
           <div style={{ marginBottom: 30 }}>
             <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.2em", textTransform: "uppercase", color: BW.ink3, marginBottom: 8, fontWeight: 600 }}>Email</div>
-            <a href="mailto:hello@boondockwalker.com" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: "clamp(20px, 2.4vw, 24px)", color: BW.ink, textDecoration: "none", borderBottom: `1px solid ${BW.ruleL}`, paddingBottom: 3 }}>hello@boondockwalker.com</a>
+            <a href="mailto:hello@boondockwalker.com" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: "clamp(20px, 2.4vw, 24px)", color: BW.inkH, textDecoration: "none", borderBottom: `1px solid ${BW.ruleL}`, paddingBottom: 3 }}>hello@boondockwalker.com</a>
           </div>
 
           <div style={{ marginBottom: 30 }}>
             <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.2em", textTransform: "uppercase", color: BW.ink3, marginBottom: 8, fontWeight: 600 }}>Phone</div>
-            <a href="tel:+18339978574" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: "clamp(20px, 2.4vw, 24px)", color: BW.ink, textDecoration: "none" }}>833 · 997 · 8574</a>
+            <a href="tel:+18339978574" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: "clamp(20px, 2.4vw, 24px)", color: BW.inkH, textDecoration: "none" }}>833 · 997 · 8574</a>
           </div>
 
           <div style={{ paddingTop: 24, borderTop: `1px solid ${BW.ruleL}` }}>
