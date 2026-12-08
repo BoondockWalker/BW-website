@@ -18,7 +18,9 @@ const BW = {
   clay300: "#E8896A",
   clay700: "#7A2810",
   plum:    "#5E2638",
+  plum300: "#A74F6E",             /* Lighter plum for accent text on dark surfaces. */
   forest:  "#2E4626",
+  forest300: "#5F9148",           /* Lighter forest for accent text on dark surfaces. */
   brass:   "#C8962B",
   sky:     "#3F6976",
   sky300:  "#8FBFCE",
