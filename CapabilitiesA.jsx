@@ -197,31 +197,39 @@ function CapPillarSection({ pillar, idx }) {
           <span>Pillar {pillar.n} · {pillar.tag}</span>
         </Reveal>
 
-        <Reveal kind="rise" delay={140} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : reverse ? "1fr 1.4fr" : "1.4fr 1fr", gap: isMobile ? 48 : 80, alignItems: "start" }}>
+        {/* Each sub-element gets its own reveal beat on scroll — numeral
+            drifts in from the outside margin, practice name mask-ups,
+            italic title unrolls, paragraphs rise, services cascade
+            tick-by-tick, example card wipes up. The figure wipes in,
+            drifts on parallax, annotation marks cascade, caption
+            mask-ups. The section composes itself as the reader hits it. */}
+        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : reverse ? "1fr 1.4fr" : "1.4fr 1fr", gap: isMobile ? 48 : 80, alignItems: "start" }}>
           {/* COPY COLUMN */}
           <div style={{ order: isMobile ? 2 : reverse ? 2 : 1 }}>
             <div style={{ display: "flex", alignItems: "baseline", gap: 24, marginBottom: 8, flexWrap: "wrap" }}>
-              <Reveal kind={reverse ? "slideR" : "slideL"} as="span" style={{ fontFamily: BW.ffG, fontSize: "clamp(56px, 8vw, 96px)", fontWeight: 700, color: s.numCol, letterSpacing: "-0.05em", lineHeight: 0.85, opacity: 0.5, display: "inline-block" }}>
+              <Reveal kind={reverse ? "slideR" : "slideL"} as="span" delay={100} style={{ fontFamily: BW.ffG, fontSize: "clamp(56px, 8vw, 96px)", fontWeight: 700, color: s.numCol, letterSpacing: "-0.05em", lineHeight: 0.85, opacity: 0.5, display: "inline-block" }}>
                 {pillar.n}
               </Reveal>
               <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "normal", fontSize: "clamp(64px, 10vw, 124px)", lineHeight: 0.95, letterSpacing: "-0.02em", margin: 0, color: s.numCol }}>
-                <MaskWords text={`${pillar.tag}.`} stagger={60} lineHeight={0.95} />
+                <MaskWords text={`${pillar.tag}.`} stagger={80} lineHeight={0.95} />
               </h2>
             </div>
-            <div style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "italic", fontSize: "clamp(28px, 4vw, 44px)", lineHeight: 1.05, letterSpacing: "-0.02em", margin: "0 0 28px", color: s.text }}>
+            <Reveal kind="wipeUp" delay={360} style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "italic", fontSize: "clamp(28px, 4vw, 44px)", lineHeight: 1.05, letterSpacing: "-0.02em", margin: "0 0 28px", color: s.text }}>
               {pillar.title}.
-            </div>
-            <p style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(22px, 2.8vw, 30px)", lineHeight: 1.25, letterSpacing: "-0.015em", margin: "0 0 24px", color: s.text, maxWidth: "32ch" }}>
+            </Reveal>
+            <Reveal kind="rise" delay={520} as="p" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(22px, 2.8vw, 30px)", lineHeight: 1.25, letterSpacing: "-0.015em", margin: "0 0 24px", color: s.text, maxWidth: "32ch" }}>
               {pillar.lede}
-            </p>
-            <p style={{ fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.6, margin: 0, color: s.body, maxWidth: "44ch" }}>
+            </Reveal>
+            <Reveal kind="fadeIn" delay={700} as="p" style={{ fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.6, margin: 0, color: s.body, maxWidth: "44ch" }}>
               {pillar.body}
-            </p>
+            </Reveal>
 
-            {/* SERVICE LIST */}
+            {/* SERVICE LIST — row rule draws, header rises, items cascade */}
             <div style={{ marginTop: 40, paddingTop: 28, borderTop: `1px solid ${s.subtle}` }}>
-              <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: s.body, fontWeight: 600, marginBottom: 18 }}>What we ship</div>
-              <ul style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: "10px 28px", margin: 0, padding: 0, listStyle: "none" }}>
+              <Reveal kind="rise" delay={100} style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: s.body, fontWeight: 600, marginBottom: 18 }}>
+                What we ship
+              </Reveal>
+              <Reveal kind="cascade" stagger={70} delay={200} as="ul" style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: "10px 28px", margin: 0, padding: 0, listStyle: "none" }}>
                 {pillar.services.map((sv) => {
                   // Backwards-compatible item shape: plain string renders
                   // label-only; { label, href, note } renders as a link
@@ -244,45 +252,51 @@ function CapPillarSection({ pillar, idx }) {
                     </li>
                   );
                 })}
-              </ul>
+              </Reveal>
             </div>
 
-            {/* EXAMPLE / SEE IT */}
-            <div style={{ marginTop: 32, padding: "20px 22px", border: `1px solid ${s.subtle}`, borderRadius: 12, display: "flex", flexDirection: isMobile ? "column" : "row", alignItems: isMobile ? "flex-start" : "center", gap: 18, justifyContent: "space-between" }}>
+            {/* EXAMPLE / SEE IT — wipes up as a whole card */}
+            <Reveal kind="wipeUp" delay={160} style={{ marginTop: 32, padding: "20px 22px", border: `1px solid ${s.subtle}`, borderRadius: 12, display: "flex", flexDirection: isMobile ? "column" : "row", alignItems: isMobile ? "flex-start" : "center", gap: 18, justifyContent: "space-between" }}>
               <div>
                 <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: s.body, fontWeight: 600, marginBottom: 6 }}>See it in the wild</div>
                 <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 22, color: s.text, letterSpacing: "-0.015em", marginBottom: 4 }}>{pillar.example.case}</div>
                 <div style={{ fontFamily: BW.ffSerif, fontSize: 14, color: s.body, lineHeight: 1.5, maxWidth: "48ch" }}>{pillar.example.note}</div>
               </div>
               <a href="work.html" style={{ flexShrink: 0, fontFamily: BW.ffG, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: s.text, textDecoration: "none", borderBottom: `1.5px solid ${s.accent}`, paddingBottom: 4, fontWeight: 700 }}>See the work →</a>
-            </div>
+            </Reveal>
           </div>
 
-          {/* FIG. COLUMN — annotated object */}
+          {/* FIG. COLUMN — annotated object, animated piece-by-piece */}
           <div style={{ order: isMobile ? 1 : reverse ? 1 : 2, position: "relative", minHeight: isMobile ? 360 : 540 }}>
             <div style={{ position: "relative", aspectRatio: "1 / 1", maxWidth: isMobile ? 420 : "100%", margin: "0 auto" }}>
-              {/* Bureau attribution — top right */}
-              <div style={{ position: "absolute", top: 0, right: 0, textAlign: "right", fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: s.body, fontWeight: 600, lineHeight: 1.5 }}>
+              {/* Bureau attribution — top right fades in */}
+              <Reveal kind="fadeIn" delay={200} style={{ position: "absolute", top: 0, right: 0, textAlign: "right", fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: s.body, fontWeight: 600, lineHeight: 1.5 }}>
                 BDW · 2026
-              </div>
+              </Reveal>
 
-              {/* Object — slow parallax drift while in viewport */}
-              <Parallax amount={48} style={{ position: "absolute", inset: "12% 6% 20%", width: "88%", height: "68%" }}>
-                <img src={pillar.objectImg} alt={pillar.objectCap} style={{ width: "100%", height: "100%", objectFit: "contain", filter: pillar.surface === "forest" ? "sepia(0.55) saturate(0.5) hue-rotate(-10deg) brightness(1.18) contrast(0.92)" : "none", mixBlendMode: "normal" }} />
-              </Parallax>
+              {/* Object — wipes in on reveal, then drifts on parallax while in view */}
+              <Reveal kind="wipe" delay={80} style={{ position: "absolute", inset: "12% 6% 20%", width: "88%", height: "68%" }}>
+                <Parallax amount={48} style={{ width: "100%", height: "100%" }}>
+                  <img src={pillar.objectImg} alt={pillar.objectCap} style={{ width: "100%", height: "100%", objectFit: "contain", filter: pillar.surface === "forest" ? "sepia(0.55) saturate(0.5) hue-rotate(-10deg) brightness(1.18) contrast(0.92)" : "none", mixBlendMode: "normal" }} />
+                </Parallax>
+              </Reveal>
 
-              {/* Annotation marks (corner tickmarks) */}
-              {[ ["top", "left"], ["top", "right"], ["bottom", "left"], ["bottom", "right"] ].map(([y, x]) => (
-                <div key={`${y}${x}`} style={{ position: "absolute", [y]: 28, [x]: 28, width: 24, height: 24, [`border${y === "top" ? "Top" : "Bottom"}`]: `1px solid ${s.subtle}`, [`border${x === "left" ? "Left" : "Right"}`]: `1px solid ${s.subtle}` }} />
-              ))}
+              {/* Annotation marks (corner tickmarks) — cascade in one corner at a time */}
+              <Reveal kind="cascade" stagger={110} delay={520} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+                {[ ["top", "left"], ["top", "right"], ["bottom", "left"], ["bottom", "right"] ].map(([y, x]) => (
+                  <div key={`${y}${x}`} style={{ position: "absolute", [y]: 28, [x]: 28, width: 24, height: 24, [`border${y === "top" ? "Top" : "Bottom"}`]: `1px solid ${s.subtle}`, [`border${x === "left" ? "Left" : "Right"}`]: `1px solid ${s.subtle}` }} />
+                ))}
+              </Reveal>
 
-              {/* Bottom caption */}
-              <div style={{ position: "absolute", bottom: 0, left: "50%", transform: "translateX(-50%)", textAlign: "center", fontFamily: BW.ffD, fontStyle: "italic", fontSize: 15, color: s.body, fontWeight: 400, letterSpacing: "-0.005em", paddingTop: 10, borderTop: `1px solid ${s.subtle}`, width: "60%" }}>
-                {pillar.objectCap}
+              {/* Bottom caption — mask-ups into view */}
+              <div style={{ position: "absolute", bottom: 0, left: "50%", transform: "translateX(-50%)", textAlign: "center", width: "60%", paddingTop: 10, borderTop: `1px solid ${s.subtle}` }}>
+                <Reveal kind="maskUp" delay={900} as="span" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 15, color: s.body, fontWeight: 400, letterSpacing: "-0.005em", display: "inline-block" }}>
+                  {pillar.objectCap}
+                </Reveal>
               </div>
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
