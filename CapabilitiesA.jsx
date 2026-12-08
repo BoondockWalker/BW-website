@@ -23,10 +23,16 @@ function CapHero() {
             <span style={{ width: 28, height: 1, background: BW.brass }} />
             <span>Capabilities</span>
           </div>
-          <h1 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 12vw, 156px)", lineHeight: 0.88, letterSpacing: "-0.015em", margin: 0, color: BW.chalk50, maxWidth: 1180 }}>
-            {d.title}<br />
-            <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "normal" }}>{d.titleItalic}</em>
-          </h1>
+        </Reveal>
+        {/* Title reveals word-by-word on mask-up — each clause a beat. */}
+        <h1 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 12vw, 156px)", lineHeight: 0.88, letterSpacing: "-0.015em", margin: 0, color: BW.chalk50, maxWidth: 1180 }}>
+          <MaskWords text={d.title} stagger={70} lineHeight={0.88} />
+          <br />
+          <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "normal" }}>
+            <MaskWords text={d.titleItalic} stagger={70} lineHeight={0.88} />
+          </em>
+        </h1>
+        <Reveal kind="rise" delay={520}>
           <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2.4vw, 22px)", lineHeight: 1.5, color: BW.chalk2, maxWidth: "52ch", margin: "44px 0 0" }}>
             {d.standfirst}
           </p>
@@ -195,9 +201,11 @@ function CapPillarSection({ pillar, idx }) {
           {/* COPY COLUMN */}
           <div style={{ order: isMobile ? 2 : reverse ? 2 : 1 }}>
             <div style={{ display: "flex", alignItems: "baseline", gap: 24, marginBottom: 8, flexWrap: "wrap" }}>
-              <span style={{ fontFamily: BW.ffG, fontSize: "clamp(56px, 8vw, 96px)", fontWeight: 700, color: s.numCol, letterSpacing: "-0.05em", lineHeight: 0.85, opacity: 0.5 }}>{pillar.n}</span>
+              <Reveal kind={reverse ? "slideR" : "slideL"} as="span" style={{ fontFamily: BW.ffG, fontSize: "clamp(56px, 8vw, 96px)", fontWeight: 700, color: s.numCol, letterSpacing: "-0.05em", lineHeight: 0.85, opacity: 0.5, display: "inline-block" }}>
+                {pillar.n}
+              </Reveal>
               <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "normal", fontSize: "clamp(64px, 10vw, 124px)", lineHeight: 0.95, letterSpacing: "-0.02em", margin: 0, color: s.numCol }}>
-                {pillar.tag}.
+                <MaskWords text={`${pillar.tag}.`} stagger={60} lineHeight={0.95} />
               </h2>
             </div>
             <div style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "italic", fontSize: "clamp(28px, 4vw, 44px)", lineHeight: 1.05, letterSpacing: "-0.02em", margin: "0 0 28px", color: s.text }}>
@@ -258,8 +266,10 @@ function CapPillarSection({ pillar, idx }) {
                 BDW · 2026
               </div>
 
-              {/* Object */}
-              <img src={pillar.objectImg} alt={pillar.objectCap} style={{ position: "absolute", inset: "12% 6% 20%", width: "88%", height: "68%", objectFit: "contain", filter: pillar.surface === "forest" ? "sepia(0.55) saturate(0.5) hue-rotate(-10deg) brightness(1.18) contrast(0.92)" : "none", mixBlendMode: "normal" }} />
+              {/* Object — slow parallax drift while in viewport */}
+              <Parallax amount={48} style={{ position: "absolute", inset: "12% 6% 20%", width: "88%", height: "68%" }}>
+                <img src={pillar.objectImg} alt={pillar.objectCap} style={{ width: "100%", height: "100%", objectFit: "contain", filter: pillar.surface === "forest" ? "sepia(0.55) saturate(0.5) hue-rotate(-10deg) brightness(1.18) contrast(0.92)" : "none", mixBlendMode: "normal" }} />
+              </Parallax>
 
               {/* Annotation marks (corner tickmarks) */}
               {[ ["top", "left"], ["top", "right"], ["bottom", "left"], ["bottom", "right"] ].map(([y, x]) => (
