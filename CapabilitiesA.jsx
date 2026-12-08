@@ -186,7 +186,7 @@ function CapPillarSection({ pillar, idx }) {
   const reverse = idx % 2 === 1;
 
   return (
-    <section id={pillar.key.toLowerCase()} style={{ background: s.bg, color: s.text, fontFamily: BW.ffG, borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
+    <section id={pillar.key.toLowerCase()} style={{ background: s.bg, color: s.text, fontFamily: BW.ffG, borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden", scrollMarginTop: 80 }}>
       {/* subtle paper texture */}
       <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.04) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
       <div style={{ position: "relative", maxWidth: 1440, margin: "0 auto", padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)" }}>
