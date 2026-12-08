@@ -22,7 +22,7 @@ function LabVesperFeature() {
           <span>Latest from the Lab · A new product launches</span>
         </Reveal>
 
-        <Reveal kind="wipeUp" delay={160} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.4fr 1fr", gap: isMobile ? 32 : 56, alignItems: "start", border: `1.5px solid ${BW.ink}`, background: BW.chalk50 }}>
+        <Reveal kind="rise" delay={160} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.4fr 1fr", gap: isMobile ? 32 : 56, alignItems: "start", border: `1.5px solid ${BW.ink}`, background: BW.chalk50 }}>
           {/* Left — copy */}
           <div style={{ padding: "clamp(28px, 4vw, 44px) clamp(24px, 4vw, 44px)", borderRight: !isMobile ? `1.5px solid ${BW.ink}` : "none", borderBottom: isMobile ? `1.5px solid ${BW.ink}` : "none", display: "flex", flexDirection: "column", gap: 22 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
