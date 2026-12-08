@@ -440,3 +440,4 @@ function VesperPage() {
 
 window.VesperPage = VesperPage;
 window.VesperMark = VesperMark;
+window.NightSky = NightSky;
