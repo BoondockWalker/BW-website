@@ -96,13 +96,97 @@ function PillarIcon({ kind, c }) {
 function V3Pillars() {
   const isMobile = useMediaQuery("(max-width: 900px)");
   const pillars = [
-    { n: "01", k: "Brand", t: "Positioning & design", body: "Voice, narrative, and messaging that survive a sales call — plus the identity, design, and day-to-day surfaces that carry them, from the deck in a prospect's inbox to the page they land on next. Built to close rather than win agency awards.", c: BW.clay, img: "assets/field-journal.png?v=3", cap: "Fig. A · Field journal", numColor: BW.clay, tint: "none" },
-    { n: "02", k: "Demand", t: "Nurture & engagement", body: "Lifecycle as choreography. Stage-by-stage nurture, attribution, and sales-enablement that turn cold lists into warm conversations. (HubSpot under the hood — but the work is the motion, not the tool.)", c: BW.plum, img: "assets/coffee-napkin-burg.png?v=3", cap: "Fig. B · Coffee & napkin", numColor: BW.plum, tint: "none" },
-    { n: "03", k: "Lab", t: "Applied AI", body: "AI woven through the marketing motion — not a product, a substrate. Desk-reps that triage inbound, voice-trained content engines, intent scoring, custom tooling. Built for use, not for show.", c: BW.brass, img: "assets/brain.png", cap: "Fig. C · Cortex", numColor: BW.chalk2, tint: "sepia(0.55) saturate(0.55) hue-rotate(-10deg) brightness(1.18) contrast(0.92)" },
+    { n: "01", k: "Brand", t: "Positioning & design", body: "Voice, narrative, and messaging that survive a sales call — plus the identity, design, and day-to-day surfaces that carry them, from the deck in a prospect's inbox to the page they land on next. Built to close rather than win agency awards.", c: BW.clay, img: "assets/field-journal.png?v=3", cap: "Fig. A · Field journal", numColor: BW.clay, tint: "none", href: "capabilities.html#brand" },
+    { n: "02", k: "Demand", t: "Nurture & engagement", body: "Lifecycle as choreography. Stage-by-stage nurture, attribution, and sales-enablement that turn cold lists into warm conversations. (HubSpot under the hood — but the work is the motion, not the tool.)", c: BW.plum, img: "assets/coffee-napkin-burg.png?v=3", cap: "Fig. B · Coffee & napkin", numColor: BW.plum, tint: "none", href: "capabilities.html#demand" },
+    { n: "03", k: "Lab", t: "Applied AI", body: "AI woven through the marketing motion — not a product, a substrate. Desk-reps that triage inbound, voice-trained content engines, intent scoring, custom tooling. Built for use, not for show.", c: BW.brass, img: "assets/brain.png", cap: "Fig. C · Cortex", numColor: BW.chalk2, tint: "sepia(0.55) saturate(0.55) hue-rotate(-10deg) brightness(1.18) contrast(0.92)", href: "capabilities.html#lab" },
   ];
   const pillarImgSize = isMobile ? 160 : 240;
   return (
     <section id="capabilities" style={{ background: BW.ink, color: BW.chalk, paddingTop: "clamp(56px, 8vw, 80px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
+      {/* Hover + entrance choreography. The whole card is now a link to
+          its Capabilities pillar deep-dive. On hover each card lifts, a
+          wash of the pillar colour floods behind the content, a brass
+          hairline draws across the top, the fig image lifts and nudges,
+          and the "View projects →" rule sweeps wider and the arrow
+          glides right. Entrance: each card's image wipes in and the
+          numeral slides from the left as the card cascades in. */}
+      <style>{`
+        .v3-pillar-card {
+          position: relative;
+          overflow: hidden;
+          text-decoration: none;
+          color: inherit;
+          transition: transform 420ms cubic-bezier(.2,.7,.2,1), background-color 420ms cubic-bezier(.2,.7,.2,1);
+        }
+        .v3-pillar-card::before {
+          content: "";
+          position: absolute; top: 0; left: 0; right: 0; height: 2px;
+          background: currentColor; /* inherits the pillar accent */
+          transform: scaleX(0);
+          transform-origin: left;
+          transition: transform 540ms cubic-bezier(.2,.7,.2,1);
+          z-index: 5;
+        }
+        .v3-pillar-card:hover,
+        .v3-pillar-card:focus-visible { transform: translateY(-4px); }
+        .v3-pillar-card:hover::before,
+        .v3-pillar-card:focus-visible::before { transform: scaleX(1); }
+
+        /* Resting washes — subtle hint of the pillar colour at hover. */
+        .v3-pillar-card--brand:hover,  .v3-pillar-card--brand:focus-visible  { background-color: rgba(196, 74, 42, 0.10); }
+        .v3-pillar-card--demand:hover, .v3-pillar-card--demand:focus-visible { background-color: rgba(94, 38, 56, 0.18); }
+        .v3-pillar-card--lab:hover,    .v3-pillar-card--lab:focus-visible    { background-color: rgba(200, 150, 43, 0.10); }
+
+        .v3-pillar-card .v3-pillar-img {
+          transition: transform 540ms cubic-bezier(.2,.7,.2,1), filter 540ms;
+        }
+        .v3-pillar-card:hover .v3-pillar-img,
+        .v3-pillar-card:focus-visible .v3-pillar-img {
+          transform: translateY(-6px) rotate(-2deg) scale(1.04);
+        }
+
+        .v3-pillar-card .v3-pillar-num {
+          transition: opacity 420ms cubic-bezier(.2,.7,.2,1), transform 420ms cubic-bezier(.2,.7,.2,1);
+        }
+        .v3-pillar-card:hover .v3-pillar-num,
+        .v3-pillar-card:focus-visible .v3-pillar-num {
+          opacity: 1;
+          transform: translateY(-2px);
+        }
+
+        .v3-pillar-card .v3-pillar-cta {
+          display: inline-flex; align-items: baseline; gap: 6px;
+          position: relative;
+          transition: color 360ms cubic-bezier(.2,.7,.2,1);
+        }
+        .v3-pillar-card .v3-pillar-cta::after {
+          content: "";
+          position: absolute; left: 0; right: 100%; bottom: -3px; height: 1.5px;
+          background: currentColor;
+          transition: right 420ms cubic-bezier(.2,.7,.2,1);
+        }
+        .v3-pillar-card:hover .v3-pillar-cta::after,
+        .v3-pillar-card:focus-visible .v3-pillar-cta::after { right: 0; }
+        .v3-pillar-card .v3-pillar-cta-arrow {
+          display: inline-block;
+          transition: transform 420ms cubic-bezier(.2,.7,.2,1);
+        }
+        .v3-pillar-card:hover .v3-pillar-cta-arrow,
+        .v3-pillar-card:focus-visible .v3-pillar-cta-arrow {
+          transform: translateX(6px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .v3-pillar-card,
+          .v3-pillar-card::before,
+          .v3-pillar-card .v3-pillar-img,
+          .v3-pillar-card .v3-pillar-num,
+          .v3-pillar-card .v3-pillar-cta,
+          .v3-pillar-card .v3-pillar-cta::after,
+          .v3-pillar-card .v3-pillar-cta-arrow { transition: none; }
+        }
+      `}</style>
+
       <Reveal kind="rise" style={{ padding: "0 clamp(20px, 5vw, 64px) clamp(40px, 6vw, 56px)", maxWidth: 1440, margin: "0 auto" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay300, fontWeight: 700, marginBottom: 36, flexWrap: "wrap" }}>
           <span>§03</span>
@@ -110,26 +194,53 @@ function V3Pillars() {
           <span>Capabilities · Three Pillars / One Arc</span>
         </div>
         <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(48px, 9vw, 96px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.92, margin: 0, color: BW.chalk, maxWidth: 1180 }}>
-          We do the <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "normal" }}>three things</em> most teams need from <em style={{ color: BW.brass, fontWeight: 400, fontStyle: "normal" }}>five</em> vendors.
+          <MaskWords text="We do the " stagger={70} lineHeight={0.92} />
+          <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "normal", display: "inline-block" }}>
+            <MaskWords text="three things" stagger={90} lineHeight={0.92} />
+          </em>{" "}
+          <MaskWords text="most teams need from " stagger={70} lineHeight={0.92} />
+          <em style={{ color: BW.brass, fontWeight: 400, fontStyle: "normal", display: "inline-block" }}>
+            <Reveal kind="maskUp" delay={1100} as="span" style={{ display: "inline-block" }}>five</Reveal>
+          </em>{" "}
+          <MaskWords text="vendors." stagger={70} lineHeight={0.92} />
         </h2>
       </Reveal>
-      <Reveal kind="cascade" stagger={140} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", borderTop: `1px solid rgba(244,236,218,0.18)` }}>
+      <Reveal kind="cascade" stagger={160} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", borderTop: `1px solid rgba(244,236,218,0.18)` }}>
         {pillars.map((p, i) => (
-          <div key={p.n} style={{ borderRight: !isMobile && i < 2 ? `1px solid rgba(244,236,218,0.18)` : "none", borderBottom: isMobile && i < 2 ? `1px solid rgba(244,236,218,0.18)` : "none", padding: "44px clamp(20px, 5vw, 36px) 40px", display: "flex", flexDirection: "column", gap: 20, position: "relative", overflow: "hidden" }}>
+          <a
+            key={p.n}
+            href={p.href}
+            className={`v3-pillar-card v3-pillar-card--${p.k.toLowerCase()}`}
+            style={{
+              color: p.c, /* feeds the ::before brass hairline + cta underline */
+              borderRight: !isMobile && i < 2 ? `1px solid rgba(244,236,218,0.18)` : "none",
+              borderBottom: isMobile && i < 2 ? `1px solid rgba(244,236,218,0.18)` : "none",
+              padding: "44px clamp(20px, 5vw, 36px) 40px",
+              display: "flex", flexDirection: "column", gap: 20,
+            }}
+          >
             <div style={{ position: "relative", height: pillarImgSize - 40, marginTop: -64, marginBottom: 0 }}>
               <div style={{ position: "absolute", left: 0, top: 64, zIndex: 2 }}>
-                <span style={{ fontFamily: BW.ffG, fontSize: "clamp(48px, 8vw, 64px)", fontWeight: 700, color: p.numColor, lineHeight: 0.85, letterSpacing: "-0.05em", display: "block", opacity: 0.5 }}>{p.n}</span>
+                <Reveal kind="slideL" delay={i * 160 + 80} as="span" style={{ fontFamily: BW.ffG, fontSize: "clamp(48px, 8vw, 64px)", fontWeight: 700, color: p.numColor, lineHeight: 0.85, letterSpacing: "-0.05em", display: "inline-block", opacity: 0.5 }} className="v3-pillar-num">
+                  {p.n}
+                </Reveal>
               </div>
-              <img src={p.img} alt="" style={{ position: "absolute", right: isMobile ? -16 : -36, top: -20, width: pillarImgSize, height: pillarImgSize, objectFit: "contain", pointerEvents: "none", zIndex: 1, filter: p.tint }} />
+              <Reveal kind="wipe" delay={i * 160 + 180} style={{ position: "absolute", right: isMobile ? -16 : -36, top: -20, width: pillarImgSize, height: pillarImgSize, zIndex: 1 }}>
+                <img className="v3-pillar-img" src={p.img} alt="" style={{ width: "100%", height: "100%", objectFit: "contain", pointerEvents: "none", filter: p.tint, display: "block" }} />
+              </Reveal>
             </div>
-            <h3 style={{ fontFamily: BW.ffD, fontSize: "clamp(40px, 5.4vw, 56px)", fontWeight: 400, letterSpacing: "-0.02em", margin: 0, color: p.c, lineHeight: 1, fontStyle: "italic" }}>{p.k}.</h3>
+            <h3 style={{ fontFamily: BW.ffD, fontSize: "clamp(40px, 5.4vw, 56px)", fontWeight: 400, letterSpacing: "-0.02em", margin: 0, color: p.c, lineHeight: 1, fontStyle: "italic" }}>
+              <MaskWords text={`${p.k}.`} stagger={60} lineHeight={1} />
+            </h3>
             <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 20, fontWeight: 400, color: BW.chalk, lineHeight: 1.2, letterSpacing: "-0.01em", marginTop: -6 }}>{p.t}.</div>
             <p style={{ fontFamily: BW.ffSerif, fontSize: 16, lineHeight: 1.6, margin: 0, color: "rgba(244,236,218,0.78)" }}>{p.body}</p>
             <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 18, borderTop: `1px solid rgba(244,236,218,0.18)`, gap: 12, flexWrap: "wrap" }}>
               <span style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(244,236,218,0.5)", fontWeight: 600 }}>{p.cap}</span>
-              <a style={{ fontFamily: BW.ffG, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: p.c, textDecoration: "none", borderBottom: `1.5px solid ${p.c}`, paddingBottom: 3, fontWeight: 700, cursor: "pointer" }}>View projects →</a>
+              <span className="v3-pillar-cta" style={{ fontFamily: BW.ffG, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: p.c, fontWeight: 700 }}>
+                View projects <span className="v3-pillar-cta-arrow" aria-hidden="true">→</span>
+              </span>
             </div>
-          </div>
+          </a>
         ))}
       </Reveal>
     </section>
