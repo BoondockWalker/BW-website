@@ -83,8 +83,23 @@ const BW_CAPABILITIES = {
     },
   ],
 
+  growthLoop: {
+    eyebrow: "§04 / The engagement loop",
+    title: "We work across",
+    italic: "the whole loop.",
+    after: "",
+    standfirst: "Discover, Attract, Engage, Convert, Retain — the stages a modern buyer moves through on their way to becoming a customer, and staying one. Our three practices show up across the whole arc, not just the top of the funnel.",
+    steps: [
+      { n: "01", t: "Discover", sub: "Reach & Visibility" },
+      { n: "02", t: "Attract",  sub: "Interest & Attention" },
+      { n: "03", t: "Engage",   sub: "Trust & Relationships" },
+      { n: "04", t: "Convert",  sub: "Leads & Sales" },
+      { n: "05", t: "Retain",   sub: "Loyalty & Referrals" },
+    ],
+  },
+
   catalog: {
-    eyebrow: "§04 / Services",
+    eyebrow: "§05 / Services",
     title: "What you can hire us for.",
     italic: "all of it,",
     after: "or any one piece.",
@@ -145,7 +160,7 @@ const BW_CAPABILITIES = {
   },
 
   evidence: {
-    eyebrow: "§05 / Receipts",
+    eyebrow: "§06 / Receipts",
     title: "The outcomes.",
     italic: "A few numbers we can share.",
     stats: [
@@ -161,7 +176,7 @@ const BW_CAPABILITIES = {
   },
 
   process: {
-    eyebrow: "§06 / How an engagement runs",
+    eyebrow: "§07 / How an engagement runs",
     title: "There's no formula. There's a",
     italic: "discipline.",
     after: "We call it GUIDE.",
@@ -176,7 +191,7 @@ const BW_CAPABILITIES = {
   },
 
   cta: {
-    eyebrow: "§07 / Start",
+    eyebrow: "§08 / Start",
     title: "If your story isn't closing,",
     italic: "let's fix the story",
     after: "and the close.",
