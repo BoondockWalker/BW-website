@@ -210,9 +210,9 @@ function CapPillarSection({ pillar, idx }) {
               <Reveal kind={reverse ? "slideR" : "slideL"} as="span" delay={100} style={{ fontFamily: BW.ffG, fontSize: "clamp(56px, 8vw, 96px)", fontWeight: 700, color: s.numCol, letterSpacing: "-0.05em", lineHeight: 0.85, opacity: 0.5, display: "inline-block" }}>
                 {pillar.n}
               </Reveal>
-              <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "normal", fontSize: "clamp(64px, 10vw, 124px)", lineHeight: 0.95, letterSpacing: "-0.02em", margin: 0, color: s.numCol }}>
-                <MaskWords text={`${pillar.tag}.`} stagger={80} lineHeight={0.95} />
-              </h2>
+              <Reveal kind="rise" delay={240} as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "normal", fontSize: "clamp(64px, 10vw, 124px)", lineHeight: 0.95, letterSpacing: "-0.02em", margin: 0, color: s.numCol }}>
+                {`${pillar.tag}.`}
+              </Reveal>
             </div>
             <Reveal kind="wipeUp" delay={360} style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "italic", fontSize: "clamp(28px, 4vw, 44px)", lineHeight: 1.05, letterSpacing: "-0.02em", margin: "0 0 28px", color: s.text }}>
               {pillar.title}.

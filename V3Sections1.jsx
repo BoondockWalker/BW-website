@@ -221,9 +221,9 @@ function V3Pillars() {
                 <img className="v3-pillar-img" src={p.img} alt="" style={{ width: "100%", height: "100%", objectFit: "contain", pointerEvents: "none", filter: p.tint, display: "block" }} />
               </Reveal>
             </div>
-            <h3 style={{ fontFamily: BW.ffD, fontSize: "clamp(40px, 5.4vw, 56px)", fontWeight: 400, letterSpacing: "-0.02em", margin: 0, color: p.c, lineHeight: 1, fontStyle: "italic" }}>
-              <MaskWords text={`${p.k}.`} stagger={60} lineHeight={1} />
-            </h3>
+            <Reveal kind="rise" delay={i * 160 + 260} as="h3" style={{ fontFamily: BW.ffD, fontSize: "clamp(40px, 5.4vw, 56px)", fontWeight: 400, letterSpacing: "-0.02em", margin: 0, color: p.c, lineHeight: 1, fontStyle: "italic" }}>
+              {`${p.k}.`}
+            </Reveal>
             <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 20, fontWeight: 400, color: BW.chalk, lineHeight: 1.2, letterSpacing: "-0.01em", marginTop: -6 }}>{p.t}.</div>
             <p style={{ fontFamily: BW.ffSerif, fontSize: 16, lineHeight: 1.6, margin: 0, color: "rgba(244,236,218,0.78)" }}>{p.body}</p>
             <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 18, borderTop: `1px solid rgba(244,236,218,0.18)`, gap: 12, flexWrap: "wrap" }}>
