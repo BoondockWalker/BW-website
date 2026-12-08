@@ -18,9 +18,9 @@ const BW_LAB = {
 
   thesis: {
     eyebrow: "§02 / Why the Lab exists",
-    title: "Most agencies can't run a Lab.",
-    italic: "They only own half the room.",
-    standfirst: "Marketing shops can't ship software. Engineering shops can't do brand or demand. We are both — and the combination compounds. The marketers know what to build because they sit in the funnel every day. The engineers actually build it. The feedback loop runs at the speed of one conversation, not three vendors and a Statement of Work.",
+    title: "We build the tools our client work needed.",
+    italic: "Nobody else was going to.",
+    standfirst: "The intent-scoring model exists because a lifecycle program wasn't routing leads the way the strategy said it should. The voice-cloned content engine exists because the editorial team was spending Thursdays rewriting AI drafts that didn't sound like the brand. Every tool in the Lab started that way — a real problem on a real engagement, built by the people who also write the strategy and the copy. Most of them shipped in two weeks. All of them are still running.",
     columns: [
       {
         n: "01",
