@@ -59,13 +59,21 @@ function LabVesperFeature() {
             </div>
           </div>
 
-          {/* Right — mark + spec strip */}
-          <div style={{ padding: "clamp(28px, 4vw, 44px) clamp(24px, 4vw, 36px)", display: "flex", flexDirection: "column", gap: 24, alignItems: "center", justifyContent: "center", background: BW.chalk, minHeight: isMobile ? 0 : 360 }}>
-            <VesperMark size={isMobile ? 140 : 180} />
-            <div style={{ textAlign: "center" }}>
-              <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(20,16,12,0.55)", fontWeight: 600, marginBottom: 6 }}>From the Lab · Vol I · No 01</div>
-              <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 17, lineHeight: 1.3, color: BW.inkH, maxWidth: "26ch", margin: "0 auto" }}>
-                Our first Lab project to launch as a product.
+          {/* Right — a preview of the Vesper page's night-sky treatment.
+             Navy radial-gradient ground, twinkling star field + shooting
+             stars overlaid via NightSky (shared with VesperTeaser.jsx),
+             and the Vesper mark in dark-theme on top. Visually telegraphs
+             what clicking through to vesper.build/the Vesper page looks
+             like. */}
+          <div style={{ position: "relative", padding: "clamp(28px, 4vw, 44px) clamp(24px, 4vw, 36px)", display: "flex", flexDirection: "column", gap: 24, alignItems: "center", justifyContent: "center", background: "radial-gradient(ellipse at 60% 0%, #233a52 0%, #1C2B3A 45%, #121c27 100%)", minHeight: isMobile ? 220 : 360, overflow: "hidden" }}>
+            <NightSky />
+            <div style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", gap: 24, alignItems: "center" }}>
+              <VesperMark size={isMobile ? 140 : 180} theme="dark" />
+              <div style={{ textAlign: "center" }}>
+                <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 6 }}>From the Lab · Vol I · No 01</div>
+                <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 17, lineHeight: 1.3, color: BW.chalk50, maxWidth: "26ch", margin: "0 auto" }}>
+                  Our first Lab project to launch as a product.
+                </div>
               </div>
             </div>
           </div>
