@@ -27,16 +27,14 @@ const REVEAL_THR  = 0.12;      // intersection threshold
     [data-rv="wipeUp"]{opacity:0;clip-path:inset(100% 0 0 0);transform:translateY(40px);transition:opacity 900ms ${REVEAL_EASE},clip-path 1100ms ${REVEAL_EASE},transform 1100ms ${REVEAL_EASE}}
     [data-rv="wipeUp"].on{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(0)}
 
-    /* Mask-up: clip-path uses consistent em units on both rest and open
-       states so the transition interpolates smoothly (mixing % and em
-       across the four inset values makes browsers treat the property as
-       discrete — the reveal gets stuck at the closed state). Negative
-       insets on the open state leave room for descenders (y, g, p, q),
-       italic overshoots and tall ascenders. Bottom rest value is 1.4em
-       (larger than any element's own height) so the content starts
-       fully hidden. */
-    [data-rv="maskUp"]{display:inline-block;clip-path:inset(0 -0.08em 1.4em -0.08em);transform:translateY(0.4em);transition:clip-path 1000ms ${REVEAL_EASE},transform 1000ms ${REVEAL_EASE}}
-    [data-rv="maskUp"].on{clip-path:inset(-0.15em -0.08em -0.35em -0.08em);transform:translateY(0)}
+    /* Mask-up uses the classic overflow-hidden wrapper + translate pattern
+       instead of clip-path. The inner Reveal span translates 110% DOWN at
+       rest (so it sits entirely below the mask wrapper's visible area)
+       and back to 0 on reveal. The MaskWords wrapper handles the overflow
+       clip and leaves room below for descenders. Transform-only means
+       no clip-path unit interpolation issues. */
+    [data-rv="maskUp"]{display:inline-block;transform:translateY(110%);transition:transform 1000ms ${REVEAL_EASE}}
+    [data-rv="maskUp"].on{transform:translateY(0)}
 
     [data-rv="cascade"] > *{opacity:0;transform:translate3d(0,18px,0);transition:opacity 720ms ${REVEAL_EASE},transform 720ms ${REVEAL_EASE}}
     [data-rv="cascade"].on > *{opacity:1;transform:translate3d(0,0,0)}
@@ -170,10 +168,12 @@ function Parallax({ amount = 60, children, style }) {
 }
 
 /* MaskWords — split a string into spans, each maskUp-revealed in sequence.
-   The outer wrapper keeps each word as an atomic inline-block unit but
-   does NOT set overflow:hidden — clip-path on the inner Reveal already
-   does the mask, and a tight lineHeight headline (e.g. 0.88) combined
-   with parent overflow:hidden would chop descenders (y, g, p, q). */
+   Each word gets an outer inline-block wrapper with overflow:hidden that
+   acts as the mask; the inner Reveal translates up from 110% below. The
+   wrapper has padding-bottom so descenders (y, g, p, q) aren't clipped at
+   the baseline, and padding-top so tall ascenders on italics have room.
+   verticalAlign:baseline lets the word sit cleanly in the headline line
+   box rather than hanging from the top of the line. */
 function MaskWords({ text, stagger = 60, style, lineHeight = 0.9 }) {
   const words = (text || "").split(/(\s+)/);
   return (
@@ -181,7 +181,7 @@ function MaskWords({ text, stagger = 60, style, lineHeight = 0.9 }) {
       {words.map((w, i) => {
         if (/^\s+$/.test(w)) return w;
         return (
-          <span key={i} style={{ display: "inline-block", verticalAlign: "baseline", lineHeight }}>
+          <span key={i} style={{ display: "inline-block", overflow: "hidden", verticalAlign: "baseline", lineHeight, padding: "0.1em 0.08em 0.3em" }}>
             <Reveal kind="maskUp" delay={i * stagger} as="span" style={{ display: "inline-block" }}>
               {w}
             </Reveal>
