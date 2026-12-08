@@ -18,9 +18,9 @@ const BW_LAB = {
 
   thesis: {
     eyebrow: "§02 / Why the Lab exists",
-    title: "We build the tools our client work needed.",
-    italic: "Nobody else was going to.",
-    standfirst: "The intent-scoring model exists because a lifecycle program wasn't routing leads the way the strategy said it should. The voice-cloned content engine exists because the editorial team was spending Thursdays rewriting AI drafts that didn't sound like the brand. Every tool in the Lab started that way — a real problem on a real engagement, built by the people who also write the strategy and the copy. Most of them shipped in two weeks. All of them are still running.",
+    title: "We build the tools inside our clients' marketing programs.",
+    italic: "The same team that writes the strategy writes the code.",
+    standfirst: "A model that scores leads against real sales conversations. An agent that triages inbound like someone who's been on the account for a year. An engine that drafts content in the client's actual voice. Each one lives inside a client's marketing program — not a separate pilot, not a demo, not a SaaS subscription they renew once and forget. Same bureau writes the brand foundation, the strategy, and the code. Same week the problem lands, the first version ships.",
     columns: [
       {
         n: "01",
