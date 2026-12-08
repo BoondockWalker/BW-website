@@ -194,15 +194,7 @@ function V3Pillars() {
           <span>Capabilities · Three Pillars / One Arc</span>
         </div>
         <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(48px, 9vw, 96px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.92, margin: 0, color: BW.chalk, maxWidth: 1180 }}>
-          <MaskWords text="We do the " stagger={70} lineHeight={0.92} />
-          <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "normal", display: "inline-block" }}>
-            <MaskWords text="three things" stagger={90} lineHeight={0.92} />
-          </em>{" "}
-          <MaskWords text="most teams need from " stagger={70} lineHeight={0.92} />
-          <em style={{ color: BW.brass, fontWeight: 400, fontStyle: "normal", display: "inline-block" }}>
-            <Reveal kind="maskUp" delay={1100} as="span" style={{ display: "inline-block" }}>five</Reveal>
-          </em>{" "}
-          <MaskWords text="vendors." stagger={70} lineHeight={0.92} />
+          We do the <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "normal" }}>three things</em> most teams need from <em style={{ color: BW.brass, fontWeight: 400, fontStyle: "normal" }}>five</em> vendors.
         </h2>
       </Reveal>
       <Reveal kind="cascade" stagger={160} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", borderTop: `1px solid rgba(244,236,218,0.18)` }}>

@@ -27,10 +27,15 @@ const REVEAL_THR  = 0.12;      // intersection threshold
     [data-rv="wipeUp"]{opacity:0;clip-path:inset(100% 0 0 0);transform:translateY(40px);transition:opacity 900ms ${REVEAL_EASE},clip-path 1100ms ${REVEAL_EASE},transform 1100ms ${REVEAL_EASE}}
     [data-rv="wipeUp"].on{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(0)}
 
-    /* Mask-up uses negative insets at rest state so descenders (y, g, p, q),
-       italic overshoots and tall ascenders aren't clipped at the reveal's
-       finish. Vertical start value keeps the mask fully closed. */
-    [data-rv="maskUp"]{display:inline-block;clip-path:inset(0 -0.08em 110% -0.08em);transform:translateY(0.4em);transition:clip-path 1000ms ${REVEAL_EASE},transform 1000ms ${REVEAL_EASE}}
+    /* Mask-up: clip-path uses consistent em units on both rest and open
+       states so the transition interpolates smoothly (mixing % and em
+       across the four inset values makes browsers treat the property as
+       discrete — the reveal gets stuck at the closed state). Negative
+       insets on the open state leave room for descenders (y, g, p, q),
+       italic overshoots and tall ascenders. Bottom rest value is 1.4em
+       (larger than any element's own height) so the content starts
+       fully hidden. */
+    [data-rv="maskUp"]{display:inline-block;clip-path:inset(0 -0.08em 1.4em -0.08em);transform:translateY(0.4em);transition:clip-path 1000ms ${REVEAL_EASE},transform 1000ms ${REVEAL_EASE}}
     [data-rv="maskUp"].on{clip-path:inset(-0.15em -0.08em -0.35em -0.08em);transform:translateY(0)}
 
     [data-rv="cascade"] > *{opacity:0;transform:translate3d(0,18px,0);transition:opacity 720ms ${REVEAL_EASE},transform 720ms ${REVEAL_EASE}}
