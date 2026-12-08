@@ -61,7 +61,7 @@ function FNMasthead({ filterCount, totalCount }) {
         {/* Standfirst */}
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.4fr 1fr", gap: isMobile ? 24 : 80, paddingTop: 24, borderTop: `1.5px solid ${BW.ink}`, alignItems: "start" }}>
           <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2vw, 22px)", lineHeight: 1.45, margin: 0, color: BW.ink, maxWidth: "44ch" }}>
-            A bulletin from the field. Twice-monthly notes on brand, demand, and the lab — written by the team that does the work. No email gate, no growth-hack gloss.
+            A bulletin from the field. Twice-monthly notes on brand, demand, and the lab — written by the team that does the work.
           </p>
         </div>
       </div>
