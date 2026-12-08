@@ -27,8 +27,11 @@ const REVEAL_THR  = 0.12;      // intersection threshold
     [data-rv="wipeUp"]{opacity:0;clip-path:inset(100% 0 0 0);transform:translateY(40px);transition:opacity 900ms ${REVEAL_EASE},clip-path 1100ms ${REVEAL_EASE},transform 1100ms ${REVEAL_EASE}}
     [data-rv="wipeUp"].on{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(0)}
 
-    [data-rv="maskUp"]{display:inline-block;clip-path:inset(0 0 100% 0);transform:translateY(0.4em);transition:clip-path 1000ms ${REVEAL_EASE},transform 1000ms ${REVEAL_EASE}}
-    [data-rv="maskUp"].on{clip-path:inset(0 0 0 0);transform:translateY(0)}
+    /* Mask-up uses negative insets at rest state so descenders (y, g, p, q),
+       italic overshoots and tall ascenders aren't clipped at the reveal's
+       finish. Vertical start value keeps the mask fully closed. */
+    [data-rv="maskUp"]{display:inline-block;clip-path:inset(0 -0.08em 110% -0.08em);transform:translateY(0.4em);transition:clip-path 1000ms ${REVEAL_EASE},transform 1000ms ${REVEAL_EASE}}
+    [data-rv="maskUp"].on{clip-path:inset(-0.15em -0.08em -0.35em -0.08em);transform:translateY(0)}
 
     [data-rv="cascade"] > *{opacity:0;transform:translate3d(0,18px,0);transition:opacity 720ms ${REVEAL_EASE},transform 720ms ${REVEAL_EASE}}
     [data-rv="cascade"].on > *{opacity:1;transform:translate3d(0,0,0)}
@@ -161,7 +164,11 @@ function Parallax({ amount = 60, children, style }) {
   return <div ref={ref} style={{ ...(style || {}), transform: `translate3d(0, ${y}px, 0)`, willChange: "transform" }}>{children}</div>;
 }
 
-/* MaskWords — split a string into spans, each maskUp-revealed in sequence */
+/* MaskWords — split a string into spans, each maskUp-revealed in sequence.
+   The outer wrapper keeps each word as an atomic inline-block unit but
+   does NOT set overflow:hidden — clip-path on the inner Reveal already
+   does the mask, and a tight lineHeight headline (e.g. 0.88) combined
+   with parent overflow:hidden would chop descenders (y, g, p, q). */
 function MaskWords({ text, stagger = 60, style, lineHeight = 0.9 }) {
   const words = (text || "").split(/(\s+)/);
   return (
@@ -169,7 +176,7 @@ function MaskWords({ text, stagger = 60, style, lineHeight = 0.9 }) {
       {words.map((w, i) => {
         if (/^\s+$/.test(w)) return w;
         return (
-          <span key={i} style={{ display: "inline-block", overflow: "hidden", verticalAlign: "top", lineHeight }}>
+          <span key={i} style={{ display: "inline-block", verticalAlign: "baseline", lineHeight }}>
             <Reveal kind="maskUp" delay={i * stagger} as="span" style={{ display: "inline-block" }}>
               {w}
             </Reveal>

@@ -246,27 +246,35 @@ function CapEvidence() {
         </Reveal>
 
         <style>{`
-          .bdw-stat { position: relative; overflow: hidden; }
-          .bdw-stat::after {
-            content: "";
-            position: absolute; left: 0; bottom: 0; height: 2px;
-            width: 100%;
+          /* Brass sweep lives in its own 2px-tall wrapper pinned to the
+             bottom of each tile. That wrapper clips the translating
+             gradient so it doesn't leak outside the tile — and the tile
+             itself needs NO overflow:hidden, so tall glyphs like the
+             % ascender aren't cropped. */
+          .bdw-stat { position: relative; }
+          .bdw-stat-sweep-track {
+            position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+            overflow: hidden; pointer-events: none;
+          }
+          .bdw-stat-sweep {
+            position: absolute; inset: 0;
             background: linear-gradient(90deg, transparent 0%, #C8962B 50%, transparent 100%);
             transform: translateX(-110%);
             transition: transform 1400ms cubic-bezier(.22,.61,.36,1);
           }
-          [data-rv].on .bdw-stat::after { transform: translateX(110%); }
+          [data-rv].on .bdw-stat .bdw-stat-sweep { transform: translateX(110%); }
           @media (prefers-reduced-motion: reduce) {
-            .bdw-stat::after { display: none; }
+            .bdw-stat-sweep-track { display: none; }
           }
         `}</style>
         <Reveal kind="rise" delay={140} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", borderTop: `1px solid rgba(244,236,218,0.18)`, borderBottom: `1px solid rgba(244,236,218,0.18)` }}>
           {d.stats.map((s, i) => (
             <div key={i} className="bdw-stat" style={{ borderRight: !isMobile && i < d.stats.length - 1 ? `1px solid rgba(244,236,218,0.18)` : "none", borderBottom: isMobile && i < d.stats.length - 1 ? `1px solid rgba(244,236,218,0.18)` : "none", padding: "44px clamp(16px, 3vw, 28px)", display: "flex", flexDirection: "column", gap: 16 }}>
-              <div style={{ fontFamily: BW.ffG, fontSize: "clamp(72px, 12vw, 144px)", fontWeight: 700, color: colors[s.c] || BW.clay300, letterSpacing: "-0.05em", lineHeight: 0.85 }}>
+              <div style={{ fontFamily: BW.ffG, fontSize: "clamp(72px, 12vw, 144px)", fontWeight: 700, color: colors[s.c] || BW.clay300, letterSpacing: "-0.05em", lineHeight: 1.05, paddingTop: 6 }}>
                 <AnimatedStat value={s.v} />
               </div>
               <div style={{ fontFamily: BW.ffSerif, fontSize: 16, lineHeight: 1.5, color: BW.chalk2, maxWidth: "32ch" }}>{s.k}</div>
+              <div aria-hidden="true" className="bdw-stat-sweep-track"><span className="bdw-stat-sweep" /></div>
             </div>
           ))}
         </Reveal>
