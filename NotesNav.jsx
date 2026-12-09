@@ -103,7 +103,7 @@ function pubLatest() {
   return { blog, bench };
 }
 
-function PublicationSwitcher({ current }) {
+function PublicationSwitcher({ current, ruled }) {
   const isMobile = useMediaQuery("(max-width: 760px)");
   const latest = pubLatest();
   const pubs = [
@@ -115,7 +115,9 @@ function PublicationSwitcher({ current }) {
       meta: latest.bench },
   ];
   return (
-    <nav aria-label="Field Notes publications" style={{ marginTop: "clamp(28px, 4vw, 44px)" }}>
+    <nav aria-label="Field Notes publications" style={ruled
+      ? { paddingTop: 24, borderTop: `1.5px solid ${BW.ink}` }
+      : { marginTop: "clamp(28px, 4vw, 44px)" }}>
       <style>{PUB_SWITCH_CSS}</style>
       <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700, marginBottom: 12 }}>
         Two publications · pick one
