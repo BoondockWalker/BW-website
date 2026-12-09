@@ -49,21 +49,21 @@ function FNMasthead({ filterCount, totalCount }) {
     <section style={{ background: BW.chalk, color: BW.ink, fontFamily: BW.ffG, borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
       <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(24px, 4vw, 40px) clamp(20px, 5vw, 64px) clamp(48px, 6vw, 72px)" }}>
         {/* Masthead top rail */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 14, borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink, fontWeight: 700, flexWrap: "wrap", gap: 12 }}>
+        <Reveal kind="fadeIn" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 14, borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink, fontWeight: 700, flexWrap: "wrap", gap: 12 }}>
           <span>Vol. XII · BDW Field Manual</span>
           <span>{months[today.getMonth()]} {today.getDate()} · {today.getFullYear()}</span>
           <span>{filterCount} of {totalCount} notes filed</span>
-        </div>
-        {/* Wordmark */}
-        <h1 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 12vw, 156px)", lineHeight: 0.88, letterSpacing: "-0.02em", margin: "clamp(28px,4vw,44px) 0 clamp(20px,3vw,32px)", color: BW.inkH }}>
+        </Reveal>
+        {/* Wordmark — plain rise, not the word mask (crops at 0.88 line-height) */}
+        <Reveal kind="rise" delay={120} as="h1" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 12vw, 156px)", lineHeight: 0.88, letterSpacing: "-0.02em", margin: "clamp(28px,4vw,44px) 0 clamp(20px,3vw,32px)", color: BW.inkH }}>
           Field <em style={{ color: BW.clay, fontStyle: "normal", fontWeight: 400 }}>Notes.</em>
-        </h1>
+        </Reveal>
         {/* Standfirst */}
-        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.4fr 1fr", gap: isMobile ? 24 : 80, paddingTop: 24, borderTop: `1.5px solid ${BW.ink}`, alignItems: "start" }}>
+        <Reveal kind="rise" delay={300} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.4fr 1fr", gap: isMobile ? 24 : 80, paddingTop: 24, borderTop: `1.5px solid ${BW.ink}`, alignItems: "start" }}>
           <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2vw, 22px)", lineHeight: 1.45, margin: 0, color: BW.ink, maxWidth: "44ch" }}>
             A bulletin from the field. Twice-monthly notes on brand, demand, and the lab — written by the team that does the work.
           </p>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -94,6 +94,23 @@ function FNFilterRail({ activeTag, setActiveTag, themed }) {
   );
 }
 
+/* Hover for the featured note and the bulletin cards. Card lift uses
+   the standalone `translate` property so it never fights a reveal's
+   `transform`; the featured art scales gently inside its frame. */
+const FN_MOTION_CSS = `
+  .bdw-fn-art { transition: transform 700ms cubic-bezier(.2,.7,.2,1); }
+  .bdw-fn-featured:hover .bdw-fn-art, .bdw-fn-featured:focus-visible .bdw-fn-art { transform: scale(1.035); }
+  .bdw-fn-arrow { display: inline-block; transition: transform 260ms cubic-bezier(.2,.7,.2,1); }
+  .bdw-fn-featured:hover .bdw-fn-arrow, .bdw-fn-featured:focus-visible .bdw-fn-arrow { transform: translateX(5px); }
+  .bdw-fn-card { transition: translate 260ms cubic-bezier(.2,.7,.2,1), box-shadow 260ms cubic-bezier(.2,.7,.2,1), border-color 260ms ease; }
+  .bdw-fn-card:hover, .bdw-fn-card:focus-visible { translate: 0 -4px; box-shadow: 0 18px 34px -22px rgba(20,16,12,0.45); border-color: #C44A2A !important; }
+  @media (prefers-reduced-motion: reduce) {
+    .bdw-fn-art, .bdw-fn-arrow, .bdw-fn-card { transition: none; }
+    .bdw-fn-featured:hover .bdw-fn-art, .bdw-fn-card:hover { transform: none; translate: none; }
+  }
+`;
+window.FN_MOTION_CSS = FN_MOTION_CSS;
+
 /* Featured / hero post — latest at top */
 function FNFeatured({ note, themed }) {
   const isMobile = useMediaQuery("(max-width: 900px)");
@@ -101,29 +118,32 @@ function FNFeatured({ note, themed }) {
   const c = themed ? tagColor(note.tag, true) : BW.clay;
   return (
     <article style={{ background: BW.chalk50, borderBottom: `1.5px solid ${BW.ink}` }}>
-      <a href={`note.html?slug=${note.slug}`} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.2fr 1fr", maxWidth: 1440, margin: "0 auto", padding: "0 clamp(20px, 5vw, 64px)", textDecoration: "none", color: "inherit" }}>
+      <style>{FN_MOTION_CSS}</style>
+      <a href={`note.html?slug=${note.slug}`} className="bdw-fn-featured" style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.2fr 1fr", maxWidth: 1440, margin: "0 auto", padding: "0 clamp(20px, 5vw, 64px)", textDecoration: "none", color: "inherit" }}>
         <div style={{ borderRight: !isMobile ? `1.5px solid ${BW.ink}` : "none", borderBottom: isMobile ? `1.5px solid ${BW.ink}` : "none", padding: "44px 0 48px", paddingRight: !isMobile ? "clamp(28px, 4vw, 56px)" : 0 }}>
-            <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: c, fontWeight: 700, marginBottom: 18, display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
+            <Reveal kind="fadeIn" style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: c, fontWeight: 700, marginBottom: 18, display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
               <span>★ Latest issue</span>
               <span style={{ width: 22, height: 1, background: c }} />
               <span>{note.issue} · {note.date}</span>
-            </div>
-            <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "normal", fontSize: "clamp(40px, 7vw, 88px)", lineHeight: 0.96, letterSpacing: "-0.02em", margin: "0 0 24px", color: BW.inkH }}>
+            </Reveal>
+            <Reveal kind="rise" delay={120} as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "normal", fontSize: "clamp(40px, 7vw, 88px)", lineHeight: 0.96, letterSpacing: "-0.02em", margin: "0 0 24px", color: BW.inkH }}>
               {note.title}
-            </h2>
-            <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 1.8vw, 21px)", lineHeight: 1.5, margin: 0, color: BW.ink2, maxWidth: "52ch" }}>{note.dek}</p>
-            <div style={{ marginTop: 32, paddingTop: 18, borderTop: `1px solid ${BW.ruleL}`, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
+            </Reveal>
+            <Reveal kind="rise" delay={280} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 1.8vw, 21px)", lineHeight: 1.5, margin: 0, color: BW.ink2, maxWidth: "52ch" }}>{note.dek}</Reveal>
+            <Reveal kind="fadeIn" delay={420} style={{ marginTop: 32, paddingTop: 18, borderTop: `1px solid ${BW.ruleL}`, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 12, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink2, fontWeight: 600 }}>
                 <span style={{ width: 28, height: 28, borderRadius: "50%", background: BW.ink, color: BW.chalk50, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: BW.ffG, fontSize: 10, fontWeight: 700 }}>{a.initials || "MN"}</span>
                 <span>{note.author}</span>
               </div>
-              <span style={{ fontFamily: BW.ffG, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink, fontWeight: 700, borderBottom: `1.5px solid ${BW.ink}`, paddingBottom: 3 }}>Read note →</span>
-            </div>
+              <span style={{ fontFamily: BW.ffG, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink, fontWeight: 700, borderBottom: `1.5px solid ${BW.ink}`, paddingBottom: 3 }}>Read note <span className="bdw-fn-arrow" aria-hidden="true">→</span></span>
+            </Reveal>
           </div>
-        <div style={{ aspectRatio: isMobile ? "16/10" : "auto", minHeight: isMobile ? 0 : 440, position: "relative", overflow: "hidden" }}>
-          <FNArt kind={note.art} color={c} caption={`fig. 00 · featured`} image={note.image} alt={note.imageAlt} />
+        <Reveal kind="wipe" delay={160} style={{ aspectRatio: isMobile ? "16/10" : "auto", minHeight: isMobile ? 0 : 440, position: "relative", overflow: "hidden" }}>
+          <div className="bdw-fn-art" style={{ position: "absolute", inset: 0 }}>
+            <FNArt kind={note.art} color={c} caption={`fig. 00 · featured`} image={note.image} alt={note.imageAlt} />
+          </div>
           <div style={{ position: "absolute", left: 0, bottom: 0, padding: "8px 14px", background: BW.ink, color: BW.chalk50, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 700 }}>{note.tag} · {note.kicker}</div>
-        </div>
+        </Reveal>
       </a>
     </article>
   );

@@ -10,7 +10,7 @@ function FNCard({ note, size, themed }) {
 
   if (eff === "L") {
     return (
-      <a href={`note.html?slug=${note.slug}`} style={{ gridColumn: isMobile ? "auto" : "span 2", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", border: `0.75px solid ${BW.ink}`, background: BW.chalk50, color: BW.ink, textDecoration: "none", minHeight: 320 }}>
+      <a href={`note.html?slug=${note.slug}`} className="bdw-fn-card" style={{ flex: 1, display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", border: `0.75px solid ${BW.ink}`, background: BW.chalk50, color: BW.ink, textDecoration: "none", minHeight: 320 }}>
         <div style={{ position: "relative", borderRight: isMobile ? 0 : `0.75px solid ${BW.ink}`, borderBottom: isMobile ? `0.75px solid ${BW.ink}` : 0, minHeight: 240 }}>
           <FNArt kind={note.art} color={c} caption={`fig. ${note.issue.replace("No ", "")}`} image={note.image} alt={note.imageAlt} />
         </div>
@@ -30,7 +30,7 @@ function FNCard({ note, size, themed }) {
 
   if (eff === "S") {
     return (
-      <a href={`note.html?slug=${note.slug}`} style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", border: `0.75px solid ${BW.ink}`, background: BW.chalk50, color: BW.ink, textDecoration: "none", padding: "22px 22px 18px", gap: 18, minHeight: 280 }}>
+      <a href={`note.html?slug=${note.slug}`} className="bdw-fn-card" style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between", border: `0.75px solid ${BW.ink}`, background: BW.chalk50, color: BW.ink, textDecoration: "none", padding: "22px 22px 18px", gap: 18, minHeight: 280 }}>
         <div>
           <div style={{ fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.24em", textTransform: "uppercase", color: c, fontWeight: 700, marginBottom: 14, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
             <span>{note.tag}</span><span style={{ width: 12, height: 1, background: c }} /><span>{note.issue}</span>
@@ -45,7 +45,7 @@ function FNCard({ note, size, themed }) {
 
   /* M default */
   return (
-    <a href={`note.html?slug=${note.slug}`} style={{ display: "flex", flexDirection: "column", border: `0.75px solid ${BW.ink}`, background: BW.chalk50, color: BW.ink, textDecoration: "none" }}>
+    <a href={`note.html?slug=${note.slug}`} className="bdw-fn-card" style={{ flex: 1, display: "flex", flexDirection: "column", border: `0.75px solid ${BW.ink}`, background: BW.chalk50, color: BW.ink, textDecoration: "none" }}>
       <div style={{ aspectRatio: "16/10", borderBottom: `0.75px solid ${BW.ink}`, position: "relative" }}>
         <FNArt kind={note.art} color={c} caption={`fig. ${note.issue.replace("No ", "")}`} image={note.image} alt={note.imageAlt} />
       </div>
@@ -126,9 +126,19 @@ function FNDiary() {
 function FNBulletinGrid({ notes, themed }) {
   const isMobile = useMediaQuery("(max-width: 900px)");
   return (
-    <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: "clamp(16px, 2vw, 24px)", gridAutoFlow: "dense" }}>
-      {notes.map((n) => <FNCard key={n.slug} note={n} size={n.size} themed={themed} />)}
-    </div>
+    <>
+    <style>{window.FN_MOTION_CSS || ""}</style>
+    <Reveal kind="cascade" stagger={90} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: "clamp(16px, 2vw, 24px)", gridAutoFlow: "dense" }}>
+      {/* Each card sits in a wrapper cell that carries the cascade entrance
+          (and the 2-column span for large cards), so the stagger delay
+          never slows the card's own hover. */}
+      {notes.map((n) => (
+        <div key={n.slug} style={{ display: "flex", gridColumn: n.size === "L" && !isMobile ? "span 2" : "auto" }}>
+          <FNCard note={n} size={n.size} themed={themed} />
+        </div>
+      ))}
+    </Reveal>
+    </>
   );
 }
 
