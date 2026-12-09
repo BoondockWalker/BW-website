@@ -81,14 +81,12 @@ function AboutHero({ showDiagram }) {
           <span>Cleveland · 41.49°N</span>
         </Reveal>
 
-        {/* Headline — full container width, two lines. Word-by-word reveal. */}
-        <h1 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 13vw, 200px)", lineHeight: 0.88, letterSpacing: "-0.02em", margin: "clamp(28px, 4vw, 48px) 0 0", color: BW.inkH }}>
-          <MaskWords text="Not an agency." stagger={90} lineHeight={0.88} />
-          <br />
-          <em style={{ fontStyle: "normal", fontWeight: 400, color: BW.clay }}>
-            <MaskWords text="The right team." stagger={90} lineHeight={0.88} />
-          </em>
-        </h1>
+        {/* Headline — full container width, two lines. Plain text in a
+           Reveal rise. MaskWords with overflow:hidden crops italic
+           descenders/swashes at this tight lineHeight 0.88. */}
+        <Reveal kind="rise" delay={140} as="h1" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 13vw, 200px)", lineHeight: 0.88, letterSpacing: "-0.02em", margin: "clamp(28px, 4vw, 48px) 0 0", color: BW.inkH }}>
+          Not an agency.<br /><em style={{ fontStyle: "normal", fontWeight: 400, color: BW.clay }}>The right team.</em>
+        </Reveal>
 
         {/* Paragraph (top-left, narrow) + Animation (bottom-right) */}
         <div style={{
