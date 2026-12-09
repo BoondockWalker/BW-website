@@ -119,9 +119,6 @@ function PublicationSwitcher({ current, ruled }) {
       ? { paddingTop: 24, borderTop: `1.5px solid ${BW.ink}` }
       : { marginTop: "clamp(28px, 4vw, 44px)" }}>
       <style>{PUB_SWITCH_CSS}</style>
-      <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700, marginBottom: 12 }}>
-        Two publications · pick one
-      </div>
       <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: isMobile ? 12 : 16 }}>
         {pubs.map((p) => {
           const on = p.key === current;

@@ -445,13 +445,6 @@ function BMBrowse({ artifacts }) {
   return (
     <section id="browse" style={{ background: BW.chalk, borderBottom: `1.5px solid ${BW.ink}`, scrollMarginTop: 80 }}>
       <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(48px, 6vw, 80px) clamp(20px, 5vw, 64px)" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 24, flexWrap: "wrap" }}>
-          <span>§03</span>
-          <span style={{ width: 28, height: 1, background: BW.clay }} />
-          <span>Browse the desk</span>
-          <span style={{ flex: 1, height: 1, background: BW.ruleL, minWidth: 32 }} />
-          <span style={{ color: BW.ink2 }}>{artifacts.length} artifacts</span>
-        </div>
 
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(240px, 280px) minmax(0, 1fr)", gap: "clamp(20px, 3vw, 40px)", alignItems: "start" }}>
           <BMFilterRail filters={filters} setFilters={setFilters} facets={facets} isMobile={isMobile} />

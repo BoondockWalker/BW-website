@@ -2,9 +2,9 @@
 /* BenchMarks — operator's bench. Daily-rotating artifacts, current desk, edits to thinking.
    Visual sibling of Field Notes — same editorial rhythm, slightly more curated/quiet.
    §01 Masthead   — "From the desk" eyebrow + Italic display H1
-   §02 Today      — full-bleed artifact hero (image|quote|link|audio) + commentary + actions
-   §03 Browse     — filterable artifact grid (BMBrowse, in BenchMarksArchive.jsx) → archive
-   §04 From Field Notes — latest blog dispatches
+   Today          — full-bleed artifact hero (image|quote|link|audio) + commentary + actions
+   Browse         — filterable artifact grid (BMBrowse, in BenchMarksArchive.jsx) → archive
+   §02 From Field Notes — latest blog dispatches
    §06 Footer     — matches field-notes.html
 */
 
@@ -247,14 +247,6 @@ function BMToday({ artifact, isArchive, onPrev, onNext, onShare, sharing, shareT
   return (
     <section style={{ background: BW.chalk, borderBottom: `1.5px solid ${BW.ink}` }}>
       <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(36px, 5vw, 64px) clamp(20px, 5vw, 64px) clamp(56px, 7vw, 88px)" }}>
-        {/* Section rail */}
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: "clamp(24px, 3vw, 36px)", flexWrap: "wrap" }}>
-          <span>§02</span>
-          <span style={{ width: 28, height: 1, background: BW.clay }} />
-          <span>Today, on the desk</span>
-          <span style={{ flex: 1, height: 1, background: BW.ruleL, minWidth: 32 }} />
-          <span style={{ color: BW.ink2 }}>{artifact.publishedAt}</span>
-        </div>
 
         {/* Two-column layout: square artifact | content stack.
             On desktop: left = artifact square, right = full content stack.
@@ -930,7 +922,7 @@ function BMRecentPosts({ posts }) {
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.04) 0 1.5px, transparent 1.5px 8px)", pointerEvents: "none" }} />
       <div style={{ position: "relative", maxWidth: 1440, margin: "0 auto", padding: "clamp(48px, 7vw, 88px) clamp(20px, 5vw, 64px)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 24, flexWrap: "wrap" }}>
-          <span>§04</span>
+          <span>§02</span>
           <span style={{ width: 28, height: 1, background: BW.brass }} />
           <span>From Field Notes</span>
           <span style={{ flex: 1, height: 1, background: "rgba(244,236,218,0.18)", minWidth: 32 }} />
