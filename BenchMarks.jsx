@@ -165,13 +165,7 @@ function BMMasthead() {
           Bench<em style={{ color: BW.clay, fontStyle: "normal", fontWeight: 400 }}>Marks.</em>
         </h1>
 
-        {/* Standfirst */}
-        <div style={{ paddingTop: 24, borderTop: `1.5px solid ${BW.ink}` }}>
-          <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2vw, 22px)", lineHeight: 1.45, margin: 0, color: BW.ink, maxWidth: "48ch" }}>
-            One thing on the desk, most days. A photograph, a quote, a link, a recording — whatever the operator pinned to the wall this morning, with a note on why it matters.
-          </p>
-        </div>
-        <PublicationSwitcher current="BenchMarks" />
+        <PublicationSwitcher current="BenchMarks" ruled />
       </div>
     </section>
   );

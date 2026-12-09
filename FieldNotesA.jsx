@@ -58,13 +58,7 @@ function FNMasthead({ filterCount, totalCount }) {
         <Reveal kind="rise" delay={120} as="h1" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 12vw, 156px)", lineHeight: 0.88, letterSpacing: "-0.02em", margin: "clamp(28px,4vw,44px) 0 clamp(20px,3vw,32px)", color: BW.inkH }}>
           Field <em style={{ color: BW.clay, fontStyle: "normal", fontWeight: 400 }}>Notes.</em>
         </Reveal>
-        {/* Standfirst */}
-        <Reveal kind="rise" delay={300} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.4fr 1fr", gap: isMobile ? 24 : 80, paddingTop: 24, borderTop: `1.5px solid ${BW.ink}`, alignItems: "start" }}>
-          <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2vw, 22px)", lineHeight: 1.45, margin: 0, color: BW.ink, maxWidth: "44ch" }}>
-            A bulletin from the field. Twice-monthly notes on brand, demand, and the lab — written by the team that does the work.
-          </p>
-        </Reveal>
-        <PublicationSwitcher current="Blog" />
+        <PublicationSwitcher current="Blog" ruled />
       </div>
     </section>
   );
