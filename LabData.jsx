@@ -88,7 +88,7 @@ const BW_LAB = {
         status: "Live",
         caseStudyHref: "case-oneil.html#tool-postage-optimizer",
         demo: {
-          video: { src: "assets/lab/postage-optimizer-demo.mp4", poster: "assets/lab/postage-optimizer-demo-poster.jpg", label: "USPS Promotion Savings Estimator", caption: "A sample health plan runs through the questionnaire and gets its estimated savings range, a priority roadmap, and the promotions it likely qualifies for." },
+          video: { src: "assets/lab/postage-optimizer-demo-v2.mp4", poster: "assets/lab/postage-optimizer-demo-v2-poster.jpg", label: "USPS Promotion Savings Estimator", caption: "A sample health plan moves quickly through the questionnaire, then the estimate: its savings range, a priority roadmap, the promotions it likely qualifies for, and the Mail Growth Incentive." },
           overview: "USPS runs a calendar of mailing promotions every year, and most mailers qualify for more of them than they claim. The rules are scattered, though, and the answers mailers get from postal reps don't always agree. The Estimator asks a few quick sets of questions and comes back with a ranked roadmap: which promotions fit, roughly what each is worth, when registration closes, and what the mailpiece would need in order to qualify. It's deliberately a directional estimate rather than a quote, so every figure is a range, and the natural next step is a conversation with O'Neil's postal team.",
         },
       },
@@ -104,7 +104,7 @@ const BW_LAB = {
         status: "Live",
         caseStudyHref: "case-oneil.html#tool-comms-audit",
         demo: {
-          video: { src: "assets/lab/comms-audit-demo.mp4", poster: "assets/lab/comms-audit-demo-poster.jpg", label: "Healthcare Communication Assessment", caption: "A sample Medicare Advantage plan picks its challenges, ranks its top priorities, and gets its executive assessment back." },
+          video: { src: "assets/lab/comms-audit-demo-v2.mp4", poster: "assets/lab/comms-audit-demo-v2-poster.jpg", label: "Healthcare Communication Assessment", caption: "A sample Medicare Advantage plan picks and ranks its challenges, then reads through its executive assessment, from the diagnosis to the 90-day action plan." },
           overview: "Health plans and financial institutions usually know their member and customer communications aren't working as well as they should, but not where to start. The Assessment walks them through it. They choose the challenges that apply, from Star Ratings and personalization to paper preference and legacy systems, then rank their top priorities. Claude turns those answers into an executive report written for their segment, emails them a copy, and hands everything to O'Neil's team, so the first sales conversation starts from what the prospect actually said.",
         },
       },
