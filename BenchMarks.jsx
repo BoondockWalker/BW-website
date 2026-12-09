@@ -3,8 +3,8 @@
    Visual sibling of Field Notes — same editorial rhythm, slightly more curated/quiet.
    §01 Masthead   — "From the desk" eyebrow + Italic display H1
    Today          — full-bleed artifact hero (image|quote|link|audio) + commentary + actions
-   §02 Browse     — filterable artifact grid (BMBrowse, in BenchMarksArchive.jsx) → archive
-   §03 From Field Notes — latest blog dispatches
+   Browse         — filterable artifact grid (BMBrowse, in BenchMarksArchive.jsx) → archive
+   §02 From Field Notes — latest blog dispatches
    §06 Footer     — matches field-notes.html
 */
 
@@ -922,7 +922,7 @@ function BMRecentPosts({ posts }) {
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.04) 0 1.5px, transparent 1.5px 8px)", pointerEvents: "none" }} />
       <div style={{ position: "relative", maxWidth: 1440, margin: "0 auto", padding: "clamp(48px, 7vw, 88px) clamp(20px, 5vw, 64px)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 24, flexWrap: "wrap" }}>
-          <span>§03</span>
+          <span>§02</span>
           <span style={{ width: 28, height: 1, background: BW.brass }} />
           <span>From Field Notes</span>
           <span style={{ flex: 1, height: 1, background: "rgba(244,236,218,0.18)", minWidth: 32 }} />
