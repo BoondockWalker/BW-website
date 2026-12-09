@@ -87,7 +87,9 @@ function ContactMasthead() {
   // the transparent lower half of the SiteHeader pill.
   const heroOverlap = isNarrow ? 25 : 30;
   return (
-    <section style={{ background: BW.chalk50, color: BW.ink, borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, position: "relative", marginTop: -heroOverlap }}>
+    <section style={{ background: BW.chalk50, color: BW.ink, borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, position: "relative", marginTop: -heroOverlap , isolation: "isolate" }}>
+      {/* Subtle diagonal texture, matching the Lab and Capabilities sections */}
+      <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: -1, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.04) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
       <style>{CONTACT_MOTION_CSS}</style>
       <div style={{ padding: "clamp(56px, 8vw, 88px) clamp(20px, 5vw, 64px) clamp(40px, 6vw, 56px)", maxWidth: 1440, margin: "0 auto" }}>
         <Reveal kind="fadeIn" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 32, flexWrap: "wrap" }}>
@@ -198,7 +200,9 @@ function ContactForm() {
   };
 
   return (
-    <section id="form" style={{ background: BW.chalk, color: BW.ink, borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, padding: "clamp(56px, 8vw, 100px) clamp(20px, 5vw, 64px)" }}>
+    <section id="form" style={{ background: BW.chalk, color: BW.ink, borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, padding: "clamp(56px, 8vw, 100px) clamp(20px, 5vw, 64px)" , isolation: "isolate", position: "relative" }}>
+      {/* Subtle diagonal texture, matching the Lab and Capabilities sections */}
+      <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: -1, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.04) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
       <div style={{ maxWidth: 1240, margin: "0 auto", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.5fr 1fr", gap: isMobile ? 48 : 80, alignItems: "start" }}>
 
         {/* ── FORM COLUMN ─────────────────────────────────────────── */}
