@@ -423,3 +423,81 @@ function BenchMarksArchivePage() {
 }
 
 window.BenchMarksArchivePage = BenchMarksArchivePage;
+
+/* ───── BMBrowse — the filterable "Lately, on the desk" section for the
+   main BenchMarks page. Same filter rail and filter logic as the archive,
+   but state stays local (not mirrored to the URL) so it never disturbs the
+   main page's ?id= deep link to a specific day. ───── */
+const BROWSE_PAGE = 12;
+function BMBrowse({ artifacts }) {
+  const isMobile = useMediaQuery("(max-width: 900px)");
+  const isTabletGrid = useMediaQuery("(max-width: 1100px)");
+  const isMobileGrid = useMediaQuery("(max-width: 720px)");
+  const blank = { types: [], year: "", month: "", tags: [], sort: "desc", page: 1 };
+  const [filters, setFilters] = React.useState(blank);
+  const facets = React.useMemo(() => buildFacets(artifacts || []), [artifacts]);
+  const filtered = React.useMemo(() => applyFilters(artifacts || [], filters), [artifacts, filters]);
+  const visibleEnd = Math.min(filtered.length, filters.page * BROWSE_PAGE);
+  const visible = filtered.slice(0, visibleEnd);
+  const anyActive = filters.types.length || filters.year || filters.month || filters.tags.length || filters.sort !== "desc";
+  if (!artifacts || artifacts.length === 0) return null;
+
+  return (
+    <section id="browse" style={{ background: BW.chalk, borderBottom: `1.5px solid ${BW.ink}`, scrollMarginTop: 80 }}>
+      <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(48px, 6vw, 80px) clamp(20px, 5vw, 64px)" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 24, flexWrap: "wrap" }}>
+          <span>§05</span>
+          <span style={{ width: 28, height: 1, background: BW.clay }} />
+          <span>Browse the desk</span>
+          <span style={{ flex: 1, height: 1, background: BW.ruleL, minWidth: 32 }} />
+          <span style={{ color: BW.ink2 }}>{artifacts.length} artifacts</span>
+        </div>
+
+        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(240px, 280px) minmax(0, 1fr)", gap: "clamp(20px, 3vw, 40px)", alignItems: "start" }}>
+          <BMFilterRail filters={filters} setFilters={setFilters} facets={facets} isMobile={isMobile} />
+
+          <div>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: 14, borderBottom: `1.5px solid ${BW.ink}`, marginBottom: 24, flexWrap: "wrap", gap: 12 }}>
+              <h2 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(28px, 3.4vw, 40px)", lineHeight: 1, letterSpacing: "-0.02em", margin: 0, color: BW.inkH }}>
+                {anyActive
+                  ? (filtered.length === 0 ? "Nothing matches." : filtered.length === 1 ? "One artifact." : `${filtered.length} artifacts.`)
+                  : "Lately, on the desk."}
+              </h2>
+              <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700 }}>
+                {filters.sort === "desc" ? "Newest first" : "Oldest first"}
+                {filters.types.length > 0 && ` · ${filters.types.length} type${filters.types.length === 1 ? "" : "s"}`}
+                {filters.tags.length > 0 && ` · ${filters.tags.length} tag${filters.tags.length === 1 ? "" : "s"}`}
+              </span>
+            </div>
+
+            {filtered.length === 0 ? (
+              <BMArchiveEmpty onClear={() => setFilters(blank)} />
+            ) : (
+              <>
+                <div style={{ display: "grid", gridTemplateColumns: isMobileGrid ? "1fr" : isTabletGrid ? "1fr 1fr" : "repeat(3, 1fr)", gap: "clamp(14px, 1.6vw, 20px)" }}>
+                  {visible.map(s => <BMCard key={s.id} artifact={s} />)}
+                </div>
+                <div style={{ marginTop: 36, display: "flex", justifyContent: "center", gap: 14, flexWrap: "wrap" }}>
+                  {visibleEnd < filtered.length && (
+                    <button
+                      onClick={() => setFilters({ ...filters, page: filters.page + 1 })}
+                      className="bm-archive-loadmore"
+                      style={{ display: "inline-flex", alignItems: "center", gap: 10, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 700, color: BW.chalk50, background: BW.ink, padding: "14px 24px", borderRadius: 999, border: "none", cursor: "pointer" }}
+                    >
+                      Load more · {filtered.length - visibleEnd} remaining ↓
+                    </button>
+                  )}
+                  <a href="benchmarks-archive.html" style={{ display: "inline-flex", alignItems: "center", gap: 10, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 700, color: BW.ink, background: "transparent", padding: "13px 22px", borderRadius: 999, border: `1.5px solid ${BW.ink}`, textDecoration: "none" }}>
+                    Full archive →
+                  </a>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+window.BMBrowse = BMBrowse;
+

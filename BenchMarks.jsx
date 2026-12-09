@@ -1533,7 +1533,9 @@ function BenchMarksPage() {
         sharing={sharing}
         shareToast={shareToast}
       />
-      <BMRecent artifacts={publishedArtifacts} todayId={todayPick ? todayPick.id : null} />
+      {typeof window.BMBrowse === "function"
+        ? <BMBrowse artifacts={publishedArtifacts} />
+        : <BMRecent artifacts={publishedArtifacts} todayId={todayPick ? todayPick.id : null} />}
       <BMDesk desk={data.desk} />
       <BMRecentPosts posts={typeof FN_NOTES !== "undefined" ? FN_NOTES : []} />
       <BMFooter />
