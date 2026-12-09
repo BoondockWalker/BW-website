@@ -64,6 +64,7 @@ function FNMasthead({ filterCount, totalCount }) {
             A bulletin from the field. Twice-monthly notes on brand, demand, and the lab — written by the team that does the work.
           </p>
         </Reveal>
+        <PublicationSwitcher current="Blog" />
       </div>
     </section>
   );
