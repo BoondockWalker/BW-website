@@ -17,24 +17,28 @@ function WorkMasthead({ count, filterCount }) {
   return (
     <section style={{ background: BW.chalk50, color: BW.ink, borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, position: "relative", marginTop: -heroOverlap }}>
       <div style={{ padding: "clamp(48px, 7vw, 72px) clamp(20px, 5vw, 64px) clamp(40px, 6vw, 56px)", maxWidth: 1440, margin: "0 auto" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 32, flexWrap: "wrap" }}>
+        <Reveal kind="fadeIn" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 32, flexWrap: "wrap" }}>
           <span>§01</span>
           <span style={{ width: 28, height: 1, background: BW.clay }} />
           <span>The Archive · Selected Receipts, 2015–2026</span>
-        </div>
+        </Reveal>
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.5fr 1fr", gap: isMobile ? 32 : 80, alignItems: "end" }}>
-          <h1 style={{ fontFamily: BW.ffD, fontSize: "clamp(80px, 18vw, 168px)", fontWeight: 400, letterSpacing: "-0.015em", lineHeight: 0.88, margin: 0, color: BW.inkH }}>
+          {/* Plain rise, not MaskWords — the word mask crops glyphs at
+              this tight 0.88 line-height. */}
+          <Reveal kind="rise" delay={120} as="h1" style={{ fontFamily: BW.ffD, fontSize: "clamp(80px, 18vw, 168px)", fontWeight: 400, letterSpacing: "-0.015em", lineHeight: 0.88, margin: 0, color: BW.inkH }}>
             Success<br/><em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>stories.</em>
-          </h1>
+          </Reveal>
           <div style={{ paddingBottom: isMobile ? 0 : 24 }}>
-            <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(16px, 2vw, 19px)", lineHeight: 1.55, margin: "0 0 28px", color: BW.ink2, maxWidth: "44ch" }}>
+            <Reveal kind="rise" delay={320} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(16px, 2vw, 19px)", lineHeight: 1.55, margin: "0 0 28px", color: BW.ink2, maxWidth: "44ch" }}>
               A selection of cases from the last decade. Each one moves through the same arc — the challenge a client came to us with, the approach we took together, and the outcome — all pointed at the same north star: building rock-solid brands.
-            </p>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 14, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 700, color: "rgba(20,16,12,0.55)" }}>
-              <div><div style={{ fontFamily: BW.ffG, fontSize: "clamp(24px, 4vw, 32px)", fontWeight: 700, color: BW.ink, letterSpacing: "-0.02em", marginBottom: 4 }}>{count}</div><div>Featured</div></div>
-              <div><div style={{ fontFamily: BW.ffG, fontSize: "clamp(24px, 4vw, 32px)", fontWeight: 700, color: BW.ink, letterSpacing: "-0.02em", marginBottom: 4 }}>47</div><div>All-time</div></div>
+            </Reveal>
+            <Reveal kind="cascade" stagger={110} delay={460} style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 14, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 700, color: "rgba(20,16,12,0.55)" }}>
+              <div><div style={{ fontFamily: BW.ffG, fontSize: "clamp(24px, 4vw, 32px)", fontWeight: 700, color: BW.ink, letterSpacing: "-0.02em", marginBottom: 4 }}><CountUp to={count} duration={1200} /></div><div>Featured</div></div>
+              <div><div style={{ fontFamily: BW.ffG, fontSize: "clamp(24px, 4vw, 32px)", fontWeight: 700, color: BW.ink, letterSpacing: "-0.02em", marginBottom: 4 }}><CountUp to={47} duration={1400} /></div><div>All-time</div></div>
+              {/* "Showing" changes as filters change, so it stays a live
+                  number rather than a one-shot count-up. */}
               <div><div style={{ fontFamily: BW.ffG, fontSize: "clamp(24px, 4vw, 32px)", fontWeight: 700, color: BW.clay, letterSpacing: "-0.02em", marginBottom: 4 }}>{filterCount}</div><div>Showing</div></div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>
@@ -97,47 +101,50 @@ function FeaturedCase({ c }) {
     <section style={{ background: c.featuredBg || BW.ink, color: BW.chalk50, borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, overflow: "hidden", position: "relative" }}>
       <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.04) 0 1.5px, transparent 1.5px 8px)", pointerEvents: "none" }} />
       <div style={{ maxWidth: 1440, margin: "0 auto", padding: "28px clamp(20px, 5vw, 64px) 0", position: "relative" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, flexWrap: "wrap" }}>
+        <Reveal kind="fadeIn" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, flexWrap: "wrap" }}>
           <span>§02</span>
           <span style={{ width: 28, height: 1, background: BW.brass }} />
           <span>Featured Case</span>
-        </div>
+        </Reveal>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.05fr 1fr", maxWidth: 1440, margin: "0 auto", padding: "32px clamp(20px, 5vw, 64px) clamp(48px, 7vw, 64px)", gap: isMobile ? 40 : 64, alignItems: "center", position: "relative" }}>
-        {/* left — copy */}
+        {/* left — copy, stepping in line by line */}
         <div>
-          <div style={{ display: "flex", gap: 8, marginBottom: 22, flexWrap: "wrap" }}>
+          <Reveal kind="cascade" stagger={70} style={{ display: "flex", gap: 8, marginBottom: 22, flexWrap: "wrap" }}>
             {c.tags.map(t => (
               <span key={t} style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", padding: "5px 10px", border: `1px solid ${BW.brass}`, color: BW.brass, borderRadius: 3, fontWeight: 600 }}>{t}</span>
             ))}
-          </div>
-          <div style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(244,236,218,0.55)", fontWeight: 600, marginBottom: 16 }}>
+          </Reveal>
+          <Reveal kind="fadeIn" delay={120} style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(244,236,218,0.55)", fontWeight: 600, marginBottom: 16 }}>
             Case №{c.no} · {c.year} · {c.industry}
-          </div>
-          <h2 style={{ fontFamily: BW.ffG, fontSize: "clamp(40px, 8vw, 56px)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 0.92, margin: "0 0 14px", color: BW.chalk50, textTransform: "uppercase" }}>
+          </Reveal>
+          <Reveal kind="rise" delay={200} as="h2" style={{ fontFamily: BW.ffG, fontSize: "clamp(40px, 8vw, 56px)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 0.92, margin: "0 0 14px", color: BW.chalk50, textTransform: "uppercase" }}>
             {c.client}
-          </h2>
-          <p style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: "clamp(24px, 5vw, 36px)", lineHeight: 1.12, margin: "0 0 32px", color: BW.brass, letterSpacing: "-0.02em", fontWeight: 400 }}>
+          </Reveal>
+          <Reveal kind="rise" delay={340} as="p" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: "clamp(24px, 5vw, 36px)", lineHeight: 1.12, margin: "0 0 32px", color: BW.brass, letterSpacing: "-0.02em", fontWeight: 400 }}>
             {c.pull}
-          </p>
-          <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(15px, 1.8vw, 17px)", lineHeight: 1.55, margin: "0 0 36px", color: "rgba(244,236,218,0.78)", maxWidth: "44ch" }}>
+          </Reveal>
+          <Reveal kind="rise" delay={460} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(15px, 1.8vw, 17px)", lineHeight: 1.55, margin: "0 0 36px", color: "rgba(244,236,218,0.78)", maxWidth: "44ch" }}>
             {c.lede}
-          </p>
-          {/* receipts strip */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", border: `1px solid rgba(244,236,218,0.2)`, marginBottom: 32 }}>
+          </Reveal>
+          {/* receipts strip — cells cascade, numbers count up */}
+          <Reveal kind="cascade" stagger={110} delay={560} style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", border: `1px solid rgba(244,236,218,0.2)`, marginBottom: 32 }}>
             {c.metrics.map((m, i) => (
               <div key={m.k} style={{ padding: "18px 20px", borderRight: i < 2 ? `1px solid rgba(244,236,218,0.2)` : "none" }}>
-                <div style={{ fontFamily: BW.ffG, fontSize: 28, fontWeight: 700, color: BW.brass, letterSpacing: "-0.02em", marginBottom: 4 }}>{m.v}</div>
+                <div style={{ fontFamily: BW.ffG, fontSize: 28, fontWeight: 700, color: BW.brass, letterSpacing: "-0.02em", marginBottom: 4 }}><WorkStat value={m.v} /></div>
                 <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(244,236,218,0.6)", fontWeight: 600 }}>{m.k}</div>
               </div>
             ))}
-          </div>
-          <a href={c.href || `case.html?id=${c.slug}`} style={{ display: "inline-flex", alignItems: "center", gap: 12, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase", color: BW.ink, background: BW.brass, padding: "13px 22px", borderRadius: 999, fontWeight: 700, textDecoration: "none", cursor: "pointer" }}>
-            Read the full file →
-          </a>
+          </Reveal>
+          <Reveal kind="rise" delay={720} style={{ display: "inline-block" }}>
+            <a href={c.href || `case.html?id=${c.slug}`} style={{ display: "inline-flex", alignItems: "center", gap: 12, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase", color: BW.ink, background: BW.brass, padding: "13px 22px", borderRadius: 999, fontWeight: 700, textDecoration: "none", cursor: "pointer" }}>
+              Read the full file →
+            </a>
+          </Reveal>
         </div>
-        {/* right — editorial swatch (hero image if provided, else colored gradient) */}
-        <div style={{ position: "relative", aspectRatio: "4/5" }}>
+        {/* right — editorial swatch (hero image if provided, else colored gradient).
+            Wipes in from a slight inset/scale; the big stat counts up. */}
+        <Reveal kind="wipe" delay={160} style={{ position: "relative", aspectRatio: "4/5" }}>
           <div style={{ position: "absolute", inset: 0, background: c.tone, border: `1px solid rgba(244,236,218,0.2)`, overflow: "hidden" }}>
             {c.heroImage && (
               <div aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: `url(${c.heroImage})`, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat" }} />
@@ -158,7 +165,7 @@ function FeaturedCase({ c }) {
             )}
             {/* big stat */}
             <div style={{ position: "absolute", left: 28, bottom: 28, color: BW.chalk50 }}>
-              <div style={{ fontFamily: BW.ffG, fontSize: "clamp(96px, 22vw, 168px)", fontWeight: 700, lineHeight: 0.85, letterSpacing: "-0.05em", color: BW.chalk50 }}>{c.bigStat.v}</div>
+              <div style={{ fontFamily: BW.ffG, fontSize: "clamp(96px, 22vw, 168px)", fontWeight: 700, lineHeight: 0.85, letterSpacing: "-0.05em", color: BW.chalk50 }}><WorkStat value={c.bigStat.v} /></div>
               <div style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.chalk2, fontWeight: 600, marginTop: 8 }}>{c.bigStat.k}</div>
             </div>
             {/* corner ticks */}
@@ -171,10 +178,22 @@ function FeaturedCase({ c }) {
               return <span key={p} style={css} />;
             })}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
+}
+
+/* WorkStat — counts up the numeric part of a stat string ("+180%",
+   "3×", "$2.4M") and leaves prefix/suffix as-is. Strings with no number
+   render unchanged. */
+function WorkStat({ value }) {
+  const m = String(value).match(/^([^\d\-.]*)(-?[\d.,]+)(.*)$/);
+  if (!m) return <>{value}</>;
+  const num = parseFloat(m[2].replace(/,/g, ""));
+  if (!isFinite(num)) return <>{value}</>;
+  const decimals = (m[2].split(".")[1] || "").length;
+  return <CountUp to={num} prefix={m[1] || ""} suffix={m[3] || ""} decimals={decimals} duration={1500} />;
 }
 
 window.WorkMasthead = WorkMasthead;

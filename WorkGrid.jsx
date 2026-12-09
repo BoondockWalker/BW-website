@@ -71,9 +71,25 @@ function CaseThumb({ c, kind }) {
   );
 }
 
+/* Case card + ledger row hover. Lift uses the standalone `translate`
+   property so it never fights the reveal's `transform` transition. */
+const WORK_MOTION_CSS = `
+  .bdw-case-card { transition: translate 260ms cubic-bezier(.2,.7,.2,1), box-shadow 260ms cubic-bezier(.2,.7,.2,1), border-color 260ms ease; }
+  .bdw-case-card:hover, .bdw-case-card:focus-visible { translate: 0 -4px; box-shadow: 0 18px 34px -22px rgba(20,16,12,0.45); border-color: #C44A2A !important; }
+  .bdw-case-arrow { display: inline-block; transition: transform 260ms cubic-bezier(.2,.7,.2,1); }
+  .bdw-case-card:hover .bdw-case-arrow, .bdw-case-card:focus-visible .bdw-case-arrow,
+  .bdw-case-row:hover .bdw-case-arrow, .bdw-case-row:focus-visible .bdw-case-arrow { transform: translateX(5px); }
+  .bdw-case-row { transition: background-color 220ms ease; }
+  .bdw-case-row:hover, .bdw-case-row:focus-visible { background-color: rgba(196,74,42,0.06); }
+  @media (prefers-reduced-motion: reduce) {
+    .bdw-case-card, .bdw-case-arrow, .bdw-case-row { transition: none; }
+    .bdw-case-card:hover, .bdw-case-card:focus-visible { translate: none; }
+  }
+`;
+
 function CaseCard({ c }) {
   return (
-    <a href={c.href || `case.html?id=${c.slug}`} style={{ display: "flex", flexDirection: "column", textDecoration: "none", color: BW.ink, border: `1px solid ${BW.ink}`, background: BW.chalk50, transition: "transform 0.24s ease", cursor: "pointer" }}>
+    <a href={c.href || `case.html?id=${c.slug}`} className="bdw-case-card" style={{ display: "flex", flexDirection: "column", flex: 1, textDecoration: "none", color: BW.ink, border: `1px solid ${BW.ink}`, background: BW.chalk50, cursor: "pointer" }}>
       <CaseThumb c={c} />
       <div style={{ padding: "22px 24px 24px", flex: 1, display: "flex", flexDirection: "column", gap: 16 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(20,16,12,0.55)", fontWeight: 600 }}>
@@ -91,8 +107,8 @@ function CaseCard({ c }) {
               <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(20,16,12,0.55)", fontWeight: 600 }}>{m.k}</div>
             </div>
           ))}
-          <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", fontFamily: BW.ffG, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink, fontWeight: 700 }}>
-            Read →
+          <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 6, fontFamily: BW.ffG, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink, fontWeight: 700 }}>
+            Read <span className="bdw-case-arrow" aria-hidden="true">→</span>
           </div>
         </div>
       </div>
@@ -102,7 +118,7 @@ function CaseCard({ c }) {
 
 function CaseListRow({ c }) {
   return (
-    <a href={c.href || `case.html?id=${c.slug}`} style={{ display: "grid", gridTemplateColumns: "60px 80px 1.6fr 1fr 1fr 80px", borderTop: `1px solid ${BW.ruleL}`, padding: "22px 0", textDecoration: "none", color: BW.ink, alignItems: "center", gap: 18, cursor: "pointer" }}>
+    <a href={c.href || `case.html?id=${c.slug}`} className="bdw-case-row" style={{ display: "grid", gridTemplateColumns: "60px 80px 1.6fr 1fr 1fr 80px", borderTop: `1px solid ${BW.ruleL}`, padding: "22px 0", textDecoration: "none", color: BW.ink, alignItems: "center", gap: 18, cursor: "pointer" }}>
       <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", color: BW.clay, fontWeight: 700 }}>№{c.no}</span>
       <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", color: "rgba(20,16,12,0.6)", fontWeight: 600 }}>{c.year}</span>
       <div>
@@ -111,7 +127,7 @@ function CaseListRow({ c }) {
       </div>
       <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink2, fontWeight: 600 }}>{c.pillar}</span>
       <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink2, fontWeight: 600 }}>{c.industry}</span>
-      <span style={{ fontFamily: BW.ffG, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink, fontWeight: 700, textAlign: "right" }}>Read →</span>
+      <span style={{ fontFamily: BW.ffG, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink, fontWeight: 700, textAlign: "right" }}>Read <span className="bdw-case-arrow" aria-hidden="true">→</span></span>
     </a>
   );
 }
@@ -139,27 +155,30 @@ function ArchiveGrid({ cases, view, pillar = "All" }) {
     return (
       <section style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(56px, 8vw, 72px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
         <div style={{ maxWidth: 1440, margin: "0 auto" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 28, flexWrap: "wrap" }}>
+          <style>{WORK_MOTION_CSS}</style>
+          <Reveal kind="rise" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 28, flexWrap: "wrap" }}>
             <span>§03</span><span style={{ width: 28, height: 1, background: BW.clay }} /><span>The Archive · Ledger View</span>
-          </div>
+          </Reveal>
           {pillars.map(p => {
             const rows = cases.filter(c => bucketOf(c).includes(p.key));
             return (
               <div key={p.key} style={{ marginBottom: 56 }}>
-                <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 18, paddingBottom: 14, borderBottom: `1.5px solid ${BW.ink}`, marginBottom: 14, flexWrap: "wrap" }}>
+                <Reveal kind="rise" style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 18, paddingBottom: 14, borderBottom: `1.5px solid ${BW.ink}`, marginBottom: 14, flexWrap: "wrap" }}>
                   <h2 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontSize: "clamp(36px, 5vw, 56px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 1, margin: 0, color: p.color }}>
                     {p.key}.
                   </h2>
                   <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(20,16,12,0.55)", fontWeight: 600 }}>
                     {rows.length === 1 ? "1 case" : `${rows.length} cases`}
                   </span>
-                </div>
+                </Reveal>
                 {rows.length > 0 && (
                   <>
                     <div style={{ display: "grid", gridTemplateColumns: "60px 80px 1.6fr 1fr 1fr 80px", gap: 18, paddingBottom: 12, fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(20,16,12,0.55)", fontWeight: 700 }}>
                       <span>№</span><span>Year</span><span>Client / Headline</span><span>Pillar</span><span>Industry</span><span></span>
                     </div>
-                    {rows.map(c => <CaseListRow key={c.slug} c={c} />)}
+                    <Reveal kind="cascade" stagger={50}>
+                      {rows.map(c => <div key={c.slug}><CaseListRow c={c} /></div>)}
+                    </Reveal>
                   </>
                 )}
               </div>
@@ -173,15 +192,19 @@ function ArchiveGrid({ cases, view, pillar = "All" }) {
   return (
     <section style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(56px, 8vw, 72px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
       <div style={{ maxWidth: 1440, margin: "0 auto" }}>
-        <div style={{ display: "flex", flexDirection: isNarrow ? "column" : "row", justifyContent: "space-between", alignItems: isNarrow ? "flex-start" : "baseline", gap: isNarrow ? 12 : 0, marginBottom: 36 }}>
+        <style>{WORK_MOTION_CSS}</style>
+        <Reveal kind="rise" style={{ display: "flex", flexDirection: isNarrow ? "column" : "row", justifyContent: "space-between", alignItems: isNarrow ? "flex-start" : "baseline", gap: isNarrow ? 12 : 0, marginBottom: 36 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, flexWrap: "wrap" }}>
             <span>§03</span><span style={{ width: 28, height: 1, background: BW.clay }} /><span>The Archive · Case Grid</span>
           </div>
           <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 16, color: "rgba(20,16,12,0.55)" }}>{cases.length} cases shown</span>
-        </div>
-        <div style={{ display: "grid", gridTemplateColumns: isNarrow ? "1fr" : isMobile ? "repeat(2, 1fr)" : "repeat(2, 1fr)", gap: isNarrow ? 20 : 28 }}>
-          {cases.map(c => <CaseCard key={c.slug} c={c} />)}
-        </div>
+        </Reveal>
+        {/* Cards cascade in. Each card sits in a wrapper cell that carries
+            the entrance (opacity/transform + stagger delay), so the card's
+            own hover transition isn't slowed by the stagger. */}
+        <Reveal kind="cascade" stagger={90} delay={120} style={{ display: "grid", gridTemplateColumns: isNarrow ? "1fr" : isMobile ? "repeat(2, 1fr)" : "repeat(2, 1fr)", gap: isNarrow ? 20 : 28 }}>
+          {cases.map(c => <div key={c.slug} style={{ display: "flex" }}><CaseCard c={c} /></div>)}
+        </Reveal>
         {cases.length === 0 && (
           <div style={{ textAlign: "center", padding: "80px 0", fontFamily: BW.ffD, fontStyle: "italic", fontSize: 28, color: BW.ink2, letterSpacing: "-0.01em" }}>
             No cases match these filters.
@@ -200,21 +223,21 @@ function WorkClosing() {
       <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.06) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
       <div style={{ maxWidth: 1440, margin: "0 auto", position: "relative", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.4fr 1fr", gap: isMobile ? 40 : 64, alignItems: "end" }}>
         <div>
-          <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.chalk2, fontWeight: 700, marginBottom: 28, flexWrap: "wrap" }}>
+          <Reveal kind="rise" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.chalk2, fontWeight: 700, marginBottom: 28, flexWrap: "wrap" }}>
             <span>§04</span><span style={{ width: 28, height: 1, background: BW.chalk2 }} /><span>Add a case</span>
-          </div>
-          <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(48px, 10vw, 96px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.98, margin: "0 0 32px", color: BW.chalk50 }}>
+          </Reveal>
+          <Reveal kind="rise" delay={120} as="h2" style={{ fontFamily: BW.ffD, fontSize: "clamp(48px, 10vw, 96px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.98, margin: "0 0 32px", color: BW.chalk50 }}>
             Want your <em style={{ color: BW.brass, fontStyle: "normal", fontWeight: 400 }}>name</em> in this archive?
-          </h2>
-          <p style={{ fontFamily: BW.ffSerif, fontSize: 19, lineHeight: 1.55, margin: 0, color: "rgba(251,247,238,0.85)", maxWidth: "44ch" }}>
+          </Reveal>
+          <Reveal kind="rise" delay={260} as="p" style={{ fontFamily: BW.ffSerif, fontSize: 19, lineHeight: 1.55, margin: 0, color: "rgba(251,247,238,0.85)", maxWidth: "44ch" }}>
             We take three new teams a quarter. The next opening is Q3 2026.
-          </p>
+          </Reveal>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+        <Reveal kind="cascade" stagger={110} delay={360} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <a style={{ background: BW.ink, color: BW.chalk50, padding: "16px 24px", borderRadius: 999, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, textDecoration: "none", cursor: "pointer", textAlign: "center" }}>Start a project →</a>
           <a style={{ background: "transparent", color: BW.chalk50, padding: "16px 24px", borderRadius: 999, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, textDecoration: "none", cursor: "pointer", border: `1.5px solid rgba(244,236,218,0.45)`, textAlign: "center" }}>Book a 30-min</a>
           <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(251,247,238,0.78)", textAlign: "center", marginTop: 6 }}>typically 2–3 day reply</span>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
