@@ -36,6 +36,14 @@ function LabProduction() {
 
   return (
     <section id="production" style={{ background: BW.chalk50, color: BW.ink, fontFamily: BW.ffG, borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden", scrollMarginTop: 80 }}>
+      <style>{`
+        .bdw-lab-demo-btn { transition: background-color 200ms ease, border-color 200ms ease, translate 220ms cubic-bezier(.2,.7,.2,1), box-shadow 220ms ease; }
+        .bdw-lab-demo-btn:hover, .bdw-lab-demo-btn:focus-visible { background-color: ${BW.clay700} !important; border-color: ${BW.clay700} !important; translate: 0 -2px; box-shadow: 0 10px 20px -12px rgba(122,40,16,0.6); }
+        .bdw-lab-demo-btn:focus-visible { outline: 2px solid ${BW.ink}; outline-offset: 3px; }
+        .bdw-lab-demo-arrow { display: inline-block; transition: transform 220ms cubic-bezier(.2,.7,.2,1); }
+        .bdw-lab-demo-btn:hover .bdw-lab-demo-arrow, .bdw-lab-demo-btn:focus-visible .bdw-lab-demo-arrow { transform: translateX(4px); }
+        @media (prefers-reduced-motion: reduce) { .bdw-lab-demo-btn, .bdw-lab-demo-arrow { transition: none; } .bdw-lab-demo-btn:hover { translate: none; } .bdw-lab-demo-btn:hover .bdw-lab-demo-arrow { transform: none; } }
+      `}</style>
       <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.04) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
       <div style={{ position: "relative", maxWidth: 1440, margin: "0 auto", padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)" }}>
         <Reveal kind="rise" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.forest, fontWeight: 700, marginBottom: 28, flexWrap: "wrap" }}>
@@ -69,8 +77,8 @@ function LabProduction() {
               <h3 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(26px, 2.8vw, 34px)", lineHeight: 1.05, letterSpacing: "-0.02em", margin: 0, color: BW.inkH }}>
                 {it.name}.
               </h3>
-              <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.clay, fontWeight: 700 }}>
-                For · {it.client}
+              <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 700, lineHeight: 1.5, color: BW.inkH2 }}>
+                <span style={{ color: BW.ink3 }}>For · </span>{it.client}
               </div>
               <p style={{ fontFamily: BW.ffSerif, fontSize: 16, lineHeight: 1.55, color: BW.ink2, margin: 0 }}>
                 {it.what}
@@ -79,7 +87,7 @@ function LabProduction() {
               {/* Metric block */}
               <div style={{ marginTop: 8, padding: "16px 0 18px", borderTop: `1px solid ${BW.ruleL}`, borderBottom: `1px solid ${BW.ruleL}`, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
                 <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700, maxWidth: "16ch" }}>{it.metric}</div>
-                <div style={{ fontFamily: BW.ffG, fontSize: "clamp(16px, 1.8vw, 22px)", fontWeight: 700, color: BW.clay, letterSpacing: "-0.01em", lineHeight: 1.15 }}>{it.metricValue}</div>
+                <div style={{ fontFamily: BW.ffD, fontSize: "clamp(22px, 2.3vw, 30px)", fontWeight: 400, color: BW.inkH, letterSpacing: "-0.02em", lineHeight: 1.1, textAlign: "right" }}>{it.metricValue}</div>
               </div>
 
               <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: BW.ink3, fontWeight: 600, lineHeight: 1.5 }}>
@@ -87,22 +95,23 @@ function LabProduction() {
               </div>
 
               {it.demo && (
-                <button type="button" onClick={() => openTool(it.slug)} style={{
+                <button type="button" className="bdw-lab-demo-btn" onClick={() => openTool(it.slug)} style={{
                   marginTop: "auto",
                   alignSelf: "flex-start",
-                  background: "transparent",
-                  border: `1px solid ${BW.ink}`,
-                  color: BW.ink,
-                  padding: "10px 16px",
+                  background: BW.clay,
+                  border: `1px solid ${BW.clay}`,
+                  color: BW.chalk50,
+                  padding: "13px 22px",
                   borderRadius: 999,
                   fontFamily: BW.ffM,
-                  fontSize: 10,
+                  fontSize: 11,
                   letterSpacing: "0.22em",
                   textTransform: "uppercase",
                   fontWeight: 700,
                   cursor: "pointer",
+                  display: "inline-flex", alignItems: "center", gap: 10,
                 }}>
-                  See the demo →
+                  See the demo <span className="bdw-lab-demo-arrow" aria-hidden="true">→</span>
                 </button>
               )}
             </article>
