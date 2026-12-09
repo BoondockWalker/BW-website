@@ -171,6 +171,7 @@ function BMMasthead() {
             One thing on the desk, most days. A photograph, a quote, a link, a recording — whatever the operator pinned to the wall this morning, with a note on why it matters.
           </p>
         </div>
+        <PublicationSwitcher current="BenchMarks" />
       </div>
     </section>
   );
@@ -1527,7 +1528,6 @@ function BenchMarksPage() {
         }
       `}</style>
       <SiteHeader current="Field Notes" sticky={true} />
-      <NotesNav current="BenchMarks" />
       <BMMasthead />
       <BMCuratorStrip curator={data.curator} />
       <BMToday
