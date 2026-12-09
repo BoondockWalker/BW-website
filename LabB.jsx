@@ -201,8 +201,42 @@ function LabProductionModal({ item, onClose }) {
           {demo.overview}
         </p>
 
+        {/* Recorded walkthrough, framed like a browser window */}
+        {demo.video && (
+          <figure style={{ margin: 0, display: "flex", flexDirection: "column", gap: 12 }}>
+            <div style={{ border: `1.5px solid ${BW.ink}`, background: BW.ink, boxShadow: "0 24px 48px -28px rgba(20,16,12,0.55)" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 7, padding: "9px 12px" }}>
+                {[BW.clay, BW.brass, BW.forest300].map((c, i) => (
+                  <span key={i} aria-hidden="true" style={{ width: 9, height: 9, borderRadius: "50%", background: c, opacity: 0.9 }} />
+                ))}
+                <span style={{ marginLeft: 10, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: BW.chalk50, opacity: 0.75, fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                  {demo.video.label || item.name}
+                </span>
+              </div>
+              <video
+                key={demo.video.src}
+                src={demo.video.src}
+                poster={demo.video.poster}
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+                preload="metadata"
+                aria-label={`${item.name} walkthrough`}
+                style={{ display: "block", width: "100%", height: "auto", background: BW.chalk }}
+              />
+            </div>
+            {demo.video.caption && (
+              <figcaption style={{ fontFamily: BW.ffSerif, fontStyle: "italic", fontSize: 14, lineHeight: 1.5, color: BW.ink2 }}>
+                {demo.video.caption}
+              </figcaption>
+            )}
+          </figure>
+        )}
+
         {/* Screenshots — fall back to a labeled placeholder when the asset is missing */}
-        {demo.screenshots && demo.screenshots.length > 0 && (
+        {!demo.video && demo.screenshots && demo.screenshots.length > 0 && (
           <div style={{ display: "grid", gridTemplateColumns: demo.screenshots.length > 1 ? "repeat(auto-fit, minmax(260px, 1fr))" : "1fr", gap: 20 }}>
             {demo.screenshots.map((s, i) => (
               <figure key={i} style={{ margin: 0, display: "flex", flexDirection: "column", gap: 10 }}>

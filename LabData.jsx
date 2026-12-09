@@ -72,6 +72,7 @@ const BW_LAB = {
         stack: "Claude · revenue model · spend archive · scenario modelling",
         status: "Live",
         demo: {
+          video: { src: "assets/lab/budget-planner-demo.mp4", poster: "assets/lab/budget-planner-demo-poster.jpg", label: "Launch Budget Planner · sample data", caption: "A walkthrough with sample data: switching launch timing, stepping the budget down a level at a time, entering an approved amount, then following what gets funded, scaled back or left out." },
           overview: "Annual marketing planning used to eat weeks: a top-down number came down from finance, a bottom-up stack came up from marketing, and the gap between them got worked by hand in a spreadsheet. The Planner reads both at once — the revenue model, the CAC targets, last year's performance, and the current team's bottom-up draft — then produces an edit-ready plan with the gaps already flagged and defended. Finance and marketing walk into the review already agreeing on the shape of the conversation.",
           screenshots: [
             { src: "assets/lab/budget-planner-01.png", caption: "The channel-by-channel annual view, with finance's top-down target reconciled against the bottom-up build." },
@@ -91,6 +92,7 @@ const BW_LAB = {
         status: "Live",
         caseStudyHref: "case-oneil.html#tool-postage-optimizer",
         demo: {
+          video: { src: "assets/lab/postage-optimizer-demo.mp4", poster: "assets/lab/postage-optimizer-demo-poster.jpg", label: "USPS Promotion Savings Estimator", caption: "A sample health plan runs through the questionnaire and gets its estimated savings range, a priority roadmap, and the promotions it likely qualifies for." },
           overview: "USPS commercial-mail pricing is a maze. Paper weight, piece size, drop zone, carrier route, and a dozen presort rules combine into tiers that save real money when you qualify — and cost real money when you don't. The Optimizer reads a job spec, runs it through the regs, and routes the piece to the cheapest tier it actually qualifies for. The shortcuts the regs manual buries three subsections deep are caught every time, not just when the operator remembers.",
           screenshots: [
             { src: "assets/lab/postage-optimizer-01.png", caption: "A job spec parsed and routed through the tier tree. Qualified tiers in green; disqualified with the specific rule that broke it." },
@@ -110,6 +112,7 @@ const BW_LAB = {
         status: "Live",
         caseStudyHref: "case-oneil.html#tool-comms-audit",
         demo: {
+          video: { src: "assets/lab/comms-audit-demo.mp4", poster: "assets/lab/comms-audit-demo-poster.jpg", label: "Healthcare Communication Assessment", caption: "A sample Medicare Advantage plan picks its challenges, ranks its top priorities, and gets its executive assessment back." },
           overview: "A regulated enterprise's customer communications sprawl across emails, SMS, in-app messages, support macros, and policy letters. Auditing them for voice, compliance, clarity, and readability by hand takes weeks and still misses things. The Audit Tool ingests every surface, scores each piece against the benchmarks the client's own standards define, flags the outliers, and proposes rewrites — so the audit ships in days with a scorecard the compliance team actually trusts.",
           screenshots: [
             { src: "assets/lab/comms-audit-01.png", caption: "The audit scorecard: voice, compliance, clarity, and readability scored channel by channel." },
