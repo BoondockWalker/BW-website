@@ -158,6 +158,38 @@ const NOTE_MARGINALIAS = {
   ],
 };
 
+const NOTE_MOTION_CSS = `
+  .bdw-nt-progress { position: fixed; left: 0; top: 0; height: 3px; width: 100%; background: #C44A2A; transform-origin: left center; transform: scaleX(0); z-index: 3000; pointer-events: none; }
+  .bdw-nt-lede .bdw-nt-drop { display: inline-block; opacity: 0; transform: translateY(18px) rotate(-6deg); transition: opacity 700ms cubic-bezier(.2,.7,.2,1) 150ms, transform 900ms cubic-bezier(.2,.7,.2,1) 150ms; }
+  .bdw-nt-lede.on .bdw-nt-drop { opacity: 1; transform: none; }
+  .bdw-nt-end .bdw-nt-diamond { transform: rotate(-135deg) scale(0); transition: transform 800ms cubic-bezier(.2,.7,.2,1) 100ms; }
+  .bdw-nt-end.on .bdw-nt-diamond { transform: rotate(45deg) scale(1); }
+  .bdw-nt-end .bdw-nt-endrule { transform: scaleX(0); transform-origin: left center; transition: transform 1000ms cubic-bezier(.2,.7,.2,1) 300ms; }
+  .bdw-nt-end.on .bdw-nt-endrule { transform: scaleX(1); }
+  .bdw-nt-pq { position: relative; }
+  .bdw-nt-pq::before, .bdw-nt-pq::after { content: ""; position: absolute; left: 0; right: 0; height: 1.5px; background: #14100C; transform: scaleX(0); transform-origin: left center; transition: transform 900ms cubic-bezier(.2,.7,.2,1); }
+  .bdw-nt-pq::before { top: -1.5px; } .bdw-nt-pq::after { bottom: -1.5px; transform-origin: right center; transition-delay: 150ms; }
+  .bdw-nt-pq.on::before, .bdw-nt-pq.on::after { transform: scaleX(1); }
+  .bdw-nt-star { display: inline-block; animation: bdwNtStar 2.8s ease-in-out infinite; }
+  @keyframes bdwNtStar { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(1.25) rotate(18deg); opacity: 0.75; } }
+  .bdw-nt-pn { transition: background-color 220ms ease; }
+  .bdw-nt-pn:hover, .bdw-nt-pn:focus-visible { background-color: rgba(20,16,12,0.035); }
+  .bdw-nt-pn .bdw-nt-pn-title { transition: color 200ms ease; }
+  .bdw-nt-pn:hover .bdw-nt-pn-title, .bdw-nt-pn:focus-visible .bdw-nt-pn-title { color: #C44A2A !important; }
+  .bdw-nt-pn .bdw-nt-pn-label { display: inline-block; transition: transform 260ms cubic-bezier(.2,.7,.2,1); }
+  .bdw-nt-pn.prev:hover .bdw-nt-pn-label { transform: translateX(-5px); }
+  .bdw-nt-pn.next:hover .bdw-nt-pn-label { transform: translateX(5px); }
+  .bdw-nt-link { background-image: linear-gradient(#C44A2A, #C44A2A); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 1px; transition: background-size 320ms cubic-bezier(.2,.7,.2,1), color 200ms ease; }
+  .bdw-nt-link:hover, .bdw-nt-link:focus-visible { background-size: 100% 1px; color: #C44A2A !important; }
+  @media (prefers-reduced-motion: reduce) {
+    .bdw-nt-lede .bdw-nt-drop, .bdw-nt-end .bdw-nt-diamond, .bdw-nt-end .bdw-nt-endrule { transition: none; opacity: 1; transform: none; }
+    .bdw-nt-end .bdw-nt-diamond { transform: rotate(45deg); }
+    .bdw-nt-pq::before, .bdw-nt-pq::after { transition: none; transform: scaleX(1); }
+    .bdw-nt-star { animation: none; }
+    .bdw-nt-pn .bdw-nt-pn-label { transition: none; transform: none !important; }
+  }
+`;
+
 function NoteDetailPage({ note, themed, marginNotes, drop, related, recirc }) {
   const isMobile = useMediaQuery("(max-width: 900px)");
   const a = FN_AUTHORS[note.author] || {};
@@ -167,6 +199,27 @@ function NoteDetailPage({ note, themed, marginNotes, drop, related, recirc }) {
   const next = idx > 0 ? FN_NOTES[idx - 1] : null; // newer
   const body = NOTE_BODIES[note.slug] || [{ kind: "p", text: "This note is being filed. Check back soon." }];
   const marginalia = NOTE_MARGINALIAS[note.slug] || [];
+
+  // Reading progress: a thin rust bar that fills as you read the article
+  const articleRef = React.useRef(null);
+  const barRef = React.useRef(null);
+  React.useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const el = articleRef.current, bar = barRef.current;
+      if (!el || !bar) return;
+      const r = el.getBoundingClientRect();
+      const span = Math.max(1, r.height - window.innerHeight * 0.55);
+      const t = Math.min(1, Math.max(0, (window.innerHeight * 0.35 - r.top) / span));
+      bar.style.transform = `scaleX(${t})`;
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (raf) cancelAnimationFrame(raf); };
+  }, [note.slug]);
 
   // Footer
   const Foot = () => (
@@ -188,29 +241,31 @@ function NoteDetailPage({ note, themed, marginNotes, drop, related, recirc }) {
 
   return (
     <div style={{ background: BW.chalk, minHeight: "100vh" }}>
+      <style>{NOTE_MOTION_CSS + (window.FN_MOTION_CSS || "")}</style>
+      <div ref={barRef} className="bdw-nt-progress" aria-hidden="true" />
       {/* Hero — kicker, title, dek, meta */}
       <section style={{ background: BW.chalk, borderBottom: `0.75px solid ${BW.ink}` }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", padding: "clamp(36px, 5vw, 72px) clamp(20px, 5vw, 56px) clamp(32px, 4vw, 48px)" }}>
           {/* Vesper lockup — shown only on the "Introducing Vesper"
               launch note; sits above the kicker rail as a product mark. */}
           {note.slug === "introducing-vesper" && (
-            <div style={{ marginBottom: 24 }}>
+            <Reveal kind="fadeIn" style={{ marginBottom: 24 }}>
               <img src="assets/vesper-lockup.svg" alt="Vesper" style={{ display: "block", height: 48, width: "auto" }} />
-            </div>
+            </Reveal>
           )}
           {/* kicker rail */}
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 14, borderBottom: `0.75px solid ${BW.ink}`, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700, flexWrap: "wrap", gap: 10 }}>
+          <Reveal kind="fadeIn" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 14, borderBottom: `0.75px solid ${BW.ink}`, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700, flexWrap: "wrap", gap: 10 }}>
             <span style={{ color: c }}>{note.kicker}</span>
             <span>{note.issue} · {note.date}</span>
-          </div>
+          </Reveal>
           {/* Title */}
-          <h1 style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "normal", fontSize: "clamp(42px, 7vw, 96px)", lineHeight: 0.96, letterSpacing: "-0.02em", margin: "clamp(28px, 4vw, 48px) 0 clamp(20px, 3vw, 28px)", color: BW.inkH, maxWidth: "18ch" }}>
+          <Reveal kind="rise" delay={120} as="h1" style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "normal", fontSize: "clamp(42px, 7vw, 96px)", lineHeight: 0.96, letterSpacing: "-0.02em", margin: "clamp(28px, 4vw, 48px) 0 clamp(20px, 3vw, 28px)", color: BW.inkH, maxWidth: "18ch" }}>
             {note.title}
-          </h1>
+          </Reveal>
           {/* dek */}
-          <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(18px, 2vw, 24px)", lineHeight: 1.45, margin: 0, color: BW.ink2, maxWidth: "44ch" }}>{note.dek}</p>
+          <Reveal kind="rise" delay={280} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(18px, 2vw, 24px)", lineHeight: 1.45, margin: 0, color: BW.ink2, maxWidth: "44ch" }}>{note.dek}</Reveal>
           {/* byline */}
-          <div style={{ marginTop: 32, paddingTop: 18, borderTop: `0.75px solid ${BW.ruleL}`, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 14 }}>
+          <Reveal kind="rise" delay={400} style={{ marginTop: 32, paddingTop: 18, borderTop: `0.75px solid ${BW.ruleL}`, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 14 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
               <span style={{ width: 36, height: 36, borderRadius: "50%", background: BW.ink, color: BW.chalk50, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: BW.ffG, fontSize: 12, fontWeight: 700 }}>{a.initials || "MN"}</span>
               <div>
@@ -218,7 +273,7 @@ function NoteDetailPage({ note, themed, marginNotes, drop, related, recirc }) {
                 <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink3, fontWeight: 600, marginTop: 2 }}>{a.role || "Bureau"}</div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -227,7 +282,9 @@ function NoteDetailPage({ note, themed, marginNotes, drop, related, recirc }) {
         <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 clamp(20px, 5vw, 56px)" }}>
           <figure style={{ margin: 0, borderLeft: `0.75px solid ${BW.ink}`, borderRight: `0.75px solid ${BW.ink}` }}>
             <div style={{ aspectRatio: "16/7", position: "relative", overflow: "hidden", borderBottom: `0.75px solid ${BW.ink}` }}>
-              <FNArt kind={note.art} color={c} caption={`fig. 01 · ${note.kicker.toLowerCase()}`} image={note.image} alt={note.imageAlt} />
+              <Reveal kind="wipe" delay={200} style={{ position: "absolute", inset: 0 }}>
+                <FNArt kind={note.art} color={c} caption={`fig. 01 · ${note.kicker.toLowerCase()}`} image={note.image} alt={note.imageAlt} />
+              </Reveal>
             </div>
             <figcaption style={{ padding: "12px 18px", fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink3, fontWeight: 600, display: "flex", justifyContent: "flex-end", flexWrap: "wrap", gap: 10 }}>
               <span>BDW Lab · 2026</span>
@@ -240,19 +297,19 @@ function NoteDetailPage({ note, themed, marginNotes, drop, related, recirc }) {
       <section style={{ background: BW.chalk, paddingTop: "clamp(48px, 6vw, 96px)", paddingBottom: "clamp(48px, 5vw, 72px)" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 clamp(20px, 5vw, 56px)", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 1fr) 240px", gap: "clamp(28px, 4vw, 64px)" }}>
           {/* Article column */}
-          <article style={{ maxWidth: 660 }}>
+          <article ref={articleRef} style={{ maxWidth: 660 }}>
             {body.map((b, i) => <NoteBlock key={i} block={b} idx={i} drop={drop} />)}
             {/* End ornament */}
-            <div style={{ marginTop: 28, display: "flex", alignItems: "center", gap: 14 }}>
-              <span style={{ width: 14, height: 14, background: c, transform: "rotate(45deg)", display: "inline-block" }} />
-              <span style={{ flex: 1, height: 0.75, background: BW.ink }} />
+            <Reveal kind="fadeIn" className="bdw-nt-end" style={{ marginTop: 28, display: "flex", alignItems: "center", gap: 14 }}>
+              <span className="bdw-nt-diamond" style={{ width: 14, height: 14, background: c, display: "inline-block" }} />
+              <span className="bdw-nt-endrule" style={{ flex: 1, height: 0.75, background: BW.ink }} />
               <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700 }}>— Filed</span>
-            </div>
+            </Reveal>
           </article>
 
           {/* Side rail — marginalia + share */}
           {!isMobile && (
-            <aside style={{ display: "flex", flexDirection: "column", gap: 32, position: "sticky", top: 32, alignSelf: "start" }}>
+            <Reveal kind="fadeIn" delay={300} as="aside" style={{ display: "flex", flexDirection: "column", gap: 32, position: "sticky", top: 32, alignSelf: "start" }}>
               {marginNotes && (
                 <div style={{ borderLeft: `2px solid ${c}`, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 22 }}>
                   <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700 }}>Margin notes</div>
@@ -266,9 +323,9 @@ function NoteDetailPage({ note, themed, marginNotes, drop, related, recirc }) {
               )}
               <div style={{ borderTop: `0.75px solid ${BW.ruleL}`, paddingTop: 20, display: "flex", flexDirection: "column", gap: 12 }}>
                 <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700 }}>Tip the editor</div>
-                <p style={{ fontFamily: BW.ffSerif, fontSize: 14, lineHeight: 1.5, margin: 0, color: BW.ink2 }}>Replied to a sentence and want to argue with it? <a href="mailto:hello@boondockwalker.com" style={{ color: BW.ink, textDecoration: "none", borderBottom: `0.75px solid ${BW.ink}` }}>hello@boondockwalker.com</a></p>
+                <p style={{ fontFamily: BW.ffSerif, fontSize: 14, lineHeight: 1.5, margin: 0, color: BW.ink2 }}>Replied to a sentence and want to argue with it? <a href="mailto:hello@boondockwalker.com" className="bdw-nt-link" style={{ color: BW.ink, textDecoration: "none", borderBottom: `0.75px solid ${BW.ink}` }}>hello@boondockwalker.com</a></p>
               </div>
-            </aside>
+            </Reveal>
           )}
         </div>
       </section>
@@ -276,18 +333,18 @@ function NoteDetailPage({ note, themed, marginNotes, drop, related, recirc }) {
       {/* Pull quote, full bleed */}
       <section style={{ background: BW.ink, color: BW.chalk50, padding: "clamp(48px, 6vw, 96px) clamp(20px, 5vw, 56px)", borderTop: `0.75px solid ${BW.ink}`, borderBottom: `0.75px solid ${BW.ink}` }}>
         <div style={{ maxWidth: 1000, margin: "0 auto", textAlign: "center" }}>
-          <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 24 }}>★ The take</div>
-          <blockquote style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(28px, 4.5vw, 56px)", lineHeight: 1.1, letterSpacing: "-0.02em", margin: 0, color: BW.chalk50 }}>
+          <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 24 }}><span className="bdw-nt-star" aria-hidden="true">★</span> The take</div>
+          <Reveal kind="rise" delay={120} as="blockquote" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(28px, 4.5vw, 56px)", lineHeight: 1.1, letterSpacing: "-0.02em", margin: 0, color: BW.chalk50 }}>
             "The receipts of having survived are an asset operators buy — but only if you stop apologizing for the year on the door."
-          </blockquote>
-          <div style={{ marginTop: 28, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.chalk3, fontWeight: 700 }}>— {note.author} · {note.issue}</div>
+          </Reveal>
+          <Reveal kind="fadeIn" delay={450} style={{ marginTop: 28, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.chalk3, fontWeight: 700 }}>— {note.author} · {note.issue}</Reveal>
         </div>
       </section>
 
       {/* Author byline + author's other notes */}
       <section style={{ background: BW.chalk, borderBottom: `0.75px solid ${BW.ink}` }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", padding: "clamp(40px, 5vw, 64px) clamp(20px, 5vw, 56px)", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1.4fr", gap: "clamp(28px, 4vw, 56px)", alignItems: "start" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <Reveal kind="rise" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700 }}>About the writer</div>
             <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
               <span style={{ width: 64, height: 64, borderRadius: "50%", background: BW.ink, color: BW.chalk50, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: BW.ffG, fontSize: 22, fontWeight: 700 }}>{a.initials || "MN"}</span>
@@ -297,15 +354,19 @@ function NoteDetailPage({ note, themed, marginNotes, drop, related, recirc }) {
               </div>
             </div>
             <p style={{ fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.55, margin: 0, color: BW.ink2, maxWidth: "40ch" }}>Principal of the bureau since 2015. Writes about positioning, demand, and what wholesale operators forget to say about themselves on the homepage.</p>
-            <a href="#" style={{ marginTop: 4, fontFamily: BW.ffG, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 700, color: BW.ink, textDecoration: "none", borderBottom: `0.75px solid ${BW.ink}`, paddingBottom: 3, alignSelf: "flex-start" }}>All notes by {note.author.split(" ").slice(-1)[0]} →</a>
-          </div>
+            <a href="#" className="bdw-nt-link" style={{ marginTop: 4, fontFamily: BW.ffG, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 700, color: BW.ink, textDecoration: "none", borderBottom: `0.75px solid ${BW.ink}`, paddingBottom: 3, alignSelf: "flex-start" }}>All notes by {note.author.split(" ").slice(-1)[0]} →</a>
+          </Reveal>
 
           {recirc && (
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700 }}>Filed under {note.tag.toLowerCase()}</div>
-              <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 18 }}>
-                {related.map(n => <FNCard key={n.slug} note={n} size="M" themed={themed} />)}
-              </div>
+              <Reveal kind="cascade" stagger={110} delay={150} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 18 }}>
+                {related.map(n => (
+                  <div key={n.slug} style={{ display: "flex" }}>
+                    <FNCard note={n} size="M" themed={themed} />
+                  </div>
+                ))}
+              </Reveal>
             </div>
           )}
         </div>
@@ -315,20 +376,20 @@ function NoteDetailPage({ note, themed, marginNotes, drop, related, recirc }) {
       <section style={{ background: BW.chalk50, borderBottom: `0.75px solid ${BW.ink}` }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", padding: "clamp(28px, 3vw, 40px) clamp(20px, 5vw, 56px)", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 0 }}>
           {prev ? (
-            <a href={`note.html?slug=${prev.slug}`} style={{ padding: "20px 24px", borderRight: !isMobile ? `0.75px solid ${BW.ink}` : 0, borderBottom: isMobile ? `0.75px solid ${BW.ink}` : 0, color: BW.ink, textDecoration: "none", display: "flex", flexDirection: "column", gap: 6 }}>
-              <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>← Older · {prev.issue}</span>
-              <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 22, lineHeight: 1.1, color: BW.inkH }}>{prev.title}</span>
+            <a href={`note.html?slug=${prev.slug}`} className="bdw-nt-pn prev" style={{ padding: "20px 24px", borderRight: !isMobile ? `0.75px solid ${BW.ink}` : 0, borderBottom: isMobile ? `0.75px solid ${BW.ink}` : 0, color: BW.ink, textDecoration: "none", display: "flex", flexDirection: "column", gap: 6 }}>
+              <span className="bdw-nt-pn-label" style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>← Older · {prev.issue}</span>
+              <span className="bdw-nt-pn-title" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 22, lineHeight: 1.1, color: BW.inkH }}>{prev.title}</span>
             </a>
           ) : <div />}
           {next ? (
-            <a href={`note.html?slug=${next.slug}`} style={{ padding: "20px 24px", color: BW.ink, textDecoration: "none", display: "flex", flexDirection: "column", gap: 6, alignItems: "flex-end", textAlign: "right" }}>
-              <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>Newer · {next.issue} →</span>
-              <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 22, lineHeight: 1.1, color: BW.inkH }}>{next.title}</span>
+            <a href={`note.html?slug=${next.slug}`} className="bdw-nt-pn next" style={{ padding: "20px 24px", color: BW.ink, textDecoration: "none", display: "flex", flexDirection: "column", gap: 6, alignItems: "flex-end", textAlign: "right" }}>
+              <span className="bdw-nt-pn-label" style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>Newer · {next.issue} →</span>
+              <span className="bdw-nt-pn-title" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 22, lineHeight: 1.1, color: BW.inkH }}>{next.title}</span>
             </a>
           ) : (
             <div style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 6, alignItems: "flex-end", textAlign: "right" }}>
               <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>This is the latest issue</span>
-              <a href="field-notes.html" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 22, lineHeight: 1.1, color: BW.inkH, textDecoration: "none", borderBottom: `0.75px solid ${BW.ink}` }}>Back to the archive →</a>
+              <a href="field-notes.html" className="bdw-nt-link" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 22, lineHeight: 1.1, color: BW.inkH, textDecoration: "none", borderBottom: `0.75px solid ${BW.ink}` }}>Back to the archive →</a>
             </div>
           )}
         </div>
@@ -336,9 +397,9 @@ function NoteDetailPage({ note, themed, marginNotes, drop, related, recirc }) {
 
       {/* Newsletter */}
       <section style={{ background: BW.chalk, padding: "clamp(40px, 5vw, 72px) clamp(20px, 5vw, 56px)", borderBottom: `0.75px solid ${BW.ink}` }}>
-        <div style={{ maxWidth: 700, margin: "0 auto" }}>
+        <Reveal kind="rise" style={{ maxWidth: 700, margin: "0 auto" }}>
           <FNNewsletterRail />
-        </div>
+        </Reveal>
       </section>
 
       <Foot />
@@ -350,28 +411,28 @@ function NoteBlock({ block, idx, drop }) {
   const styleCommon = { fontFamily: BW.ffSerif, fontSize: 19, lineHeight: 1.6, color: BW.ink, margin: "0 0 22px" };
   if (block.kind === "lede") {
     return (
-      <p style={styleCommon}>
+      <Reveal kind="fadeIn" as="p" className="bdw-nt-lede" style={styleCommon}>
         {drop && (
-          <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "5.4em", lineHeight: 0.85, float: "left", marginRight: 22, marginTop: 6, marginBottom: -6, paddingRight: "0.08em", color: BW.clay, letterSpacing: "-0.015em" }}>
+          <span className="bdw-nt-drop" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "5.4em", lineHeight: 0.85, float: "left", marginRight: 22, marginTop: 6, marginBottom: -6, paddingRight: "0.08em", color: BW.clay, letterSpacing: "-0.015em" }}>
             {block.text.charAt(0)}
           </span>
         )}
         {drop ? block.text.slice(1) : block.text}
-      </p>
+      </Reveal>
     );
   }
   if (block.kind === "p") return <p style={styleCommon}>{block.text}</p>;
   if (block.kind === "h2") return (
-    <h2 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(28px, 3vw, 36px)", lineHeight: 1.05, letterSpacing: "-0.02em", margin: "44px 0 18px", color: BW.inkH }}>{block.text}</h2>
+    <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(28px, 3vw, 36px)", lineHeight: 1.05, letterSpacing: "-0.02em", margin: "44px 0 18px", color: BW.inkH }}>{block.text}</Reveal>
   );
   if (block.kind === "pullquote") return (
-    <aside style={{ borderTop: `1.5px solid ${BW.ink}`, borderBottom: `1.5px solid ${BW.ink}`, padding: "28px 0", margin: "32px 0", display: "flex", flexDirection: "column", gap: 12 }}>
+    <Reveal kind="rise" as="aside" className="bdw-nt-pq" style={{ borderTop: `1.5px solid transparent`, borderBottom: `1.5px solid transparent`, padding: "28px 0", margin: "32px 0", display: "flex", flexDirection: "column", gap: 12 }}>
       <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(22px, 2.6vw, 30px)", lineHeight: 1.18, letterSpacing: "-0.015em", color: BW.inkH }}>"{block.text}"</div>
       <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>— {block.attr}</div>
-    </aside>
+    </Reveal>
   );
   if (block.kind === "ol") return (
-    <ol style={{ fontFamily: BW.ffSerif, fontSize: 18, lineHeight: 1.55, color: BW.ink, margin: "0 0 28px", paddingLeft: 0, listStyle: "none", counterReset: "li" }}>
+    <Reveal kind="cascade" stagger={90} as="ol" style={{ fontFamily: BW.ffSerif, fontSize: 18, lineHeight: 1.55, color: BW.ink, margin: "0 0 28px", paddingLeft: 0, listStyle: "none", counterReset: "li" }}>
       {block.items.map((it, i) => {
         // Bold the leading label when the item is in one of our
         // two editorial list patterns:
@@ -393,7 +454,7 @@ function NoteBlock({ block, idx, drop }) {
           </li>
         );
       })}
-    </ol>
+    </Reveal>
   );
   if (block.kind === "endnote") return (
     <p style={{ fontFamily: BW.ffSerif, fontStyle: "italic", fontSize: 14.5, lineHeight: 1.55, color: BW.ink2, margin: "32px 0 0", paddingTop: 18, borderTop: `0.75px solid ${BW.ruleL}` }}>{block.text}</p>
