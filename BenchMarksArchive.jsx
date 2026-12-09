@@ -446,7 +446,7 @@ function BMBrowse({ artifacts }) {
     <section id="browse" style={{ background: BW.chalk, borderBottom: `1.5px solid ${BW.ink}`, scrollMarginTop: 80 }}>
       <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(48px, 6vw, 80px) clamp(20px, 5vw, 64px)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 24, flexWrap: "wrap" }}>
-          <span>§05</span>
+          <span>§03</span>
           <span style={{ width: 28, height: 1, background: BW.clay }} />
           <span>Browse the desk</span>
           <span style={{ flex: 1, height: 1, background: BW.ruleL, minWidth: 32 }} />

@@ -3,9 +3,8 @@
    Visual sibling of Field Notes — same editorial rhythm, slightly more curated/quiet.
    §01 Masthead   — "From the desk" eyebrow + Italic display H1
    §02 Today      — full-bleed artifact hero (image|quote|link|audio) + commentary + actions
-   §03 On the desk — three-column current reading/listening/arguing
-   §04 Edits      — numbered list of recent edits to thinking
-   §05 Recent     — last 30 artifacts compact card grid → archive
+   §03 Browse     — filterable artifact grid (BMBrowse, in BenchMarksArchive.jsx) → archive
+   §04 From Field Notes — latest blog dispatches
    §06 Footer     — matches field-notes.html
 */
 
@@ -1536,7 +1535,6 @@ function BenchMarksPage() {
       {typeof window.BMBrowse === "function"
         ? <BMBrowse artifacts={publishedArtifacts} />
         : <BMRecent artifacts={publishedArtifacts} todayId={todayPick ? todayPick.id : null} />}
-      <BMDesk desk={data.desk} />
       <BMRecentPosts posts={typeof FN_NOTES !== "undefined" ? FN_NOTES : []} />
       <BMFooter />
       {/* Off-screen mount for IG share-card capture. Stays in the page tree so
