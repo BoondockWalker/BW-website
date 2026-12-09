@@ -171,22 +171,22 @@ window.BW_CASE_DETAIL = {
       cta: { href: "lab.html#tool-comms-audit", label: "See the full demo →" },
     },
 
-    /* -- AI tool spotlight: USPS Postage Optimizer -------------------
-       Same cascade pattern as §07 Comms Audit. Primary: the tier
-       solver with qualified / failed tiers. Secondary: the campaign
-       savings view. Accent: the job-spec intake. */
+    /* -- Tool spotlight: USPS Promotion Savings Estimator ----------
+       Same cascade pattern as §07. Primary: the estimate (savings range
+       and priority roadmap). Secondary: the ranked promotion cards.
+       Accent: the first step of the questionnaire. */
     {
       kind: "overlap",
       id: "tool-postage-optimizer",
-      eyebrow: "§07.5 · AI · USPS Postage Optimizer",
-      title: "A postage router that catches every tier shortcut buried in the regs.",
+      eyebrow: "§07.5 · USPS Promotion Savings Estimator",
+      title: "An estimator that shows mailers which USPS promotions they're missing.",
       aspect: "16/11",
       items: [
-        { src: `${BASE}/postage-optimizer-tiers.webp`, alt: "USPS Postage Optimizer — tier solver, qualified and failed tiers", top: "0%", left: "0%", width: "54%", z: 1 },
-        { src: `${BASE}/postage-optimizer-savings.webp`, alt: "USPS Postage Optimizer — campaign savings view across a quarter of drops", bottom: "0%", right: "0%", width: "54%", z: 2 },
-        { src: `${BASE}/postage-optimizer-spec.webp`, alt: "USPS Postage Optimizer — job-spec intake", top: "8%", right: "4%", width: "34%", z: 3 },
+        { src: `${BASE}/usps-estimate.webp`, alt: "USPS Promotion Savings Estimator — estimated savings range and priority roadmap", top: "0%", left: "0%", width: "54%", z: 1 },
+        { src: `${BASE}/usps-promotions.webp`, alt: "USPS Promotion Savings Estimator — promotions ranked by value, with deadlines and design requirements", bottom: "0%", right: "0%", width: "54%", z: 2 },
+        { src: `${BASE}/usps-intake.webp`, alt: "USPS Promotion Savings Estimator — the first step of the questionnaire", top: "8%", right: "4%", width: "34%", z: 3 },
       ],
-      caption: { label: "fig. 07.5 · Postage Optimizer", title: "USPS Postage Optimizer — AI-powered direct-mail router" },
+      caption: { label: "fig. 07.5 · Savings Estimator", title: "USPS Promotion Savings Estimator — a lead-generation tool for O'Neil's postal team" },
       cta: { href: "lab.html#tool-postage-optimizer", label: "See the full demo →" },
     },
 
