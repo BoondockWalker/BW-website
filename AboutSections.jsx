@@ -71,7 +71,9 @@ function AboutBgPattern() {
 function AboutHero({ showDiagram }) {
   const isMobile = useMediaQuery("(max-width: 900px)");
   return (
-    <section style={{ background: BW.chalk, color: BW.ink, fontFamily: BW.ffG, borderBottom: `0.75px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
+    <section style={{ background: BW.chalk, color: BW.ink, fontFamily: BW.ffG, borderBottom: `0.75px solid ${BW.ink}`, position: "relative", overflow: "hidden" , isolation: "isolate" }}>
+      {/* Subtle diagonal texture, matching the Lab and Capabilities sections */}
+      <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: -1, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.04) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
       <AboutBgPattern />
       <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(24px, 4vw, 40px) clamp(20px, 5vw, 64px) clamp(48px, 6vw, 80px)", position: "relative", zIndex: 1 }}>
         {/* Top editorial rail */}
@@ -311,7 +313,9 @@ function AboutHeroDiagram() {
 function AboutCodes({ codes }) {
   const isMobile = useMediaQuery("(max-width: 900px)");
   return (
-    <section style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(56px, 7vw, 112px) clamp(20px, 5vw, 64px)", borderBottom: `0.75px solid ${BW.ink}` }}>
+    <section style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(56px, 7vw, 112px) clamp(20px, 5vw, 64px)", borderBottom: `0.75px solid ${BW.ink}` , isolation: "isolate", position: "relative" }}>
+      {/* Subtle diagonal texture, matching the Lab and Capabilities sections */}
+      <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: -1, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.04) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
       <div style={{ maxWidth: 1240, margin: "0 auto" }}>
         <Reveal kind="rise" style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: 14, borderBottom: `0.75px solid ${BW.ink}`, marginBottom: "clamp(36px, 4vw, 56px)", flexWrap: "wrap", gap: 12 }}>
           <Eyebrow color={BW.clay}>The codes we work by</Eyebrow>
@@ -371,7 +375,9 @@ function AboutBuild({ panels }) {
 function AboutTeam({ team }) {
   const isMobile = useMediaQuery("(max-width: 900px)");
   return (
-    <section style={{ background: BW.chalk, color: BW.ink, padding: "clamp(56px, 7vw, 112px) clamp(20px, 5vw, 64px)", borderBottom: `0.75px solid ${BW.ink}` }}>
+    <section style={{ background: BW.chalk, color: BW.ink, padding: "clamp(56px, 7vw, 112px) clamp(20px, 5vw, 64px)", borderBottom: `0.75px solid ${BW.ink}` , isolation: "isolate", position: "relative" }}>
+      {/* Subtle diagonal texture, matching the Lab and Capabilities sections */}
+      <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: -1, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.04) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
       <div style={{ maxWidth: 1240, margin: "0 auto" }}>
         <Reveal kind="rise" style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: 14, borderBottom: `0.75px solid ${BW.ink}`, marginBottom: "clamp(36px, 4vw, 56px)", flexWrap: "wrap", gap: 12 }}>
           <Eyebrow color={BW.clay}>The principals</Eyebrow>
@@ -407,7 +413,9 @@ function AboutTeam({ team }) {
 function AboutShelfLedger({ shelf, ledger }) {
   const isMobile = useMediaQuery("(max-width: 900px)");
   return (
-    <section style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(56px, 7vw, 112px) clamp(20px, 5vw, 64px)", borderBottom: `0.75px solid ${BW.ink}` }}>
+    <section style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(56px, 7vw, 112px) clamp(20px, 5vw, 64px)", borderBottom: `0.75px solid ${BW.ink}` , isolation: "isolate", position: "relative" }}>
+      {/* Subtle diagonal texture, matching the Lab and Capabilities sections */}
+      <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: -1, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.04) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
       <div style={{ maxWidth: 1240, margin: "0 auto", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.5fr 1fr", gap: "clamp(36px, 4vw, 64px)" }}>
         {/* Shelf */}
         <div>
