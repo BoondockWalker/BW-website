@@ -110,6 +110,79 @@ function LabThesis() {
   );
 }
 
+/* The house rules pinned to the scroll (desktop), as on the About page:
+   the big number and the rule stay put on the left and change as you
+   scroll, while the notes move past on the right. */
+function LabRulesPinned({ codes }) {
+  const [cur, setCur] = React.useState(0);
+  const refs = React.useRef([]);
+  React.useEffect(() => {
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const line = window.innerHeight * 0.45;
+        let best = 0, bestD = Infinity;
+        refs.current.forEach((el, i) => {
+          if (!el) return;
+          const r = el.getBoundingClientRect();
+          const d = Math.abs(r.top + r.height / 2 - line);
+          if (d < bestD) { bestD = d; best = i; }
+        });
+        setCur(best);
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+  }, []);
+  const c = codes[cur];
+  const n = codes.length;
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: "clamp(40px, 6vw, 96px)", borderTop: `0.75px solid ${BW.chalk50}` }}>
+      <style>{`
+        .lab-pin-swap { animation: labPinSwap 520ms cubic-bezier(.2,.8,.2,1) both; }
+        @keyframes labPinSwap { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+        .lab-pin-num { animation: labPinNum 700ms cubic-bezier(.2,.8,.2,1) both; }
+        @keyframes labPinNum { from { color: transparent; transform: translateY(14px); } to { color: ${BW.clay300}; transform: none; } }
+        .lab-pin-note { transition: color 300ms ease, box-shadow 300ms ease; }
+        @media (prefers-reduced-motion: reduce) { .lab-pin-swap, .lab-pin-num { animation: none; } }
+      `}</style>
+      {/* left: pinned */}
+      <div style={{ position: "relative" }}>
+        <div style={{ position: "sticky", top: "clamp(110px, 18vh, 170px)", paddingTop: "clamp(28px, 3vw, 44px)" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.24em", color: BW.chalk3, fontWeight: 700, marginBottom: 18 }}>
+            <span>{c.n} / {String(n).padStart(2, "0")}</span>
+            <span aria-hidden style={{ position: "relative", flex: "0 0 120px", height: 2, background: "rgba(244,236,218,0.18)" }}>
+              <span style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${((cur + 1) / n) * 100}%`, background: BW.clay300, transition: "width 500ms cubic-bezier(.2,.8,.2,1)" }} />
+            </span>
+          </div>
+          <div key={c.n} aria-hidden="true" className="lab-pin-num" style={{ fontFamily: BW.ffD, fontSize: "clamp(96px, 11vw, 168px)", lineHeight: 0.8, letterSpacing: "-0.05em", color: BW.clay300, WebkitTextStroke: `1.25px ${BW.clay300}` }}>{c.n}</div>
+          <div key={`t${c.n}`} className="lab-pin-swap" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(32px, 3.4vw, 50px)", lineHeight: 1.04, letterSpacing: "-0.025em", color: BW.chalk50, marginTop: 22, maxWidth: "14ch" }}>{c.head}.</div>
+        </div>
+      </div>
+      {/* right: the notes scroll past */}
+      <ol style={{ listStyle: "none", margin: 0, padding: "clamp(28px, 3vw, 44px) 0 0" }}>
+        {codes.map((r, i) => {
+          const on = i === cur;
+          return (
+            <li key={r.n} ref={(el) => { refs.current[i] = el; }} className="lab-pin-note"
+              style={{ padding: "clamp(22px, 2.6vw, 34px) 0 clamp(22px, 2.6vw, 34px) 24px", borderBottom: `0.75px solid ${"rgba(244,236,218,0.18)"}`, boxShadow: on ? `inset 3px 0 0 ${BW.clay300}` : `inset 1px 0 0 ${"rgba(244,236,218,0.18)"}` }}>
+              <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 8 }}>
+                <span style={{ fontFamily: BW.ffM, fontSize: 10.5, letterSpacing: "0.2em", color: on ? BW.clay300 : BW.chalk3, fontWeight: 700, transition: "color 300ms ease" }}>{r.n}</span>
+                <h3 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(19px, 1.6vw, 22px)", lineHeight: 1.15, margin: 0, color: on ? BW.chalk50 : BW.chalk2, transition: "color 300ms ease" }}>{r.head}.</h3>
+              </div>
+              <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(16px, 1.3vw, 18px)", lineHeight: 1.6, margin: 0, color: on ? BW.chalk50 : BW.chalk2, transition: "color 300ms ease" }}>{r.body}</p>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
+
 /* §03 — How the Lab runs. Forest surface. The six house rules.
    This is the section that does the differentiating work. */
 function LabRules() {
@@ -117,7 +190,7 @@ function LabRules() {
   const d = BW_LAB.rules;
 
   return (
-    <section id="rules" style={{ background: BW.forest, color: BW.chalk50, fontFamily: BW.ffG, borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden", scrollMarginTop: 80 }}>
+    <section id="rules" style={{ background: BW.forest, color: BW.chalk50, fontFamily: BW.ffG, borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "clip", scrollMarginTop: 80 }}>
       <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.04) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "screen", pointerEvents: "none" }} />
       <div style={{ position: "relative", maxWidth: 1440, margin: "0 auto", padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)" }}>
         <Reveal kind="rise" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay300, fontWeight: 700, marginBottom: 28, flexWrap: "wrap" }}>
@@ -135,31 +208,21 @@ function LabRules() {
           </p>
         </Reveal>
 
-        <Reveal kind="cascade" stagger={100} delay={280} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(2, 1fr)", borderTop: `1px solid rgba(244,236,218,0.18)`, borderBottom: `1px solid rgba(244,236,218,0.18)` }}>
-          {d.items.map((it, i) => {
-            const isRightCol = !isMobile && i % 2 === 1;
-            const isLastRow = !isMobile && i >= d.items.length - 2;
-            return (
-              <div key={it.n} style={{
-                padding: "32px clamp(16px, 3vw, 36px) 36px",
-                borderRight: isMobile ? "none" : isRightCol ? "none" : `1px solid rgba(244,236,218,0.18)`,
-                borderBottom: isLastRow ? "none" : `1px solid rgba(244,236,218,0.18)`,
-                display: "flex", flexDirection: "column", gap: 14,
-              }}>
-                <div style={{ display: "flex", alignItems: "baseline", gap: 14 }}>
-                  <span style={{ fontFamily: BW.ffG, fontSize: 28, fontWeight: 700, color: BW.clay300, letterSpacing: "-0.02em", lineHeight: 1 }}>{it.n}</span>
-                  <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.chalk3, fontWeight: 700 }}>Rule {it.n}</span>
+        {isMobile ? (
+          <ol style={{ listStyle: "none", padding: 0, margin: 0, borderTop: `1px solid rgba(244,236,218,0.18)` }}>
+            {d.items.map((it) => (
+              <li key={it.n} style={{ padding: "22px 0", borderBottom: `1px solid rgba(244,236,218,0.18)` }}>
+                <div style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
+                  <span style={{ fontFamily: BW.ffD, fontSize: 34, lineHeight: 0.9, color: BW.clay300, letterSpacing: "-0.03em" }}>{it.n}</span>
+                  <h3 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: 24, lineHeight: 1.1, letterSpacing: "-0.015em", margin: 0, color: BW.chalk50 }}>{it.head}.</h3>
                 </div>
-                <h3 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(22px, 2.4vw, 28px)", lineHeight: 1.15, letterSpacing: "-0.015em", margin: 0, color: BW.chalk50, maxWidth: "26ch" }}>
-                  {it.head}.
-                </h3>
-                <p style={{ fontFamily: BW.ffSerif, fontSize: 16, lineHeight: 1.6, color: BW.chalk2, margin: 0, maxWidth: "48ch" }}>
-                  {it.body}
-                </p>
-              </div>
-            );
-          })}
-        </Reveal>
+                <p style={{ fontFamily: BW.ffSerif, fontSize: 16, lineHeight: 1.55, margin: "10px 0 0", color: BW.chalk2 }}>{it.body}</p>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <LabRulesPinned codes={d.items} />
+        )}
 
         <Reveal kind="fadeIn" delay={200} style={{ marginTop: 28, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
           <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.chalk3, fontWeight: 600 }}>BDW · Lab · House rules v1</span>
