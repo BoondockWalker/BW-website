@@ -146,7 +146,7 @@ function LabRulesPinned({ codes }) {
         @keyframes labPinSwap { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
         .lab-pin-num { animation: labPinNum 700ms cubic-bezier(.2,.8,.2,1) both; }
         @keyframes labPinNum { from { color: transparent; transform: translateY(14px); } to { color: ${BW.clay300}; transform: none; } }
-        .lab-pin-note { transition: color 300ms ease, box-shadow 300ms ease; }
+        .lab-pin-note { transition: color 300ms ease, box-shadow 300ms ease, background-color 400ms ease; }
         @media (prefers-reduced-motion: reduce) { .lab-pin-swap, .lab-pin-num { animation: none; } }
       `}</style>
       {/* left: pinned */}
@@ -168,7 +168,7 @@ function LabRulesPinned({ codes }) {
           const on = i === cur;
           return (
             <li key={r.n} ref={(el) => { refs.current[i] = el; }} className="lab-pin-note"
-              style={{ padding: "clamp(22px, 2.6vw, 34px) 0 clamp(22px, 2.6vw, 34px) 24px", borderBottom: `0.75px solid ${"rgba(244,236,218,0.18)"}`, boxShadow: on ? `inset 3px 0 0 ${BW.clay300}` : `inset 1px 0 0 ${"rgba(244,236,218,0.18)"}` }}>
+              style={{ padding: "clamp(22px, 2.6vw, 34px) 24px clamp(22px, 2.6vw, 34px) 24px", borderBottom: "0.75px solid rgba(244,236,218,0.18)", background: on ? "rgba(244,236,218,0.07)" : "transparent", boxShadow: on ? `inset 3px 0 0 ${BW.clay300}` : "inset 1px 0 0 rgba(244,236,218,0.18)" }}>
               <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 8 }}>
                 <span style={{ fontFamily: BW.ffM, fontSize: 10.5, letterSpacing: "0.2em", color: on ? BW.clay300 : BW.chalk3, fontWeight: 700, transition: "color 300ms ease" }}>{r.n}</span>
                 <h3 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(19px, 1.6vw, 22px)", lineHeight: 1.15, margin: 0, color: on ? BW.chalk50 : BW.chalk2, transition: "color 300ms ease" }}>{r.head}.</h3>

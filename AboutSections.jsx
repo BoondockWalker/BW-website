@@ -349,7 +349,7 @@ function AboutRulesPinned({ codes }) {
         @keyframes abPinSwap { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
         .ab-pin-num { animation: abPinNum 700ms cubic-bezier(.2,.8,.2,1) both; }
         @keyframes abPinNum { from { color: transparent; transform: translateY(14px); } to { color: ${BW.clay}; transform: none; } }
-        .ab-pin-note { transition: color 300ms ease, box-shadow 300ms ease; }
+        .ab-pin-note { transition: color 300ms ease, box-shadow 300ms ease, background-color 400ms ease; }
         @media (prefers-reduced-motion: reduce) { .ab-pin-swap, .ab-pin-num { animation: none; } }
       `}</style>
       {/* left: pinned */}
@@ -371,7 +371,7 @@ function AboutRulesPinned({ codes }) {
           const on = i === cur;
           return (
             <li key={r.num} ref={(el) => { refs.current[i] = el; }} className="ab-pin-note"
-              style={{ padding: "clamp(22px, 2.6vw, 34px) 0 clamp(22px, 2.6vw, 34px) 24px", borderBottom: `0.75px solid ${BW.ruleL}`, boxShadow: on ? `inset 3px 0 0 ${BW.clay}` : `inset 1px 0 0 ${BW.ruleL}` }}>
+              style={{ padding: "clamp(22px, 2.6vw, 34px) 24px clamp(22px, 2.6vw, 34px) 24px", borderBottom: `0.75px solid ${BW.ruleL}`, background: on ? "rgba(255,255,255,0.7)" : "transparent", boxShadow: on ? `inset 3px 0 0 ${BW.clay}` : `inset 1px 0 0 ${BW.ruleL}` }}>
               <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 8 }}>
                 <span style={{ fontFamily: BW.ffM, fontSize: 10.5, letterSpacing: "0.2em", color: on ? BW.clay : BW.ink3, fontWeight: 700, transition: "color 300ms ease" }}>{r.num}</span>
                 <h3 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(19px, 1.6vw, 22px)", lineHeight: 1.15, margin: 0, color: on ? BW.inkH : BW.ink2, transition: "color 300ms ease" }}>{r.title}</h3>
