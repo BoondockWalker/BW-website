@@ -450,7 +450,7 @@ function LabSpecimens() {
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5 L19 12 L8 19 Z" /></svg>
                     </span>
                     <span aria-hidden style={{ position: "absolute", left: 16, bottom: 12, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.chalk50, fontWeight: 700 }}>
-                      Concept walkthrough · 0:54
+                      Concept walkthrough · 0:55
                     </span>
                   </button>
                 )}
