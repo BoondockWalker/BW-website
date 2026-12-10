@@ -7,8 +7,8 @@
      - prefers white space and floating imagery over filled boxes
    Composition is data-driven via window.BW_CASE_DETAIL.blocks (array of {kind, ...}). */
 
-const SECTION_PAD = "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 56px)";
-const MAX_W = 1280;
+const SECTION_PAD = "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)";
+const MAX_W = 1440; // the site-wide container; with 64px gutters every section shares the hero's left edge
 
 /* =========================================================================
    HERO — quiet, centered. Eyebrow → big H1 → client logo → standfirst.
@@ -16,7 +16,7 @@ const MAX_W = 1280;
 function CaseHero({ d }) {
   if (d.hero && d.hero.variant === "fullbleed") return <CaseHeroFullBleed d={d} />;
   return (
-    <section style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(56px, 8vw, 90px) clamp(20px, 5vw, 56px) clamp(72px, 10vw, 110px)", borderBottom: `1px solid ${BW.ruleL}`, fontFamily: BW.ffG }}>
+    <section style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(56px, 8vw, 90px) clamp(20px, 5vw, 64px) clamp(72px, 10vw, 110px)", borderBottom: `1px solid ${BW.ruleL}`, fontFamily: BW.ffG }}>
       <div style={{ maxWidth: 1100, margin: "0 auto", textAlign: "center" }}>
         <Reveal kind="rise" delay={0}>
           <div style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.32em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 28 }}>
@@ -305,7 +305,7 @@ function ServicesBlock({ block }) {
   const { eyebrow = "Our Services", services = [], note } = block;
   const isMobile = useMediaQuery("(max-width: 768px)");
   return (
-    <section style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(40px, 6vw, 60px) clamp(20px, 5vw, 56px) clamp(72px, 10vw, 120px)", fontFamily: BW.ffG }}>
+    <section style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(40px, 6vw, 60px) clamp(20px, 5vw, 64px) clamp(72px, 10vw, 120px)", fontFamily: BW.ffG }}>
       <div style={{ maxWidth: MAX_W, margin: "0 auto" }}>
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "260px 1fr", gap: isMobile ? 32 : 80, alignItems: "start" }}>
           <Reveal kind="rise">
@@ -339,7 +339,7 @@ function ServicesBlock({ block }) {
    within (no crop). Use surface to set the bg color (white, blue, ink, etc).
    ========================================================================= */
 function FullBleedImage({ block }) {
-  const { src, alt, caption, height = "min(82vh, 820px)", surface = BW.chalk50, surfaceGradient, parallax = 0, fit = "contain", position = "center", imagePadding = "clamp(32px, 5vw, 60px) clamp(20px, 5vw, 56px)", padTop = 0, padBottom = 60, imageMaxWidth, blend } = block;
+  const { src, alt, caption, height = "min(82vh, 820px)", surface = BW.chalk50, surfaceGradient, parallax = 0, fit = "contain", position = "center", imagePadding = "clamp(32px, 5vw, 60px) clamp(20px, 5vw, 64px)", padTop = 0, padBottom = 60, imageMaxWidth, blend } = block;
   const bg = surfaceGradient || surface;
   const naturalHeight = height === "auto";
   return (
@@ -359,7 +359,7 @@ function FullBleedImage({ block }) {
       </Reveal>
       {caption && (
         <Reveal kind="rise" delay={200}>
-          <div style={{ maxWidth: MAX_W, margin: "0 auto", padding: "18px clamp(20px, 5vw, 56px) 0", display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
+          <div style={{ maxWidth: MAX_W, margin: "0 auto", padding: "18px clamp(20px, 5vw, 64px) 0", display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
             <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 14, color: BW.ink3, fontWeight: 400, letterSpacing: "-0.005em" }}>{caption.label || "fig."}</span>
             <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 18, color: caption.fg || BW.ink, fontWeight: 400, letterSpacing: "-0.005em" }}>{caption.title || caption}</span>
           </div>
@@ -373,7 +373,7 @@ function FullBleedImage({ block }) {
    FLOATING IMAGE — single image centered on chalk, generous margin.
    ========================================================================= */
 function FloatingImage({ block }) {
-  const { src, alt, caption, eyebrow, title, standfirst, maxHeight = 580, maxWidth = 1100, surface = BW.chalk50, padding = "clamp(56px, 8vw, 100px) clamp(20px, 5vw, 56px)", shadow = false, blend } = block;
+  const { src, alt, caption, eyebrow, title, standfirst, maxHeight = 580, maxWidth = 1100, surface = BW.chalk50, padding = "clamp(56px, 8vw, 100px) clamp(20px, 5vw, 64px)", shadow = false, blend } = block;
   return (
     <section style={{ background: surface, padding, fontFamily: BW.ffG }}>
       <div style={{ maxWidth, margin: "0 auto", textAlign: "center" }}>
@@ -621,7 +621,7 @@ function SliderBlock({ block }) {
           gap,
           overflowX: "auto",
           scrollSnapType: "x mandatory",
-          padding: "8px clamp(20px, 5vw, 56px) 32px",
+          padding: "8px clamp(20px, 5vw, 64px) 32px",
           scrollbarWidth: "none",
           msOverflowStyle: "none",
         }}
@@ -868,7 +868,7 @@ function PullquoteBlock({ block }) {
   }
 
   return (
-    <section style={{ background: surface, color: fg, padding: "clamp(72px, 11vw, 140px) clamp(20px, 5vw, 56px)", fontFamily: BW.ffG, position: "relative" }}>
+    <section style={{ background: surface, color: fg, padding: "clamp(72px, 11vw, 140px) clamp(20px, 5vw, 64px)", fontFamily: BW.ffG, position: "relative" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         <Reveal kind="fadeIn">
           <div style={{ height: 1, background: ruleColor, marginBottom: 56 }} />
@@ -927,7 +927,7 @@ function CaseAdjacent({ prev, next }) {
   };
   return (
     <section style={{ background: BW.ink, color: BW.chalk50, fontFamily: BW.ffG, borderTop: `1px solid ${BW.ruleL}` }}>
-      <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(32px, 5vw, 44px) clamp(20px, 5vw, 56px) 0" }}>
+      <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(32px, 5vw, 44px) clamp(20px, 5vw, 64px) 0" }}>
         <Reveal kind="rise">
           <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, flexWrap: "wrap" }}>
             <span>Adjacent cases</span>
@@ -940,7 +940,7 @@ function CaseAdjacent({ prev, next }) {
         <Tile c={prev} label="Previous" side="left" />
         <Tile c={next} label="Next up" side="right" />
       </div>
-      <div style={{ background: BW.ink, padding: "32px clamp(20px, 5vw, 56px)", textAlign: "center", borderTop: `1px solid rgba(244,236,218,0.18)` }}>
+      <div style={{ background: BW.ink, padding: "32px clamp(20px, 5vw, 64px)", textAlign: "center", borderTop: `1px solid rgba(244,236,218,0.18)` }}>
         <a href="work.html" style={{ display: "inline-flex", alignItems: "center", gap: 12, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.chalk50, fontWeight: 700, textDecoration: "none", padding: "12px 22px", border: `1.5px solid rgba(244,236,218,0.45)`, borderRadius: 999 }}>
           ← Back to the archive
         </a>
@@ -959,7 +959,7 @@ function CaseAdjacent({ prev, next }) {
           muted, loop, controls (default true), imagePadding.
    ========================================================================= */
 function VideoBlock({ block }) {
-  const { src, poster, caption, aspect = "16/9", surface = BW.chalk50, surfaceGradient, autoplay = false, muted = false, loop = false, controls = true, maxWidth = 1280, radius = 12, imagePadding = "clamp(32px, 4vw, 56px) clamp(20px, 5vw, 56px)" } = block;
+  const { src, poster, caption, aspect = "16/9", surface = BW.chalk50, surfaceGradient, autoplay = false, muted = false, loop = false, controls = true, maxWidth = 1280, radius = 12, imagePadding = "clamp(32px, 4vw, 56px) clamp(20px, 5vw, 64px)" } = block;
   const bg = surfaceGradient || surface;
   const sources = Array.isArray(src) ? src : [{ src, type: "video/mp4" }];
   return (
@@ -982,7 +982,7 @@ function VideoBlock({ block }) {
       </Reveal>
       {caption && (
         <Reveal kind="rise" delay={200}>
-          <div style={{ maxWidth: MAX_W, margin: "0 auto", padding: "18px clamp(20px, 5vw, 56px) 0", display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
+          <div style={{ maxWidth: MAX_W, margin: "0 auto", padding: "18px clamp(20px, 5vw, 64px) 0", display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
             <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 14, color: BW.ink3, fontWeight: 400, letterSpacing: "-0.005em" }}>{caption.label || "fig."}</span>
             <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 18, color: caption.fg || BW.ink, fontWeight: 400, letterSpacing: "-0.005em" }}>{caption.title || caption}</span>
           </div>
