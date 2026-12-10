@@ -496,7 +496,7 @@ function CapCTA() {
           <span>{d.eyebrow.split(" / ")[1]}</span>
         </div>
         <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(48px, 9vw, 124px)", lineHeight: 0.92, letterSpacing: "-0.015em", margin: 0, color: BW.chalk50, maxWidth: 1180 }}>
-          {d.title} <em style={{ color: BW.ink, fontStyle: "italic", fontWeight: 400 }}>{d.italic}</em> {d.after}
+          {d.title} <em style={{ color: BW.ink, fontStyle: "normal", fontWeight: 400 }}>{d.italic}</em> {d.after}
         </h2>
         <div style={{ marginTop: 40, display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.2fr 1fr", gap: isMobile ? 32 : 64, alignItems: "end" }}>
           <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2.4vw, 22px)", lineHeight: 1.5, color: BW.chalk50, margin: 0, maxWidth: "44ch" }}>
