@@ -50,7 +50,7 @@ function AboutPage() {
       <AboutHero showDiagram={tweaks.showDiagram} />
       <AboutCodes codes={AB_CODES} />
       {tweaks.showBuild && <AboutBuild panels={AB_BUILD} />}
-      <AboutTeam team={AB_TEAM} />
+      <AboutLeader lead={AB_LEAD} />
       {(tweaks.showShelf || tweaks.showLedger) && <AboutShelfLedger shelf={tweaks.showShelf ? AB_SHELF : []} ledger={tweaks.showLedger ? AB_LEDGER : []} />}
       <AboutCTA />
       <V3Footer />
