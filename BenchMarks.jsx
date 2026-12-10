@@ -143,6 +143,38 @@ function BMTag({ children, light }) {
   );
 }
 
+/* ───── Shared motion for BenchMarks + its archive ───── */
+const BM_MOTION_CSS = `
+  .bm-cur-photo { animation: bmPop 700ms cubic-bezier(.2,.9,.3,1.3) 200ms both; }
+  @keyframes bmPop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+  .bm-cur-text { animation: bmFadeR 700ms cubic-bezier(.2,.7,.2,1) 320ms both; }
+  @keyframes bmFadeR { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+  .bm-cur-rule { transform-origin: left center; animation: bmRule 1100ms cubic-bezier(.2,.7,.2,1) 450ms both; }
+  @keyframes bmRule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  .bm-art { animation: bmArtIn 900ms cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes bmArtIn { from { opacity: 0; clip-path: inset(6% 6% 6% 6%); transform: scale(1.04); } to { opacity: 1; clip-path: inset(0 0 0 0); transform: none; } }
+  .bm-stack > * { animation: bmUp 700ms cubic-bezier(.2,.7,.2,1) both; }
+  .bm-stack > *:nth-child(1) { animation-delay: 120ms; } .bm-stack > *:nth-child(2) { animation-delay: 190ms; }
+  .bm-stack > *:nth-child(3) { animation-delay: 260ms; } .bm-stack > *:nth-child(4) { animation-delay: 330ms; }
+  .bm-stack > *:nth-child(5) { animation-delay: 400ms; } .bm-stack > *:nth-child(6) { animation-delay: 470ms; }
+  .bm-stack > *:nth-child(n+7) { animation-delay: 540ms; }
+  @keyframes bmUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  .bm-card { transition: transform 260ms cubic-bezier(.2,.7,.2,1), box-shadow 260ms ease, border-color 220ms ease !important; }
+  .bm-card:hover, .bm-card:focus-visible { transform: translateY(-4px) !important; box-shadow: 0 18px 34px -22px rgba(20,16,12,0.5); border-color: #C44A2A !important; }
+  .bm-card .bm-thumb { transition: transform 700ms cubic-bezier(.2,.7,.2,1); }
+  .bm-card:hover .bm-thumb, .bm-card:focus-visible .bm-thumb { transform: scale(1.05); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bm-cur-photo, .bm-cur-text, .bm-cur-rule, .bm-art, .bm-stack > * { animation: none !important; }
+    .bm-card, .bm-card .bm-thumb { transition: none !important; }
+    .bm-card:hover { transform: none !important; }
+    .bm-card:hover .bm-thumb { transform: none; }
+  }
+`;
+window.BM_MOTION_CSS = BM_MOTION_CSS;
+
 /* ───── Masthead — §01 ───── */
 function BMMasthead() {
   const isMobile = useMediaQuery("(max-width: 900px)");
@@ -153,16 +185,16 @@ function BMMasthead() {
       <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(24px, 4vw, 40px) clamp(20px, 5vw, 64px) clamp(40px, 6vw, 64px)" }}>
         {/* Masthead top rail — note: archive-vs-today state lives on the §02
             eyebrow, not here, so this rail always reads "Refreshed daily". */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 14, borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink, fontWeight: 700, flexWrap: "wrap", gap: 12 }}>
+        <Reveal kind="fadeIn" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 14, borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink, fontWeight: 700, flexWrap: "wrap", gap: 12 }}>
           <span>From the desk · Vol. XII</span>
           <span>{months[today.getMonth()]} {today.getDate()} · {today.getFullYear()}</span>
           <span>Refreshed most days</span>
-        </div>
+        </Reveal>
 
         {/* Wordmark */}
-        <h1 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 12vw, 156px)", lineHeight: 0.88, letterSpacing: "-0.015em", margin: "clamp(28px,4vw,44px) 0 clamp(20px,3vw,32px)", color: BW.inkH }}>
+        <Reveal kind="rise" delay={120} as="h1" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 12vw, 156px)", lineHeight: 0.88, letterSpacing: "-0.015em", margin: "clamp(28px,4vw,44px) 0 clamp(20px,3vw,32px)", color: BW.inkH }}>
           Bench<em style={{ color: BW.clay, fontStyle: "normal", fontWeight: 400 }}>Marks.</em>
-        </h1>
+        </Reveal>
 
         <PublicationSwitcher current="BenchMarks" ruled />
       </div>
@@ -183,7 +215,7 @@ function BMCuratorStrip({ curator }) {
           display: "flex", alignItems: "center", gap: isMobile ? 12 : 16,
           flexWrap: "wrap",
         }}>
-          <span aria-hidden="true" style={{
+          <span aria-hidden="true" className="bm-cur-photo" style={{
             width: photoSize, height: photoSize, borderRadius: "50%",
             border: `1.5px solid ${BW.ink}`, background: BW.ink, color: BW.chalk50,
             display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden",
@@ -199,7 +231,7 @@ function BMCuratorStrip({ curator }) {
               />
             ) : initials}
           </span>
-          <span style={{
+          <span className="bm-cur-text" style={{
             fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase",
             color: BW.ink2, fontWeight: 700,
           }}>
@@ -211,7 +243,7 @@ function BMCuratorStrip({ curator }) {
               </span>
             )}
           </span>
-          <span style={{ flex: 1, minWidth: 24, height: 1, background: BW.ruleL }} />
+          <span className="bm-cur-rule" style={{ flex: 1, minWidth: 24, height: 1, background: BW.ruleL }} />
         </div>
       </div>
     </section>
@@ -323,7 +355,7 @@ function BMToday({ artifact, isArchive, onPrev, onNext, onShare, sharing, shareT
             position: "sticky",
             top: 96,
           }}>
-            <div style={{
+            <div key={artifact.id} className="bm-art" style={{
               position: "relative",
               aspectRatio: "1 / 1",
               border: `1.5px solid ${BW.ink}`,
@@ -346,7 +378,7 @@ function BMToday({ artifact, isArchive, onPrev, onNext, onShare, sharing, shareT
           )}
 
           {/* RIGHT — content stack */}
-          <div style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
+          <div key={artifact.id} className="bm-stack" style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
             {/* 1. Eyebrow — TODAY · {weekday DD MMM YYYY}  (or PULLED FROM THE ARCHIVE) */}
             <div style={{
               fontFamily: BW.ffM, fontSize: 10.5, letterSpacing: "0.3em", textTransform: "uppercase",
@@ -928,11 +960,11 @@ function BMRecentPosts({ posts }) {
           <span style={{ flex: 1, height: 1, background: "rgba(244,236,218,0.18)", minWidth: 32 }} />
         </div>
 
-        <h2 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(36px, 5vw, 64px)", lineHeight: 1, letterSpacing: "-0.02em", margin: "0 0 44px", color: BW.chalk50, maxWidth: "20ch" }}>
+        <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(36px, 5vw, 64px)", lineHeight: 1, letterSpacing: "-0.02em", margin: "0 0 44px", color: BW.chalk50, maxWidth: "20ch" }}>
           From the field.
-        </h2>
+        </Reveal>
 
-        <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 0 }}>
+        <Reveal kind="cascade" stagger={110} delay={150} as="ol" style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 0 }}>
           {recent.map((p, i) => (
             <li key={p.slug} style={{ borderTop: `1px solid rgba(244,236,218,0.18)`, borderBottom: i === recent.length - 1 ? `1px solid rgba(244,236,218,0.18)` : "none" }}>
               <a
@@ -979,7 +1011,7 @@ function BMRecentPosts({ posts }) {
               </a>
             </li>
           ))}
-        </ol>
+        </Reveal>
 
         <div style={{ marginTop: 36, display: "flex", justifyContent: "flex-end" }}>
           <a
@@ -1078,7 +1110,7 @@ function BMCard({ artifact }) {
       {/* Thumb / type plate */}
       <div style={{ position: "relative", aspectRatio: "16/10", borderBottom: `0.75px solid ${BW.ink}`, overflow: "hidden", background: artifact.mediaType === "quote" || artifact.mediaType === "audio" ? BW.ink : BW.chalk }}>
         {thumbSrc ? (
-          <img src={thumbSrc} alt={artifact.alt || ""} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+          <img src={thumbSrc} alt={artifact.alt || ""} className="bm-thumb" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
         ) : (
           <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center",
                 color: artifact.mediaType === "quote" || artifact.mediaType === "audio" ? BW.brass : BW.ink2,
@@ -1497,6 +1529,7 @@ function BenchMarksPage() {
 
   return (
     <div style={{ background: BW.chalk, minHeight: "100vh" }}>
+      <style>{BM_MOTION_CSS}</style>
       <style>{`
         .bm-card:hover { transform: translateY(-2px); }
         .bm-card:focus-visible { outline: 2px solid ${BW.brass}; outline-offset: 3px; }

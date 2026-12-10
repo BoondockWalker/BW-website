@@ -126,10 +126,10 @@ function BMArchiveMasthead({ totalCount, filteredCount }) {
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.5fr 1fr", gap: isMobile ? 32 : 80, alignItems: "end" }}>
-          <h1 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(56px, 12vw, 144px)", lineHeight: 0.9, letterSpacing: "-0.015em", margin: 0, color: BW.inkH }}>
+          <Reveal kind="rise" delay={120} as="h1" style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(56px, 12vw, 144px)", lineHeight: 0.9, letterSpacing: "-0.015em", margin: 0, color: BW.inkH }}>
             Everything<br/>on the desk.
-          </h1>
-          <div style={{ paddingBottom: isMobile ? 0 : 16 }}>
+          </Reveal>
+          <Reveal kind="rise" delay={300} style={{ paddingBottom: isMobile ? 0 : 16 }}>
             <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(16px, 1.8vw, 18px)", lineHeight: 1.55, margin: "0 0 24px", color: BW.ink2, maxWidth: "44ch" }}>
               Every artifact Mark's pinned to the wall — image, quote, link, recording. Filter by type, year, or tag. The bench keeps everything.
             </p>
@@ -143,7 +143,7 @@ function BMArchiveMasthead({ totalCount, filteredCount }) {
                 <div>Showing</div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -360,6 +360,7 @@ function BenchMarksArchivePage() {
 
   return (
     <div style={{ background: BW.chalk, minHeight: "100vh" }}>
+      <style>{window.BM_MOTION_CSS || ""}</style>
       <style>{`
         .bm-card:hover { transform: translateY(-2px); }
         .bm-card:focus-visible { outline: 2px solid ${BW.brass}; outline-offset: 3px; }
@@ -376,7 +377,7 @@ function BenchMarksArchivePage() {
       <section style={{ background: BW.chalk, borderBottom: `1.5px solid ${BW.ink}` }}>
         <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(28px, 4vw, 48px) clamp(20px, 5vw, 64px) clamp(56px, 6vw, 80px)" }}>
           <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(240px, 280px) minmax(0, 1fr)", gap: "clamp(20px, 3vw, 40px)", alignItems: "start" }}>
-            <BMFilterRail filters={filters} setFilters={setFilters} facets={facets} isMobile={isMobile} />
+            <Reveal kind="fadeIn" delay={150} style={{ alignSelf: "stretch" }}><BMFilterRail filters={filters} setFilters={setFilters} facets={facets} isMobile={isMobile} /></Reveal>
 
             <div>
               {/* Result count + active chips */}
@@ -395,9 +396,9 @@ function BenchMarksArchivePage() {
                 <BMArchiveEmpty onClear={onClear} />
               ) : (
                 <>
-                  <div style={{ display: "grid", gridTemplateColumns: isMobileGrid ? "1fr" : isTabletGrid ? "1fr 1fr" : "repeat(3, 1fr)", gap: "clamp(14px, 1.6vw, 20px)" }}>
-                    {visible.map(s => <BMCard key={s.id} artifact={s} />)}
-                  </div>
+                  <Reveal key={JSON.stringify({ ...filters, page: 0 })} kind="cascade" stagger={55} style={{ display: "grid", gridTemplateColumns: isMobileGrid ? "1fr" : isTabletGrid ? "1fr 1fr" : "repeat(3, 1fr)", gap: "clamp(14px, 1.6vw, 20px)" }}>
+                    {visible.map(s => <div key={s.id} style={{ display: "grid" }}><BMCard artifact={s} /></div>)}
+                  </Reveal>
 
                   {visibleEnd < filtered.length && (
                     <div style={{ marginTop: 36, display: "flex", justifyContent: "center" }}>
@@ -447,7 +448,7 @@ function BMBrowse({ artifacts }) {
       <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(48px, 6vw, 80px) clamp(20px, 5vw, 64px)" }}>
 
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(240px, 280px) minmax(0, 1fr)", gap: "clamp(20px, 3vw, 40px)", alignItems: "start" }}>
-          <BMFilterRail filters={filters} setFilters={setFilters} facets={facets} isMobile={isMobile} />
+          <Reveal kind="fadeIn" delay={150} style={{ alignSelf: "stretch" }}><BMFilterRail filters={filters} setFilters={setFilters} facets={facets} isMobile={isMobile} /></Reveal>
 
           <div>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: 14, borderBottom: `1.5px solid ${BW.ink}`, marginBottom: 24, flexWrap: "wrap", gap: 12 }}>
@@ -467,9 +468,9 @@ function BMBrowse({ artifacts }) {
               <BMArchiveEmpty onClear={() => setFilters(blank)} />
             ) : (
               <>
-                <div style={{ display: "grid", gridTemplateColumns: isMobileGrid ? "1fr" : isTabletGrid ? "1fr 1fr" : "repeat(3, 1fr)", gap: "clamp(14px, 1.6vw, 20px)" }}>
-                  {visible.map(s => <BMCard key={s.id} artifact={s} />)}
-                </div>
+                <Reveal key={JSON.stringify({ ...filters, page: 0 })} kind="cascade" stagger={55} style={{ display: "grid", gridTemplateColumns: isMobileGrid ? "1fr" : isTabletGrid ? "1fr 1fr" : "repeat(3, 1fr)", gap: "clamp(14px, 1.6vw, 20px)" }}>
+                  {visible.map(s => <div key={s.id} style={{ display: "grid" }}><BMCard artifact={s} /></div>)}
+                </Reveal>
                 <div style={{ marginTop: 36, display: "flex", justifyContent: "center", gap: 14, flexWrap: "wrap" }}>
                   {visibleEnd < filtered.length && (
                     <button
