@@ -386,6 +386,172 @@ function BATeam() {
   );
 }
 
+/* ────────────────────────────────────────────────────────────────────
+   §02 alternatives, for comparison only (?team=roster | ?team=spotlight)
+   ──────────────────────────────────────────────────────────────────── */
+const BA_TEAM_VARIANT = (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("team")) || "cards";
+
+function BATeamHead({ c, intro = true }) {
+  return (
+    <>
+      <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: c.rail, fontWeight: 700, marginBottom: 24 }}>
+        <span>§02</span>
+        <span style={{ width: 28, height: 1, background: c.rail }} />
+        <span>The team</span>
+      </Reveal>
+      <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 24px", color: c.h, maxWidth: 1000 }}>
+        You&rsquo;re not hiring one agent. <em style={{ color: c.em, fontStyle: "italic", fontWeight: 400 }}>You&rsquo;re hiring a team.</em>
+      </Reveal>
+      {intro && (
+        <Reveal kind="rise" delay={120} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2vw, 20px)", lineHeight: 1.55, color: c.body, margin: "0 0 clamp(40px, 5vw, 64px)", maxWidth: 820 }}>
+          A brand agent isn&rsquo;t a chatbot with a persona bolted on. Underneath, it&rsquo;s a small roster of specialist agents, one for each job a senior team would normally cover, talking to each other and to the people who use them. Every one is built in our Lab, and each carries the craft of one of our practices.
+        </Reveal>
+      )}
+    </>
+  );
+}
+
+/* A — Roster: light paper, the team split into its two practices */
+const BA_PRACTICE_NOTE = {
+  Brand: "Keeps everything sounding, looking and reading like you.",
+  Demand: "Turns that brand into pipeline, from first click to signed deal.",
+};
+function BATeamRoster() {
+  const isMobile = useMediaQuery("(max-width: 900px)");
+  const groups = ["Brand", "Demand"].map((t) => ({ t, col: t === "Brand" ? BW.clay : BW.plum, members: BA_TEAM.filter((m) => [].concat(m.tag)[0] === t) }));
+  return (
+    <section id="team" style={{ position: "relative", background: BW.chalk, color: BW.ink, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
+      <style>{`
+        .ba-ros-row { transition: background 220ms ease; }
+        .ba-ros-row:hover { background: rgba(20,16,12,0.035); }
+      `}</style>
+      <div style={{ maxWidth: 1440, margin: "0 auto", position: "relative" }}>
+        <BATeamHead c={{ rail: BW.clay, h: BW.inkH, em: BW.clay, body: BW.ink2 }} />
+        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: isMobile ? 56 : "clamp(40px, 5vw, 88px)" }}>
+          {groups.map((g) => (
+            <div key={g.t}>
+              <Reveal kind="rise" style={{ borderTop: `3px solid ${g.col}`, paddingTop: 18, marginBottom: 8 }}>
+                <div style={{ display: "flex", alignItems: "baseline", gap: 14, flexWrap: "wrap" }}>
+                  <span style={{ fontFamily: BW.ffD, fontSize: "clamp(30px, 3vw, 40px)", color: g.col, letterSpacing: "-0.02em", lineHeight: 1 }}>{g.t}</span>
+                  <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>{g.members.length} specialists</span>
+                </div>
+                <p style={{ fontFamily: BW.ffSerif, fontSize: 16, lineHeight: 1.5, color: BW.ink2, margin: "8px 0 0" }}>{BA_PRACTICE_NOTE[g.t]}</p>
+              </Reveal>
+              <Reveal kind="cascade" stagger={90}>
+                {g.members.map((m) => {
+                  const { move = "wiggle", ...look } = BA_TEAM_BOB[m.k] || {};
+                  return (
+                    <div key={m.k}>
+                      <BARosterRow m={m} move={move} look={look} />
+                    </div>
+                  );
+                })}
+              </Reveal>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+function BARosterRow({ m, move, look }) {
+  const [hi, setHi] = React.useState(0);
+  return (
+    <div className="ba-ros-row" onMouseEnter={() => setHi((n) => n + 1)} style={{ display: "grid", gridTemplateColumns: "72px 1fr", gap: 18, alignItems: "start", padding: "22px 10px 22px 0", borderBottom: `1px solid ${BW.ruleL}` }}>
+      <div aria-hidden style={{ width: 80, marginLeft: -8, marginTop: -6 }}>
+        <BAMascot role="bob" size={80} bites={false} glance action={move} actionKey={hi} {...look} />
+      </div>
+      <div>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
+          <span style={{ fontFamily: BW.ffM, fontSize: 10.5, letterSpacing: "0.2em", color: BW.ink3, fontWeight: 700 }}>{m.k}</span>
+          <h3 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(21px, 1.9vw, 25px)", lineHeight: 1.12, letterSpacing: "-0.015em", margin: 0, color: BW.inkH }}>{m.role}</h3>
+        </div>
+        <p style={{ fontFamily: BW.ffSerif, fontSize: 15.5, lineHeight: 1.55, margin: "8px 0 0", color: BW.ink2 }}>{m.body}</p>
+      </div>
+    </div>
+  );
+}
+
+/* B — Spotlight: the roster as a list, one specialist featured at a time */
+function BATeamSpotlight() {
+  const isMobile = useMediaQuery("(max-width: 900px)");
+  const still = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const [cur, setCur] = React.useState(0);
+  const [paused, setPaused] = React.useState(false);
+  const [poke, setPoke] = React.useState(0);
+  React.useEffect(() => {
+    if (still || paused || isMobile) return undefined;
+    const t = setTimeout(() => { setCur((x) => (x + 1) % BA_TEAM.length); setPoke((x) => x + 1); }, 4200);
+    return () => clearTimeout(t);
+  }, [cur, paused, still, isMobile]);
+  const bg = "#1F3E45";
+  const m = BA_TEAM[cur];
+  const tagCol = (t) => (t === "Brand" ? BW.clay : BW.plum);
+  const { move = "wiggle", ...look } = BA_TEAM_BOB[m.k] || {};
+  const pick = (i) => { setCur(i); setPoke((x) => x + 1); };
+  return (
+    <section id="team" style={{ position: "relative", background: bg, color: BW.chalk50, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
+      <div aria-hidden style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.035) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "screen", pointerEvents: "none" }} />
+      <style>{`
+        .ba-spot-item { transition: color 220ms ease, padding-left 300ms cubic-bezier(.2,.7,.2,1); }
+        .ba-spot-item:hover { color: #FBF7EE !important; }
+        .ba-spot-in { animation: baSpotIn 520ms cubic-bezier(.2,.8,.2,1) both; }
+        @keyframes baSpotIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        .ba-spot-bar { transform-origin: left; animation: baSpotBar 4200ms linear both; }
+        @keyframes baSpotBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        @media (prefers-reduced-motion: reduce) { .ba-spot-in, .ba-spot-bar { animation: none; } }
+      `}</style>
+      <div style={{ maxWidth: 1440, margin: "0 auto", position: "relative" }}>
+        <BATeamHead c={{ rail: BA_AQUA, h: BW.chalk50, em: BA_AQUA, body: BW.chalk2 }} />
+        {isMobile ? (
+          <div>
+            {BA_TEAM.map((p) => (
+              <div key={p.k} style={{ padding: "20px 0", borderTop: `1px solid rgba(244,236,218,0.16)` }}>
+                <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
+                  <span style={{ fontFamily: BW.ffM, fontSize: 10.5, color: BW.chalk3 }}>{p.k}</span>
+                  <h3 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: 22, margin: 0 }}>{p.role}</h3>
+                </div>
+                <p style={{ fontFamily: BW.ffSerif, fontSize: 15.5, lineHeight: 1.55, margin: "8px 0 0", color: BW.chalk2 }}>{p.body}</p>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div onMouseLeave={() => setPaused(false)} style={{ display: "grid", gridTemplateColumns: "minmax(280px, 0.9fr) 1.1fr", gap: "clamp(40px, 6vw, 96px)", alignItems: "start" }}>
+            <ol style={{ listStyle: "none", margin: 0, padding: 0, borderTop: `1px solid rgba(244,236,218,0.16)` }}>
+              {BA_TEAM.map((p, i) => {
+                const on = i === cur;
+                return (
+                  <li key={p.k} style={{ position: "relative", borderBottom: `1px solid rgba(244,236,218,0.16)` }}>
+                    <button className="ba-spot-item" onMouseEnter={() => { setPaused(true); if (!on) pick(i); }} onFocus={() => { setPaused(true); pick(i); }} onClick={() => pick(i)}
+                      style={{ all: "unset", cursor: "pointer", boxSizing: "border-box", width: "100%", display: "flex", alignItems: "baseline", gap: 14, padding: `14px 0 14px ${on ? 14 : 0}px`, color: on ? BW.chalk50 : BW.chalk3 }}>
+                      <span style={{ fontFamily: BW.ffM, fontSize: 10.5, letterSpacing: "0.18em", fontWeight: 700, color: on ? BA_AQUA : "inherit" }}>{p.k}</span>
+                      <span style={{ fontFamily: BW.ffD, fontSize: "clamp(20px, 1.8vw, 24px)", letterSpacing: "-0.015em", lineHeight: 1.15 }}>{p.role}</span>
+                      <span aria-hidden style={{ marginLeft: "auto", width: 9, height: 9, borderRadius: "50%", background: tagCol([].concat(p.tag)[0]), boxShadow: "0 0 0 1px rgba(244,236,218,0.45)", flexShrink: 0, alignSelf: "center" }} />
+                    </button>
+                    {on && <span aria-hidden style={{ position: "absolute", left: 0, top: 10, bottom: 10, width: 2, background: BA_AQUA }} />}
+                    {on && !paused && !still && <span key={`bar${cur}`} className="ba-spot-bar" aria-hidden style={{ position: "absolute", left: 0, right: 0, bottom: -1, height: 1, background: BA_AQUA }} />}
+                  </li>
+                );
+              })}
+            </ol>
+            <div key={m.k} className="ba-spot-in" aria-live="polite" style={{ position: "relative", minHeight: 360, paddingTop: 8 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 22 }}>
+                <span style={{ fontFamily: BW.ffD, fontSize: "clamp(64px, 7vw, 104px)", lineHeight: 0.8, color: "transparent", WebkitTextStroke: `1.25px ${BA_AQUA}`, letterSpacing: "-0.04em" }}>{m.k}</span>
+                <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.chalk50, background: tagCol([].concat(m.tag)[0]), border: "1px solid rgba(244,236,218,0.35)", fontWeight: 700, padding: "4px 10px", borderRadius: 999 }}>{[].concat(m.tag)[0]}</span>
+              </div>
+              <h3 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(34px, 3.6vw, 52px)", lineHeight: 1.02, letterSpacing: "-0.025em", margin: "0 0 18px", color: BW.chalk50, maxWidth: "16ch" }}>{m.role}</h3>
+              <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 1.6vw, 20px)", lineHeight: 1.55, margin: 0, color: BW.chalk2, maxWidth: "40ch" }}>{m.body}</p>
+              <div aria-hidden style={{ position: "absolute", right: 0, bottom: 0, width: 120 }}>
+                <BAMascot role="bob" size={120} tone="dark" bites={false} glance action={move} actionKey={poke} {...look} />
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
 /* Which small Bob turns up for each role, and how he moves when you hover. */
 const BA_TEAM_BOB = {
   "01": { glasses: true, tie: true, move: "nod" },
@@ -690,7 +856,7 @@ function BrandAgentPage() {
       <style>{BA_MOTION_CSS}</style>
       <BAHero />
       <BAProblem />
-      <BATeam />
+      {BA_TEAM_VARIANT === "roster" ? <BATeamRoster /> : BA_TEAM_VARIANT === "spotlight" ? <BATeamSpotlight /> : <BATeam />}
       <BAContinuity />
       <BAExtend />
       <BAFit />
