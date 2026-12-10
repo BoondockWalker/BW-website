@@ -1,6 +1,33 @@
 /* global React, BW, SiteHeader, BW_CAPABILITIES */
 /* Capabilities — Hero + Pillars deep dive. */
 
+/* The pillar's figure object: floats gently on its own and tilts toward
+   the pointer on hover (its frame was enlarged ~10% to give it room). */
+function CapFigTilt({ children }) {
+  const ref = React.useRef(null);
+  const [t, setT] = React.useState({ x: 0, y: 0, on: false });
+  const still = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const move = (e) => {
+    if (still) return;
+    const r = ref.current.getBoundingClientRect();
+    setT({ x: (e.clientX - r.left) / r.width - 0.5, y: (e.clientY - r.top) / r.height - 0.5, on: true });
+  };
+  return (
+    <div ref={ref} onMouseMove={move} onMouseLeave={() => setT({ x: 0, y: 0, on: false })} style={{ width: "100%", height: "100%", perspective: 900 }}>
+      <div style={{ width: "100%", height: "100%", transform: `scale(${t.on ? 1.05 : 1}) rotateX(${(-t.y * 10).toFixed(2)}deg) rotateY(${(t.x * 12).toFixed(2)}deg)`, transition: t.on ? "transform 120ms ease-out" : "transform 700ms cubic-bezier(.2,.8,.2,1)", transformStyle: "preserve-3d" }}>
+        <div className="cap-fig-float" style={{ width: "100%", height: "100%", filter: `drop-shadow(${(-t.x * 18).toFixed(1)}px ${(18 - t.y * 10).toFixed(1)}px 22px rgba(20,16,12,0.35))`, transition: "filter 300ms ease" }}>
+          {children}
+        </div>
+      </div>
+      <style>{`
+        .cap-fig-float { animation: capFigFloat 7s ease-in-out infinite; }
+        @keyframes capFigFloat { 0%, 100% { transform: translateY(0) rotate(-1.6deg); } 50% { transform: translateY(-12px) rotate(1.6deg); } }
+        @media (prefers-reduced-motion: reduce) { .cap-fig-float { animation: none; } }
+      `}</style>
+    </div>
+  );
+}
+
 function CapHero() {
   const isMobile = useMediaQuery("(max-width: 768px)");
   const d = BW_CAPABILITIES.hero;
@@ -279,9 +306,9 @@ function CapPillarSection({ pillar, idx }) {
               </Reveal>
 
               {/* Object — wipes in on reveal, then drifts on parallax while in view */}
-              <Reveal kind="wipe" delay={80} style={{ position: "absolute", inset: "12% 6% 20%", width: "88%", height: "68%" }}>
+              <Reveal kind="wipe" delay={80} style={{ position: "absolute", inset: "5% 0 11%", width: "100%", height: "84%", padding: "3% 2%", boxSizing: "border-box" }}>
                 <Parallax amount={48} style={{ width: "100%", height: "100%" }}>
-                  <img src={pillar.objectImg} alt={pillar.objectCap} style={{ width: "100%", height: "100%", objectFit: "contain", filter: pillar.surface === "forest" ? "sepia(0.55) saturate(0.5) hue-rotate(-10deg) brightness(1.18) contrast(0.92)" : "none", mixBlendMode: "normal" }} />
+                  <CapFigTilt><img src={pillar.objectImg} alt={pillar.objectCap} style={{ width: "100%", height: "100%", objectFit: "contain", filter: pillar.surface === "forest" ? "sepia(0.55) saturate(0.5) hue-rotate(-10deg) brightness(1.18) contrast(0.92)" : "none", mixBlendMode: "normal" }} /></CapFigTilt>
                 </Parallax>
               </Reveal>
 
