@@ -18,8 +18,8 @@ const BB_PARTS = [
   { key: "wheels", label: "Four wheels", at: [0.3, 0.42], clips: ["circle(13% at 11.5% 77%)", "circle(12.5% at 81% 77%)"], origin: [[11.5, 77], [81, 77]], dot: [115, 395], to: [40, 486], side: "left" },
   { key: "motor", label: "Motor", at: [0.38, 0.5], clips: ["inset(37% 46% 21% 34%)"], origin: [[44, 58]], dot: [455, 235], to: [455, 70], side: "up" },
   { key: "gears", label: "Gears and chain", at: [0.46, 0.58], clips: ["inset(58% 60% 17% 9%)"], origin: [[24, 70]], dot: [300, 330], to: [300, 505], side: "down" },
-  { key: "frame", label: "Steel frame", at: [0.54, 0.68], clips: ["inset(36% 19% 18% 3%)"], origin: [[40, 60]], dot: [190, 212], to: [150, 90], side: "up" },
-  { key: "steer", label: "Steering", at: [0.64, 0.76], clips: ["inset(0% 0% 36% 74%)"], origin: [[88, 30]], dot: [930, 30], to: [1000, -40], side: "right" },
+  { key: "frame", label: "Steel frame", at: [0.54, 0.68], clips: ["inset(36% 19% 18% 3%)"], origin: [[40, 60]], dot: [190, 212], to: [300, 118], side: "up" },
+  { key: "steer", label: "Steering", at: [0.64, 0.76], clips: ["inset(0% 0% 36% 74%)"], origin: [[88, 30]], dot: [930, 30], to: [800, -40], side: "left" },
 ];
 
 function BBMarked({ text, t }) {
@@ -80,9 +80,9 @@ function BackstoryBuild() {
   const sketch = bbIn(p, 0.22, 0.34);
   const boat = bbIn(p, 0.78, 0.92);
   const settle = bbSeg(p, 0.88, 0.96);
-  const word = bbOut(bbSeg(p, 0.02, 0.16));
-  const caption = bbSeg(p, 0.06, 0.2);
-  const mark = bbSeg(p, 0.12, 0.5);
+  const word = bbOut(bbSeg(p, 0.02, 0.08));
+  const caption = bbSeg(p, 0.16, 0.26);
+  const mark = bbSeg(p, 0.22, 0.55);
 
   const machine = { left: 34, top: 40, width: 56 };   // % of sheet
   const machineH = machine.width * (684 / 1342) * (16 / 9); // in % of sheet height
@@ -151,9 +151,22 @@ function BackstoryBuild() {
                   <g key={part.key}>
                     <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={BW.ink} strokeWidth="1.4" strokeDasharray={len} strokeDashoffset={len * (1 - bbOut(t))} />
                     <circle cx={x1} cy={y1} r={6 * bbOut(bbSeg(t, 0, 0.3))} fill={BW.clay} />
-                    <circle cx={x2} cy={y2} r={15 * bbOut(bbSeg(t, 0.5, 0.8))} fill={BW.chalk50} stroke={BW.ink} strokeWidth="1.4" />
-                    <text x={x2} y={y2 + 5} textAnchor="middle" fontFamily={BW.ffM} fontSize="13" fontWeight="700" fill={BW.ink} opacity={bbSeg(t, 0.7, 0.9)}>{String(i + 1).padStart(2, "0")}</text>
-                    <text x={tx + (part.side === "left" ? -14 : part.side === "right" ? 14 : 0)} y={ty} textAnchor={anchor} fontFamily={BW.ffM} fontSize="15" letterSpacing="3.5" fontWeight="700" fill={BW.ink} opacity={bbSeg(t, 0.75, 1)}>{part.label.toUpperCase()}</text>
+                    {(() => {
+                      const label = part.label.toUpperCase();
+                      const w = label.length * 10.2 + 52;
+                      const h = 30;
+                      const bx = part.side === "left" ? x2 - w : part.side === "right" ? x2 : x2 - w / 2;
+                      const by = part.side === "up" ? y2 - h : part.side === "down" ? y2 : y2 - h / 2;
+                      const o = bbOut(bbSeg(t, 0.55, 0.85));
+                      return (
+                        <g opacity={o} transform={`translate(${bx},${by})`}>
+                          <rect x="0" y="0" width={w * o} height={h} fill={BW.ink} />
+                          <rect x="0" y="0" width="30" height={h} fill={BW.clay} />
+                          <text x="15" y="20" textAnchor="middle" fontFamily={BW.ffG} fontSize="14" fontWeight="700" fill={BW.chalk50}>{i + 1}</text>
+                          <text x="42" y="20.5" fontFamily={BW.ffG} fontSize="14" letterSpacing="1.6" fontWeight="700" fill={BW.chalk50} opacity={bbSeg(t, 0.75, 1)}>{label}</text>
+                        </g>
+                      );
+                    })()}
                   </g>
                 );
               })}
@@ -173,9 +186,26 @@ function BackstoryBuild() {
           The backstory <span style={{ color: BW.ink3 }}>· 04 / 06</span>
         </div>
         <div style={{ position: "absolute", left: "clamp(20px, 5vw, 64px)", ...(narrow ? { bottom: 40 } : { top: "24%" }), maxWidth: narrow ? "calc(100% - 40px)" : "min(27vw, 400px)", zIndex: 2 }}>
-          <div style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: narrow ? 64 : "clamp(76px, 8vw, 132px)", lineHeight: 0.85, letterSpacing: "-0.035em", color: BW.ink, transform: `rotate(-7deg) translateX(${(1 - word) * -80}px)`, transformOrigin: "left bottom", opacity: word }}>Build.</div>
-          <p style={{ margin: "26px 0 0", fontFamily: BW.ffSerif, fontSize: narrow ? 16 : "clamp(17px, 1.35vw, 20px)", lineHeight: 1.55, color: BW.inkH, opacity: caption, transform: `translateY(${(1 - caption) * 14}px)`, background: "rgba(244,236,218,0.9)", padding: "12px 16px 14px", boxShadow: "0 1px 0 rgba(20,16,12,0.08)" }}>
-            <BBMarked t={mark} text="So he [[built something]] to do the hauling: four wheels, a motor, a set of gears and a chain, a steel frame to carry the boat, and [[a way to steer]]." />
+          <div style={{ fontFamily: BW.ffG, fontSize: narrow ? 12 : 13, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, color: BW.ink, marginBottom: 18, opacity: word, display: "flex", alignItems: "center", gap: 10 }}>
+            <span style={{ background: BW.ink, color: BW.chalk50, padding: "5px 8px 4px" }}>04</span> The build
+          </div>
+          <h2 style={{ margin: 0, fontFamily: BW.ffD, fontWeight: 650, fontVariationSettings: '"opsz" 144, "SOFT" 0, "wght" 650', fontSize: narrow ? 56 : "clamp(64px, 6.4vw, 112px)", lineHeight: 0.92, letterSpacing: "-0.035em", color: BW.ink }}>
+            {["He", "built"].map((w, i) => {
+              const t = bbOut(bbSeg(p, 0.03 + i * 0.03, 0.1 + i * 0.03));
+              return (
+                <span key={w} style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom", padding: "0 0.06em 0.12em 0", margin: "0 0 -0.12em 0" }}>
+                  <span style={{ display: "inline-block", transform: `translateY(${(1 - t) * 110}%)` }}>{w}&nbsp;</span>
+                </span>
+              );
+            })}
+            <br />
+            <span style={{ position: "relative", display: "inline-block", marginTop: "0.08em", padding: "0.02em 0.14em 0.1em", lineHeight: 0.95 }}>
+              <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: BW.clay, transformOrigin: "left center", transform: `scaleX(${bbOut(bbSeg(p, 0.1, 0.18))})` }} />
+              <span style={{ position: "relative", color: BW.chalk50, opacity: bbSeg(p, 0.15, 0.2), display: "inline-block", transform: `translateX(${(1 - bbOut(bbSeg(p, 0.15, 0.21))) * -10}px)` }}>something.</span>
+            </span>
+          </h2>
+          <p style={{ margin: "28px 0 0", fontFamily: BW.ffSerif, fontSize: narrow ? 16 : "clamp(17px, 1.35vw, 20px)", lineHeight: 1.55, color: BW.inkH, opacity: caption, transform: `translateY(${(1 - caption) * 14}px)`, background: "rgba(244,236,218,0.9)", padding: "12px 16px 14px", boxShadow: "0 1px 0 rgba(20,16,12,0.08)" }}>
+            <BBMarked t={mark} text="To do the hauling, he put together [[four wheels]], a motor, a set of gears and a chain, a steel frame to carry the boat, and [[a way to steer]]." />
           </p>
         </div>
       </div>
