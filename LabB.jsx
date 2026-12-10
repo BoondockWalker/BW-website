@@ -42,7 +42,9 @@ function LabProduction() {
         .bdw-lab-demo-btn:focus-visible { outline: 2px solid ${BW.ink}; outline-offset: 3px; }
         .bdw-lab-demo-arrow { display: inline-block; transition: transform 220ms cubic-bezier(.2,.7,.2,1); }
         .bdw-lab-demo-btn:hover .bdw-lab-demo-arrow, .bdw-lab-demo-btn:focus-visible .bdw-lab-demo-arrow { transform: translateX(4px); }
-        @media (prefers-reduced-motion: reduce) { .bdw-lab-demo-btn, .bdw-lab-demo-arrow { transition: none; } .bdw-lab-demo-btn:hover { translate: none; } .bdw-lab-demo-btn:hover .bdw-lab-demo-arrow { transform: none; } }
+        .bdw-lab-tool-bg { position: absolute; inset: 0; z-index: -1; background: #FFFFFF; opacity: 0; transition: opacity 280ms ease; pointer-events: none; }
+        .bdw-lab-tool:hover > .bdw-lab-tool-bg, .bdw-lab-tool:focus-within > .bdw-lab-tool-bg { opacity: 0.85; }
+        @media (prefers-reduced-motion: reduce) { .bdw-lab-tool-bg { transition: none; } .bdw-lab-demo-btn, .bdw-lab-demo-arrow { transition: none; } .bdw-lab-demo-btn:hover { translate: none; } .bdw-lab-demo-btn:hover .bdw-lab-demo-arrow { transform: none; } }
       `}</style>
       <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.04) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
       <div style={{ position: "relative", maxWidth: 1440, margin: "0 auto", padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)" }}>
@@ -63,13 +65,15 @@ function LabProduction() {
 
         <Reveal kind="cascade" stagger={140} delay={280} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", borderTop: `1.5px solid ${BW.ink}`, borderBottom: `1.5px solid ${BW.ink}` }}>
           {d.items.map((it, i) => (
-            <article key={it.n} style={{
+            <article key={it.n} className="bdw-lab-tool" style={{
+              position: "relative", isolation: "isolate",
               borderRight: !isMobile && i < d.items.length - 1 ? `1px solid ${BW.ruleL}` : "none",
               borderBottom: isMobile && i < d.items.length - 1 ? `1px solid ${BW.ruleL}` : "none",
               padding: "32px clamp(18px, 3vw, 32px) 36px",
               display: "flex", flexDirection: "column", gap: 16,
               background: BW.chalk50,
             }}>
+              <span aria-hidden="true" className="bdw-lab-tool-bg" />
               <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12 }}>
                 <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>Tool {it.n}</span>
                 <span style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.forest, fontWeight: 700 }}>● {it.status}</span>
