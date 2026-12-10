@@ -366,7 +366,7 @@ function BATeam() {
           </span>
         </Reveal>
 
-        <Reveal kind="cascade" stagger={90} style={{ display: "grid", gridTemplateColumns: cols, gap: 20 }}>
+        <Reveal kind="cascade" stagger={90} style={{ display: "grid", gridTemplateColumns: cols, gap: "clamp(40px, 5vw, 64px) clamp(28px, 3vw, 48px)" }}>
           {BA_TEAM.map((m) => <div key={m.k} style={{ display: "grid" }}><BATeamCard m={m} tagColor={tagColor} /></div>)}
         </Reveal>
       </div>
@@ -399,9 +399,11 @@ function BATeamCard({ m, tagColor }) {
               onMouseEnter={() => { setHi((n) => n + 1); setOver(true); }}
               onMouseLeave={() => setOver(false)}
               className="ba-team-card"
-              style={{ background: over ? T.cardHi : T.card, border: `1px solid ${BW.ink}`, padding: "26px 22px 14px", display: "flex", flexDirection: "column", gap: 12, minHeight: 240, position: "relative",
-                transform: over && !still ? "translate(-4px, -4px)" : "none", boxShadow: over ? `6px 6px 0 ${c}` : `0 0 0 ${c}`,
-                transition: `transform 260ms ${ease}, box-shadow 260ms ${ease}, background 260ms ${ease}` }}>
+              style={{ padding: 0, display: "flex", flexDirection: "column", gap: 12, position: "relative" }}>
+              {/* his specialist self, heading the column; wiggles when you hover */}
+              <div aria-hidden style={{ alignSelf: "flex-start", width: 92, height: 84, marginLeft: -10, marginBottom: 2, pointerEvents: "none" }}>
+                {(() => { const { move = "wiggle", ...bob } = BA_TEAM_BOB[m.k] || {}; return <BAMascot role="bob" size={92} tone={T.mascotTone} bites={false} glance action={move} actionKey={hi} title={`Bob as the ${m.role.toLowerCase()}`} {...bob} />; })()}
+              </div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
                 <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: over ? T.cardText : T.num, fontWeight: 700, transition: `color 260ms ${ease}` }}>{m.k}</span>
                 <span style={{ display: "flex", gap: 6 }}>
@@ -414,10 +416,6 @@ function BATeamCard({ m, tagColor }) {
                 <span style={{ backgroundImage: `linear-gradient(${c}, ${c})`, backgroundRepeat: "no-repeat", backgroundPosition: "0 100%", backgroundSize: over ? "100% 1.5px" : "0% 1.5px", transition: `background-size 420ms ${ease}`, paddingBottom: 2 }}>{m.role}</span>
               </div>
               <p style={{ fontFamily: BW.ffSerif, fontSize: 14.5, lineHeight: 1.55, color: over ? T.cardBodyHi : T.cardBody, margin: 0, transition: `color 260ms ${ease}` }}>{m.body}</p>
-              {/* his specialist self, bobbing in the corner; wiggles when you hover */}
-              <div aria-hidden style={{ marginTop: "auto", alignSelf: "flex-end", width: 92, marginRight: -8, marginBottom: -10, pointerEvents: "none" }}>
-                {(() => { const { move = "wiggle", ...bob } = BA_TEAM_BOB[m.k] || {}; return <BAMascot role="bob" size={92} tone={T.mascotTone} bites={false} glance action={move} actionKey={hi} title={`Bob as the ${m.role.toLowerCase()}`} {...bob} />; })()}
-              </div>
             </div>
   );
 }
