@@ -264,9 +264,9 @@ function BAOrgChart() {
       {/* Bob's answer */}
       <div style={{ minHeight: isNarrow ? 150 : 120, marginTop: isNarrow ? 12 : 16, display: "flex", justifyContent: "center", alignItems: "flex-start" }} aria-live="polite">
         {reply && (
-          <div key={`reply${i}`} className="ba-pop" style={{ maxWidth: "96%", background: BW.chalk, color: BW.ink, padding: "12px 18px", borderRadius: 22, fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.5, boxShadow: "0 18px 40px -22px rgba(0,0,0,0.7)" }}>
+          <div key={`reply${i}`} className="ba-pop" style={{ maxWidth: "96%", background: "rgba(20,16,12,0.55)", color: BW.chalk50, border: `1.5px solid ${BW.brass}`, padding: "12px 18px", borderRadius: 22, fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.5 }}>
             {sc.reply}
-            <div style={{ marginTop: 7, fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.16em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>
+            <div style={{ marginTop: 7, fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.16em", textTransform: "uppercase", color: BW.brass, fontWeight: 700 }}>
               — Bob, with {creditLine}
             </div>
           </div>
