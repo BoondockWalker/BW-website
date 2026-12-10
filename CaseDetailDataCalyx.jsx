@@ -212,7 +212,7 @@ window.BW_CASE_DETAIL = {
     {
       kind: "statrow",
       eyebrow: "§12 · Receipts",
-      title: "The numbers we can share so far, with more on the way.",
+      title: "The results we’re cleared to share.",
       accent: "#e95d15",
       items: [
         { v: "9",   k: "Boondock Walker capabilities engaged", color: "#e95d15" },

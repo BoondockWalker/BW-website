@@ -162,7 +162,7 @@ window.BW_CASE_DETAIL = {
     {
       kind: "statrow",
       eyebrow: "§07 · Receipts",
-      title: "The numbers we can share so far, with more on the way.",
+      title: "The results we’re cleared to share.",
       items: [
         { v: "5B+",  k: "Digital document pages delivered, 2024", color: "#C44A2A" },
         { v: "4×",  k: "Aspire leaderboard recognition, consecutive years", color: "#5E2638" },
