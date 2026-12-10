@@ -29,7 +29,7 @@ const BA_INQUIRY_HREF = "contact.html?reason=brand-agent";
 function BAHero() {
   const isMobile = useMediaQuery("(max-width: 768px)");
   const isWide = useMediaQuery("(min-width: 1024px)");
-  // Bob at work: a small "on call" chat card instead of the site-wide mascot.
+  // Bob and five of the specialists at work, instead of the site-wide mascot.
   const bob = (
     <div className="ba-bob-in" style={{ position: "relative", justifySelf: "end", alignSelf: "center", width: "min(440px, 100%)", margin: isWide ? "0" : "40px 0 0 auto" }}>
       <BAOrbit />
@@ -56,12 +56,13 @@ function BAHero() {
         </Reveal>
 
         <Reveal kind="rise" delay={120} as="h1" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: isWide ? "clamp(80px, 8.6vw, 140px)" : "clamp(56px, 12vw, 156px)", lineHeight: 0.88, letterSpacing: "-0.04em", margin: 0, color: BW.chalk50, maxWidth: 1180 }}>
-          Your brand,<br />
-          <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "italic" }}>on call.</em>
+          Your super-<br />
+          intelligent<br />
+          <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "italic" }}>dream team.</em>
         </Reveal>
 
         <Reveal kind="rise" delay={300} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2.4vw, 22px)", lineHeight: 1.5, color: BW.chalk2, maxWidth: "52ch", margin: "44px 0 0" }}>
-          An AI agent that knows your brand the way your best people do — and never has a day off.
+          A team of AI specialists, trained on your brand foundation, who know your business the way your best people do and never take a day off.
         </Reveal>
 
         <Reveal kind="rise" delay={440} style={{ marginTop: 44, display: "flex", flexWrap: "wrap", gap: 14, alignItems: "center" }}>
