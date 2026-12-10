@@ -251,7 +251,7 @@ window.BW_CASE_DETAIL = {
     {
       kind: "statrow",
       eyebrow: "§12 · Receipts",
-      title: "What we can show. What we will.",
+      title: "The numbers we can share so far, with more on the way.",
       items: [
         { v: "1",  k: "New service category named & owned (CSTL)", color: "#2C7DB8" },
         { v: "9",  k: "Boondock Walker capabilities engaged",       color: "#5E2638" },

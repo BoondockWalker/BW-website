@@ -216,7 +216,7 @@ window.BW_CASE_DETAIL = {
     {
       kind: "statrow",
       eyebrow: "§11 · Receipts",
-      title: "What we can show. What we will.",
+      title: "The numbers we can share so far, with more on the way.",
       items: [
         { v: "15", k: "Rules in the framework", color: "#C44A2A" },
         { v: "3",  k: "Boondock Walker practices engaged", color: "#5E2638" },
