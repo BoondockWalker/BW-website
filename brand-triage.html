@@ -294,6 +294,62 @@
     font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px;
     letter-spacing: 0.22em; text-transform: uppercase; color: rgba(20,16,12,0.55); font-weight: 700;
   }
+
+  /* =========================================================================
+     MOTION — each step stages its contents when it becomes active (the
+     display:none → block switch restarts these animations every time).
+     Only content rendered once is animated, so ranking clicks never replay.
+     ========================================================================= */
+  @keyframes btUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes btFade { from { opacity: 0; } to { opacity: 1; } }
+  #brandTriageApp [data-step].active > *:not(.welcome),
+  #brandTriageApp [data-step].active .welcome > * { animation: btUp 650ms cubic-bezier(.2,.7,.2,1) both; }
+  #brandTriageApp [data-step].active > :nth-child(2), #brandTriageApp [data-step].active .welcome > :nth-child(2) { animation-delay: 90ms; }
+  #brandTriageApp [data-step].active > :nth-child(3), #brandTriageApp [data-step].active .welcome > :nth-child(3) { animation-delay: 180ms; }
+  #brandTriageApp [data-step].active > :nth-child(4), #brandTriageApp [data-step].active .welcome > :nth-child(4) { animation-delay: 270ms; }
+  #brandTriageApp [data-step].active > :nth-child(5), #brandTriageApp [data-step].active .welcome > :nth-child(5) { animation-delay: 360ms; }
+  #brandTriageApp [data-step].active > :nth-child(n+6) { animation-delay: 440ms; }
+  #brandTriageApp [data-step].active .progress-bar.active { animation: btBar 700ms cubic-bezier(.2,.7,.2,1) 250ms both; transform-origin: left center; }
+  @keyframes btBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* Symptom checklist: groups and their options cascade in */
+  #brandTriageApp [data-step].active #painPointsList .category-group { --g: 0ms; }
+  #brandTriageApp #painPointsList .category-group:nth-child(2) { --g: 160ms; }
+  #brandTriageApp #painPointsList .category-group:nth-child(3) { --g: 320ms; }
+  #brandTriageApp #painPointsList .category-group:nth-child(4) { --g: 480ms; }
+  #brandTriageApp #painPointsList .category-group:nth-child(n+5) { --g: 600ms; }
+  #brandTriageApp #painPointsList .pain-point { --p: 0ms; }
+  #brandTriageApp #painPointsList .pain-point:nth-child(2) { --p: 50ms; }
+  #brandTriageApp #painPointsList .pain-point:nth-child(3) { --p: 100ms; }
+  #brandTriageApp #painPointsList .pain-point:nth-child(4) { --p: 150ms; }
+  #brandTriageApp #painPointsList .pain-point:nth-child(n+5) { --p: 200ms; }
+  #brandTriageApp [data-step].active #painPointsList .pain-point { animation: btUp 520ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(300ms + var(--g) + var(--p)); }
+
+  /* Results: the read builds in line by line */
+  #brandTriageApp [data-step].active #resultsChallenges .challenge-item { animation: btUp 520ms cubic-bezier(.2,.7,.2,1) both; }
+  #brandTriageApp #resultsChallenges .challenge-item:nth-child(2) { animation-delay: 80ms; }
+  #brandTriageApp #resultsChallenges .challenge-item:nth-child(3) { animation-delay: 160ms; }
+  #brandTriageApp #resultsChallenges .challenge-item:nth-child(4) { animation-delay: 240ms; }
+  #brandTriageApp #resultsChallenges .challenge-item:nth-child(5) { animation-delay: 320ms; }
+  #brandTriageApp [data-step].active #guidanceContent > * { animation: btUp 600ms cubic-bezier(.2,.7,.2,1) both; animation-delay: 500ms; }
+  #brandTriageApp #guidanceContent > :nth-child(2) { animation-delay: 580ms; }
+  #brandTriageApp #guidanceContent > :nth-child(3) { animation-delay: 660ms; }
+  #brandTriageApp #guidanceContent > :nth-child(4) { animation-delay: 740ms; }
+  #brandTriageApp #guidanceContent > :nth-child(5) { animation-delay: 820ms; }
+  #brandTriageApp #guidanceContent > :nth-child(6) { animation-delay: 900ms; }
+  #brandTriageApp #guidanceContent > :nth-child(n+7) { animation-delay: 980ms; }
+
+  /* Hover states */
+  #brandTriageApp .pain-point { transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, translate 200ms cubic-bezier(.2,.7,.2,1); }
+  #brandTriageApp .pain-point:not(:disabled):hover { translate: 4px 0; }
+  #brandTriageApp .btn { transition: background-color 200ms ease, translate 220ms cubic-bezier(.2,.7,.2,1), box-shadow 220ms ease; }
+  #brandTriageApp .btn:not(:disabled):hover { translate: 0 -2px; box-shadow: 0 12px 22px -14px rgba(20,16,12,0.55); }
+
+  @media (prefers-reduced-motion: reduce) {
+    #brandTriageApp [data-step].active *, #brandTriageApp [data-step].active > * { animation: none !important; }
+    #brandTriageApp .pain-point, #brandTriageApp .btn { transition: none; }
+    #brandTriageApp .pain-point:hover, #brandTriageApp .btn:hover { translate: none; }
+  }
 </style>
 </head>
 <body>
