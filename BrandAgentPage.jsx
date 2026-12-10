@@ -30,15 +30,11 @@ const BA_INQUIRY_HREF = "contact.html?reason=brand-agent";
 function BAHero() {
   const isMobile = useMediaQuery("(max-width: 768px)");
   const isWide = useMediaQuery("(min-width: 1024px)");
-  const [poke, setPoke] = React.useState(0);
-  // Bob himself, tucked small into the lower right: a utility, not the brand. Click him and he wiggles.
+  // Bob at work: a small "on call" chat card instead of the site-wide mascot.
   const bob = (
-    <div onClick={() => setPoke((n) => n + 1)} title="Say hello to Bob" className="ba-bob-in"
-      style={{ position: "relative", justifySelf: "end", alignSelf: "end", cursor: "pointer", margin: isWide ? "0 0 -24px" : "36px 0 -16px auto", width: isWide ? "min(285px, 22.5vw)" : isMobile ? 136 : 174 }}>
-      <BAMascot role="agent" tone="dark" glasses tie cast interactive size={460} style={{ width: "100%", height: "auto" }} action="wiggle" actionKey={poke} title="Bob, the Brand Agent" />
-      <div style={{ textAlign: "center", marginTop: isWide ? "-14%" : "-12%", position: "relative", fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.26em", textTransform: "uppercase", color: BW.brass, fontWeight: 700 }}>
-        Meet Bob, your brand agent
-      </div>
+    <div className="ba-bob-in" style={{ position: "relative", justifySelf: "end", alignSelf: "center", width: "min(440px, 100%)", margin: isWide ? "0" : "40px 0 0 auto" }}>
+      {BA_HERO_STYLE === "card" ? <BAOnCall /> : <BAOrbit />}
+      <BAMoreTeam />
     </div>
   );
   return (
@@ -81,6 +77,316 @@ function BAHero() {
         {bob}
       </div>
     </section>
+  );
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   BAOnCall — Bob at work in the hero. A small chat card: a request comes
+   in, Bob types, answers in the client's voice, and the brand checks tick
+   on. Cycles through a few everyday asks. Bob is just the avatar here —
+   a utility, not the centrepiece.
+   ──────────────────────────────────────────────────────────────────── */
+const BA_ONCALL = [
+  {
+    ask: "Can you turn the launch brief into an email for current clients?",
+    crew: [
+      { k: "02", doing: "drafting in your voice", did: "drafted in your voice" },
+      { k: "01", doing: "checking it against positioning", did: "checked against positioning" },
+      { k: "03", doing: "dropping it into the email template", did: "dropped it into the email template" },
+    ],
+    reply: "Draft’s ready. Proof point up top, no “revolutionary,” and it’s in the email template, ready to send Tuesday.",
+  },
+  {
+    ask: "A prospect asked how we compare to the big incumbent. What do I say?",
+    crew: [
+      { k: "08", doing: "pulling the account notes", did: "pulled the account notes" },
+      { k: "01", doing: "framing the comparison", did: "framed the comparison" },
+      { k: "02", doing: "writing the talk track", did: "wrote the talk track" },
+    ],
+    reply: "Lead with setup time: two weeks for us, about three months for them. Don’t name them; we never do. Talk track is in your notes.",
+  },
+  {
+    ask: "We need a landing page for the spring webinar, by Friday.",
+    crew: [
+      { k: "02", doing: "writing the page", did: "wrote the page" },
+      { k: "03", doing: "laying it out in the design system", did: "laid it out in the design system" },
+      { k: "06", doing: "tuning it for search and AI answers", did: "tuned it for search and AI answers" },
+    ],
+    reply: "The page is drafted and laid out in the design system. Headline matches the invite, the form is two fields, and it’s set up to show in AI search answers.",
+  },
+];
+
+/* short names for the specialists, keyed like BA_TEAM */
+const BA_SHORT = { "01": "Strategist", "02": "Writer", "03": "Design", "04": "Developer", "05": "Ads", "06": "SEO", "07": "Lifecycle", "08": "Sales" };
+/* the hero only shows five of the eight; the full team is lower on the page */
+const BA_HERO_CREW = ["01", "02", "03", "06", "08"];
+const BA_HERO_TEAM = () => BA_TEAM.filter((m) => BA_HERO_CREW.includes(m.k));
+
+/* a quiet pointer from the hero down to the full team */
+function BAMoreTeam() {
+  const more = BA_TEAM.length - BA_HERO_CREW.length;
+  return (
+    <a href="#team" className="ba-more" style={{ display: "inline-flex", alignItems: "center", gap: 8, marginTop: 14, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.2em", textTransform: "uppercase", fontWeight: 700, color: BW.chalk3, textDecoration: "none" }}>
+      Plus {more === 3 ? "three" : more} more specialists on the team <span aria-hidden>↓</span>
+    </a>
+  );
+}
+
+function BAOnCall() {
+  const still = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isNarrow = useMediaQuery("(max-width: 420px)");
+  const [i, setI] = React.useState(0);
+  // stage: 0 empty · 1 ask · 2..(1+n) crew rows appear (working) · then each row completes · reply
+  const [shown, setShown] = React.useState(still ? 9 : 0);    // crew rows visible
+  const [done, setDone] = React.useState(still ? 9 : 0);      // crew rows finished
+  const [ask, setAsk] = React.useState(still);
+  const [reply, setReply] = React.useState(still);
+  const [poke, setPoke] = React.useState({});
+  React.useEffect(() => {
+    if (still) return undefined;
+    const sc = BA_ONCALL[i];
+    const n = sc.crew.length;
+    const plan = [[500, () => setAsk(true)]];
+    sc.crew.forEach((c, k) => plan.push([1300 + k * 450, () => { setShown(k + 1); setPoke((p) => ({ ...p, [c.k]: (p[c.k] || 0) + 1 })); }]));
+    const t0 = 1300 + n * 450 + 700;
+    sc.crew.forEach((_, k) => plan.push([t0 + k * 650, () => setDone(k + 1)]));
+    const tr = t0 + n * 650 + 300;
+    plan.push([tr, () => setReply(true)]);
+    plan.push([tr + 4200, () => { setAsk(false); setShown(0); setDone(0); setReply(false); setI((x) => (x + 1) % BA_ONCALL.length); }]);
+    const timers = plan.map(([t, fn]) => setTimeout(fn, t));
+    return () => timers.forEach(clearTimeout);
+  }, [i, still]);
+  const sc = BA_ONCALL[i];
+  const active = new Set(sc.crew.slice(0, shown).map((c) => c.k));
+  const tagColor = (k) => { const m = BA_TEAM.find((x) => x.k === k); const t = m ? [].concat(m.accent || m.tag)[0] : "Brand"; return t === "Brand" ? BW.clay : t === "Lab" ? BW.forest : BW.plum; };
+  const credit = sc.crew.map((c) => BA_SHORT[c.k]);
+  const creditLine = credit.length > 1 ? `${credit.slice(0, -1).join(", ")} & ${credit[credit.length - 1]}` : credit[0];
+  const av = isNarrow ? 36 : 50;
+
+  return (
+    <div className="ba-oncall" style={{ background: BW.chalk50, color: BW.ink, border: `1px solid rgba(244,236,218,0.35)`, borderRadius: 14, boxShadow: "0 30px 70px -30px rgba(0,0,0,0.65)", overflow: "hidden", fontFamily: BW.ffG }}>
+      <style>{`
+        .ba-oncall .ba-msg { animation: baMsgIn 420ms cubic-bezier(.2,.8,.2,1) both; }
+        @keyframes baMsgIn { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+        .ba-oncall .ba-live { animation: baLive 2s ease-in-out infinite; }
+        @keyframes baLive { 0%, 100% { box-shadow: 0 0 0 0 rgba(200,150,43,0.55); } 70% { box-shadow: 0 0 0 7px rgba(200,150,43,0); } }
+        .ba-oncall .ba-av { transition: transform 320ms cubic-bezier(.2,.9,.3,1.3), opacity 300ms ease, box-shadow 300ms ease; }
+        .ba-oncall .ba-spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid rgba(20,16,12,0.15); border-top-color: currentColor; animation: baSpin .8s linear infinite; display: inline-block; flex-shrink: 0; }
+        @keyframes baSpin { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { .ba-oncall .ba-msg, .ba-oncall .ba-live, .ba-oncall .ba-spin { animation: none; } .ba-oncall .ba-av { transition: none; } }
+      `}</style>
+
+      {/* header: the whole team, the ones on this job lit up */}
+      <div style={{ padding: "12px 14px 10px", borderBottom: `1px solid ${BW.ruleL}`, background: BW.chalk }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 8 }}>
+          <div>
+            <div style={{ fontFamily: BW.ffG, fontWeight: 700, fontSize: 14, color: BW.inkH }}>Your brand agent</div>
+            <div style={{ fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.2em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>Bob + the specialists</div>
+          </div>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.brass, fontWeight: 700 }}>
+            <span className="ba-live" style={{ width: 8, height: 8, borderRadius: "50%", background: BW.brass }} /> On call
+          </span>
+        </div>
+        <div style={{ display: "flex", justifyContent: "space-around", gap: 2 }} aria-hidden>
+          {BA_HERO_TEAM().map((m) => {
+            const on = active.has(m.k);
+            const { move = "wiggle", ...look } = BA_TEAM_BOB[m.k] || {};
+            return (
+              <div key={m.k} className="ba-av" title={m.role} style={{ width: av, height: av - 2, marginTop: -6, display: "flex", flexDirection: "column", alignItems: "center", opacity: on ? 1 : 0.38, transform: on ? "translateY(-3px) scale(1.12)" : "none" }}>
+                <BAMascot role="bob" size={av} bites={false} action={move} actionKey={poke[m.k] || 0} {...look} />
+                <span style={{ width: 14, height: 2, borderRadius: 2, marginTop: -2, background: on ? tagColor(m.k) : "transparent" }} />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* thread */}
+      <div style={{ padding: "16px 14px 14px", minHeight: 292, display: "flex", flexDirection: "column", gap: 10 }} aria-live="polite">
+        {ask && (
+          <div key={`ask${i}`} className="ba-msg" style={{ alignSelf: "flex-end", maxWidth: "86%", background: BW.ink, color: BW.chalk50, padding: "10px 14px", borderRadius: "14px 14px 4px 14px", fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.45 }}>
+            {sc.ask}
+          </div>
+        )}
+        {sc.crew.slice(0, shown).map((c, k) => {
+          const fin = k < done;
+          const col = tagColor(c.k);
+          return (
+            <div key={`${i}-${c.k}-${k}`} className="ba-msg" style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: BW.ffG, fontSize: 12.5, color: BW.ink2 }}>
+              <span style={{ width: 22, height: 22, borderRadius: "50%", flexShrink: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", background: fin ? col : "transparent", border: `1.5px solid ${col}`, color: fin ? BW.chalk50 : col, fontSize: 11, fontWeight: 700 }}>
+                {fin ? "✓" : <span className="ba-spin" />}
+              </span>
+              <span><strong style={{ color: BW.inkH, fontWeight: 700 }}>{BA_SHORT[c.k]}</strong> · {fin ? c.did : c.doing + "…"}</span>
+            </div>
+          );
+        })}
+        {reply && (
+          <div key={`reply${i}`} className="ba-msg" style={{ alignSelf: "flex-start", maxWidth: "92%", marginTop: 2, background: BW.chalk, border: `1px solid ${BW.ruleL}`, color: BW.ink, padding: "10px 14px 11px", borderRadius: "14px 14px 14px 4px", fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.5 }}>
+            {sc.reply}
+            <div style={{ marginTop: 8, fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.16em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>
+              — Bob, with {creditLine}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* footer */}
+      <div style={{ padding: "10px 14px 12px", borderTop: `1px solid ${BW.ruleL}`, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.2em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>
+        <span>Trained on your brand foundation</span>
+        <span style={{ display: "inline-flex", gap: 5 }} aria-hidden>
+          {BA_ONCALL.map((_, k) => <span key={k} style={{ width: 6, height: 6, borderRadius: "50%", background: k === i ? BW.clay : BW.ruleL }} />)}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   BAOrbit — the organic version of the hero: no panel. Five of the
+   specialists float loosely around Bob on the dark ground, joined to him
+   by faint threads. A request arrives as a speech bubble; the specialists
+   it needs brighten, lean in and light their threads; Bob answers below.
+   ──────────────────────────────────────────────────────────────────── */
+const BA_HERO_STYLE = (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("hero") === "card") ? "card" : "orbit";
+/* [x%, y%] — a loose pentagon around Bob; status pills hang below each */
+const BA_ORBIT_POS = {
+  "01": [50, 8], "02": [90, 37], "03": [80, 82],
+  "06": [20, 82], "08": [10, 37],
+};
+
+function BAOrbit() {
+  const still = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isNarrow = useMediaQuery("(max-width: 520px)");
+  const [i, setI] = React.useState(0);
+  const [ask, setAsk] = React.useState(still);
+  const [shown, setShown] = React.useState(still ? 9 : 0);
+  const [done, setDone] = React.useState(still ? 9 : 0);
+  const [reply, setReply] = React.useState(still);
+  const [poke, setPoke] = React.useState({});
+  const [bobNod, setBobNod] = React.useState(0);
+  React.useEffect(() => {
+    if (still) return undefined;
+    const sc = BA_ONCALL[i];
+    const n = sc.crew.length;
+    const plan = [[500, () => setAsk(true)]];
+    sc.crew.forEach((c, k) => plan.push([1400 + k * 420, () => { setShown(k + 1); setPoke((p) => ({ ...p, [c.k]: (p[c.k] || 0) + 1 })); }]));
+    const t0 = 1400 + n * 420 + 900;
+    sc.crew.forEach((_, k) => plan.push([t0 + k * 600, () => setDone(k + 1)]));
+    const tr = t0 + n * 600 + 300;
+    plan.push([tr, () => { setReply(true); setBobNod((x) => x + 1); }]);
+    plan.push([tr + 4300, () => { setAsk(false); setShown(0); setDone(0); setReply(false); setI((x) => (x + 1) % BA_ONCALL.length); }]);
+    const timers = plan.map(([t, fn]) => setTimeout(fn, t));
+    return () => timers.forEach(clearTimeout);
+  }, [i, still]);
+  const sc = BA_ONCALL[i];
+  const activeIdx = {};
+  sc.crew.slice(0, shown).forEach((c, k) => { activeIdx[c.k] = k; });
+  const credit = sc.crew.map((c) => BA_SHORT[c.k]);
+  const creditLine = credit.length > 1 ? `${credit.slice(0, -1).join(", ")} & ${credit[credit.length - 1]}` : credit[0];
+  const av = isNarrow ? 40 : 52;
+  const thread = (k) => {
+    const [x, y] = BA_ORBIT_POS[k];
+    const cx = 50, cy = 50;
+    // bow each thread a little, alternating sides, so they read hand-drawn
+    const mx = (x + cx) / 2, my = (y + cy) / 2;
+    const dx = cy - y, dy = x - cx; const len = Math.hypot(dx, dy) || 1;
+    const bow = (parseInt(k, 10) % 2 ? 1 : -1) * 6;
+    return `M ${x} ${y} Q ${mx + (dx / len) * bow} ${my + (dy / len) * bow} ${cx} ${cy}`;
+  };
+
+  return (
+    <div className="ba-orbit" style={{ position: "relative", color: BW.chalk50, fontFamily: BW.ffG }}>
+      <style>{`
+        .ba-orbit .ba-pop { animation: baPop 480ms cubic-bezier(.2,.9,.3,1.2) both; }
+        @keyframes baPop { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }
+        .ba-orbit .ba-float { animation: baFloat 5.5s ease-in-out infinite; }
+        @keyframes baFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+        .ba-orbit .ba-agent { transition: opacity 420ms ease, transform 520ms cubic-bezier(.2,.9,.3,1.2), filter 420ms ease; }
+        .ba-orbit .ba-thread { transition: stroke 420ms ease, opacity 420ms ease; }
+        .ba-orbit .ba-thread.on { stroke-dasharray: 2.2 2.6; animation: baFlow 1.1s linear infinite; }
+        @keyframes baFlow { to { stroke-dashoffset: -9.6; } }
+        .ba-orbit .ba-spin { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid rgba(200,150,43,0.3); border-top-color: #C8962B; animation: baSpin .8s linear infinite; display: inline-block; }
+        @keyframes baSpin { to { transform: rotate(360deg); } }
+        .ba-orbit .ba-glow { transition: opacity 500ms ease, transform 700ms cubic-bezier(.2,.8,.2,1); }
+        .ba-orbit .ba-live { animation: baLive 2s ease-in-out infinite; }
+        @keyframes baLive { 0%, 100% { box-shadow: 0 0 0 0 rgba(200,150,43,0.55); } 70% { box-shadow: 0 0 0 7px rgba(200,150,43,0); } }
+        @media (prefers-reduced-motion: reduce) { .ba-orbit .ba-pop, .ba-orbit .ba-float, .ba-orbit .ba-thread.on, .ba-orbit .ba-spin, .ba-orbit .ba-live { animation: none; } }
+      `}</style>
+
+      {/* the ask */}
+      <div style={{ minHeight: isNarrow ? 78 : 70, display: "flex", justifyContent: "flex-end", alignItems: "flex-end", marginBottom: 6 }}>
+        {ask && (
+          <div key={`ask${i}`} className="ba-pop" style={{ maxWidth: "80%", background: BW.chalk50, color: BW.ink, padding: "11px 16px", borderRadius: "22px 22px 6px 22px", fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.45, boxShadow: "0 18px 40px -22px rgba(0,0,0,0.7)" }}>
+            {sc.ask}
+          </div>
+        )}
+      </div>
+
+      {/* the team, loose around Bob */}
+      <div style={{ position: "relative", width: "100%", aspectRatio: isNarrow ? "1 / 0.92" : "1 / 0.82" }}>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }} aria-hidden>
+          {BA_HERO_TEAM().map((m) => {
+            const on = m.k in activeIdx;
+            return <path key={m.k} d={thread(m.k)} className={`ba-thread${on ? " on" : ""}`} fill="none" stroke={on ? BW.brass : "rgba(244,236,218,0.16)"} strokeWidth={on ? 1.6 : 1} vectorEffect="non-scaling-stroke" strokeLinecap="round" />;
+          })}
+        </svg>
+
+        {/* Bob at the centre */}
+        <div style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <span className="ba-glow" aria-hidden style={{ position: "absolute", left: "50%", top: "42%", width: 150, height: 150, marginLeft: -75, marginTop: -75, borderRadius: "50%", background: "radial-gradient(circle, rgba(200,150,43,0.28) 0%, rgba(200,150,43,0) 65%)", opacity: reply ? 1 : 0.35, transform: reply ? "scale(1.1)" : "scale(.9)" }} />
+          <div style={{ width: isNarrow ? 70 : 88, position: "relative" }}>
+            <BAMascot role="bob" size={isNarrow ? 70 : 88} tone="dark" glasses tie bites={false} action="nod" actionKey={bobNod} title="Bob, the Brand Agent" />
+          </div>
+          <span style={{ marginTop: -4, display: "inline-flex", alignItems: "center", gap: 7, fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, whiteSpace: "nowrap", position: "relative" }}>
+            <span className="ba-live" style={{ width: 7, height: 7, borderRadius: "50%", background: BW.brass }} /> Bob · on call
+          </span>
+        </div>
+
+        {/* the specialists */}
+        {BA_HERO_TEAM().map((m, idx) => {
+          const [x, y] = BA_ORBIT_POS[m.k];
+          const on = m.k in activeIdx;
+          const fin = on && activeIdx[m.k] < done;
+          const crew = on ? sc.crew[activeIdx[m.k]] : null;
+          const { move = "wiggle", ...look } = BA_TEAM_BOB[m.k] || {};
+          // lean in toward Bob when working
+          const lx = on ? (50 - x) * 0.06 : 0, ly = on ? (50 - y) * 0.06 : 0;
+          const labelLeft = x > 62 ? "auto" : x < 38 ? 0 : "50%";
+          return (
+            <div key={m.k} style={{ position: "absolute", left: `${x}%`, top: `${y}%`, transform: "translate(-50%, -50%)" }}>
+              <div className="ba-agent" style={{ opacity: on ? 1 : 0.42, filter: on ? "none" : "saturate(.6)", transform: `translate(${lx}%, ${ly}%) scale(${on ? 1.14 : 1})`, display: "flex", flexDirection: "column", alignItems: "center" }}>
+                <div className="ba-float" style={{ width: av, height: av - 4, animationDelay: `${-idx * 0.7}s` }} title={m.role}>
+                  <BAMascot role="bob" size={av} tone="dark" bites={false} action={move} actionKey={poke[m.k] || 0} {...look} />
+                </div>
+                <span style={{ marginTop: -2, fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.2em", textTransform: "uppercase", fontWeight: 700, color: on ? BW.chalk50 : BW.chalk3, whiteSpace: "nowrap" }}>
+                  {BA_SHORT[m.k]}
+                </span>
+              </div>
+              {on && !isNarrow && (
+                <span key={`${i}-${m.k}`} className="ba-pop" style={{ position: "absolute", top: "100%", marginTop: 6, left: labelLeft, right: x > 62 ? 0 : "auto", transform: labelLeft === "50%" ? "translateX(-50%)" : "none",
+                  display: "inline-flex", alignItems: "center", gap: 6, width: "max-content", maxWidth: 154, fontFamily: BW.ffG, fontSize: 11.5, lineHeight: 1.3, color: fin ? BW.chalk50 : BW.chalk2,
+                  background: "rgba(20,16,12,0.78)", border: `1px solid ${fin ? BW.brass : "rgba(244,236,218,0.2)"}`, padding: "5px 11px", borderRadius: 12 }}>
+                  {fin ? <span style={{ color: BW.brass, fontWeight: 700, flexShrink: 0 }}>✓</span> : <span className="ba-spin" style={{ flexShrink: 0 }} />}
+                  {fin ? crew.did : crew.doing + "…"}
+                </span>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Bob's answer */}
+      <div style={{ minHeight: isNarrow ? 150 : 118, marginTop: isNarrow ? 10 : 44, display: "flex", alignItems: "flex-start" }} aria-live="polite">
+        {reply && (
+          <div key={`reply${i}`} className="ba-pop" style={{ maxWidth: "92%", background: BW.chalk, color: BW.ink, padding: "12px 16px 12px", borderRadius: "22px 22px 22px 6px", fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.5, boxShadow: "0 18px 40px -22px rgba(0,0,0,0.7)" }}>
+            {sc.reply}
+            <div style={{ marginTop: 7, fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.16em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>
+              — Bob, with {creditLine}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -170,7 +476,7 @@ function BATeam() {
   const cols = isMobile ? "1fr" : isTablet ? "1fr 1fr" : "repeat(4, 1fr)";
   const tagColor = (t) => (t === "Brand" ? BW.clay : t === "Lab" ? BW.forest : BW.plum);
   return (
-    <section data-bob-hero style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
+    <section id="team" data-bob-hero style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
       <div style={{ maxWidth: 1440, margin: "0 auto" }}>
         <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 24 }}>
           <span>§03</span>
@@ -473,6 +779,10 @@ const BA_MOTION_CSS = `
   @keyframes baBobIn { from { opacity: 0; transform: translateY(40px) scale(.9); } to { opacity: 1; transform: none; } }
   .ba-btn { transition: translate 220ms cubic-bezier(.2,.7,.2,1), box-shadow 220ms ease, filter 200ms ease; }
   .ba-btn:hover, .ba-btn:focus-visible { translate: 0 -2px; box-shadow: 0 12px 22px -14px rgba(20,16,12,0.6); filter: brightness(1.06); }
+  .ba-more { transition: color 200ms ease; }
+  .ba-more span { transition: translate 220ms ease; }
+  .ba-more:hover, .ba-more:focus-visible { color: #C8962B !important; }
+  .ba-more:hover span { translate: 0 3px; }
   .ba-build-card { transition: translate 260ms cubic-bezier(.2,.8,.2,1), box-shadow 260ms cubic-bezier(.2,.8,.2,1); }
   .ba-build-card:hover { translate: -4px -4px; box-shadow: 6px 6px 0 #C44A2A; }
   .ba-related { transition: color 200ms ease, padding-right 260ms cubic-bezier(.2,.7,.2,1); }
