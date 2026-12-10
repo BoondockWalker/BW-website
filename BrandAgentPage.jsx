@@ -148,7 +148,7 @@ function BAOnCall() {
   const tagColor = (k) => { const m = BA_TEAM.find((x) => x.k === k); const t = m ? [].concat(m.accent || m.tag)[0] : "Brand"; return t === "Brand" ? BW.clay : t === "Lab" ? BW.forest : BW.plum; };
   const credit = sc.crew.map((c) => BA_SHORT[c.k]);
   const creditLine = credit.length > 1 ? `${credit.slice(0, -1).join(", ")} & ${credit[credit.length - 1]}` : credit[0];
-  const av = isNarrow ? 30 : 36;
+  const av = isNarrow ? 36 : 50;
 
   return (
     <div className="ba-oncall" style={{ background: BW.chalk50, color: BW.ink, border: `1px solid rgba(244,236,218,0.35)`, borderRadius: 14, boxShadow: "0 30px 70px -30px rgba(0,0,0,0.65)", overflow: "hidden", fontFamily: BW.ffG }}>
@@ -179,7 +179,7 @@ function BAOnCall() {
             const on = active.has(m.k);
             const { move = "wiggle", ...look } = BA_TEAM_BOB[m.k] || {};
             return (
-              <div key={m.k} className="ba-av" title={m.role} style={{ width: av, height: av + 4, display: "flex", flexDirection: "column", alignItems: "center", opacity: on ? 1 : 0.38, transform: on ? "translateY(-3px) scale(1.12)" : "none" }}>
+              <div key={m.k} className="ba-av" title={m.role} style={{ width: av, height: av - 2, marginTop: -6, display: "flex", flexDirection: "column", alignItems: "center", opacity: on ? 1 : 0.38, transform: on ? "translateY(-3px) scale(1.12)" : "none" }}>
                 <BAMascot role="bob" size={av} bites={false} action={move} actionKey={poke[m.k] || 0} {...look} />
                 <span style={{ width: 14, height: 2, borderRadius: 2, marginTop: -2, background: on ? tagColor(m.k) : "transparent" }} />
               </div>
