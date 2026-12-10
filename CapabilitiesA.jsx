@@ -72,11 +72,9 @@ function CapFigTilt({ children, mode = "rest", steam = false }) {
             <div style={{ position: "relative", height: "100%", aspectRatio: "1 / 1", maxWidth: "100%", margin: "0 auto" }}>
               {children}
               {steam && !still && (
-                <svg className="cap-steam" aria-hidden="true" viewBox="0 0 100 140" style={{ position: "absolute", left: "41%", top: "6%", width: "32%", height: "48%", overflow: "visible", pointerEvents: "none" }}>
-                  <path d="M50 138 C 38 118, 62 104, 48 86 S 40 54, 54 36" />
-                  <path d="M36 138 C 26 120, 46 108, 34 90 S 26 62, 38 44" />
-                  <path d="M64 138 C 74 120, 54 106, 66 88 S 74 58, 62 40" />
-                </svg>
+                <div className="cap-steam" aria-hidden="true" style={{ position: "absolute", left: "42%", top: "14%", width: "30%", height: "42%", pointerEvents: "none" }}>
+                  <span /><span /><span /><span />
+                </div>
               )}
             </div>
           </div>
@@ -85,16 +83,18 @@ function CapFigTilt({ children, mode = "rest", steam = false }) {
       <style>{`
         .cap-fig-float { animation: capFigFloat 7s ease-in-out infinite; }
         @keyframes capFigFloat { 0%, 100% { transform: translateY(0) rotate(-1.6deg); } 50% { transform: translateY(-12px) rotate(1.6deg); } }
-        .cap-steam path { fill: none; stroke: rgba(251,247,238,0.55); stroke-width: 5; stroke-linecap: round; filter: blur(3.5px); opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; animation: capSteam 5.4s ease-in-out infinite; }
-        .cap-steam path:nth-child(2) { animation-delay: 1.8s; }
-        .cap-steam path:nth-child(3) { animation-delay: 3.6s; }
+        /* steam: soft, blurred puffs that drift up, sway and spread as they fade; no hard edges */
+        .cap-steam span { position: absolute; left: 50%; bottom: 0; width: 44%; height: 34%; margin-left: -22%; border-radius: 50%; background: radial-gradient(closest-side, rgba(251,247,238,0.62), rgba(251,247,238,0)); filter: blur(8px); opacity: 0; animation: capSteam 6.4s ease-in-out infinite; }
+        .cap-steam span:nth-child(2) { animation-delay: 1.6s; left: 44%; }
+        .cap-steam span:nth-child(3) { animation-delay: 3.2s; left: 56%; }
+        .cap-steam span:nth-child(4) { animation-delay: 4.8s; left: 48%; }
         @keyframes capSteam {
-          0% { opacity: 0; transform: translateY(14px) scaleX(.7); }
-          25% { opacity: .75; }
-          70% { opacity: .25; }
-          100% { opacity: 0; transform: translateY(-26px) scaleX(1.35); }
+          0%   { opacity: 0;   transform: translate(0, 10%) scale(.55, .6); }
+          20%  { opacity: .9; }
+          55%  { opacity: .55; transform: translate(-14%, -120%) scale(.95, 1.05); }
+          100% { opacity: 0;   transform: translate(12%, -230%) scale(1.5, 1.4); }
         }
-        @media (prefers-reduced-motion: reduce) { .cap-fig-float, .cap-steam path { animation: none; } }
+        @media (prefers-reduced-motion: reduce) { .cap-fig-float, .cap-steam span { animation: none; } }
       `}</style>
     </div>
   );
