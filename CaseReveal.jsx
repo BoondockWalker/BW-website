@@ -170,10 +170,10 @@ function Parallax({ amount = 60, children, style }) {
 /* MaskWords — split a string into spans, each maskUp-revealed in sequence.
    Each word gets an outer inline-block wrapper with overflow:hidden that
    acts as the mask; the inner Reveal translates up from 110% below.
-   No padding on either wrapper so headline line-to-line spacing matches
-   the h-element's own lineHeight — a slight descender crop on y/g/p/q
-   at very tight lineHeight headlines is the tradeoff. verticalAlign is
-   baseline so each word sits naturally on the line. */
+   The mask gets a little padding below and to the right so descenders
+   (y/g/p/q) and italic overhangs aren't cropped, with matching negative
+   margins so line spacing still follows the h-element's own lineHeight.
+   verticalAlign is baseline so each word sits naturally on the line. */
 function MaskWords({ text, stagger = 60, style, lineHeight = 0.9 }) {
   const words = (text || "").split(/(\s+)/);
   return (
@@ -181,7 +181,7 @@ function MaskWords({ text, stagger = 60, style, lineHeight = 0.9 }) {
       {words.map((w, i) => {
         if (/^\s+$/.test(w)) return w;
         return (
-          <span key={i} style={{ display: "inline-block", overflow: "hidden", verticalAlign: "baseline", lineHeight }}>
+          <span key={i} style={{ display: "inline-block", overflow: "hidden", verticalAlign: "baseline", lineHeight, padding: "0 0.08em 0.22em 0", margin: "0 -0.08em -0.22em 0" }}>
             <Reveal kind="maskUp" delay={i * stagger} as="span" style={{ display: "inline-block" }}>
               {w}
             </Reveal>
