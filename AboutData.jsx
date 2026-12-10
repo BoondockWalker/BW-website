@@ -11,35 +11,22 @@ const AB_CODES = [
   { num: "07", title: "Earn the next call.", body: "We're selective. The clients we keep are the ones who push back, and we expect the same. Mutual respect is a precondition, not an outcome." },
 ];
 
-const AB_TEAM = [
-  {
-    initials: "MN",
-    name: "M. Nead",
-    role: "Principal",
-    bio: "Founded the bureau in 2015. Leads brand foundations and positioning. Spent 18 years on the agency side before deciding the structure was the problem. Writes most of Field Notes.",
-    yrs: 24,
-    tag: "Brand",
-    color: "#C44A2A",
-  },
-  {
-    initials: "MK",
-    name: "M. Kade",
-    role: "Demand Lead",
-    bio: "Joined to build the demand practice in 2023. Owns lifecycle, paid, and the bureau's HubSpot bench. Before BDW, ran demand at two B2B SaaS companies you've heard of.",
-    yrs: 12,
-    tag: "Demand",
-    color: "#5E2638",
-  },
-  {
-    initials: "JO",
-    name: "J. Ortiz",
-    role: "Lab Director",
-    bio: "Stood up the bureau's AI lab in 2024. Builds the desk-rep, evals, and voice-clone scaffolding. Was a research engineer before deciding agency work needed engineers, not just operators.",
-    yrs: 9,
-    tag: "Lab",
-    color: "#C8962B",
-  },
-];
+const AB_LEAD = {
+  name: "Mark Nead",
+  role: "Co-Founder & President",
+  roles: ["Designer", "Strategist", "Writer", "Author", "Mentor"],
+  photo: "assets/about/mark-nead.webp",
+  photoAlt: "Mark Nead, smiling with arms crossed, in the bureau's office",
+  bio: [
+    "Mark co-founded Boondock Walker and runs it from Cleveland, Ohio. In more than 25 years of design, creative direction and brand development, he's come to enjoy the complicated communication problems most people would rather avoid, and he uses information architecture and design to bring them into focus.",
+    "Most of his time goes into positioning, concepts and design that work together, so a brand feels the same to clients as it does to the people behind it. He's done that work for companies like the NFL, Progressive and UBS, as well as for professional services, health care, hospitality and manufacturing firms. He's also an author, and he writes most of what you'll read in Field Notes.",
+  ],
+  facts: [
+    { value: 25, suffix: "+", label: "Years in practice" },
+    { value: 2015, plain: true, label: "Co-founded the bureau" },
+    { pills: [["Brand", "#C44A2A"], ["Demand", "#5E2638"], ["Lab", "#C8962B"]], label: "Practices he leads" },
+  ],
+};
 
 const AB_BUILD = [
   {
@@ -70,7 +57,7 @@ const AB_LEDGER = [
   { value: "12", unit: "selected cases", label: "In the archive" },
   { value: "4.2", unit: "yr avg", label: "Client tenure" },
   { value: "18", unit: "issues", label: "Field Notes filed" },
-  { value: "3", unit: "principals", label: "On every call" },
+  { value: "1", unit: "co-founder", label: "On every call" },
   { value: "0", unit: "B-team", label: "By design" },
 ];
 
@@ -84,7 +71,7 @@ const AB_SHELF = [
 ];
 
 window.AB_CODES = AB_CODES;
-window.AB_TEAM = AB_TEAM;
+window.AB_LEAD = AB_LEAD;
 window.AB_BUILD = AB_BUILD;
 window.AB_LEDGER = AB_LEDGER;
 window.AB_SHELF = AB_SHELF;

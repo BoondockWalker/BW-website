@@ -1,4 +1,4 @@
-/* global React, BW, AB_CODES, AB_TEAM, AB_BUILD, AB_LEDGER, AB_SHELF */
+/* global React, BW, AB_CODES, AB_LEAD, AB_BUILD, AB_LEDGER, AB_SHELF */
 
 /* Background pattern — a faint scatter of hub-and-spoke clusters
    across the whole About hero section, suggesting all the possible
@@ -451,39 +451,100 @@ function AboutBuild({ panels }) {
   );
 }
 
-/* Principals — three senior leadership cards */
-function AboutTeam({ team }) {
+/* Leadership — a single founder profile with portrait */
+function AboutLeader({ lead }) {
   const isMobile = useMediaQuery("(max-width: 900px)");
+  /* The portrait (clip-path wipe) and the masked name start fully clipped,
+     so their own observers never see them intersect below the fold. Watch
+     the unclipped grid instead and switch every reveal inside it on. */
+  const gridRef = React.useRef(null);
+  React.useEffect(() => {
+    const el = gridRef.current;
+    if (!el) return;
+    const fire = () => el.querySelectorAll("[data-rv]").forEach((n) => n.classList.add("on"));
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { fire(); io.disconnect(); }
+    }, { threshold: 0.15 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
-    <section style={{ background: BW.chalk, color: BW.ink, padding: "clamp(56px, 7vw, 112px) clamp(20px, 5vw, 64px)", borderBottom: `0.75px solid ${BW.ink}` , isolation: "isolate", position: "relative" }}>
+    <section style={{ background: BW.chalk, color: BW.ink, padding: "clamp(56px, 7vw, 112px) clamp(20px, 5vw, 64px)", borderBottom: `0.75px solid ${BW.ink}`, isolation: "isolate", position: "relative", overflow: "clip" }}>
+      <style>{`
+        .ab-lead-photo img { transition: transform 1200ms cubic-bezier(.2,.7,.2,1); }
+        .ab-lead-photo:hover img { transform: scale(1.04); }
+        .ab-lead-link { color: ${BW.inkH}; text-decoration: none; border-bottom: 1px solid ${BW.ruleL}; padding-bottom: 3px; transition: border-color 200ms, color 200ms; }
+        .ab-lead-link:hover { color: ${BW.clay}; border-color: ${BW.clay}; }
+        .ab-lead-link .arr { display: inline-block; transition: transform 200ms; }
+        .ab-lead-link:hover .arr { transform: translateX(4px); }
+      `}</style>
       {/* Subtle diagonal texture, matching the Lab and Capabilities sections */}
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: -1, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.04) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
       <div style={{ maxWidth: 1240, margin: AB_ALIGN }}>
         <Reveal kind="rise" style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: 14, borderBottom: `0.75px solid ${BW.ink}`, marginBottom: "clamp(36px, 4vw, 56px)", flexWrap: "wrap", gap: 12 }}>
-          <Eyebrow color={BW.clay}>The principals</Eyebrow>
-          <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700 }}>3 of 3 — the people on every call</span>
+          <Eyebrow color={BW.clay}>Leadership</Eyebrow>
+          <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700 }}>The person you'll work with</span>
         </Reveal>
-        <Reveal kind="rise" delay={120} as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "normal", fontSize: "clamp(36px, 5.5vw, 72px)", lineHeight: 0.98, letterSpacing: "-0.015em", margin: "0 0 clamp(36px, 4vw, 56px)", color: BW.inkH, maxWidth: "22ch" }}>
-          The names on the proposal are the hands on the file.
-        </Reveal>
-        <Reveal kind="cascade" stagger={140} delay={280} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", gap: 0, borderTop: `0.75px solid ${BW.ink}`, borderLeft: `0.75px solid ${BW.ink}` }}>
-          {team.map((p) => (
-            <div key={p.initials} style={{ padding: "clamp(28px, 3vw, 40px)", borderRight: `0.75px solid ${BW.ink}`, borderBottom: `0.75px solid ${BW.ink}`, display: "flex", flexDirection: "column", gap: 20, background: BW.chalk50, minHeight: 380 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-                <span style={{ width: 72, height: 72, borderRadius: "50%", background: BW.ink, color: BW.chalk50, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: BW.ffG, fontSize: 26, fontWeight: 700, letterSpacing: "0.05em" }}>{p.initials}</span>
-                <div>
-                  <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 30, lineHeight: 1, color: BW.inkH }}>{p.name}</div>
-                  <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: p.color, fontWeight: 700, marginTop: 6 }}>{p.role}</div>
+
+        <div ref={gridRef} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 5fr) minmax(0, 7fr)", gap: isMobile ? 40 : "clamp(48px, 6vw, 96px)", alignItems: "center" }}>
+          {/* Portrait */}
+          <div style={{ position: "relative", maxWidth: isMobile ? 420 : 500, width: "100%", paddingRight: 18, paddingBottom: 18 }}>
+            <Reveal kind="fadeIn" delay={500} aria-hidden="true" style={{ position: "absolute", top: 18, left: 18, right: 0, bottom: 0, background: BW.clay, opacity: 0.9 }} />
+            <Reveal kind="wipeUp" delay={120} className="ab-lead-photo" style={{ position: "relative", overflow: "hidden", aspectRatio: "896 / 1088", background: BW.chalk2, boxShadow: "0 1px 2px rgba(20,16,12,0.12), 0 18px 40px -24px rgba(20,16,12,0.45)" }}>
+              <Parallax amount={-50} style={{ position: "absolute", inset: "-6% 0" }}>
+                <img src={lead.photo} alt={lead.photoAlt} loading="lazy" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 20%" }} />
+              </Parallax>
+              <span style={{ position: "absolute", left: 14, bottom: 14, background: "rgba(251,247,238,0.92)", color: BW.ink, fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 700, padding: "7px 10px" }}>Boondock Walker · Cleveland, OH</span>
+            </Reveal>
+          </div>
+
+          {/* Profile */}
+          <div>
+            <Reveal kind="rise" delay={200} style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 14 }}>{lead.role}</Reveal>
+            <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(48px, 6.4vw, 92px)", lineHeight: 0.95, letterSpacing: "-0.02em", margin: "0 0 clamp(24px, 3vw, 36px)", color: BW.inkH }}>
+              <MaskWords text={lead.name} stagger={90} />
+            </h2>
+            {lead.roles && (
+              <Reveal kind="rise" delay={300} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 12px", margin: "calc(-1 * clamp(10px, 1.5vw, 18px)) 0 clamp(24px, 3vw, 32px)", fontFamily: BW.ffD, fontStyle: "italic", fontSize: "clamp(18px, 1.6vw, 22px)", color: BW.ink2 }}>
+                {lead.roles.map((r, i) => (
+                  <React.Fragment key={r}>
+                    {i > 0 && <span aria-hidden="true" style={{ width: 4, height: 4, borderRadius: "50%", background: BW.clay, display: "inline-block" }} />}
+                    <span>{r}</span>
+                  </React.Fragment>
+                ))}
+              </Reveal>
+            )}
+            <Reveal kind="cascade" stagger={140} delay={360} style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: "56ch" }}>
+              {lead.bio.map((para, i) => (
+                <p key={i} style={{ fontFamily: BW.ffSerif, fontSize: i === 0 ? "clamp(18px, 1.5vw, 21px)" : 17, lineHeight: 1.55, margin: 0, color: i === 0 ? BW.inkH : BW.ink2 }}>{para}</p>
+              ))}
+            </Reveal>
+
+            <Reveal kind="cascade" stagger={110} delay={520} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr 1fr" : "auto auto 1fr", gap: 0, marginTop: "clamp(32px, 4vw, 48px)", borderTop: `0.75px solid ${BW.ink}` }}>
+              {lead.facts.map((f, i) => (
+                <div key={f.label} style={{ padding: isMobile ? "18px 16px 4px 0" : (i < lead.facts.length - 1 ? "20px 36px 4px 0" : "20px 0 4px 0"), marginRight: !isMobile && i < lead.facts.length - 1 ? 36 : 0, borderRight: !isMobile && i < lead.facts.length - 1 ? `0.75px solid ${BW.ruleL}` : "none", gridColumn: isMobile && f.pills ? "1 / -1" : "auto" }}>
+                  {f.pills ? (
+                    <div style={{ minHeight: 46, display: "flex", alignItems: "flex-end", flexWrap: "wrap", gap: 8 }}>
+                      {f.pills.map(([t, c]) => (
+                        <span key={t} style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, color: c, border: `1px solid ${c}`, borderRadius: 999, padding: "6px 12px 5px" }}>{t}</span>
+                      ))}
+                    </div>
+                  ) : (
+                    <div style={{ fontFamily: BW.ffD, fontSize: "clamp(36px, 3.4vw, 48px)", lineHeight: 0.95, letterSpacing: "-0.02em", color: BW.inkH, minHeight: isMobile ? 0 : 46, display: "flex", alignItems: "flex-end" }}>
+                      {f.plain ? f.value : <CountUp to={f.value} suffix={f.suffix} duration={1400} />}
+                    </div>
+                  )}
+                  <div style={{ marginTop: 8, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>{f.label}</div>
                 </div>
-              </div>
-              <p style={{ fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.55, margin: 0, color: BW.ink2, flex: 1 }}>{p.bio}</p>
-              <div style={{ paddingTop: 16, borderTop: `0.75px solid ${BW.ruleL}`, display: "flex", justifyContent: "space-between", alignItems: "baseline", fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink3, fontWeight: 600 }}>
-                <span>{p.yrs} yrs in practice</span>
-                <span style={{ color: p.color }}>{p.tag}</span>
-              </div>
-            </div>
-          ))}
-        </Reveal>
+              ))}
+            </Reveal>
+
+            <Reveal kind="rise" delay={700} style={{ display: "flex", flexWrap: "wrap", gap: "14px 32px", marginTop: "clamp(28px, 3vw, 40px)", fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.2em", textTransform: "uppercase", fontWeight: 700 }}>
+              <a className="ab-lead-link" href="field-notes.html">Read his Field Notes <span className="arr">→</span></a>
+              <a className="ab-lead-link" href="mailto:hello@boondockwalker.com">hello@boondockwalker.com <span className="arr">→</span></a>
+            </Reveal>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -615,6 +676,6 @@ function AboutCTA() {
 window.AboutHero = AboutHero;
 window.AboutCodes = AboutCodes;
 window.AboutBuild = AboutBuild;
-window.AboutTeam = AboutTeam;
+window.AboutLeader = AboutLeader;
 window.AboutShelfLedger = AboutShelfLedger;
 window.AboutCTA = AboutCTA;
