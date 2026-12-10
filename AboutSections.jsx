@@ -313,6 +313,38 @@ function AboutHeroDiagram() {
   );
 }
 
+/* One rule in the rulebook: a big outlined numeral that fills with rust
+   as the row scrolls into view, the rule title set large, the note beside
+   it, and a hairline that draws itself in under the row. */
+function AboutRule({ c, i, isMobile }) {
+  const ref = useReveal({ threshold: 0.35 });
+  return (
+    <li ref={ref} className="ab-rule" style={{ position: "relative", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(120px, 0.55fr) 1.1fr 1fr", gap: isMobile ? "10px 0" : "0 clamp(24px, 3vw, 48px)", alignItems: "baseline", padding: "clamp(28px, 3.4vw, 44px) 0" }}>
+      <span className="ab-rule-num" aria-hidden="true" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: isMobile ? 64 : "clamp(72px, 8.4vw, 128px)", lineHeight: 0.8, letterSpacing: "-0.04em" }}>{c.num}</span>
+      <h3 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(28px, 3vw, 44px)", lineHeight: 1.04, letterSpacing: "-0.02em", margin: 0, color: BW.inkH }}>
+        <span className="sr-only" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>{c.num}. </span>{c.title}
+      </h3>
+      <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(15.5px, 1.3vw, 17px)", lineHeight: 1.6, margin: 0, color: BW.ink2, maxWidth: "46ch" }}>{c.body}</p>
+      <span className="ab-rule-line" aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 0.75, background: BW.ink, transformOrigin: "left center", transitionDelay: `${(i % 2) * 60}ms` }} />
+    </li>
+  );
+}
+
+const AB_RULE_CSS = `
+  .ab-rule .ab-rule-num { color: transparent; -webkit-text-stroke: 1.25px ${BW.clay}; transition: color 700ms cubic-bezier(.2,.7,.2,1) 200ms, transform 700ms cubic-bezier(.2,.7,.2,1); transform: translateY(12px); }
+  .ab-rule.on .ab-rule-num { color: ${BW.clay}; transform: none; }
+  .ab-rule h3, .ab-rule p { opacity: 0; transform: translateY(14px); transition: opacity 600ms ease, transform 700ms cubic-bezier(.2,.7,.2,1); }
+  .ab-rule.on h3 { opacity: 1; transform: none; transition-delay: 120ms; }
+  .ab-rule.on p { opacity: 1; transform: none; transition-delay: 240ms; }
+  .ab-rule .ab-rule-line { transform: scaleX(0); transition: transform 900ms cubic-bezier(.6,.05,.3,1) 150ms; }
+  .ab-rule.on .ab-rule-line { transform: scaleX(1); }
+  .ab-rule:hover .ab-rule-num { transform: translateX(6px); }
+  @media (prefers-reduced-motion: reduce) {
+    .ab-rule .ab-rule-num, .ab-rule h3, .ab-rule p, .ab-rule .ab-rule-line { transition: none; transform: none; opacity: 1; }
+    .ab-rule .ab-rule-num { color: ${BW.clay}; }
+  }
+`;
+
 /* The codes — numbered principles list */
 function AboutCodes({ codes }) {
   const isMobile = useMediaQuery("(max-width: 900px)");
@@ -320,6 +352,7 @@ function AboutCodes({ codes }) {
     <section style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(56px, 7vw, 112px) clamp(20px, 5vw, 64px)", borderBottom: `0.75px solid ${BW.ink}` , isolation: "isolate", position: "relative" }}>
       {/* Subtle diagonal texture, matching the Lab and Capabilities sections */}
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: -1, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.04) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
+      <style>{AB_RULE_CSS}</style>
       <div style={{ maxWidth: 1240, margin: AB_ALIGN }}>
         <Reveal kind="rise" style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: 14, borderBottom: `0.75px solid ${BW.ink}`, marginBottom: "clamp(36px, 4vw, 56px)", flexWrap: "wrap", gap: 12 }}>
           <Eyebrow color={BW.clay}>The codes we work by</Eyebrow>
@@ -328,17 +361,9 @@ function AboutCodes({ codes }) {
         <Reveal kind="rise" delay={120} as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "normal", fontSize: "clamp(36px, 5.5vw, 72px)", lineHeight: 0.98, letterSpacing: "-0.015em", margin: "0 0 clamp(36px, 4vw, 56px)", color: BW.inkH, maxWidth: "20ch" }}>
           Rules of the <em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>Boondock Bench.</em>
         </Reveal>
-        <Reveal kind="cascade" stagger={80} delay={280} as="ol" style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 0, borderTop: `0.75px solid ${BW.ink}`, borderLeft: `0.75px solid ${BW.ink}` }}>
-          {codes.map((c, i) => (
-            <li key={c.num} style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: 18, padding: "clamp(20px, 2.5vw, 32px) clamp(20px, 2.5vw, 32px)", borderRight: `0.75px solid ${BW.ink}`, borderBottom: `0.75px solid ${BW.ink}`, alignItems: "start" }}>
-              <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.18em", color: BW.clay, fontWeight: 700, paddingTop: 6 }}>{c.num}</span>
-              <div>
-                <h3 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(22px, 2.4vw, 30px)", lineHeight: 1.05, letterSpacing: "-0.02em", margin: "0 0 12px", color: BW.inkH }}>{c.title}</h3>
-                <p style={{ fontFamily: BW.ffSerif, fontSize: 15.5, lineHeight: 1.55, margin: 0, color: BW.ink2 }}>{c.body}</p>
-              </div>
-            </li>
-          ))}
-        </Reveal>
+        <ol style={{ listStyle: "none", padding: 0, margin: 0, borderTop: `0.75px solid ${BW.ink}` }}>
+          {codes.map((c, i) => <AboutRule key={c.num} c={c} i={i} isMobile={isMobile} />)}
+        </ol>
       </div>
     </section>
   );
