@@ -193,7 +193,7 @@ window.BW_GUIDE = {
     {
       id: "about", title: "About", href: "about.html",
       blurb: "Who we are, how the bureau is built and the codes we work by.",
-      line: "The About page covers who we are, how the bureau is set up and the codes we work by. We've been at it in Cleveland since 2015.",
+      line: "The About page covers who we are, how the bureau is set up and the codes we work by. We've been at it in Cleveland since 2007.",
       keywords: ["about", "who are you", "team", "people", "principal", "history", "story", "founded", "cleveland", "ohio", "location", "located", "based", "where are you", "culture", "values", "agency", "bureau", "remote"],
     },
     {

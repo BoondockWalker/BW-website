@@ -113,7 +113,7 @@ function AboutHero({ showDiagram }) {
         </div>
 
         <Reveal kind="cascade" stagger={120} delay={820} style={{ marginTop: "clamp(36px, 5vw, 64px)", paddingTop: 24, borderTop: `0.75px solid ${BW.ink}`, display: "flex", flexWrap: "wrap", gap: "clamp(20px, 3vw, 48px)", fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700 }}>
-          <span>— Founded 2015</span>
+          <span>— Founded 2007</span>
           <span>— A team per engagement</span>
           <span>— Senior hands on the file, no B-team</span>
           <span style={{ color: BW.clay }}>— Booking Q3 2026</span>

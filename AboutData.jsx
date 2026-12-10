@@ -18,12 +18,12 @@ const AB_LEAD = {
   photo: "assets/about/mark-nead.webp",
   photoAlt: "Mark Nead, smiling with arms crossed, in the bureau's office",
   bio: [
-    "Mark co-founded Boondock Walker and runs it from Cleveland, Ohio. In more than 25 years of design, creative direction and brand development, he's come to enjoy the complicated communication problems most people would rather avoid, and he uses information architecture and design to bring them into focus.",
+    "Mark has run his own business since 1999, when he founded Nead Design Co. He launched Boondock Walker in 2007 and still runs it from Cleveland, Ohio. In more than 25 years of design, creative direction and brand development, he's come to enjoy the complicated communication problems most people would rather avoid, and he uses information architecture and design to bring them into focus.",
     "Most of his time goes into positioning, concepts and design that work together, so a brand feels the same to clients as it does to the people behind it. He's done that work for companies like the NFL, Progressive, UBS and O'Neil Digital Solutions, as well as for professional services, health care, hospitality and manufacturing firms. He's also an author, and he writes most of what you'll read in Field Notes.",
   ],
   facts: [
-    { value: 25, suffix: "+", label: "Years in practice" },
-    { value: 2015, plain: true, label: "Co-founded the bureau" },
+    { value: 1999, plain: true, label: "Business owner since" },
+    { value: 2007, plain: true, label: "Launched the bureau" },
     { pills: [["Brand", "#C44A2A"], ["Demand", "#5E2638"], ["Lab", "#C8962B"]], label: "Practices he leads" },
   ],
 };
@@ -53,7 +53,7 @@ const AB_BUILD = [
 ];
 
 const AB_LEDGER = [
-  { value: "11", unit: "years", label: "On the bench" },
+  { value: "19", unit: "years", label: "On the bench" },
   { value: "12", unit: "selected cases", label: "In the archive" },
   { value: "4.2", unit: "yr avg", label: "Client tenure" },
   { value: "18", unit: "issues", label: "Field Notes filed" },
