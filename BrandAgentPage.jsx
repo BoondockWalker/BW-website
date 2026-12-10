@@ -425,6 +425,8 @@ function BATeamRoster({ live = false }) {
       <style>{`
         .ba-ros-row { transition: background 220ms ease; }
         .ba-ros-row:hover { background: rgba(20,16,12,0.035); }
+        /* when a row lifts into a card, hide the divider above it so no hairline pokes out beside the card */
+        .ba-ros-cell:has(+ .ba-ros-cell > .ba-ros-row:hover) > .ba-ros-row { border-bottom-color: transparent !important; }
       `}</style>
       <div style={{ maxWidth: 1440, margin: "0 auto", position: "relative" }}>
         <BATeamHead c={{ rail: BW.clay, h: BW.inkH, em: BW.clay, body: BW.ink2 }} />
@@ -444,7 +446,7 @@ function BATeamRoster({ live = false }) {
                 {g.members.map((m) => {
                   const { move = "wiggle", ...look } = BA_TEAM_BOB[m.k] || {};
                   return (
-                    <div key={m.k}>
+                    <div key={m.k} className="ba-ros-cell">
                       <BARosterRow m={m} move={move} look={look} live={live} col={g.col} lit={live && grp === g.t} />
                     </div>
                   );
