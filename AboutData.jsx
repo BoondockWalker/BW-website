@@ -19,7 +19,7 @@ const AB_LEAD = {
   photoAlt: "Mark Nead, smiling with arms crossed, in the bureau's office",
   bio: [
     "Mark co-founded Boondock Walker and runs it from Cleveland, Ohio. In more than 25 years of design, creative direction and brand development, he's come to enjoy the complicated communication problems most people would rather avoid, and he uses information architecture and design to bring them into focus.",
-    "Most of his time goes into positioning, concepts and design that work together, so a brand feels the same to clients as it does to the people behind it. He's done that work for companies like the NFL, Progressive and UBS, as well as for professional services, health care, hospitality and manufacturing firms. He's also an author, and he writes most of what you'll read in Field Notes.",
+    "Most of his time goes into positioning, concepts and design that work together, so a brand feels the same to clients as it does to the people behind it. He's done that work for companies like the NFL, Progressive, UBS and O'Neil Digital Solutions, as well as for professional services, health care, hospitality and manufacturing firms. He's also an author, and he writes most of what you'll read in Field Notes.",
   ],
   facts: [
     { value: 25, suffix: "+", label: "Years in practice" },
