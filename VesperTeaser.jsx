@@ -144,6 +144,179 @@ function NightSky() {
    narrower measures sit flush left inside it rather than centring. */
 const VS_ALIGN = "0 auto 0 max(0px, calc((100% - 1440px) / 2))";
 
+/* §02 — GUIDE, walked through step by step. A bar runs across the top of
+   the band and a light settles on each step in turn (letter fills and
+   lifts, column brightens). Hovering or tapping a step takes over; the
+   walk resumes a few seconds after you leave. */
+const VS_GUIDE = [
+  { letter: "G", k: "Gather",     v: "Discovery — your business, your market, your audience, and the story only you can tell." },
+  { letter: "U", k: "Understand", v: "Finding the patterns, tensions, and truths that become your strategic raw material." },
+  { letter: "I", k: "Identify",   v: "Pinpointing the core — your values, purpose, positioning, and personality." },
+  { letter: "D", k: "Design",     v: "Designing the external expression of your foundation — voice, message, brand promise." },
+  { letter: "E", k: "Execute",    v: "Everything comes together in your living brand foundation, ready from day one." },
+];
+function VsGuideBand({ isMobile }) {
+  const ref = React.useRef(null);
+  const [cur, setCur] = React.useState(0);
+  const [held, setHeld] = React.useState(false);
+  const [seen, setSeen] = React.useState(false);
+  const still = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  React.useEffect(() => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }), { threshold: 0.35 });
+    if (ref.current) io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  React.useEffect(() => {
+    if (still || held || !seen) return undefined;
+    const t = setTimeout(() => setCur((x) => (x + 1) % VS_GUIDE.length), 2600);
+    return () => clearTimeout(t);
+  }, [cur, held, seen, still]);
+  const leaveTimer = React.useRef(0);
+  const take = (i) => { clearTimeout(leaveTimer.current); setHeld(true); setCur(i); };
+  const release = () => { clearTimeout(leaveTimer.current); leaveTimer.current = setTimeout(() => setHeld(false), 3000); };
+  return (
+    <div ref={ref} onMouseLeave={release} style={{ border: `1.5px solid ${BW.ink}`, background: BW.chalk, position: "relative" }}>
+      <style>{`
+        .vs-step { transition: background-color 500ms ease; cursor: pointer; }
+        .vs-step .vs-letter { display: inline-block; color: transparent; -webkit-text-stroke: 1.5px ${BW.clay}; transform: translateY(0); transition: color 450ms ease, transform 500ms cubic-bezier(.2,.9,.3,1.25); }
+        .vs-step.on { background-color: #FBF7EE; }
+        .vs-step.on .vs-letter { color: ${BW.clay}; transform: translateY(-4px) scale(1.08); }
+        .vs-step .vs-v { transition: color 400ms ease; }
+        .vs-step.on .vs-v { color: ${BW.ink}; }
+        .vs-drop { opacity: 0; transform: translateY(-26px); }
+        .vs-seen .vs-drop { animation: vsDrop 620ms cubic-bezier(.2,1.25,.4,1) both; }
+        @keyframes vsDrop { from { opacity: 0; transform: translateY(-26px); } to { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) {
+          .vs-step, .vs-step .vs-letter { transition: none; }
+          .vs-drop, .vs-seen .vs-drop { opacity: 1; transform: none; animation: none; }
+        }
+      `}</style>
+      <div style={{ padding: "14px 22px", borderBottom: `1px solid ${BW.ruleL}`, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+        <span>The GUIDE framework</span>
+        <span style={{ color: "rgba(20,16,12,0.55)", fontWeight: 600 }}>Step {cur + 1} of 5 · {VS_GUIDE[cur].k}</span>
+      </div>
+      {/* the progress bar, filling step by step */}
+      <div aria-hidden style={{ height: 3, background: BW.ruleL, position: "relative" }}>
+        <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${((cur + 1) / VS_GUIDE.length) * 100}%`, background: BW.clay, transition: still ? "none" : "width 700ms cubic-bezier(.2,.8,.2,1)" }} />
+      </div>
+      <div className={seen ? "vs-seen" : ""} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(5, 1fr)" }}>
+        {VS_GUIDE.map((p, i) => (
+          <div key={p.letter} className={`vs-step${i === cur ? " on" : ""}`} onMouseEnter={() => take(i)} onClick={() => take(i)} onFocus={() => take(i)} tabIndex={0}
+            style={{ padding: "22px 22px 26px", borderRight: !isMobile && i < 4 ? `1px solid ${BW.ruleL}` : "none", borderBottom: isMobile && i < 4 ? `1px solid ${BW.ruleL}` : "none", display: "flex", flexDirection: "column", gap: 10, outline: "none" }}>
+            <div className="vs-drop" style={{ animationDelay: `${i * 140}ms` }}>
+              <span className="vs-letter" style={{ fontFamily: BW.ffD, fontSize: 56, lineHeight: 0.9, fontWeight: 700, letterSpacing: "-0.035em" }}>{p.letter}</span>
+            </div>
+            <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 20, lineHeight: 1.15, color: BW.inkH, fontWeight: 400, letterSpacing: "-0.015em" }}>{p.k}</div>
+            <div className="vs-v" style={{ fontFamily: BW.ffSerif, fontSize: 14, lineHeight: 1.5, color: BW.ink2 }}>{p.v}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* §03 — The deliverable as a binder: the four sections are tabs on the
+   left; the open one shows as a page on the right, its contents writing
+   in line by line. It turns its own pages until you pick a tab. Phones
+   get the four sections stacked as tinted cards. */
+const VS_BUCKETS = [
+  { n: "01", eyebrow: "Who you are",          title: "Internal Identity",    items: ["Vision", "Core Purpose", "Mission", "Core Brand Values", "Brand Personality"], c: BW.clay,   tint: "rgba(196,74,42,0.08)" },
+  { n: "02", eyebrow: "What you communicate", title: "External Positioning", items: ["Brand Promise", "Value Proposition", "Position Statement"],                   c: BW.brass,  tint: "rgba(200,150,43,0.10)" },
+  { n: "03", eyebrow: "How you show up",      title: "Identity Guidelines",  items: ["Color Palette", "Typography", "Image and Illustration Style", "Usage Guidelines"], c: BW.plum,   tint: "rgba(94,38,56,0.08)" },
+  { n: "04", eyebrow: "Putting it to work",   title: "Messaging in Action",  items: ["Email templates", "Social Media Messaging", "Elevator Pitch Frameworks"],      c: BW.forest, tint: "rgba(46,70,38,0.08)" },
+];
+function VsBinder({ isMobile }) {
+  const ref = React.useRef(null);
+  const [cur, setCur] = React.useState(0);
+  const [touched, setTouched] = React.useState(false);
+  const [seen, setSeen] = React.useState(false);
+  const still = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  React.useEffect(() => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }), { threshold: 0.3 });
+    if (ref.current) io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  React.useEffect(() => {
+    if (still || touched || !seen || isMobile) return undefined;
+    const t = setTimeout(() => setCur((x) => (x + 1) % VS_BUCKETS.length), 4200);
+    return () => clearTimeout(t);
+  }, [cur, touched, seen, still, isMobile]);
+
+  if (isMobile) {
+    return (
+      <Reveal kind="cascade" stagger={120} style={{ display: "grid", gap: 14 }}>
+        {VS_BUCKETS.map((b) => (
+          <div key={b.n} style={{ background: b.tint, borderTop: `3px solid ${b.c}`, borderRadius: "0 0 12px 12px", padding: "18px 18px 20px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10 }}>
+              <span style={{ fontFamily: BW.ffG, fontSize: 24, fontWeight: 700, color: b.c, lineHeight: 0.9 }}>{b.n}</span>
+              <span style={{ fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.24em", textTransform: "uppercase", color: b.c, fontWeight: 700 }}>{b.eyebrow}</span>
+            </div>
+            <h3 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: 24, lineHeight: 1.15, color: BW.inkH, margin: "10px 0 10px", letterSpacing: "-0.015em" }}>{b.title}</h3>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+              {b.items.map((it) => <span key={it} style={{ fontFamily: BW.ffSerif, fontSize: 14.5, color: BW.ink, background: "rgba(255,255,255,0.65)", border: `1px solid ${BW.ruleL}`, borderRadius: 999, padding: "4px 11px" }}>{it}</span>)}
+            </div>
+          </div>
+        ))}
+      </Reveal>
+    );
+  }
+
+  const b = VS_BUCKETS[cur];
+  return (
+    <Reveal kind="rise" delay={200}>
+      <div ref={ref} style={{ display: "grid", gridTemplateColumns: "minmax(0, 0.95fr) minmax(0, 1.35fr)", gap: 0, alignItems: "stretch" }}>
+        <style>{`
+          .vs-tab { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 52px 1fr; gap: 0 14px; align-items: baseline; padding: 18px 20px 18px 18px; border-bottom: 1px solid ${BW.ruleL}; transition: background-color 300ms ease, box-shadow 300ms ease; }
+          .vs-tab:hover { background-color: rgba(255,255,255,0.45); }
+          .vs-tab:focus-visible { outline: 2px solid ${BW.brass}; outline-offset: -2px; }
+          .vs-line { opacity: 0; transform: translateX(-10px); animation: vsLine 480ms cubic-bezier(.2,.8,.2,1) both; }
+          @keyframes vsLine { to { opacity: 1; transform: none; } }
+          .vs-page { animation: vsPage 520ms cubic-bezier(.2,.8,.2,1) both; }
+          @keyframes vsPage { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+          @media (prefers-reduced-motion: reduce) { .vs-line, .vs-page { animation: none; opacity: 1; transform: none; } }
+        `}</style>
+        {/* the tabs */}
+        <div role="tablist" aria-label="What's in the foundation" style={{ borderTop: `1px solid ${BW.ruleL}`, alignSelf: "start" }}>
+          {VS_BUCKETS.map((t, i) => {
+            const on = i === cur;
+            return (
+              <button key={t.n} role="tab" aria-selected={on} className="vs-tab" onClick={() => { setTouched(true); setCur(i); }} onMouseEnter={() => { setTouched(true); setCur(i); }}
+                style={{ background: on ? "#FFFDF8" : undefined, boxShadow: on ? `inset 4px 0 0 ${t.c}` : "none" }}>
+                <span style={{ fontFamily: BW.ffG, fontSize: 30, fontWeight: 700, color: t.c, letterSpacing: "-0.02em", lineHeight: 0.9, opacity: on ? 1 : 0.55, transition: "opacity 300ms ease" }}>{t.n}</span>
+                <span>
+                  <span style={{ display: "block", fontFamily: BW.ffD, fontStyle: "normal", fontSize: 22, lineHeight: 1.15, color: on ? BW.inkH : BW.ink2, letterSpacing: "-0.015em", transition: "color 300ms ease" }}>{t.title}</span>
+                  <span style={{ display: "block", marginTop: 4, fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.26em", textTransform: "uppercase", color: t.c, fontWeight: 700 }}>{t.eyebrow}</span>
+                </span>
+              </button>
+            );
+          })}
+          <div style={{ padding: "14px 18px 0", fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>
+            {VS_BUCKETS.reduce((n, x) => n + x.items.length, 0)} pieces · one living foundation
+          </div>
+        </div>
+        {/* the open page */}
+        <div role="tabpanel" aria-label={b.title} style={{ position: "relative" }}>
+          <div key={b.n} className="vs-page" style={{ height: "100%", boxSizing: "border-box", background: "#FFFDF8", borderTop: `4px solid ${b.c}`, boxShadow: "0 24px 48px -28px rgba(20,16,12,0.35), 0 0 0 1px rgba(20,16,12,0.08)", padding: "28px 34px 32px", position: "relative" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, marginBottom: 6 }}>
+              <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.26em", textTransform: "uppercase", color: b.c, fontWeight: 700 }}>Section {b.n} · {b.eyebrow}</span>
+              <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>{b.items.length} pieces</span>
+            </div>
+            <h3 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(30px, 3vw, 40px)", lineHeight: 1.05, color: BW.inkH, margin: "0 0 18px", letterSpacing: "-0.02em" }}>{b.title}</h3>
+            <ol style={{ listStyle: "none", margin: 0, padding: 0 }}>
+              {b.items.map((it, k) => (
+                <li key={it} className="vs-line" style={{ animationDelay: `${180 + k * 110}ms`, display: "grid", gridTemplateColumns: "36px 1fr", alignItems: "baseline", padding: "11px 0", borderBottom: `1px solid ${BW.ruleL}`, fontFamily: BW.ffSerif, fontSize: 18, lineHeight: 1.35, color: BW.inkH }}>
+                  <span style={{ fontFamily: BW.ffM, fontSize: 10.5, letterSpacing: "0.12em", color: b.c, fontWeight: 700 }}>{b.n}.{k + 1}</span>
+                  <span>{it}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
 function VesperPage() {
   const isMobile = useMediaQuery("(max-width: 900px)");
   const isNarrow = useMediaQuery("(max-width: 560px)");
@@ -247,28 +420,8 @@ function VesperPage() {
             </p>
           </Reveal>
 
-          {/* GUIDE — five steps */}
-          <Reveal kind="rise" delay={280} style={{ border: `1.5px solid ${BW.ink}`, background: BW.chalk }}>
-            <div style={{ padding: "14px 22px", borderBottom: `1px solid ${BW.ruleL}`, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span>The GUIDE framework</span>
-              <span style={{ color: "rgba(20,16,12,0.55)", fontWeight: 600 }}>From discovery to delivery</span>
-            </div>
-            <Reveal kind="cascade" stagger={120} delay={200} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(5, 1fr)" }}>
-              {[
-                { letter: "G", k: "Gather",     v: "Discovery — your business, your market, your audience, and the story only you can tell." },
-                { letter: "U", k: "Understand", v: "Finding the patterns, tensions, and truths that become your strategic raw material." },
-                { letter: "I", k: "Identify",   v: "Pinpointing the core — your values, purpose, positioning, and personality." },
-                { letter: "D", k: "Design",     v: "Designing the external expression of your foundation — voice, message, brand promise." },
-                { letter: "E", k: "Execute",    v: "Everything comes together in your living brand foundation, ready from day one." },
-              ].map((p, i) => (
-                <div key={p.letter} style={{ padding: "22px 22px", borderRight: !isMobile && i < 4 ? `1px solid ${BW.ruleL}` : "none", borderBottom: isMobile && i < 4 ? `1px solid ${BW.ruleL}` : "none", display: "flex", flexDirection: "column", gap: 10 }}>
-                  <div style={{ fontFamily: BW.ffD, fontStyle: "normal", fontSize: 52, lineHeight: 0.9, color: BW.clay, fontWeight: 700, letterSpacing: "-0.035em" }}>{p.letter}</div>
-                  <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 20, lineHeight: 1.15, color: BW.inkH, fontWeight: 400, letterSpacing: "-0.015em" }}>{p.k}</div>
-                  <div style={{ fontFamily: BW.ffSerif, fontSize: 14, lineHeight: 1.5, color: BW.ink2 }}>{p.v}</div>
-                </div>
-              ))}
-            </Reveal>
-          </Reveal>
+          {/* GUIDE — five steps, walked through one at a time */}
+          <VsGuideBand isMobile={isMobile} />
 
           <Reveal kind="cascade" stagger={100} delay={200} style={{ marginTop: 18, display: "flex", flexWrap: "wrap", gap: 16, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700 }}>
             <span>● Days, not months</span>
@@ -293,37 +446,8 @@ function VesperPage() {
             </p>
           </Reveal>
 
-          {/* Open 2-column layout — no outer box, no cross-rules; each
-              bucket carries a thin top rule in its own colour for ID.
-              align-items:start so the shorter bucket (02) doesn't get
-              stretched to match the taller one, which is where the
-              "hole" was coming from in the old windowpane version.
-              Keeps editorial rhythm after the bordered GUIDE row.
-              Cascades in bucket-by-bucket on scroll. */}
-          <Reveal kind="cascade" stagger={140} delay={280} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", columnGap: 72, rowGap: isMobile ? 40 : 56, alignItems: "start" }}>
-            {[
-              { n: "01", eyebrow: "Who you are",          title: "Internal Identity",    items: ["Vision", "Core Purpose", "Mission", "Core Brand Values", "Brand Personality"], c: BW.clay },
-              { n: "02", eyebrow: "What you communicate", title: "External Positioning", items: ["Brand Promise", "Value Proposition", "Position Statement"],                   c: BW.brass },
-              { n: "03", eyebrow: "How you show up",      title: "Identity Guidelines",  items: ["Color Palette", "Typography", "Image and Illustration Style", "Usage Guidelines"], c: BW.plum },
-              { n: "04", eyebrow: "Putting it to work",   title: "Messaging in Action",  items: ["Email templates", "Social Media Messaging", "Elevator Pitch Frameworks"],      c: BW.forest },
-            ].map((b) => (
-              <div key={b.n} style={{ borderTop: `3px solid ${b.c}`, paddingTop: 18, display: "flex", flexDirection: "column", gap: 14 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-                  <div style={{ fontFamily: BW.ffG, fontSize: 32, fontWeight: 700, color: b.c, letterSpacing: "-0.02em", lineHeight: 0.9 }}>{b.n}</div>
-                  <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: b.c, fontWeight: 700 }}>{b.eyebrow}</div>
-                </div>
-                <h3 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: 28, lineHeight: 1.15, color: BW.inkH, margin: 0, letterSpacing: "-0.02em" }}>{b.title}</h3>
-                <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 8 }}>
-                  {b.items.map(it => (
-                    <li key={it} style={{ fontFamily: BW.ffSerif, fontSize: 15.5, lineHeight: 1.5, color: BW.ink2, display: "flex", gap: 10, alignItems: "baseline" }}>
-                      <span style={{ width: 5, height: 5, background: b.c, borderRadius: "50%", flexShrink: 0, transform: "translateY(-3px)" }} />
-                      {it}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </Reveal>
+          {/* The foundation as a binder: four tabbed sections, one open at a time */}
+          <VsBinder isMobile={isMobile} />
         </div>
       </section>
 
