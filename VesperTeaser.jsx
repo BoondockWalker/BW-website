@@ -178,9 +178,9 @@ function VsGuideBand({ isMobile }) {
     <div ref={ref} onMouseLeave={release} style={{ border: `1.5px solid ${BW.ink}`, background: BW.chalk, position: "relative" }}>
       <style>{`
         .vs-step { transition: background-color 500ms ease; cursor: pointer; }
-        .vs-step .vs-letter { display: inline-block; color: transparent; -webkit-text-stroke: 1.5px ${BW.clay}; transform: translateY(0); transition: color 450ms ease, transform 500ms cubic-bezier(.2,.9,.3,1.25); }
+        .vs-step .vs-letter { display: inline-block; color: ${BW.clay}; opacity: 0.38; transform: translateY(0); transition: opacity 450ms ease, transform 500ms cubic-bezier(.2,.9,.3,1.25); }
         .vs-step.on { background-color: #FBF7EE; }
-        .vs-step.on .vs-letter { color: ${BW.clay}; transform: translateY(-4px) scale(1.08); }
+        .vs-step.on .vs-letter { opacity: 1; transform: translateY(-4px) scale(1.08); }
         .vs-step .vs-v { transition: color 400ms ease; }
         .vs-step.on .vs-v { color: ${BW.ink}; }
         .vs-drop { opacity: 0; transform: translateY(-26px); }
