@@ -262,13 +262,14 @@ function V3BrandAgentFeature() {
             <span>Brand Agent</span>
           </div>
           <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(48px, 10vw, 112px)", lineHeight: 0.9, letterSpacing: "-0.03em", margin: 0, color: BW.chalk50 }}>
-            Your brand,<br />
-            <em style={{ color: BW.clay300, fontStyle: "normal", fontWeight: 400 }}>on call.</em>
+            Your super-<br />
+            intelligent<br />
+            <em style={{ color: BW.clay300, fontStyle: "normal", fontWeight: 400 }}>dream team.</em>
           </h2>
         </div>
         <div style={{ paddingBottom: isMobile ? 0 : 16 }}>
           <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2vw, 20px)", lineHeight: 1.55, color: BW.chalk2, margin: "0 0 28px", maxWidth: "44ch" }}>
-            An AI agent that knows your brand — built from your foundation, calibrated by senior principals, and maintained as your brand evolves.
+            A team of AI specialists that knows your brand, built from your foundation, tuned by senior principals, and kept current as your brand evolves.
           </p>
           <a href="brand-agent.html" style={{ display: "inline-flex", alignItems: "center", gap: 10, background: BW.brass, color: BW.ink, padding: "14px 22px", borderRadius: 999, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, textDecoration: "none" }}>
             Learn more →
