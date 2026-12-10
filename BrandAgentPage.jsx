@@ -6,9 +6,8 @@
      §02 The team of agents (chalk50 — 8 role cards, id="team")
      §03 It stays current (plum)
      §04 Extend it · Lab (forest, id="extend")
-     §05 Fit / not fit (chalk50 — two columns)
-     §06 FAQ (chalk50 — <details> accordion)
-     §07 Closing CTA (clay — mailto)
+     §05 Fit check + FAQ (chalk50 — two tinted panels, then a split accordion)
+     §06 Closing CTA (clay — mailto)
 
    Reuses SiteHeader + V3Footer. Hero uses the ink + paper-grain treatment
    from CapHero so Brand Agent reads as a sibling of Capabilities, not a
@@ -871,60 +870,7 @@ function BAExtend() {
 }
 
 /* ────────────────────────────────────────────────────────────────────
-   §05 · FIT / NOT FIT
-   ──────────────────────────────────────────────────────────────────── */
-function BAFit() {
-  const isMobile = useMediaQuery("(max-width: 768px)");
-  return (
-    <section style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
-      <div style={{ maxWidth: 1180, margin: BA_ALIGN }}>
-        <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 24 }}>
-          <span>§05</span>
-          <span style={{ width: 28, height: 1, background: BW.clay }} />
-          <span>Fit check</span>
-        </Reveal>
-        <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 56px", color: BW.inkH, maxWidth: 900 }}>
-          Who it&rsquo;s for, <em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>and who it isn&rsquo;t.</em>
-        </Reveal>
-
-        <Reveal kind="cascade" stagger={160} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: isMobile ? 32 : 56 }}>
-          <div>
-            <div style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.forest, fontWeight: 700, marginBottom: 18 }}>A fit if</div>
-            <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 14, fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.5, color: BW.ink }}>
-              {["Your brand already does real work.",
-                "You have a team producing content, answers, and decisions daily.",
-                "Consistency is costing you time or trust."
-              ].map((t) => (
-                <li key={t} style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
-                  <span style={{ fontFamily: BW.ffM, fontSize: 11, color: BW.forest, fontWeight: 700, paddingTop: 2 }}>+</span>
-                  <span>{t}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <div style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 18 }}>Not a fit if</div>
-            <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 14, fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.5, color: BW.ink }}>
-              {["You don’t have a brand foundation yet — start with Brand.",
-                "You want a generic chatbot.",
-                "You’re looking for a self-serve tool — that’s what Vesper is for."
-              ].map((t) => (
-                <li key={t} style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
-                  <span style={{ fontFamily: BW.ffM, fontSize: 11, color: BW.clay, fontWeight: 700, paddingTop: 2 }}>−</span>
-                  <span>{t}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/* ────────────────────────────────────────────────────────────────────
-   §06 · FAQ (native accordion)
+   §05 · FIT CHECK + FAQ (native accordion)
    ──────────────────────────────────────────────────────────────────── */
 const BA_FAQ = [
   { q: "Is this a chatbot?", a: "No. It’s a working brand system in agent form. It knows your positioning, voice, and language, and it’s calibrated by senior people until it holds up on real tasks." },
@@ -935,10 +881,38 @@ const BA_FAQ = [
   { q: "How do we start?", a: "An inquiry. We’ll look at your foundation, what your team produces, and where the drift is, and scope from there." },
 ];
 
-function BAFaq() {
+/* §05 — Fit check and FAQ, one section: both answer "is this right for us?"
+   Two tinted panels on top (a fit / not a fit), then the questions in a
+   split: a pinned intro on the left, the accordion on the right with the
+   first answer open. */
+const BA_FIT = [
+  { t: "Your brand already does real work." },
+  { t: "You have a team producing content, answers, and decisions every day." },
+  { t: "Consistency is costing you time or trust." },
+];
+const BA_NOT_FIT = [
+  { t: (<>You don&rsquo;t have a brand foundation yet. <a href="capabilities.html#brand">Start with Brand.</a></>) },
+  { t: "You want a generic chatbot." },
+  { t: (<>You&rsquo;re after a self-serve tool. <a href="vesper.html">That&rsquo;s what Vesper is for.</a></>) },
+];
+
+function BAFitFaq() {
+  const isMobile = useMediaQuery("(max-width: 900px)");
+  const panel = (tone) => ({
+    background: tone === "fit" ? "rgba(46,70,38,0.08)" : "rgba(196,74,42,0.08)",
+    borderTop: `3px solid ${tone === "fit" ? BW.forest : BW.clay}`,
+    borderRadius: "0 0 14px 14px",
+    padding: isMobile ? "26px 22px 28px" : "32px 36px 36px",
+  });
+  const mark = (tone) => ({
+    flexShrink: 0, width: 24, height: 24, borderRadius: "50%", display: "inline-flex", alignItems: "center", justifyContent: "center",
+    fontFamily: BW.ffG, fontSize: 13, fontWeight: 700, color: BW.chalk50, background: tone === "fit" ? BW.forest : BW.clay, marginTop: 3,
+  });
   return (
-    <section style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
+    <section id="fit" style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(72px, 9vw, 112px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
       <style>{`
+        .ba-fit li a { color: inherit; text-decoration: none; border-bottom: 1px solid ${BW.clay}; transition: color 200ms ease; }
+        .ba-fit li a:hover { color: ${BW.clay}; }
         .ba-faq summary { list-style: none; cursor: pointer; }
         .ba-faq summary::-webkit-details-marker { display: none; }
         .ba-faq summary::after {
@@ -953,28 +927,62 @@ function BAFaq() {
         .ba-faq summary:hover { color: ${BW.clay} !important; }
         .ba-faq details { border-bottom: 1px solid ${BW.ruleL}; }
         .ba-faq details:first-of-type { border-top: 1px solid ${BW.ruleL}; }
+        .ba-faq-mail { color: ${BW.inkH}; text-decoration: none; border-bottom: 1px solid ${BW.clay}; transition: color 200ms ease; }
+        .ba-faq-mail:hover { color: ${BW.clay}; }
       `}</style>
-      <div style={{ maxWidth: 880, margin: BA_ALIGN }} className="ba-faq">
+      <div style={{ maxWidth: 1240, margin: BA_ALIGN }}>
         <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 24 }}>
-          <span>§06</span>
+          <span>§05</span>
           <span style={{ width: 28, height: 1, background: BW.clay }} />
-          <span>Common questions</span>
+          <span>Fit check</span>
         </Reveal>
-        <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 64px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 48px", color: BW.inkH }}>
-          FAQ.
+        <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 clamp(32px, 4vw, 48px)", color: BW.inkH, maxWidth: 900 }}>
+          Who it&rsquo;s for, <em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>and who it isn&rsquo;t.</em>
         </Reveal>
-        <Reveal kind="cascade" stagger={70}>
-        {BA_FAQ.map((f, i) => (
-          <details key={i}>
-            <summary style={{ display: "flex", alignItems: "center", gap: 16, padding: "22px 0", fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(22px, 2.6vw, 28px)", lineHeight: 1.2, letterSpacing: "-0.015em", color: BW.inkH }}>
-              <span style={{ flex: 1 }}>{f.q}</span>
-            </summary>
-            <div style={{ padding: "0 0 24px", fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.55, color: BW.ink2, maxWidth: "60ch" }}>
-              {f.a}
+
+        {/* the two panels */}
+        <Reveal kind="cascade" stagger={160} className="ba-fit" style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: isMobile ? 18 : 24 }}>
+          {[{ tone: "fit", label: "A fit if", items: BA_FIT, sym: "✓" }, { tone: "not", label: "Not a fit if", items: BA_NOT_FIT, sym: "✕" }].map((g) => (
+            <div key={g.tone} style={{ display: "grid" }}>
+              <div style={panel(g.tone)}>
+                <div style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: g.tone === "fit" ? BW.forest : BW.clay, fontWeight: 700, marginBottom: 22 }}>{g.label}</div>
+                <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 18 }}>
+                  {g.items.map((it, k) => (
+                    <li key={k} style={{ display: "flex", alignItems: "flex-start", gap: 14, fontFamily: BW.ffSerif, fontSize: "clamp(18px, 1.6vw, 20px)", lineHeight: 1.45, color: BW.inkH }}>
+                      <span aria-hidden style={mark(g.tone)}>{g.sym}</span>
+                      <span>{it.t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-          </details>
-        ))}
+          ))}
         </Reveal>
+
+        {/* the questions */}
+        <div className="ba-faq" style={{ marginTop: "clamp(56px, 7vw, 96px)", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 0.8fr) minmax(0, 1.5fr)", gap: isMobile ? 24 : "clamp(40px, 5vw, 88px)", alignItems: "start" }}>
+          <div style={{ position: isMobile ? "static" : "sticky", top: 120 }}>
+            <Reveal kind="fadeIn" style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 16 }}>Common questions</Reveal>
+            <Reveal kind="rise" as="h3" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(32px, 4vw, 48px)", lineHeight: 1, letterSpacing: "-0.025em", margin: "0 0 16px", color: BW.inkH }}>
+              The questions we hear most.
+            </Reveal>
+            <Reveal kind="rise" delay={100} as="p" style={{ fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.55, color: BW.ink2, margin: 0, maxWidth: "32ch" }}>
+              Still curious about something? Write to us at <a className="ba-faq-mail" href="mailto:hello@boondockwalker.com">hello@boondockwalker.com</a> and a principal will reply.
+            </Reveal>
+          </div>
+          <Reveal kind="cascade" stagger={70}>
+            {BA_FAQ.map((f, i) => (
+              <details key={i} open={i === 0}>
+                <summary style={{ display: "flex", alignItems: "center", gap: 16, padding: "22px 0", fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(21px, 2.2vw, 26px)", lineHeight: 1.2, letterSpacing: "-0.015em", color: BW.inkH }}>
+                  <span style={{ flex: 1 }}>{f.q}</span>
+                </summary>
+                <div style={{ padding: "0 0 24px", fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.55, color: BW.ink2, maxWidth: "60ch" }}>
+                  {f.a}
+                </div>
+              </details>
+            ))}
+          </Reveal>
+        </div>
       </div>
     </section>
   );
@@ -1002,7 +1010,7 @@ function BARelated() {
 }
 
 /* ────────────────────────────────────────────────────────────────────
-   §07 · CLOSING CTA
+   §06 · CLOSING CTA
    ──────────────────────────────────────────────────────────────────── */
 function BACTA() {
   return (
@@ -1010,7 +1018,7 @@ function BACTA() {
       <div aria-hidden style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.06) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
       <div style={{ maxWidth: 1440, margin: "0 auto", position: "relative" }}>
         <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.chalk2, fontWeight: 700, marginBottom: 36, flexWrap: "wrap" }}>
-          <span>§07</span>
+          <span>§06</span>
           <span style={{ width: 28, height: 1, background: BW.chalk2 }} />
           <span>Start</span>
         </Reveal>
@@ -1058,8 +1066,7 @@ function BrandAgentPage() {
       {BA_TEAM_VARIANT === "cards" ? <BATeam /> : BA_TEAM_VARIANT === "spotlight" ? <BATeamSpotlight /> : BA_TEAM_VARIANT === "lineup" ? <BATeamLineup /> : BA_TEAM_VARIANT === "lineup2" ? <BATeamLineupSplit /> : <BATeamRoster live />}
       <BAContinuity />
       <BAExtend />
-      <BAFit />
-      <BAFaq />
+      <BAFitFaq />
       <BARelated />
       <BACTA />
       <V3Footer />
