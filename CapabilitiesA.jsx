@@ -84,6 +84,9 @@ function CapHero() {
           .cap-pillar:focus-visible .cap-num,
           .cap-pillar:hover .cap-label,
           .cap-pillar:focus-visible .cap-label { color: #FBF7EE !important; }
+          /* the label pill is the same colour as the flooded cell, so outline it on hover */
+          .cap-pillar:hover .cap-label,
+          .cap-pillar:focus-visible .cap-label { border-color: rgba(251,247,238,0.7) !important; }
 
           .cap-pillar .cap-arrow {
             display: inline-block;
@@ -130,8 +133,8 @@ function CapHero() {
         <Reveal kind="rise" delay={180} style={{ marginTop: 56, display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", borderTop: `1px solid rgba(244,236,218,0.18)`, borderBottom: `1px solid rgba(244,236,218,0.18)` }}>
           {[
             { n: "01", k: "Brand",  slug: "brand",  c: BW.clay,      t: "Story architecture",    img: "assets/field-journal.png?v=3",    imgAlt: "Field journal" },
-            { n: "02", k: "Demand", slug: "demand", c: BW.plum300,   t: "Nurture & engagement",  img: "assets/coffee-napkin-burg.png?v=3", imgAlt: "Coffee & napkin" },
-            { n: "03", k: "Lab",    slug: "lab",    c: BW.forest300, t: "Applied AI",            img: "assets/brain.png",                 imgAlt: "Cortex" },
+            { n: "02", k: "Demand", slug: "demand", c: BW.plum,      t: "Nurture & engagement",  img: "assets/coffee-napkin-burg.png?v=3", imgAlt: "Coffee & napkin" },
+            { n: "03", k: "Lab",    slug: "lab",    c: BW.forest,    t: "Applied AI",            img: "assets/brain.png",                 imgAlt: "Cortex" },
           ].map((p, i) => (
             <a
               key={p.n}
@@ -145,9 +148,10 @@ function CapHero() {
                 textDecoration: "none", color: BW.chalk50,
               }}
             >
-              <span className="cap-num" style={{ fontFamily: BW.ffG, fontSize: 28, fontWeight: 700, color: p.c, letterSpacing: "-0.02em", lineHeight: 1 }}>{p.n}</span>
+              <span className="cap-num" style={{ fontFamily: BW.ffG, fontSize: 28, fontWeight: 700, color: BW.chalk2, letterSpacing: "-0.02em", lineHeight: 1 }}>{p.n}</span>
               <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                <span className="cap-label" style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: p.c, fontWeight: 700 }}>{p.k}</span>
+                {/* the practice colour as a filled pill: true rust / plum / forest stay legible on the dark ground */}
+                <span className="cap-label" style={{ alignSelf: "flex-start", fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.chalk50, background: p.c, border: `1px solid ${p.k === "Brand" ? p.c : "rgba(244,236,218,0.45)"}`, borderRadius: 999, padding: "3px 9px", fontWeight: 700 }}>{p.k}</span>
                 <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 22, color: BW.chalk50, letterSpacing: "-0.02em" }}>{p.t}</span>
               </div>
               <img className="cap-icon" src={p.img} alt="" aria-hidden="true" style={{ marginLeft: "auto" }} />
