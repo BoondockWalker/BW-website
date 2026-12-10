@@ -73,10 +73,14 @@ function FNFilterRail({ activeTag, setActiveTag, themed }) {
         {[{ key: "All", color: BW.chalk50 }, ...FN_TAGS].map((t) => {
           const active = activeTag === t.key;
           const c = themed ? (t.color || BW.chalk50) : BW.chalk50;
+          /* Dark practice colours (plum, forest, sky) need light text when filled. */
+          const hex = /^#[0-9a-f]{6}$/i.test(c) ? c : "#FBF7EE";
+          const lum = (parseInt(hex.slice(1, 3), 16) * 299 + parseInt(hex.slice(3, 5), 16) * 587 + parseInt(hex.slice(5, 7), 16) * 114) / 1000;
+          const activeText = lum < 140 ? BW.chalk50 : BW.ink;
           return (
             <button key={t.key} onClick={() => setActiveTag(t.key)} style={{
               appearance: "none", background: active ? c : "transparent",
-              color: active ? BW.ink : BW.chalk,
+              color: active ? activeText : BW.chalk,
               border: `1px solid ${active ? c : "rgba(244,236,218,0.28)"}`,
               borderRadius: 999, padding: "6px 14px",
               fontFamily: BW.ffG, fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700,

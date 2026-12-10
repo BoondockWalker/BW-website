@@ -22,6 +22,16 @@ If a draft sounds like it could be on the back of a B2B brochure or in a startup
 - Don't quantify engagements (avoid "X engagements since 2015"). "12 selected cases" / "12 featured cases" is fine.
 - **Vesper** is an *AI-guided brand foundation builder* (a tool/app). It is not itself a brand foundation.
 
+## Practice colours (fixed — never change)
+
+The three pillars always use the same colour everywhere on the site (pills, tags, filters, headings, accents):
+
+- **Brand** — clay `#C44A2A` (`BW.clay`)
+- **Demand** — plum `#5E2638` (`BW.plum`)
+- **Lab** — forest green `#2E4626` (`BW.forest`; `BW.forest300` only for text on dark backgrounds)
+
+Brass/gold is never a practice colour. Other tags (e.g. Field Notes "Voice", "Receipts") must not reuse these three.
+
 ## Bob (the Brand Agent mascot)
 
 - Bob is a **utility, not the brand**. Show him only at a small size, as a little helper tucked into a corner (the site guide, the team-card Bobs, the hero's lower right).

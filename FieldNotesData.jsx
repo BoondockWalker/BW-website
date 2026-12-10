@@ -4,9 +4,9 @@
 const FN_TAGS = [
   { key: "Brand",     color: "#C44A2A", short: "Brand" },
   { key: "Demand",    color: "#5E2638", short: "Demand" },
-  { key: "Lab",       color: "#C8962B", short: "Lab" },
+  { key: "Lab",       color: "#2E4626", short: "Lab" },
   { key: "Voice",     color: "#3F6976", short: "Voice" },
-  { key: "Receipts",  color: "#2E4626", short: "Receipts" },
+  { key: "Receipts",  color: "#C8962B", short: "Receipts" },
 ];
 
 const FN_AUTHORS = {
