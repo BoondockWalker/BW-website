@@ -32,7 +32,7 @@ function BAHero() {
   // Bob and five of the specialists at work, instead of the site-wide mascot.
   const bob = (
     <div className="ba-bob-in" style={{ position: "relative", justifySelf: "end", alignSelf: "center", width: "min(440px, 100%)", margin: isWide ? "0" : "40px 0 0 auto" }}>
-      <BAOrbit />
+      <BAOrgChart />
       <BAMoreTeam />
     </div>
   );
@@ -82,7 +82,7 @@ function BAHero() {
 
 /* ────────────────────────────────────────────────────────────────────
    The hero scenarios: an everyday ask, the specialists who pick it up,
-   and Bob's answer. BAOrbit cycles through them.
+   and Bob's answer. BAOrgChart cycles through them.
    ──────────────────────────────────────────────────────────────────── */
 const BA_ONCALL = [
   {
@@ -124,27 +124,20 @@ const BA_HERO_TEAM = () => BA_TEAM.filter((m) => BA_HERO_CREW.includes(m.k));
 function BAMoreTeam() {
   const more = BA_TEAM.length - BA_HERO_CREW.length;
   return (
-    <a href="#team" className="ba-more" style={{ display: "inline-flex", alignItems: "center", gap: 8, marginTop: 14, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.2em", textTransform: "uppercase", fontWeight: 700, color: BW.chalk3, textDecoration: "none" }}>
+    <a href="#team" className="ba-more" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 8, marginTop: 14, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.2em", textTransform: "uppercase", fontWeight: 700, color: BW.chalk3, textDecoration: "none" }}>
       Plus {more === 3 ? "three" : more} more specialists on the team <span aria-hidden>↓</span>
     </a>
   );
 }
 
 /* ────────────────────────────────────────────────────────────────────
-   BAOrbit — the organic version of the hero: no panel. Five of the
-   specialists float loosely around Bob on the dark ground, joined to him
-   by faint threads. A request arrives as a speech bubble; the specialists
-   it needs brighten, lean in and light their threads; Bob answers below.
+   BAOrgChart — the hero scene. Bob sits at the top with
+   the request pointing at him; the five specialists hang below him in a
+   row, like an org chart. The branches to the ones on the job light up,
+   each posts a short status, and Bob's answer lands underneath.
    ──────────────────────────────────────────────────────────────────── */
-/* [x%, y%] — a loose pentagon around Bob; status pills hang below each */
-const BA_ORBIT_POS = {
-  "01": [50, 8], "02": [90, 37], "03": [80, 82],
-  "06": [20, 82], "08": [10, 37],
-};
-
-function BAOrbit() {
+function useBAScenario() {
   const still = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isNarrow = useMediaQuery("(max-width: 520px)");
   const [i, setI] = React.useState(0);
   const [ask, setAsk] = React.useState(still);
   const [shown, setShown] = React.useState(still ? 9 : 0);
@@ -156,9 +149,9 @@ function BAOrbit() {
     if (still) return undefined;
     const sc = BA_ONCALL[i];
     const n = sc.crew.length;
-    const plan = [[500, () => setAsk(true)]];
-    sc.crew.forEach((c, k) => plan.push([1400 + k * 420, () => { setShown(k + 1); setPoke((p) => ({ ...p, [c.k]: (p[c.k] || 0) + 1 })); }]));
-    const t0 = 1400 + n * 420 + 900;
+    const plan = [[500, () => { setAsk(true); setBobNod((x) => x + 1); }]];
+    sc.crew.forEach((c, k) => plan.push([1500 + k * 420, () => { setShown(k + 1); setPoke((p) => ({ ...p, [c.k]: (p[c.k] || 0) + 1 })); }]));
+    const t0 = 1500 + n * 420 + 900;
     sc.crew.forEach((_, k) => plan.push([t0 + k * 600, () => setDone(k + 1)]));
     const tr = t0 + n * 600 + 300;
     plan.push([tr, () => { setReply(true); setBobNod((x) => x + 1); }]);
@@ -169,104 +162,105 @@ function BAOrbit() {
   const sc = BA_ONCALL[i];
   const activeIdx = {};
   sc.crew.slice(0, shown).forEach((c, k) => { activeIdx[c.k] = k; });
+  return { i, sc, ask, done, reply, poke, bobNod, activeIdx };
+}
+
+function BAOrgChart() {
+  const isNarrow = useMediaQuery("(max-width: 520px)");
+  const { i, sc, ask, done, reply, poke, bobNod, activeIdx } = useBAScenario();
+  const team = BA_HERO_TEAM();
   const credit = sc.crew.map((c) => BA_SHORT[c.k]);
   const creditLine = credit.length > 1 ? `${credit.slice(0, -1).join(", ")} & ${credit[credit.length - 1]}` : credit[0];
-  const av = isNarrow ? 54 : 74;
-  const thread = (k) => {
-    const [x, y] = BA_ORBIT_POS[k];
-    const cx = 50, cy = 50;
-    // bow each thread a little, alternating sides, so they read hand-drawn
-    const mx = (x + cx) / 2, my = (y + cy) / 2;
-    const dx = cy - y, dy = x - cx; const len = Math.hypot(dx, dy) || 1;
-    const bow = (parseInt(k, 10) % 2 ? 1 : -1) * 6;
-    return `M ${x} ${y} Q ${mx + (dx / len) * bow} ${my + (dy / len) * bow} ${cx} ${cy}`;
-  };
+  const av = isNarrow ? 50 : 66;
+  const bobSize = isNarrow ? 84 : 104;
+  const anyOn = Object.keys(activeIdx).length > 0;
+  const colX = (idx) => 10 + idx * 20; // five equal columns: centres at 10, 30, 50, 70, 90
+  const branch = (idx) => `M 50 0 V 22 H ${colX(idx)} V 46`;
 
   return (
-    <div className="ba-orbit" style={{ position: "relative", color: BW.chalk50, fontFamily: BW.ffG }}>
+    <div className="ba-org" style={{ position: "relative", color: BW.chalk50, fontFamily: BW.ffG }}>
       <style>{`
-        .ba-orbit .ba-pop { animation: baPop 480ms cubic-bezier(.2,.9,.3,1.2) both; }
-        @keyframes baPop { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }
-        .ba-orbit .ba-float { animation: baFloat 5.5s ease-in-out infinite; }
-        @keyframes baFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
-        .ba-orbit .ba-agent { transition: opacity 420ms ease, transform 520ms cubic-bezier(.2,.9,.3,1.2), filter 420ms ease; }
-        .ba-orbit .ba-thread { transition: stroke 420ms ease, opacity 420ms ease; }
-        .ba-orbit .ba-thread.on { stroke-dasharray: 2.2 2.6; animation: baFlow 1.1s linear infinite; }
+        .ba-org .ba-pop { animation: baPop 480ms cubic-bezier(.2,.9,.3,1.2) both; }
+        @keyframes baPop { from { opacity: 0; transform: translateY(8px) scale(.95); } to { opacity: 1; transform: none; } }
+        .ba-org .ba-float { animation: baFloat 5.5s ease-in-out infinite; }
+        @keyframes baFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+        .ba-org .ba-agent { transition: opacity 420ms ease, transform 520ms cubic-bezier(.2,.9,.3,1.2), filter 420ms ease; }
+        .ba-org .ba-branch { transition: stroke 420ms ease; }
+        .ba-org .ba-branch.on { stroke-dasharray: 2.2 2.6; animation: baFlow 1.1s linear infinite; }
         @keyframes baFlow { to { stroke-dashoffset: -9.6; } }
-        .ba-orbit .ba-spin { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid rgba(200,150,43,0.3); border-top-color: #C8962B; animation: baSpin .8s linear infinite; display: inline-block; }
+        .ba-org .ba-spin { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid rgba(200,150,43,0.3); border-top-color: #C8962B; animation: baSpin .8s linear infinite; display: inline-block; flex-shrink: 0; }
         @keyframes baSpin { to { transform: rotate(360deg); } }
-        .ba-orbit .ba-glow { transition: opacity 500ms ease, transform 700ms cubic-bezier(.2,.8,.2,1); }
-        .ba-orbit .ba-live { animation: baLive 2s ease-in-out infinite; }
+        .ba-org .ba-glow { transition: opacity 500ms ease, transform 700ms cubic-bezier(.2,.8,.2,1); }
+        .ba-org .ba-live { animation: baLive 2s ease-in-out infinite; }
         @keyframes baLive { 0%, 100% { box-shadow: 0 0 0 0 rgba(200,150,43,0.55); } 70% { box-shadow: 0 0 0 7px rgba(200,150,43,0); } }
-        @media (prefers-reduced-motion: reduce) { .ba-orbit .ba-pop, .ba-orbit .ba-float, .ba-orbit .ba-thread.on, .ba-orbit .ba-spin, .ba-orbit .ba-live { animation: none; } }
+        @media (prefers-reduced-motion: reduce) { .ba-org .ba-pop, .ba-org .ba-float, .ba-org .ba-branch.on, .ba-org .ba-spin, .ba-org .ba-live { animation: none; } }
       `}</style>
 
-      {/* the ask */}
-      <div style={{ minHeight: isNarrow ? 78 : 70, display: "flex", justifyContent: "flex-end", alignItems: "flex-end", marginBottom: 16 }}>
+      {/* the request, pointed at Bob */}
+      <div style={{ minHeight: isNarrow ? 96 : 78, display: "flex", justifyContent: "center", alignItems: "flex-end" }}>
         {ask && (
-          <div key={`ask${i}`} className="ba-pop" style={{ maxWidth: "80%", background: BW.chalk50, color: BW.ink, padding: "11px 16px", borderRadius: "22px 22px 6px 22px", fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.45, boxShadow: "0 18px 40px -22px rgba(0,0,0,0.7)" }}>
+          <div key={`ask${i}`} className="ba-pop" style={{ position: "relative", maxWidth: "88%", background: BW.chalk50, color: BW.ink, padding: "11px 18px", borderRadius: 22, fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.45, textAlign: "center", boxShadow: "0 18px 40px -22px rgba(0,0,0,0.7)" }}>
             {sc.ask}
+            <span aria-hidden style={{ position: "absolute", left: "50%", bottom: -7, width: 16, height: 16, marginLeft: -8, background: BW.chalk50, transform: "rotate(45deg)", borderRadius: 3 }} />
           </div>
         )}
       </div>
 
-      {/* the team, loose around Bob */}
-      <div style={{ position: "relative", width: "100%", aspectRatio: isNarrow ? "1 / 0.92" : "1 / 0.82" }}>
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }} aria-hidden>
-          {BA_HERO_TEAM().map((m) => {
-            const on = m.k in activeIdx;
-            return <path key={m.k} d={thread(m.k)} className={`ba-thread${on ? " on" : ""}`} fill="none" stroke={on ? BW.brass : "rgba(244,236,218,0.16)"} strokeWidth={on ? 1.6 : 1} vectorEffect="non-scaling-stroke" strokeLinecap="round" />;
-          })}
-        </svg>
-
-        {/* Bob at the centre */}
-        <div style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", display: "flex", flexDirection: "column", alignItems: "center" }}>
-          <span className="ba-glow" aria-hidden style={{ position: "absolute", left: "50%", top: "42%", width: 176, height: 176, marginLeft: -88, marginTop: -88, borderRadius: "50%", background: "radial-gradient(circle, rgba(200,150,43,0.28) 0%, rgba(200,150,43,0) 65%)", opacity: reply ? 1 : 0.35, transform: reply ? "scale(1.1)" : "scale(.9)" }} />
-          <div style={{ width: isNarrow ? 86 : 116, position: "relative" }}>
-            <BAMascot role="bob" size={isNarrow ? 86 : 116} tone="dark" glasses tie bites={false} action="nod" actionKey={bobNod} title="Bob, the Brand Agent" />
-          </div>
-          <span style={{ marginTop: -4, display: "inline-flex", alignItems: "center", gap: 7, fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, whiteSpace: "nowrap", position: "relative" }}>
-            <span className="ba-live" style={{ width: 7, height: 7, borderRadius: "50%", background: BW.brass }} /> Bob · on call
-          </span>
+      {/* Bob, at the top of the chart */}
+      <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", marginTop: 10 }}>
+        <span className="ba-glow" aria-hidden style={{ position: "absolute", left: "50%", top: "45%", width: 190, height: 190, marginLeft: -95, marginTop: -95, borderRadius: "50%", background: "radial-gradient(circle, rgba(200,150,43,0.28) 0%, rgba(200,150,43,0) 65%)", opacity: reply || anyOn ? 1 : 0.4, transform: reply ? "scale(1.1)" : "scale(.92)" }} />
+        <div style={{ width: bobSize, height: bobSize - 8, position: "relative" }}>
+          <BAMascot role="bob" size={bobSize} tone="dark" glasses tie bites={false} action="nod" actionKey={bobNod} title="Bob, the Brand Agent" />
         </div>
+        <span style={{ marginTop: -2, display: "inline-flex", alignItems: "center", gap: 7, fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, whiteSpace: "nowrap", position: "relative" }}>
+          <span className="ba-live" style={{ width: 7, height: 7, borderRadius: "50%", background: BW.brass }} /> Bob · on call
+        </span>
+      </div>
 
-        {/* the specialists */}
-        {BA_HERO_TEAM().map((m, idx) => {
-          const [x, y] = BA_ORBIT_POS[m.k];
+      {/* the branches */}
+      <svg viewBox="0 0 100 46" preserveAspectRatio="none" style={{ display: "block", width: "100%", height: isNarrow ? 34 : 44, marginTop: 8, overflow: "visible" }} aria-hidden>
+        {team.map((m, idx) => !(m.k in activeIdx) && <path key={m.k} d={branch(idx)} className="ba-branch" fill="none" stroke="rgba(244,236,218,0.2)" strokeWidth={1} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />)}
+        {team.map((m, idx) => (m.k in activeIdx) && <path key={m.k} d={branch(idx)} className="ba-branch on" fill="none" stroke={BW.brass} strokeWidth={1.6} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />)}
+      </svg>
+
+      {/* the team, in a row */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", marginTop: 4 }}>
+        {team.map((m, idx) => {
           const on = m.k in activeIdx;
           const fin = on && activeIdx[m.k] < done;
           const crew = on ? sc.crew[activeIdx[m.k]] : null;
           const { move = "wiggle", ...look } = BA_TEAM_BOB[m.k] || {};
-          // lean in toward Bob when working
-          const lx = on ? (50 - x) * 0.06 : 0, ly = on ? (50 - y) * 0.06 : 0;
-          const labelLeft = x > 62 ? "auto" : x < 38 ? 0 : "50%";
           return (
-            <div key={m.k} style={{ position: "absolute", left: `${x}%`, top: `${y}%`, transform: "translate(-50%, -50%)" }}>
-              <div className="ba-agent" style={{ opacity: on ? 1 : 0.42, filter: on ? "none" : "saturate(.6)", transform: `translate(${lx}%, ${ly}%) scale(${on ? 1.14 : 1})`, display: "flex", flexDirection: "column", alignItems: "center" }}>
-                <div className="ba-float" style={{ width: av, height: av - 4, animationDelay: `${-idx * 0.7}s` }} title={m.role}>
+            <div key={m.k} style={{ display: "flex", flexDirection: "column", alignItems: "center", minWidth: 0 }}>
+              <div className="ba-agent" style={{ opacity: on ? 1 : 0.42, filter: on ? "none" : "saturate(.6)", transform: `translateY(${on ? -4 : 0}px) scale(${on ? 1.1 : 1})`, display: "flex", flexDirection: "column", alignItems: "center" }}>
+                <div className="ba-float" style={{ width: av, height: av - 4, animationDelay: `${-idx * 0.9}s` }} title={m.role}>
                   <BAMascot role="bob" size={av} tone="dark" bites={false} action={move} actionKey={poke[m.k] || 0} {...look} />
                 </div>
-                <span style={{ marginTop: -2, fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.2em", textTransform: "uppercase", fontWeight: 700, color: on ? BW.chalk50 : BW.chalk3, whiteSpace: "nowrap" }}>
+                <span style={{ marginTop: -1, fontFamily: BW.ffM, fontSize: isNarrow ? 8 : 9, letterSpacing: isNarrow ? "0.12em" : "0.2em", textTransform: "uppercase", fontWeight: 700, color: on ? BW.chalk50 : BW.chalk3, whiteSpace: "nowrap" }}>
                   {BA_SHORT[m.k]}
                 </span>
               </div>
-              {on && !isNarrow && (
-                <span key={`${i}-${m.k}`} className="ba-pop" style={{ position: "absolute", top: "100%", marginTop: 6, left: labelLeft, right: x > 62 ? 0 : "auto", transform: labelLeft === "50%" ? "translateX(-50%)" : "none",
-                  display: "inline-flex", alignItems: "center", gap: 6, width: "max-content", maxWidth: labelLeft === "50%" ? 240 : 154, fontFamily: BW.ffG, fontSize: 11.5, lineHeight: 1.3, color: fin ? BW.chalk50 : BW.chalk2,
-                  background: "rgba(20,16,12,0.78)", border: `1px solid ${fin ? BW.brass : "rgba(244,236,218,0.2)"}`, padding: "5px 11px", borderRadius: 12 }}>
-                  {fin ? <span style={{ color: BW.brass, fontWeight: 700, flexShrink: 0 }}>✓</span> : <span className="ba-spin" style={{ flexShrink: 0 }} />}
-                  {fin ? crew.did : crew.doing + "…"}
-                </span>
-              )}
+              <div style={{ minHeight: isNarrow ? 22 : 54, marginTop: 7, padding: "0 3px", textAlign: "center" }}>
+                {on && (isNarrow ? (
+                  <span key={`${i}-${m.k}`} className="ba-pop" style={{ display: "inline-flex", width: 18, height: 18, borderRadius: "50%", alignItems: "center", justifyContent: "center", border: `1px solid ${fin ? BW.brass : "rgba(244,236,218,0.25)"}`, color: BW.brass, fontSize: 10, fontWeight: 700 }}>
+                    {fin ? "✓" : <span className="ba-spin" />}
+                  </span>
+                ) : (
+                  <span key={`${i}-${m.k}`} className="ba-pop" style={{ display: "block", fontFamily: BW.ffG, fontSize: 11, lineHeight: 1.3, color: fin ? BW.chalk50 : BW.chalk2 }}>
+                    {fin ? <span style={{ color: BW.brass, fontWeight: 700, marginRight: 4 }}>✓</span> : <span className="ba-spin" style={{ marginRight: 5, verticalAlign: "-1px" }} />}
+                    {fin ? crew.did : crew.doing + "…"}
+                  </span>
+                ))}
+              </div>
             </div>
           );
         })}
       </div>
 
       {/* Bob's answer */}
-      <div style={{ minHeight: isNarrow ? 150 : 118, marginTop: isNarrow ? 10 : 44, display: "flex", alignItems: "flex-start" }} aria-live="polite">
+      <div style={{ minHeight: isNarrow ? 150 : 120, marginTop: isNarrow ? 12 : 16, display: "flex", justifyContent: "center", alignItems: "flex-start" }} aria-live="polite">
         {reply && (
-          <div key={`reply${i}`} className="ba-pop" style={{ maxWidth: "92%", background: BW.chalk, color: BW.ink, padding: "12px 16px 12px", borderRadius: "22px 22px 22px 6px", fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.5, boxShadow: "0 18px 40px -22px rgba(0,0,0,0.7)" }}>
+          <div key={`reply${i}`} className="ba-pop" style={{ maxWidth: "96%", background: BW.chalk, color: BW.ink, padding: "12px 18px", borderRadius: 22, fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.5, boxShadow: "0 18px 40px -22px rgba(0,0,0,0.7)" }}>
             {sc.reply}
             <div style={{ marginTop: 7, fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.16em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>
               — Bob, with {creditLine}
@@ -325,13 +319,16 @@ const BA_TEAM = [
   { k: "08", role: "Sales & ABM specialist",      tag: "Demand", body: "Preps account intel, outbound language, and talk tracks for named-account motions. Hands the rep what they need before the meeting, not after it." },
 ];
 
+/* a pale sky wash, so the team section breaks up the run of paper-coloured sections */
+const BA_TEAM_BG = "#E0E9E6";
+
 function BATeam() {
   const isMobile = useMediaQuery("(max-width: 768px)");
   const isTablet = useMediaQuery("(max-width: 1100px)");
   const cols = isMobile ? "1fr" : isTablet ? "1fr 1fr" : "repeat(4, 1fr)";
   const tagColor = (t) => (t === "Brand" ? BW.clay : t === "Lab" ? BW.forest : BW.plum);
   return (
-    <section id="team" data-bob-hero style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
+    <section id="team" data-bob-hero style={{ background: BA_TEAM_BG, color: BW.ink, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
       <div style={{ maxWidth: 1440, margin: "0 auto" }}>
         <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 24 }}>
           <span>§02</span>
