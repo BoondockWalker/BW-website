@@ -24,7 +24,7 @@ const AB_LEAD = {
   facts: [
     { value: 1999, plain: true, label: "Business owner since" },
     { value: 2007, plain: true, label: "Launched the bureau" },
-    { pills: [["Brand", "#C44A2A"], ["Demand", "#5E2638"], ["Lab", "#C8962B"]], label: "Practices he leads" },
+    { pills: [["Brand", "#C44A2A"], ["Demand", "#5E2638"], ["Lab", "#2E4626"]], label: "Practices he leads" },
   ],
 };
 
