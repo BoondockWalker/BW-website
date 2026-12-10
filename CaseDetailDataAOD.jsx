@@ -154,7 +154,7 @@ window.BW_CASE_DETAIL = {
     {
       kind: "statrow",
       eyebrow: "§07 · Receipts",
-      title: "What we can show. What we will.",
+      title: "The results we’re cleared to share.",
       accent: "#a93439",
       items: [
         { v: "1.3M", k: "Catholics reached, six-county region", color: "#a93439" },

@@ -157,7 +157,7 @@ window.BW_CASE_DETAIL = {
     {
       kind: "statrow",
       eyebrow: "§07 · Receipts",
-      title: "What we can show. What still ships.",
+      title: "The results we’re cleared to share.",
       items: [
         { v: "+300", k: "Percent traffic lift, twelve months", suffix: "%", color: "#2C7DB8" },
         { v: "5",    k: "Languages on the deployed site",                   color: "#5E2638" },
