@@ -51,7 +51,8 @@ const TIMELINES = [
 const CONTACT_MOTION_CSS = `
   .bdw-ct-rule { transform-origin: left center; animation: bdwCtRule 900ms cubic-bezier(.2,.7,.2,1) 200ms both; }
   @keyframes bdwCtRule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  .bdw-ct-scribble path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: bdwCtDraw 900ms cubic-bezier(.6,.05,.3,1) 950ms forwards; }
+  /* gap slightly longer than the path, so no zero-length dash (a round-capped dot) shows before the draw */
+  .bdw-ct-scribble path { stroke-dasharray: 1 1.1; stroke-dashoffset: 1.05; animation: bdwCtDraw 900ms cubic-bezier(.6,.05,.3,1) 950ms forwards; }
   @keyframes bdwCtDraw { to { stroke-dashoffset: 0; } }
 
   #form input:not([type=checkbox]):not([type=hidden]), #form select, #form textarea { transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease; }
