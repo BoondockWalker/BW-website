@@ -88,7 +88,7 @@ const BW_LAB = {
         status: "Live",
         caseStudyHref: "case-oneil.html#tool-postage-optimizer",
         demo: {
-          video: { src: "assets/lab/postage-optimizer-demo-v3.mp4", poster: "assets/lab/postage-optimizer-demo-v3-poster.jpg", label: "USPS Promotion Savings Estimator", caption: "A sample health plan moves quickly through the questionnaire, then the estimate: its savings range, a priority roadmap, the promotions it likely qualifies for, and the Mail Growth Incentive." },
+          video: { src: "assets/lab/postage-optimizer-demo-v4.mp4", poster: "assets/lab/postage-optimizer-demo-v4-poster.jpg", label: "USPS Promotion Savings Estimator", caption: "A sample health plan moves quickly through the questionnaire, then the estimate: its savings range, a priority roadmap, the promotions it likely qualifies for, and the Mail Growth Incentive." },
           overview: "USPS runs a calendar of mailing promotions every year, and most mailers qualify for more of them than they claim. The rules are scattered, though, and the answers mailers get from postal reps don't always agree. The Estimator asks a few quick sets of questions and comes back with a ranked roadmap: which promotions fit, roughly what each is worth, when registration closes, and what the mailpiece would need in order to qualify. It's deliberately a directional estimate rather than a quote, so every figure is a range, and the natural next step is a conversation with O'Neil's postal team.",
         },
       },
