@@ -421,7 +421,7 @@ function BATeamRoster({ live = false }) {
   const [grp, setGrp] = React.useState(null);
   const groups = ["Brand", "Demand"].map((t) => ({ t, col: t === "Brand" ? BW.clay : BW.plum, members: BA_TEAM.filter((m) => [].concat(m.tag)[0] === t) }));
   return (
-    <section id="team" style={{ position: "relative", background: BW.chalk, color: BW.ink, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
+    <section id="team" data-bob-hero style={{ position: "relative", background: BW.chalk, color: BW.ink, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
       <style>{`
         .ba-ros-row { transition: background 220ms ease; }
         .ba-ros-row:hover { background: rgba(20,16,12,0.035); }
@@ -506,7 +506,7 @@ function BATeamSpotlight() {
   const { move = "wiggle", ...look } = BA_TEAM_BOB[m.k] || {};
   const pick = (i) => { setCur(i); setPoke((x) => x + 1); };
   return (
-    <section id="team" style={{ position: "relative", background: bg, color: BW.chalk50, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
+    <section id="team" data-bob-hero style={{ position: "relative", background: bg, color: BW.chalk50, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
       <div aria-hidden style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.035) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "screen", pointerEvents: "none" }} />
       <style>{`
         .ba-spot-item { transition: color 220ms ease, padding-left 300ms cubic-bezier(.2,.7,.2,1); }
@@ -582,7 +582,7 @@ function BATeamLineup() {
   const col = cur === null ? 0 : cur % cols;
   const row = cur === null ? 0 : Math.floor(cur / cols);
   return (
-    <section id="team" style={{ position: "relative", background: "#1F3E45", color: BW.chalk50, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, overflow: "hidden" }}>
+    <section id="team" data-bob-hero style={{ position: "relative", background: "#1F3E45", color: BW.chalk50, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, overflow: "hidden" }}>
       <div aria-hidden style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.035) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "screen", pointerEvents: "none" }} />
       <style>{`
         .ba-line-mem { transition: transform 420ms cubic-bezier(.2,.9,.3,1.25), opacity 320ms ease, filter 320ms ease; }
@@ -663,7 +663,7 @@ function BATeamLineupSplit() {
   const caretLeft = isMobile ? `calc(${((ci + 0.5) / 4) * 100}% - 8px)` : `calc(${gi} * ((100% - ${GAP}px) / 2 + ${GAP}px) + ${(ci + 0.5) / 4} * ((100% - ${GAP}px) / 2) - 8px)`;
   const g = grp ? groups.find((x) => x.t === grp) : null;
   return (
-    <section id="team" style={{ position: "relative", background: "#1F3E45", color: BW.chalk50, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, overflow: "hidden" }}>
+    <section id="team" data-bob-hero style={{ position: "relative", background: "#1F3E45", color: BW.chalk50, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, overflow: "hidden" }}>
       <div aria-hidden style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.035) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "screen", pointerEvents: "none" }} />
       <style>{`
         .ba-line-mem { transition: transform 420ms cubic-bezier(.2,.9,.3,1.25), opacity 320ms ease, filter 320ms ease; }
