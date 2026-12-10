@@ -34,7 +34,7 @@ function BAHero() {
   // Bob himself, tucked small into the lower right: a utility, not the brand. Click him and he wiggles.
   const bob = (
     <div onClick={() => setPoke((n) => n + 1)} title="Say hello to Bob" className="ba-bob-in"
-      style={{ position: "relative", justifySelf: "end", alignSelf: "end", cursor: "pointer", margin: isWide ? "0 0 -24px" : "36px 0 -16px auto", width: isWide ? "min(285px, 22.5vw)" : isMobile ? 136 : 174 }}>
+      style={{ position: "relative", justifySelf: "end", alignSelf: "end", cursor: "pointer", margin: isWide ? "0 0 -24px" : "36px 0 -16px auto", width: isWide ? "min(250px, 19.75vw)" : isMobile ? 120 : 152 }}>
       <BAMascot role="agent" tone="dark" glasses tie cast interactive size={460} style={{ width: "100%", height: "auto" }} action="wiggle" actionKey={poke} title="Bob, the Brand Agent" />
       <div style={{ textAlign: "center", marginTop: isWide ? "-14%" : "-12%", position: "relative", fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.26em", textTransform: "uppercase", color: BW.brass, fontWeight: 700 }}>
         Meet Bob, your brand agent
