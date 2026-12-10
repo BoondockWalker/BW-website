@@ -328,11 +328,11 @@ const BA_TEAM = [
 ];
 
 /* Dark teal for the team section, to break up the run of paper-coloured
-   sections: deep teal ground, slightly lighter teal cards (the little Bobs
-   read best on dark), and a pale teal accent in the headline. */
+   sections: deep teal ground, borderless cards about 10% darker that darken
+   a little more on hover, and an aqua accent in the headline. */
 const BA_TEAM_THEME = {
   bg: "#1F3E45", texture: true, rail: BA_AQUA, h: BW.chalk50, em: BA_AQUA, body: BW.chalk2,
-  card: "#2B5660", cardHi: "#336571", cardText: BW.chalk50, cardBody: BW.chalk2, cardBodyHi: BW.chalk50, num: BW.chalk3, mascotTone: "dark",
+  card: "#1C383E", cardHi: "#172E34", cardText: BW.chalk50, cardBody: BW.chalk2, cardBodyHi: BW.chalk50, num: BW.chalk3, mascotTone: "dark",
   /* the practice colours: Brand rust, Demand plum, Lab forest */
   tag: (t) => (t === "Brand" ? BW.clay : t === "Lab" ? BW.forest : BW.plum), tagHiText: BW.chalk50,
 };
@@ -399,9 +399,8 @@ function BATeamCard({ m, tagColor }) {
               onMouseEnter={() => { setHi((n) => n + 1); setOver(true); }}
               onMouseLeave={() => setOver(false)}
               className="ba-team-card"
-              style={{ background: over ? T.cardHi : T.card, border: `1px solid ${BW.ink}`, padding: "26px 22px 14px", display: "flex", flexDirection: "column", gap: 12, minHeight: 240, position: "relative",
-                transform: over && !still ? "translate(-4px, -4px)" : "none", boxShadow: over ? `6px 6px 0 ${c}` : `0 0 0 ${c}`,
-                transition: `transform 260ms ${ease}, box-shadow 260ms ${ease}, background 260ms ${ease}` }}>
+              style={{ background: over ? T.cardHi : T.card, padding: "26px 22px 14px", display: "flex", flexDirection: "column", gap: 12, minHeight: 240, position: "relative",
+                transition: `background 260ms ${ease}` }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
                 <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: over ? T.cardText : T.num, fontWeight: 700, transition: `color 260ms ${ease}` }}>{m.k}</span>
                 <span style={{ display: "flex", gap: 6 }}>
