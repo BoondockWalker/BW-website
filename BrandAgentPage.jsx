@@ -413,20 +413,29 @@ function BATeamCard({ m, tagColor }) {
 /* ────────────────────────────────────────────────────────────────────
    §03 · IT STAYS CURRENT
    ──────────────────────────────────────────────────────────────────── */
+/* §03 colour options while we choose (?mix=aqua | ochre | plum) */
+const BA_CONT_THEMES = {
+  plum:  { bg: BW.plum, tex: "rgba(20,16,12,0.08)", rail: BW.brass, h: BW.chalk50, em: BW.brass, body: BW.chalk2 },
+  aqua:  { bg: "#97CBD1", tex: "rgba(20,16,12,0.05)", rail: "#1F3E45", h: BW.inkH, em: "#1F5560", body: BW.ink2 },
+  ochre: { bg: "#D6A848", tex: "rgba(20,16,12,0.06)", rail: BW.ink, h: BW.ink, em: BW.chalk50, body: BW.ink2 },
+};
+const BA_CONT_THEME = BA_CONT_THEMES[(typeof window !== "undefined" && new URLSearchParams(window.location.search).get("mix")) || "aqua"] || BA_CONT_THEMES.aqua;
+
 function BAContinuity() {
+  const C = BA_CONT_THEME;
   return (
-    <section style={{ background: BW.plum, color: BW.chalk50, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, position: "relative", overflow: "hidden" }}>
-      <div aria-hidden style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.08) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
+    <section style={{ background: C.bg, color: C.h, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, position: "relative", overflow: "hidden" }}>
+      <div aria-hidden style={{ position: "absolute", inset: 0, background: `repeating-linear-gradient(45deg, ${C.tex} 0 1.5px, transparent 1.5px 6px)`, mixBlendMode: "multiply", pointerEvents: "none" }} />
       <div style={{ maxWidth: 1180, margin: BA_ALIGN, position: "relative" }}>
-        <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 28 }}>
+        <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: C.rail, fontWeight: 700, marginBottom: 28 }}>
           <span>§03</span>
-          <span style={{ width: 28, height: 1, background: BW.brass }} />
+          <span style={{ width: 28, height: 1, background: C.rail }} />
           <span>Continuity</span>
         </Reveal>
-        <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 32px", color: BW.chalk50, maxWidth: 920 }}>
-          A brand agent is only as good <em style={{ color: BW.brass, fontStyle: "italic", fontWeight: 400 }}>as its last update.</em>
+        <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 32px", color: C.h, maxWidth: 920 }}>
+          A brand agent is only as good <em style={{ color: C.em, fontStyle: "italic", fontWeight: 400 }}>as its last update.</em>
         </Reveal>
-        <Reveal kind="rise" delay={150} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(18px, 2.3vw, 22px)", lineHeight: 1.55, color: BW.chalk2, margin: 0, maxWidth: 820 }}>
+        <Reveal kind="rise" delay={150} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(18px, 2.3vw, 22px)", lineHeight: 1.55, color: C.body, margin: 0, maxWidth: 820 }}>
           Brand Agent is maintained on a retainer, not shipped and forgotten. Quarterly refreshes, new knowledge ingestion as products and messaging change, platform updates, and a usage review so we can see what your team actually asks it and sharpen the answers. If the agent stops being maintained, it keeps working — it just stops learning.
         </Reveal>
       </div>
