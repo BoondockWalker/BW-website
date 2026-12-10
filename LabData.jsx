@@ -72,7 +72,7 @@ const BW_LAB = {
         stack: "Shared-sheet data · launch scenarios · budget levels · funding priorities",
         status: "Live",
         demo: {
-          video: { src: "assets/lab/budget-planner-demo.mp4", poster: "assets/lab/budget-planner-demo-poster.jpg", label: "Launch Budget Planner · sample data", caption: "A walkthrough with sample data: switching launch timing, stepping the budget down a level at a time, entering an approved amount, then following what gets funded, scaled back or left out." },
+          video: { src: "assets/lab/budget-planner-demo-v2.mp4", poster: "assets/lab/budget-planner-demo-v2-poster.jpg", label: "Launch Budget Planner · sample data", caption: "A walkthrough with sample data: switching launch timing, stepping the budget down a level at a time, entering an approved amount, then following what gets funded, scaled back or left out." },
           overview: "Launch budgets usually get argued line by line in a spreadsheet, and the trade-offs only show up after something has already been cut. The Planner puts them on the table first. Choose a launch timing and a budget, and every area of the plan updates: what's paid for in full, what runs in a smaller form, what's left out, and what that means for the launch. Must-have work never drops below its minimum version, so the conversation starts from a plan the team can actually defend.",
         },
       },
@@ -88,7 +88,7 @@ const BW_LAB = {
         status: "Live",
         caseStudyHref: "case-oneil.html#tool-postage-optimizer",
         demo: {
-          video: { src: "assets/lab/postage-optimizer-demo-v2.mp4", poster: "assets/lab/postage-optimizer-demo-v2-poster.jpg", label: "USPS Promotion Savings Estimator", caption: "A sample health plan moves quickly through the questionnaire, then the estimate: its savings range, a priority roadmap, the promotions it likely qualifies for, and the Mail Growth Incentive." },
+          video: { src: "assets/lab/postage-optimizer-demo-v3.mp4", poster: "assets/lab/postage-optimizer-demo-v3-poster.jpg", label: "USPS Promotion Savings Estimator", caption: "A sample health plan moves quickly through the questionnaire, then the estimate: its savings range, a priority roadmap, the promotions it likely qualifies for, and the Mail Growth Incentive." },
           overview: "USPS runs a calendar of mailing promotions every year, and most mailers qualify for more of them than they claim. The rules are scattered, though, and the answers mailers get from postal reps don't always agree. The Estimator asks a few quick sets of questions and comes back with a ranked roadmap: which promotions fit, roughly what each is worth, when registration closes, and what the mailpiece would need in order to qualify. It's deliberately a directional estimate rather than a quote, so every figure is a range, and the natural next step is a conversation with O'Neil's postal team.",
         },
       },
