@@ -320,7 +320,7 @@ const BA_TEAM = [
   { k: "01", role: "Brand strategist & researcher", tag: "Brand",  body: "Grounds every output in real customer language and competitive context, and keeps it honest to your positioning, tenets, and audience. Flags the moments a brief would quietly push the brand off-brief." },
   { k: "02", role: "Content manager & writer",    tag: "Brand",  body: "Drafts emails, posts, pages, and sales enablement in your voice. Owns the editorial pipeline so nothing ships without a careful pass." },
   { k: "03", role: "Design director",             tag: "Brand",  body: "Holds the identity system — the way the brand looks, lays out, and sounds visually — so every surface the agent produces still reads as yours." },
-  { k: "04", role: "Web & app developer",         tag: ["Brand", "Lab"], accent: "Lab", body: "Turns approved copy and design into working pages and products — landing pages, site sections, email templates, and app screens built in your design system. Keeps them fast and accessible, and hands off code your team, or ours, can ship." },
+  { k: "04", role: "Web & app developer",         tag: "Brand",  body: "Turns approved copy and design into working pages and products — landing pages, site sections, email templates, and app screens built in your design system. Keeps them fast and accessible, and hands off code your team, or ours, can ship." },
   { k: "05", role: "Advertising planner",         tag: "Demand", body: "Shapes paid campaigns from brief to copy to channel. Reads the brand, writes the ad, and picks a hook that lands with the audience it's for." },
   { k: "06", role: "SEO & AI-search specialist",  tag: "Demand", body: "Writes for the searcher and the LLM at the same time. Keeps you findable where buyers actually look now — Google, ChatGPT, Perplexity, and the rest." },
   { k: "07", role: "Nurture & lifecycle operator", tag: "Demand", body: "Owns the stage-by-stage choreography — triggers, sequences, segmentation — so leads warm toward a conversation instead of cooling off in silence." },
@@ -333,8 +333,8 @@ const BA_TEAM = [
 const BA_TEAM_THEME = {
   bg: "#1F3E45", texture: true, rail: BA_AQUA, h: BW.chalk50, em: BA_AQUA, body: BW.chalk2,
   card: "#2B5660", cardHi: "#336571", cardText: BW.chalk50, cardBody: BW.chalk2, cardBodyHi: BW.chalk50, num: BW.chalk3, mascotTone: "dark",
-  /* the practice colours used on dark grounds elsewhere (Capabilities): Brand rust, Demand plum, Lab forest */
-  tag: (t) => (t === "Brand" ? BW.clay : t === "Lab" ? BW.forest300 : BW.plum300), tagHiText: BW.chalk50,
+  /* the practice colours: Brand rust, Demand plum, Lab forest */
+  tag: (t) => (t === "Brand" ? BW.clay : t === "Lab" ? BW.forest : BW.plum), tagHiText: BW.chalk50,
 };
 
 function BATeam() {
@@ -357,6 +357,13 @@ function BATeam() {
         </Reveal>
         <Reveal kind="rise" delay={120} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2vw, 20px)", lineHeight: 1.55, color: T.body, margin: "0 0 48px", maxWidth: 820 }}>
           A brand agent isn&rsquo;t a chatbot with a persona bolted on. Underneath, it&rsquo;s a small roster of specialist agents — one for each job a senior team would normally cover — talking to each other and to the humans who use them. One drafts; another checks it against positioning; a third keeps the SEO and AI-search angles in view; a fourth sanity-checks the campaign framing. You get senior output because senior work was done by each specialist in the stack.
+        </Reveal>
+
+        <Reveal kind="fadeIn" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 14px", margin: "-16px 0 28px", fontFamily: BW.ffG, fontSize: 14, lineHeight: 1.5, color: T.body }}>
+          <span>Every agent is built in our Lab. The tag shows which practice&rsquo;s craft it carries:</span>
+          <span style={{ display: "inline-flex", gap: 6 }}>
+            {["Brand", "Demand"].map((t) => <span key={t} style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: T.tagHiText, background: tagColor(t), fontWeight: 700, padding: "4px 10px", border: `1px solid ${tagColor(t)}`, borderRadius: 999 }}>{t}</span>)}
+          </span>
         </Reveal>
 
         <Reveal kind="cascade" stagger={90} style={{ display: "grid", gridTemplateColumns: cols, gap: 20 }}>
@@ -396,7 +403,7 @@ function BATeamCard({ m, tagColor }) {
                 transform: over && !still ? "translate(-4px, -4px)" : "none", boxShadow: over ? `6px 6px 0 ${c}` : `0 0 0 ${c}`,
                 transition: `transform 260ms ${ease}, box-shadow 260ms ${ease}, background 260ms ${ease}` }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
-                <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: over ? c : T.num, fontWeight: 700, transition: `color 260ms ${ease}` }}>{m.k}</span>
+                <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: over ? T.cardText : T.num, fontWeight: 700, transition: `color 260ms ${ease}` }}>{m.k}</span>
                 <span style={{ display: "flex", gap: 6 }}>
                   {tags.map((t) => { const tc = tagColor(t); return (
                     <span key={t} style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: T.tagHiText, background: tc, fontWeight: 700, padding: "4px 10px", border: `1px solid ${tc}`, borderRadius: 999, transition: `color 260ms ${ease}, background 260ms ${ease}` }}>{t}</span>
