@@ -24,6 +24,7 @@ window.BW_GUIDE = {
     { label: "What do you do?", ids: ["capabilities", "work", "about"] },
     { label: "Something's off with our brand", ids: ["triage-quick", "triage"] },
     { label: "What's the Brand Agent?", ids: ["brand-agent"] },
+    { label: "Meet my whole team", ids: ["team"], hideOn: ["brand-agent.html"] },
     { label: "How do you use AI?", ids: ["lab", "brand-agent", "vesper"] },
     { label: "What does it cost?", ids: ["pricing"] },
     { label: "Talk to someone", ids: ["contact"] },
@@ -60,6 +61,12 @@ window.BW_GUIDE = {
       blurb: "A team of AI specialists that knows your brand, built from your foundation.",
       line: "That's me, more or less. The Brand Agent page explains how an agent like me gets built from your brand foundation and kept current, and it answers the usual questions too.",
       keywords: ["brand agent", "agent", "ai agent", "bob", "chatbot", "chat bot", "assistant", "on call", "ai that knows our brand", "brand ai"],
+    },
+    {
+      id: "team", title: "Meet the team", href: "brand-agent.html#team",
+      blurb: "Eight AI specialists across Brand and Demand, each with its own job.",
+      line: "I don't work alone. Here's the rest of the crew: eight specialists, each with its own job, all working from your brand foundation.",
+      keywords: ["whole team", "meet the team", "meet your team", "ai team", "specialists", "agents", "crew", "who else", "strategist", "copywriter", "writer", "designer", "developer", "seo specialist", "lifecycle"],
     },
     {
       id: "vesper", title: "Vesper", href: "vesper.html",

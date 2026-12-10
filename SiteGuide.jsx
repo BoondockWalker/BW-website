@@ -159,7 +159,7 @@ function SiteGuide() {
 
       <div style={{ ...mono, color: BW.ink3 || "rgba(20,16,12,0.55)", marginBottom: 8 }}>{answer ? "Or try" : "Popular"}</div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-        {(G.suggestions || []).filter((s) => !(s.ids || []).every((id) => { const d = G.destinations.find((x) => x.id === id); return d && bgHere(d.href); })).map((s) => (
+        {(G.suggestions || []).filter((s) => !(s.hideOn || []).includes((location.pathname.split("/").pop() || "index.html").toLowerCase())).filter((s) => !(s.ids || []).every((id) => { const d = G.destinations.find((x) => x.id === id); return d && bgHere(d.href); })).map((s) => (
           <button key={s.label} onClick={() => { setQ(""); ask(s.label, s.ids); }} className="bob-guide-chip" style={{ border: `1px solid ${BW.ink}`, background: "transparent", color: BW.ink, padding: "6px 10px", fontFamily: BW.ffG, fontSize: 12, cursor: "pointer", borderRadius: 999 }}>{s.label}</button>
         ))}
       </div>
