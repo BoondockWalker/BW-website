@@ -30,7 +30,7 @@ const BW_CAPABILITIES = {
         "Messaging Architecture",
         "Sales Collateral Design",
         "Website Design + Development",
-        { label: "Brand Agent", href: "brand-agent.html", note: "An AI agent that knows your brand, built from your foundation." },
+        { label: "Brand Agent", href: "brand-agent.html", note: "A team of AI specialists that knows your brand, built from your foundation." },
       ],
       example: { case: "O'Neil Digital Solutions", note: "Brand foundation, identity, sales collateral, website — across a near-decade engagement." },
       surface: "clay",
