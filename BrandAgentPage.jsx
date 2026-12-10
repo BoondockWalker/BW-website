@@ -389,7 +389,7 @@ function BATeam() {
 /* ────────────────────────────────────────────────────────────────────
    §02 alternatives, for comparison only (?team=roster | ?team=spotlight)
    ──────────────────────────────────────────────────────────────────── */
-const BA_TEAM_VARIANT = (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("team")) || "cards";
+const BA_TEAM_VARIANT = (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("team")) || "roster";
 
 function BATeamHead({ c, intro = true }) {
   return (
@@ -462,11 +462,17 @@ function BARosterRow({ m, move, look, live = false, col, lit = false }) {
   const [over, setOver] = React.useState(false);
   React.useEffect(() => { if (lit) setHi((n) => n + 1); }, [lit]);
   const on = live && (over || lit);
+  // the row under the pointer lifts off the page as a bright card; a whole lit column gets a softer tint
+  const big = live && over;
   const tint = col === BW.clay ? "rgba(196,74,42,0.07)" : "rgba(94,38,56,0.07)";
   return (
     <div className="ba-ros-row" onMouseEnter={() => { setHi((n) => n + 1); setOver(true); }} onMouseLeave={() => setOver(false)}
-      style={{ display: "grid", gridTemplateColumns: "72px 1fr", gap: 18, alignItems: "start", padding: live ? "22px 14px 22px 10px" : "22px 10px 22px 0", borderBottom: `1px solid ${BW.ruleL}`, background: on ? tint : "transparent", boxShadow: on ? `inset 3px 0 0 ${col}` : "none", transition: "background 260ms ease, box-shadow 260ms ease" }}>
-      <div aria-hidden style={{ width: 80, marginLeft: -8, marginTop: -6, transform: on ? "translateX(6px) scale(1.12)" : "none", transformOrigin: "50% 80%", transition: "transform 380ms cubic-bezier(.2,.9,.3,1.25)" }}>
+      style={{ position: "relative", zIndex: big ? 2 : 0, display: "grid", gridTemplateColumns: "72px 1fr", gap: 18, alignItems: "start", padding: live ? "22px 16px 22px 12px" : "22px 10px 22px 0", borderBottom: `1px solid ${big ? "transparent" : BW.ruleL}`, borderRadius: big ? 10 : 0,
+        background: big ? BW.chalk50 : on ? tint : "transparent",
+        boxShadow: big ? `inset 5px 0 0 ${col}, 0 22px 44px -22px rgba(20,16,12,0.45)` : on ? `inset 3px 0 0 ${col}` : "none",
+        transform: big ? "translateX(10px) scale(1.02)" : "none", transformOrigin: "left center",
+        transition: "background 260ms ease, box-shadow 320ms ease, transform 380ms cubic-bezier(.2,.9,.3,1.2), border-radius 260ms ease" }}>
+      <div aria-hidden style={{ width: 80, marginLeft: -8, marginTop: -6, transform: big ? "translateX(4px) scale(1.3)" : on ? "translateX(6px) scale(1.12)" : "none", transformOrigin: "50% 80%", transition: "transform 380ms cubic-bezier(.2,.9,.3,1.25)" }}>
         <BAMascot role="bob" size={80} bites={false} glance action={move} actionKey={hi} {...look} />
       </div>
       <div>
@@ -474,7 +480,7 @@ function BARosterRow({ m, move, look, live = false, col, lit = false }) {
           <span style={{ fontFamily: BW.ffM, fontSize: 10.5, letterSpacing: "0.2em", color: on ? col : BW.ink3, fontWeight: 700, transition: "color 260ms ease" }}>{m.k}</span>
           <h3 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(21px, 1.9vw, 25px)", lineHeight: 1.12, letterSpacing: "-0.015em", margin: 0, color: on ? col : BW.inkH, transition: "color 260ms ease" }}>{m.role}</h3>
         </div>
-        <p style={{ fontFamily: BW.ffSerif, fontSize: 15.5, lineHeight: 1.55, margin: "8px 0 0", color: BW.ink2 }}>{m.body}</p>
+        <p style={{ fontFamily: BW.ffSerif, fontSize: 15.5, lineHeight: 1.55, margin: "8px 0 0", color: big ? BW.ink : BW.ink2, transition: "color 260ms ease" }}>{m.body}</p>
       </div>
     </div>
   );
@@ -591,16 +597,15 @@ function BATeamLineup() {
           <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, 1fr)`, rowGap: isMobile ? 26 : 0 }}>
             {BA_TEAM.map((p, i) => {
               const on = cur === i;
-              const dim = cur !== null && !on;
               const { move = "wiggle", ...look } = BA_TEAM_BOB[p.k] || {};
               return (
                 <button key={p.k} onMouseEnter={() => { if (!isMobile && cur !== i) pick(i); }} onFocus={() => pick(i)} onClick={() => pick(i)} aria-label={`${p.role}: show profile`}
                   style={{ all: "unset", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, paddingTop: isMobile ? 8 : 28, position: "relative" }}>
-                  <div className="ba-line-mem" style={{ transform: on ? `translateY(${isMobile ? -6 : -16}px) scale(${isMobile ? 1.12 : 1.22})` : dim ? "scale(.9)" : "none", opacity: dim ? 0.42 : 1, filter: dim ? "saturate(.6)" : "none", transformOrigin: "50% 90%", width: av, height: av - 8 }}>
+                  <div className="ba-line-mem" style={{ transform: on ? `translateY(${isMobile ? -6 : -16}px) scale(${isMobile ? 1.12 : 1.22})` : "none", transformOrigin: "50% 90%", width: av, height: av - 8 }}>
                     <BAMascot role="bob" size={av} tone="dark" bites={false} glance action={move} actionKey={poke[i] || 0} {...look} />
                   </div>
-                  <span style={{ fontFamily: BW.ffM, fontSize: isMobile ? 8.5 : 10, letterSpacing: isMobile ? "0.12em" : "0.2em", textTransform: "uppercase", fontWeight: 700, color: on ? BA_AQUA : dim ? "rgba(244,236,218,0.35)" : BW.chalk2, transition: "color 300ms ease", whiteSpace: "nowrap" }}>{BA_SHORT[p.k]}</span>
-                  <span aria-hidden style={{ width: 6, height: 6, borderRadius: "50%", background: tagCol([].concat(p.tag)[0]), boxShadow: "0 0 0 1px rgba(244,236,218,0.4)", opacity: dim ? 0.4 : 1 }} />
+                  <span style={{ fontFamily: BW.ffM, fontSize: isMobile ? 8.5 : 10, letterSpacing: isMobile ? "0.12em" : "0.2em", textTransform: "uppercase", fontWeight: 700, color: on ? BA_AQUA : BW.chalk2, transition: "color 300ms ease", whiteSpace: "nowrap" }}>{BA_SHORT[p.k]}</span>
+                  <span aria-hidden style={{ width: 6, height: 6, borderRadius: "50%", background: tagCol([].concat(p.tag)[0]), boxShadow: "0 0 0 1px rgba(244,236,218,0.4)", }} />
                 </button>
               );
             })}
@@ -674,11 +679,10 @@ function BATeamLineupSplit() {
           <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: isMobile ? 36 : GAP }}>
             {groups.map((G) => {
               const groupOn = grp === G.t || mg === G.t;
-              const groupDim = (grp && grp !== G.t) || (mg && mg !== G.t);
               return (
                 <div key={G.t}>
                   <button className="ba-grp-label" onMouseEnter={() => { if (!isMobile) pickGroup(G.t); }} onFocus={() => pickGroup(G.t)} onClick={() => pickGroup(G.t)}
-                    style={{ all: "unset", cursor: "pointer", display: "flex", alignItems: "baseline", gap: 12, marginBottom: 6, opacity: groupDim ? 0.45 : 1 }}>
+                    style={{ all: "unset", cursor: "pointer", display: "flex", alignItems: "baseline", gap: 12, marginBottom: 6 }}>
                     <span aria-hidden style={{ width: 12, height: 12, borderRadius: 3, background: G.col, boxShadow: "0 0 0 1px rgba(244,236,218,0.4)", alignSelf: "center" }} />
                     <span style={{ fontFamily: BW.ffD, fontSize: "clamp(28px, 2.8vw, 38px)", lineHeight: 1, letterSpacing: "-0.02em", color: BW.chalk50 }}>{G.t}</span>
                     <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.chalk3, fontWeight: 700 }}>{G.members.length} specialists</span>
@@ -687,21 +691,20 @@ function BATeamLineupSplit() {
                     {G.members.map(({ m: p, i }) => {
                       const on = cur === i || (grp === G.t && cur === null);
                       const lift = cur === i;
-                      const dim = (cur !== null && cur !== i) || (grp && grp !== G.t);
                       const { move = "wiggle", ...look } = BA_TEAM_BOB[p.k] || {};
                       return (
                         <button key={p.k} onMouseEnter={() => { if (!isMobile && cur !== i) pick(i); }} onFocus={() => pick(i)} onClick={() => pick(i)} aria-label={`${p.role}: show profile`}
                           style={{ all: "unset", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, paddingTop: isMobile ? 22 : 48 }}>
-                          <div className="ba-line-mem" style={{ transform: lift ? `translateY(${isMobile ? -6 : -16}px) scale(${isMobile ? 1.12 : 1.22})` : on ? "translateY(-6px) scale(1.06)" : dim ? "scale(.9)" : "none", opacity: dim ? 0.42 : 1, filter: dim ? "saturate(.6)" : "none", transformOrigin: "50% 90%", width: av, height: av - 8 }}>
+                          <div className="ba-line-mem" style={{ transform: lift ? `translateY(${isMobile ? -6 : -16}px) scale(${isMobile ? 1.12 : 1.22})` : on ? "translateY(-6px) scale(1.06)" : "none", transformOrigin: "50% 90%", width: av, height: av - 8 }}>
                             <BAMascot role="bob" size={av} tone="dark" bites={false} glance action={move} actionKey={poke[i] || 0} {...look} />
                           </div>
-                          <span style={{ fontFamily: BW.ffM, fontSize: isMobile ? 8.5 : 10, letterSpacing: isMobile ? "0.12em" : "0.2em", textTransform: "uppercase", fontWeight: 700, color: lift ? BA_AQUA : dim ? "rgba(244,236,218,0.35)" : BW.chalk2, transition: "color 300ms ease", whiteSpace: "nowrap" }}>{BA_SHORT[p.k]}</span>
+                          <span style={{ fontFamily: BW.ffM, fontSize: isMobile ? 8.5 : 10, letterSpacing: isMobile ? "0.12em" : "0.2em", textTransform: "uppercase", fontWeight: 700, color: lift ? BA_AQUA : BW.chalk2, transition: "color 300ms ease", whiteSpace: "nowrap" }}>{BA_SHORT[p.k]}</span>
                         </button>
                       );
                     })}
                   </div>
                   {/* this practice's stretch of floor */}
-                  <div aria-hidden className="ba-grp-floor" style={{ height: groupOn ? 4 : 2, background: G.col, boxShadow: "0 0 0 0.5px rgba(244,236,218,0.25)", marginTop: 14, borderRadius: 2, opacity: groupDim ? 0.4 : 1 }} />
+                  <div aria-hidden className="ba-grp-floor" style={{ height: groupOn ? 4 : 2, background: G.col, boxShadow: "0 0 0 0.5px rgba(244,236,218,0.25)", marginTop: 14, borderRadius: 2 }} />
                 </div>
               );
             })}
@@ -1039,7 +1042,7 @@ function BrandAgentPage() {
       <style>{BA_MOTION_CSS}</style>
       <BAHero />
       <BAProblem />
-      {BA_TEAM_VARIANT === "roster" ? <BATeamRoster /> : BA_TEAM_VARIANT === "spotlight" ? <BATeamSpotlight /> : BA_TEAM_VARIANT === "lineup" ? <BATeamLineup /> : BA_TEAM_VARIANT === "lineup2" ? <BATeamLineupSplit /> : BA_TEAM_VARIANT === "roster2" ? <BATeamRoster live /> : <BATeam />}
+      {BA_TEAM_VARIANT === "cards" ? <BATeam /> : BA_TEAM_VARIANT === "spotlight" ? <BATeamSpotlight /> : BA_TEAM_VARIANT === "lineup" ? <BATeamLineup /> : BA_TEAM_VARIANT === "lineup2" ? <BATeamLineupSplit /> : <BATeamRoster live />}
       <BAContinuity />
       <BAExtend />
       <BAFit />
