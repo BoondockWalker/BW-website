@@ -33,7 +33,7 @@ const REVEAL_THR  = 0.12;      // intersection threshold
        and back to 0 on reveal. The MaskWords wrapper handles the overflow
        clip and leaves room below for descenders. Transform-only means
        no clip-path unit interpolation issues. */
-    [data-rv="maskUp"]{display:inline-block;transform:translateY(110%);transition:transform 1000ms ${REVEAL_EASE}}
+    [data-rv="maskUp"]{display:inline-block;transform:translateY(calc(110% + 0.3em));transition:transform 1000ms ${REVEAL_EASE}}
     [data-rv="maskUp"].on{transform:translateY(0)}
 
     [data-rv="cascade"] > *{opacity:0;transform:translate3d(0,18px,0);transition:opacity 720ms ${REVEAL_EASE},transform 720ms ${REVEAL_EASE}}
