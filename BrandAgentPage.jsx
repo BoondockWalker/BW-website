@@ -552,6 +552,78 @@ function BATeamSpotlight() {
   );
 }
 
+/* C — Lineup: the whole team stands in a row; roll over (or tap) one and
+   they step forward while the rest fall back, and their profile pops up. */
+function BATeamLineup() {
+  const isMobile = useMediaQuery("(max-width: 760px)");
+  const [cur, setCur] = React.useState(null);
+  const [poke, setPoke] = React.useState({});
+  const cols = isMobile ? 4 : 8;
+  const av = isMobile ? 72 : 118;
+  const m = cur === null ? null : BA_TEAM[cur];
+  const tagCol = (t) => (t === "Brand" ? BW.clay : BW.plum);
+  const pick = (i) => { setCur(i); setPoke((p) => ({ ...p, [i]: (p[i] || 0) + 1 })); };
+  const col = cur === null ? 0 : cur % cols;
+  const row = cur === null ? 0 : Math.floor(cur / cols);
+  return (
+    <section id="team" style={{ position: "relative", background: "#1F3E45", color: BW.chalk50, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, overflow: "hidden" }}>
+      <div aria-hidden style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.035) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "screen", pointerEvents: "none" }} />
+      <style>{`
+        .ba-line-mem { transition: transform 420ms cubic-bezier(.2,.9,.3,1.25), opacity 320ms ease, filter 320ms ease; }
+        .ba-line-pop { animation: baLinePop 380ms cubic-bezier(.2,.9,.3,1.2) both; }
+        @keyframes baLinePop { from { opacity: 0; transform: translateY(-10px) scale(.97); } to { opacity: 1; transform: none; } }
+        .ba-line-hint { animation: baHint 2.4s ease-in-out infinite; }
+        @keyframes baHint { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { .ba-line-mem { transition: opacity 200ms ease; } .ba-line-pop, .ba-line-hint { animation: none; } }
+      `}</style>
+      <div style={{ maxWidth: 1440, margin: "0 auto", position: "relative" }}>
+        <BATeamHead c={{ rail: BA_AQUA, h: BW.chalk50, em: BA_AQUA, body: BW.chalk2 }} />
+        <div onMouseLeave={() => { if (!isMobile) setCur(null); }}>
+          {/* the lineup */}
+          <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, 1fr)`, rowGap: isMobile ? 26 : 0 }}>
+            {BA_TEAM.map((p, i) => {
+              const on = cur === i;
+              const dim = cur !== null && !on;
+              const { move = "wiggle", ...look } = BA_TEAM_BOB[p.k] || {};
+              return (
+                <button key={p.k} onMouseEnter={() => { if (!isMobile && cur !== i) pick(i); }} onFocus={() => pick(i)} onClick={() => pick(i)} aria-label={`${p.role}: show profile`}
+                  style={{ all: "unset", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, paddingTop: isMobile ? 8 : 28, position: "relative" }}>
+                  <div className="ba-line-mem" style={{ transform: on ? `translateY(${isMobile ? -6 : -16}px) scale(${isMobile ? 1.12 : 1.22})` : dim ? "scale(.9)" : "none", opacity: dim ? 0.42 : 1, filter: dim ? "saturate(.6)" : "none", transformOrigin: "50% 90%", width: av, height: av - 8 }}>
+                    <BAMascot role="bob" size={av} tone="dark" bites={false} glance action={move} actionKey={poke[i] || 0} {...look} />
+                  </div>
+                  <span style={{ fontFamily: BW.ffM, fontSize: isMobile ? 8.5 : 10, letterSpacing: isMobile ? "0.12em" : "0.2em", textTransform: "uppercase", fontWeight: 700, color: on ? BA_AQUA : dim ? "rgba(244,236,218,0.35)" : BW.chalk2, transition: "color 300ms ease", whiteSpace: "nowrap" }}>{BA_SHORT[p.k]}</span>
+                  <span aria-hidden style={{ width: 6, height: 6, borderRadius: "50%", background: tagCol([].concat(p.tag)[0]), boxShadow: "0 0 0 1px rgba(244,236,218,0.4)", opacity: dim ? 0.4 : 1 }} />
+                </button>
+              );
+            })}
+          </div>
+          {/* the floor they stand on */}
+          <div aria-hidden style={{ height: 1, background: "rgba(244,236,218,0.2)", margin: "14px 0 0" }} />
+
+          {/* the profile */}
+          <div style={{ position: "relative", minHeight: isMobile ? 230 : 210, marginTop: 22 }} aria-live="polite">
+            {m ? (
+              <div key={m.k} className="ba-line-pop" style={{ position: "relative", background: BW.chalk50, color: BW.ink, borderRadius: 18, padding: isMobile ? "22px 20px" : "26px 32px", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "auto 1fr 1.3fr", gap: isMobile ? 10 : "0 32px", alignItems: "start", boxShadow: "0 30px 60px -30px rgba(0,0,0,0.6)" }}>
+                <span aria-hidden style={{ position: "absolute", top: -8, left: `calc(${((col + 0.5) / cols) * 100}% - 8px)`, width: 16, height: 16, background: BW.chalk50, transform: "rotate(45deg)", borderRadius: 3, display: row === 0 || isMobile ? "block" : "none" }} />
+                <span style={{ fontFamily: BW.ffD, fontSize: isMobile ? 44 : 64, lineHeight: 0.85, color: "transparent", WebkitTextStroke: `1.25px ${tagCol([].concat(m.tag)[0])}`, letterSpacing: "-0.04em" }}>{m.k}</span>
+                <div>
+                  <span style={{ display: "inline-block", fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.chalk50, background: tagCol([].concat(m.tag)[0]), fontWeight: 700, padding: "4px 10px", borderRadius: 999, marginBottom: 10 }}>{[].concat(m.tag)[0]}</span>
+                  <h3 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: isMobile ? 26 : "clamp(28px, 2.6vw, 38px)", lineHeight: 1.04, letterSpacing: "-0.02em", margin: 0, color: BW.inkH }}>{m.role}</h3>
+                </div>
+                <p style={{ fontFamily: BW.ffSerif, fontSize: isMobile ? 16 : 17.5, lineHeight: 1.55, margin: isMobile ? "4px 0 0" : "4px 0 0", color: BW.ink2 }}>{m.body}</p>
+              </div>
+            ) : (
+              <div className="ba-line-hint" style={{ display: "flex", justifyContent: "center", paddingTop: 30, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.chalk2, fontWeight: 700 }}>
+                {isMobile ? "Tap anyone to meet them" : "Roll over anyone to meet them"}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* Which small Bob turns up for each role, and how he moves when you hover. */
 const BA_TEAM_BOB = {
   "01": { glasses: true, tie: true, move: "nod" },
@@ -856,7 +928,7 @@ function BrandAgentPage() {
       <style>{BA_MOTION_CSS}</style>
       <BAHero />
       <BAProblem />
-      {BA_TEAM_VARIANT === "roster" ? <BATeamRoster /> : BA_TEAM_VARIANT === "spotlight" ? <BATeamSpotlight /> : <BATeam />}
+      {BA_TEAM_VARIANT === "roster" ? <BATeamRoster /> : BA_TEAM_VARIANT === "spotlight" ? <BATeamSpotlight /> : BA_TEAM_VARIANT === "lineup" ? <BATeamLineup /> : <BATeam />}
       <BAContinuity />
       <BAExtend />
       <BAFit />
