@@ -489,9 +489,9 @@ function AboutLeader({ lead }) {
           {/* Portrait */}
           <div style={{ position: "relative", maxWidth: isMobile ? 420 : 500, width: "100%", paddingRight: 18, paddingBottom: 18 }}>
             <Reveal kind="fadeIn" delay={500} aria-hidden="true" style={{ position: "absolute", top: 18, left: 18, right: 0, bottom: 0, background: BW.clay, opacity: 0.9 }} />
-            <Reveal kind="wipeUp" delay={120} className="ab-lead-photo" style={{ position: "relative", overflow: "hidden", aspectRatio: "896 / 1088", background: BW.chalk2, boxShadow: "0 1px 2px rgba(20,16,12,0.12), 0 18px 40px -24px rgba(20,16,12,0.45)" }}>
+            <Reveal kind="wipeUp" delay={120} className="ab-lead-photo" style={{ position: "relative", overflow: "hidden", aspectRatio: "576 / 700", background: BW.chalk2, boxShadow: "0 1px 2px rgba(20,16,12,0.12), 0 18px 40px -24px rgba(20,16,12,0.45)" }}>
               <Parallax amount={-50} style={{ position: "absolute", inset: "-6% 0" }}>
-                <img src={lead.photo} alt={lead.photoAlt} loading="lazy" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 20%" }} />
+                <img src={lead.photo} alt={lead.photoAlt} loading="lazy" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 30%" }} />
               </Parallax>
               <span style={{ position: "absolute", left: 14, bottom: 14, background: "rgba(251,247,238,0.92)", color: BW.ink, fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 700, padding: "7px 10px" }}>Boondock Walker · Cleveland, OH</span>
             </Reveal>
