@@ -264,7 +264,7 @@ function V3BrandAgentFeature() {
           <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(48px, 10vw, 112px)", lineHeight: 0.9, letterSpacing: "-0.03em", margin: 0, color: BW.chalk50 }}>
             Your super-<br />
             intelligent<br />
-            <em style={{ color: BW.clay300, fontStyle: "normal", fontWeight: 400 }}>dream team.</em>
+            <em style={{ color: "#97CBD1", fontStyle: "normal", fontWeight: 400 }}>dream team.</em>
           </h2>
         </div>
         <div style={{ paddingBottom: isMobile ? 0 : 16 }}>

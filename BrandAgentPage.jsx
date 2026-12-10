@@ -363,7 +363,7 @@ function BATeam() {
         <Reveal kind="fadeIn" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 14px", margin: "-16px 0 28px", fontFamily: BW.ffG, fontSize: 14, lineHeight: 1.5, color: T.body }}>
           <span>Every agent is built in our Lab. The tag shows which practice&rsquo;s craft it carries:</span>
           <span style={{ display: "inline-flex", gap: 6 }}>
-            {["Brand", "Demand"].map((t) => <span key={t} style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: T.tagHiText, background: tagColor(t), fontWeight: 700, padding: "4px 10px", border: `1px solid ${tagColor(t)}`, borderRadius: 999 }}>{t}</span>)}
+            {["Brand", "Demand"].map((t) => <span key={t} style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: T.tagHiText, background: tagColor(t), fontWeight: 700, padding: "4px 10px", border: `1px solid ${t === "Demand" ? "rgba(244,236,218,0.45)" : tagColor(t)}`, borderRadius: 999 }}>{t}</span>)}
           </span>
         </Reveal>
 
@@ -406,7 +406,7 @@ function BATeamCard({ m, tagColor }) {
                 <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: over ? T.cardText : T.num, fontWeight: 700, transition: `color 260ms ${ease}` }}>{m.k}</span>
                 <span style={{ display: "flex", gap: 6 }}>
                   {tags.map((t) => { const tc = tagColor(t); return (
-                    <span key={t} style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: T.tagHiText, background: tc, fontWeight: 700, padding: "4px 10px", border: `1px solid ${tc}`, borderRadius: 999, transition: `color 260ms ${ease}, background 260ms ${ease}` }}>{t}</span>
+                    <span key={t} style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: T.tagHiText, background: tc, fontWeight: 700, padding: "4px 10px", border: `1px solid ${t === "Demand" ? "rgba(244,236,218,0.45)" : tc}`, borderRadius: 999, transition: `color 260ms ${ease}, background 260ms ${ease}` }}>{t}</span>
                   ); })}
                 </span>
               </div>
