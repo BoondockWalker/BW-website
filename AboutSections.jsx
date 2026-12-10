@@ -113,7 +113,7 @@ function AboutHero({ showDiagram }) {
         </div>
 
         <Reveal kind="cascade" stagger={120} delay={820} style={{ marginTop: "clamp(36px, 5vw, 64px)", paddingTop: 24, borderTop: `0.75px solid ${BW.ink}`, display: "flex", flexWrap: "wrap", gap: "clamp(20px, 3vw, 48px)", fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700 }}>
-          <span>— Founded 2015</span>
+          <span>— Founded 2007</span>
           <span>— A team per engagement</span>
           <span>— Senior hands on the file, no B-team</span>
           <span style={{ color: BW.clay }}>— Booking Q3 2026</span>
@@ -483,7 +483,6 @@ function AboutLeader({ lead }) {
       <div style={{ maxWidth: 1240, margin: AB_ALIGN }}>
         <Reveal kind="rise" style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: 14, borderBottom: `0.75px solid ${BW.ink}`, marginBottom: "clamp(36px, 4vw, 56px)", flexWrap: "wrap", gap: 12 }}>
           <Eyebrow color={BW.clay}>Leadership</Eyebrow>
-          <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700 }}>The person you'll work with</span>
         </Reveal>
 
         <div ref={gridRef} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 5fr) minmax(0, 7fr)", gap: isMobile ? 40 : "clamp(48px, 6vw, 96px)", alignItems: "center" }}>

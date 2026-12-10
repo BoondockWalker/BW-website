@@ -69,7 +69,7 @@ function V3Hero() {
             {[
               { k: "Discipline", v: "Brand · Demand · Lab", c: BW.chalk50 },
               { k: "Bureau", v: "Cleveland", c: BW.chalk50 },
-              { k: "Practice", v: "Since 2015", c: BW.brass },
+              { k: "Practice", v: "Since 2007", c: BW.brass },
             ].map((s, i) => (
               <div key={s.k} style={{ padding: "16px 12px", borderRight: i < 2 ? `1px solid rgba(244,236,218,0.25)` : "none" }}>
                 <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", color: BW.chalk2, fontWeight: 600, marginBottom: 5 }}>{s.k}</div>
@@ -82,7 +82,7 @@ function V3Hero() {
             {[
               { k: "Discipline", v: "Brand · Demand · Lab", c: BW.chalk50 },
               { k: "Bureau", v: "Cleveland / Remote", c: BW.chalk50 },
-              { k: "Practice", v: "Since 2015", c: BW.brass },
+              { k: "Practice", v: "Since 2007", c: BW.brass },
             ].map((s) => (
               <div key={s.k} style={{ padding: "18px clamp(16px, 3.5vw, 22px)", borderRight: `1px solid rgba(244,236,218,0.25)` }}>
                 <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.chalk2, fontWeight: 600, marginBottom: 5 }}>{s.k}</div>
