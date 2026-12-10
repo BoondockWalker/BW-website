@@ -32,6 +32,7 @@
 <script type="text/babel" src="tweaks-panel.jsx"></script>
 <script type="text/babel" src="AboutData.jsx"></script>
 <script type="text/babel" src="AboutSections.jsx"></script>
+<script type="text/babel" src="BackstoryStory.jsx"></script>
 
 <script type="text/babel" data-presets="env,react">
 const ABOUT_TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
@@ -48,6 +49,7 @@ function AboutPage() {
     <div style={{ background: BW.chalk, minHeight: "100vh" }}>
       <SiteHeader current="About" sticky={true} />
       <AboutHero showDiagram={tweaks.showDiagram} />
+      <AboutBackstory />
       <AboutCodes codes={AB_CODES} />
       {tweaks.showBuild && <AboutBuild panels={AB_BUILD} />}
       <AboutLeader lead={AB_LEAD} />
