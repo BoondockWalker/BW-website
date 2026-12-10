@@ -638,8 +638,8 @@ function BACTA() {
           <span style={{ width: 28, height: 1, background: BW.chalk2 }} />
           <span>Start</span>
         </Reveal>
-        <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontSize: "clamp(56px, 13vw, 124px)", fontWeight: 400, letterSpacing: "-0.03em", lineHeight: 0.9, margin: "0 0 40px", color: BW.chalk50, maxWidth: 1200 }}>
-          Put your brand <em style={{ color: BW.ink, fontStyle: "italic", fontWeight: 400 }}>to work.</em>
+        <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontSize: "clamp(44px, 8.4vw, 124px)", fontWeight: 400, letterSpacing: "-0.03em", lineHeight: 0.9, margin: "0 0 40px", color: BW.chalk50 }}>
+          Put your brand <em style={{ color: BW.ink, fontStyle: "normal", fontWeight: 400 }}>to work.</em>
         </Reveal>
         <a href={BA_INQUIRY_HREF} className="ba-btn" style={{ background: BW.ink, color: BW.chalk50, padding: "14px 24px", borderRadius: 999, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 10 }}>
           Start an inquiry →

@@ -499,7 +499,7 @@ function AboutCTA() {
         <div>
           <Reveal kind="rise"><Eyebrow color={BW.chalk50} light>Engagement</Eyebrow></Reveal>
           <Reveal kind="rise" delay={120} as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "normal", fontSize: "clamp(40px, 7vw, 96px)", lineHeight: 0.98, letterSpacing: "-0.02em", margin: "24px 0 clamp(20px, 3vw, 32px)", color: BW.chalk50, maxWidth: "16ch" }}>
-            We don't take projects.<br/>We take engagements.
+            We don't take projects. We take engagements.
           </Reveal>
           <Reveal kind="rise" delay={260} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 1.8vw, 21px)", lineHeight: 1.5, margin: "0 0 32px", color: BW.chalk2, maxWidth: "52ch" }}>
             The bureau works at the full-engagement level — multi-quarter, embedded, with the principals on every call. If you're looking for a one-off deck, you're looking for someone else. If you're looking for the senior team that holds the brand for the next eighteen months, open the conversation.
