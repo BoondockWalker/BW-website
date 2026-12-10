@@ -9,6 +9,18 @@
 
 const SECTION_PAD = "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)";
 const MAX_W = 1440; // the site-wide container; with 64px gutters every section shares the hero's left edge
+const GUTTER = "clamp(20px, 5vw, 64px)";
+/* Narrower containers sit flush left inside the 1440 container rather than
+   centring, so every section starts on the same left edge. */
+const CASE_ALIGN = "0 auto 0 max(0px, calc((100% - 1440px) / 2))";
+/* Keep a block's own vertical padding but always use the standard gutter. */
+function padX(p) {
+  const parts = String(p).match(/(?:[^\s(]+|\([^)]*\))+/g) || [];
+  if (parts.length === 1) return `${parts[0]} ${GUTTER}`;
+  if (parts.length === 2) return `${parts[0]} ${GUTTER}`;
+  if (parts.length === 3) return `${parts[0]} ${GUTTER} ${parts[2]}`;
+  return `${parts[0]} ${GUTTER} ${parts[2]} ${GUTTER}`;
+}
 
 /* =========================================================================
    HERO — quiet, centered. Eyebrow → big H1 → client logo → standfirst.
@@ -154,7 +166,7 @@ function CaseHeroFullBleed({ d }) {
       <div style={{
         position: "relative", zIndex: 3,
         flex: 1, display: "flex", flexDirection: "column",
-        padding: isMobile ? "140px clamp(20px, 5vw, 48px) 0" : "150px clamp(40px, 6vw, 80px) 0",
+        padding: isMobile ? "140px clamp(20px, 5vw, 48px) 0" : `150px ${GUTTER} 0`,
       }}>
         {/* Eyebrow row — left-side case label only */}
         <div style={{
@@ -261,7 +273,7 @@ function ProseBlock({ block }) {
   const { eyebrow, title, body = [], columns = 1, dropCap = false, align = "left", maxWidth = 760, accent = BW.clay } = block;
   return (
     <section style={{ background: BW.chalk50, color: BW.ink, padding: SECTION_PAD, fontFamily: BW.ffG }}>
-      <div style={{ maxWidth: MAX_W, margin: "0 auto", textAlign: align }}>
+      <div style={{ maxWidth: MAX_W, margin: align === "center" ? "0 auto" : CASE_ALIGN, textAlign: align }}>
         {eyebrow && (
           <Reveal kind="rise">
             <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: accent, fontWeight: 700, marginBottom: 28, justifyContent: align === "center" ? "center" : "flex-start" }}>
@@ -306,7 +318,7 @@ function ServicesBlock({ block }) {
   const isMobile = useMediaQuery("(max-width: 768px)");
   return (
     <section style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(40px, 6vw, 60px) clamp(20px, 5vw, 64px) clamp(72px, 10vw, 120px)", fontFamily: BW.ffG }}>
-      <div style={{ maxWidth: MAX_W, margin: "0 auto" }}>
+      <div style={{ maxWidth: MAX_W, margin: CASE_ALIGN }}>
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "260px 1fr", gap: isMobile ? 32 : 80, alignItems: "start" }}>
           <Reveal kind="rise">
             <div>
@@ -359,7 +371,7 @@ function FullBleedImage({ block }) {
       </Reveal>
       {caption && (
         <Reveal kind="rise" delay={200}>
-          <div style={{ maxWidth: MAX_W, margin: "0 auto", padding: "18px clamp(20px, 5vw, 64px) 0", display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
+          <div style={{ maxWidth: MAX_W, margin: CASE_ALIGN, padding: "18px clamp(20px, 5vw, 64px) 0", display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
             <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 14, color: BW.ink3, fontWeight: 400, letterSpacing: "-0.005em" }}>{caption.label || "fig."}</span>
             <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 18, color: caption.fg || BW.ink, fontWeight: 400, letterSpacing: "-0.005em" }}>{caption.title || caption}</span>
           </div>
@@ -375,7 +387,7 @@ function FullBleedImage({ block }) {
 function FloatingImage({ block }) {
   const { src, alt, caption, eyebrow, title, standfirst, maxHeight = 580, maxWidth = 1100, surface = BW.chalk50, padding = "clamp(56px, 8vw, 100px) clamp(20px, 5vw, 64px)", shadow = false, blend } = block;
   return (
-    <section style={{ background: surface, padding, fontFamily: BW.ffG }}>
+    <section style={{ background: surface, padding: padX(padding), fontFamily: BW.ffG }}>
       <div style={{ maxWidth, margin: "0 auto", textAlign: "center" }}>
         {eyebrow && (
           <Reveal kind="rise">
@@ -424,7 +436,7 @@ function ImageTextBlock({ block }) {
   const imgCol = `${imageRatio}fr`;
   return (
     <section style={{ background: surface, color: BW.ink, padding: SECTION_PAD, fontFamily: BW.ffG }}>
-      <div style={{ maxWidth: MAX_W, margin: "0 auto", display: "grid", gridTemplateColumns: isMobile ? "1fr" : `${imgCol} 1fr`, gap: isMobile ? 40 : 64, alignItems: "center" }}>
+      <div style={{ maxWidth: MAX_W, margin: CASE_ALIGN, display: "grid", gridTemplateColumns: isMobile ? "1fr" : `${imgCol} 1fr`, gap: isMobile ? 40 : 64, alignItems: "center" }}>
         <Reveal kind={flip && !isMobile ? "slideR" : "slideL"} threshold={0.2} style={{ order: !isMobile && flip ? 2 : 1 }}>
           {frame === "laptop" ? (
             <LaptopFrame src={src} alt={alt} aspect={aspect || "16 / 10"} fit={fit || "cover"} position={position || "top"} bg={imageBg || "#FBF7EE"} shadow="0 30px 60px -30px rgba(20,16,12,0.35)" />
@@ -493,8 +505,8 @@ function MultiImageBlock({ block }) {
   const ebColor = eyebrowColor || (fg ? "rgba(244,236,218,0.85)" : BW.clay);
   const capColor = captionColor || (fg ? "rgba(244,236,218,0.78)" : BW.ink2);
   return (
-    <section style={{ background: bg, color: titleColor, padding, fontFamily: BW.ffG }}>
-      <div style={{ maxWidth, margin: "0 auto" }}>
+    <section style={{ background: bg, color: titleColor, padding: padX(padding), fontFamily: BW.ffG }}>
+      <div style={{ maxWidth: Math.min(maxWidth, MAX_W), margin: CASE_ALIGN }}>
         {(eyebrow || title) && (
           <div style={{ marginBottom: 56 }}>
             {eyebrow && (
@@ -589,7 +601,7 @@ function SliderBlock({ block }) {
   };
 
   return (
-    <section style={{ background: surface, color: BW.ink, padding, fontFamily: BW.ffG }}>
+    <section style={{ background: surface, color: BW.ink, padding: padX(padding), fontFamily: BW.ffG }}>
       <div style={{ maxWidth: MAX_W, margin: "0 auto 40px", padding: "0 0", display: "flex", flexDirection: isMobile ? "column" : "row", justifyContent: "space-between", alignItems: isMobile ? "flex-start" : "flex-end", gap: isMobile ? 24 : 0 }}>
         <div>
           {eyebrow && (
@@ -671,7 +683,7 @@ function StatCalloutBlock({ block }) {
   const isMobile = useMediaQuery("(max-width: 768px)");
   return (
     <section style={{ background: surface, color: BW.ink, padding: SECTION_PAD, fontFamily: BW.ffG }}>
-      <div style={{ maxWidth: MAX_W, margin: "0 auto", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.4fr 1fr", gap: isMobile ? 32 : 80, alignItems: "center" }}>
+      <div style={{ maxWidth: MAX_W, margin: CASE_ALIGN, display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.4fr 1fr", gap: isMobile ? 32 : 80, alignItems: "center" }}>
         <Reveal kind="rise">
           <div>
             {eyebrow && (
@@ -715,7 +727,7 @@ function StagesBlock({ block }) {
   const cols = isMobile ? 1 : isTablet ? 2 : Math.min(4, stages.length);
   return (
     <section style={{ background: surface, color: BW.ink, padding: SECTION_PAD, fontFamily: BW.ffG }}>
-      <div style={{ maxWidth, margin: "0 auto" }}>
+      <div style={{ maxWidth: Math.min(maxWidth, MAX_W), margin: CASE_ALIGN }}>
         {(eyebrow || title || standfirst) && (
           <div style={{ textAlign: "center", marginBottom: 56 }}>
             {eyebrow && (
@@ -779,7 +791,7 @@ function StatRowBlock({ block }) {
   const cols = isMobile ? Math.min(2, items.length) : isTablet && items.length > 3 ? 3 : items.length;
   return (
     <section style={{ background: surface, color: BW.ink, padding: SECTION_PAD, fontFamily: BW.ffG }}>
-      <div style={{ maxWidth: MAX_W, margin: "0 auto" }}>
+      <div style={{ maxWidth: MAX_W, margin: CASE_ALIGN }}>
         {(eyebrow || title) && (
           <div style={{ marginBottom: 56 }}>
             {eyebrow && (
@@ -829,7 +841,7 @@ function PullquoteBlock({ block }) {
     // Two-column editorial: image left, quote right
     return (
       <section style={{ background: surface, color: fg, padding: SECTION_PAD, fontFamily: BW.ffG, position: "relative" }}>
-        <div style={{ maxWidth: MAX_W, margin: "0 auto", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "0.95fr 1.05fr", gap: isMobile ? 40 : 80, alignItems: "stretch" }}>
+        <div style={{ maxWidth: MAX_W, margin: CASE_ALIGN, display: "grid", gridTemplateColumns: isMobile ? "1fr" : "0.95fr 1.05fr", gap: isMobile ? 40 : 80, alignItems: "stretch" }}>
           <Reveal kind="slideL" threshold={0.15}>
             <div style={{ position: "relative", background: imageBg, height: "100%", minHeight: 560, overflow: "hidden" }}>
               <img src={image} alt={imageAlt || ""} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
@@ -869,7 +881,7 @@ function PullquoteBlock({ block }) {
 
   return (
     <section style={{ background: surface, color: fg, padding: "clamp(72px, 11vw, 140px) clamp(20px, 5vw, 64px)", fontFamily: BW.ffG, position: "relative" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+      <div style={{ maxWidth: 1100, margin: CASE_ALIGN }}>
         <Reveal kind="fadeIn">
           <div style={{ height: 1, background: ruleColor, marginBottom: 56 }} />
         </Reveal>
@@ -982,7 +994,7 @@ function VideoBlock({ block }) {
       </Reveal>
       {caption && (
         <Reveal kind="rise" delay={200}>
-          <div style={{ maxWidth: MAX_W, margin: "0 auto", padding: "18px clamp(20px, 5vw, 64px) 0", display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
+          <div style={{ maxWidth: MAX_W, margin: CASE_ALIGN, padding: "18px clamp(20px, 5vw, 64px) 0", display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
             <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 14, color: BW.ink3, fontWeight: 400, letterSpacing: "-0.005em" }}>{caption.label || "fig."}</span>
             <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 18, color: caption.fg || BW.ink, fontWeight: 400, letterSpacing: "-0.005em" }}>{caption.title || caption}</span>
           </div>
@@ -1012,8 +1024,8 @@ function OverlapBlock({ block }) {
   const { items = [], eyebrow, title, caption, cta, id, surface = BW.chalk50, aspect = "16/11", maxWidth = 1100, padding = SECTION_PAD } = block;
   const isMobile = useMediaQuery("(max-width: 768px)");
   return (
-    <section id={id} style={{ background: surface, color: BW.ink, padding, fontFamily: BW.ffG, scrollMarginTop: id ? 100 : undefined }}>
-      <div style={{ maxWidth, margin: "0 auto" }}>
+    <section id={id} style={{ background: surface, color: BW.ink, padding: padX(padding), fontFamily: BW.ffG, scrollMarginTop: id ? 100 : undefined }}>
+      <div style={{ maxWidth: Math.min(maxWidth, MAX_W), margin: CASE_ALIGN }}>
         {(eyebrow || title) && (
           <div style={{ marginBottom: 48 }}>
             {eyebrow && (
