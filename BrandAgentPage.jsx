@@ -30,15 +30,10 @@ const BA_INQUIRY_HREF = "contact.html?reason=brand-agent";
 function BAHero() {
   const isMobile = useMediaQuery("(max-width: 768px)");
   const isWide = useMediaQuery("(min-width: 1024px)");
-  const [poke, setPoke] = React.useState(0);
-  // Bob himself, tucked small into the lower right: a utility, not the brand. Click him and he wiggles.
+  // Bob at work: a small "on call" chat card instead of the site-wide mascot.
   const bob = (
-    <div onClick={() => setPoke((n) => n + 1)} title="Say hello to Bob" className="ba-bob-in"
-      style={{ position: "relative", justifySelf: "end", alignSelf: "end", cursor: "pointer", margin: isWide ? "0 0 -24px" : "36px 0 -16px auto", width: isWide ? "min(250px, 19.75vw)" : isMobile ? 120 : 152 }}>
-      <BAMascot role="agent" tone="dark" glasses tie cast interactive size={460} style={{ width: "100%", height: "auto" }} action="wiggle" actionKey={poke} title="Bob, the Brand Agent" />
-      <div style={{ textAlign: "center", marginTop: isWide ? "-14%" : "-12%", position: "relative", fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.26em", textTransform: "uppercase", color: BW.brass, fontWeight: 700 }}>
-        Meet Bob, your brand agent
-      </div>
+    <div className="ba-bob-in" style={{ position: "relative", justifySelf: "end", alignSelf: "center", width: "min(440px, 100%)", margin: isWide ? "0" : "40px 0 0 auto" }}>
+      <BAOnCall />
     </div>
   );
   return (
@@ -81,6 +76,155 @@ function BAHero() {
         {bob}
       </div>
     </section>
+  );
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   BAOnCall — Bob at work in the hero. A small chat card: a request comes
+   in, Bob types, answers in the client's voice, and the brand checks tick
+   on. Cycles through a few everyday asks. Bob is just the avatar here —
+   a utility, not the centrepiece.
+   ──────────────────────────────────────────────────────────────────── */
+const BA_ONCALL = [
+  {
+    ask: "Can you turn the launch brief into an email for current clients?",
+    crew: [
+      { k: "02", doing: "drafting in your voice", did: "drafted in your voice" },
+      { k: "01", doing: "checking it against positioning", did: "checked against positioning" },
+      { k: "07", doing: "slotting it into the nurture sequence", did: "slotted into the nurture sequence" },
+    ],
+    reply: "Draft’s ready. Proof point up top, no “revolutionary,” and it goes out Tuesday as step two of the onboarding sequence.",
+  },
+  {
+    ask: "A prospect asked how we compare to the big incumbent. What do I say?",
+    crew: [
+      { k: "08", doing: "pulling the account notes", did: "pulled the account notes" },
+      { k: "01", doing: "framing the comparison", did: "framed the comparison" },
+      { k: "02", doing: "writing the talk track", did: "wrote the talk track" },
+    ],
+    reply: "Lead with setup time: two weeks for us, about three months for them. Don’t name them; we never do. Talk track is in your notes.",
+  },
+  {
+    ask: "We need a landing page for the spring webinar, by Friday.",
+    crew: [
+      { k: "02", doing: "writing the page", did: "wrote the page" },
+      { k: "03", doing: "laying it out in the design system", did: "laid it out in the design system" },
+      { k: "06", doing: "tuning it for search and AI answers", did: "tuned it for search and AI answers" },
+      { k: "04", doing: "building it", did: "built it" },
+    ],
+    reply: "Page is built and in review. Headline matches the invite, the form is two fields, and it’s set up to show in AI search answers.",
+  },
+];
+
+/* short names for the specialists, keyed like BA_TEAM */
+const BA_SHORT = { "01": "Strategist", "02": "Writer", "03": "Design", "04": "Developer", "05": "Ads", "06": "SEO", "07": "Lifecycle", "08": "Sales" };
+
+function BAOnCall() {
+  const still = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isNarrow = useMediaQuery("(max-width: 420px)");
+  const [i, setI] = React.useState(0);
+  // stage: 0 empty · 1 ask · 2..(1+n) crew rows appear (working) · then each row completes · reply
+  const [shown, setShown] = React.useState(still ? 9 : 0);    // crew rows visible
+  const [done, setDone] = React.useState(still ? 9 : 0);      // crew rows finished
+  const [ask, setAsk] = React.useState(still);
+  const [reply, setReply] = React.useState(still);
+  const [poke, setPoke] = React.useState({});
+  React.useEffect(() => {
+    if (still) return undefined;
+    const sc = BA_ONCALL[i];
+    const n = sc.crew.length;
+    const plan = [[500, () => setAsk(true)]];
+    sc.crew.forEach((c, k) => plan.push([1300 + k * 450, () => { setShown(k + 1); setPoke((p) => ({ ...p, [c.k]: (p[c.k] || 0) + 1 })); }]));
+    const t0 = 1300 + n * 450 + 700;
+    sc.crew.forEach((_, k) => plan.push([t0 + k * 650, () => setDone(k + 1)]));
+    const tr = t0 + n * 650 + 300;
+    plan.push([tr, () => setReply(true)]);
+    plan.push([tr + 4200, () => { setAsk(false); setShown(0); setDone(0); setReply(false); setI((x) => (x + 1) % BA_ONCALL.length); }]);
+    const timers = plan.map(([t, fn]) => setTimeout(fn, t));
+    return () => timers.forEach(clearTimeout);
+  }, [i, still]);
+  const sc = BA_ONCALL[i];
+  const active = new Set(sc.crew.slice(0, shown).map((c) => c.k));
+  const tagColor = (k) => { const m = BA_TEAM.find((x) => x.k === k); const t = m ? [].concat(m.accent || m.tag)[0] : "Brand"; return t === "Brand" ? BW.clay : t === "Lab" ? BW.forest : BW.plum; };
+  const credit = sc.crew.map((c) => BA_SHORT[c.k]);
+  const creditLine = credit.length > 1 ? `${credit.slice(0, -1).join(", ")} & ${credit[credit.length - 1]}` : credit[0];
+  const av = isNarrow ? 30 : 36;
+
+  return (
+    <div className="ba-oncall" style={{ background: BW.chalk50, color: BW.ink, border: `1px solid rgba(244,236,218,0.35)`, borderRadius: 14, boxShadow: "0 30px 70px -30px rgba(0,0,0,0.65)", overflow: "hidden", fontFamily: BW.ffG }}>
+      <style>{`
+        .ba-oncall .ba-msg { animation: baMsgIn 420ms cubic-bezier(.2,.8,.2,1) both; }
+        @keyframes baMsgIn { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+        .ba-oncall .ba-live { animation: baLive 2s ease-in-out infinite; }
+        @keyframes baLive { 0%, 100% { box-shadow: 0 0 0 0 rgba(200,150,43,0.55); } 70% { box-shadow: 0 0 0 7px rgba(200,150,43,0); } }
+        .ba-oncall .ba-av { transition: transform 320ms cubic-bezier(.2,.9,.3,1.3), opacity 300ms ease, box-shadow 300ms ease; }
+        .ba-oncall .ba-spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid rgba(20,16,12,0.15); border-top-color: currentColor; animation: baSpin .8s linear infinite; display: inline-block; flex-shrink: 0; }
+        @keyframes baSpin { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { .ba-oncall .ba-msg, .ba-oncall .ba-live, .ba-oncall .ba-spin { animation: none; } .ba-oncall .ba-av { transition: none; } }
+      `}</style>
+
+      {/* header: the whole team, the ones on this job lit up */}
+      <div style={{ padding: "12px 14px 10px", borderBottom: `1px solid ${BW.ruleL}`, background: BW.chalk }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 8 }}>
+          <div>
+            <div style={{ fontFamily: BW.ffG, fontWeight: 700, fontSize: 14, color: BW.inkH }}>Your brand agent</div>
+            <div style={{ fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.2em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>Bob + a team of eight</div>
+          </div>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.brass, fontWeight: 700 }}>
+            <span className="ba-live" style={{ width: 8, height: 8, borderRadius: "50%", background: BW.brass }} /> On call
+          </span>
+        </div>
+        <div style={{ display: "flex", justifyContent: "space-between", gap: 2 }} aria-hidden>
+          {BA_TEAM.map((m) => {
+            const on = active.has(m.k);
+            const { move = "wiggle", ...look } = BA_TEAM_BOB[m.k] || {};
+            return (
+              <div key={m.k} className="ba-av" title={m.role} style={{ width: av, height: av + 4, display: "flex", flexDirection: "column", alignItems: "center", opacity: on ? 1 : 0.38, transform: on ? "translateY(-3px) scale(1.12)" : "none" }}>
+                <BAMascot role="bob" size={av} bites={false} action={move} actionKey={poke[m.k] || 0} {...look} />
+                <span style={{ width: 14, height: 2, borderRadius: 2, marginTop: -2, background: on ? tagColor(m.k) : "transparent" }} />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* thread */}
+      <div style={{ padding: "16px 14px 14px", minHeight: 292, display: "flex", flexDirection: "column", gap: 10 }} aria-live="polite">
+        {ask && (
+          <div key={`ask${i}`} className="ba-msg" style={{ alignSelf: "flex-end", maxWidth: "86%", background: BW.ink, color: BW.chalk50, padding: "10px 14px", borderRadius: "14px 14px 4px 14px", fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.45 }}>
+            {sc.ask}
+          </div>
+        )}
+        {sc.crew.slice(0, shown).map((c, k) => {
+          const fin = k < done;
+          const col = tagColor(c.k);
+          return (
+            <div key={`${i}-${c.k}-${k}`} className="ba-msg" style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: BW.ffG, fontSize: 12.5, color: BW.ink2 }}>
+              <span style={{ width: 22, height: 22, borderRadius: "50%", flexShrink: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", background: fin ? col : "transparent", border: `1.5px solid ${col}`, color: fin ? BW.chalk50 : col, fontSize: 11, fontWeight: 700 }}>
+                {fin ? "✓" : <span className="ba-spin" />}
+              </span>
+              <span><strong style={{ color: BW.inkH, fontWeight: 700 }}>{BA_SHORT[c.k]}</strong> · {fin ? c.did : c.doing + "…"}</span>
+            </div>
+          );
+        })}
+        {reply && (
+          <div key={`reply${i}`} className="ba-msg" style={{ alignSelf: "flex-start", maxWidth: "92%", marginTop: 2, background: BW.chalk, border: `1px solid ${BW.ruleL}`, color: BW.ink, padding: "10px 14px 11px", borderRadius: "14px 14px 14px 4px", fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.5 }}>
+            {sc.reply}
+            <div style={{ marginTop: 8, fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.16em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>
+              — Bob, with {creditLine}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* footer */}
+      <div style={{ padding: "10px 14px 12px", borderTop: `1px solid ${BW.ruleL}`, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.2em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>
+        <span>Trained on your brand foundation</span>
+        <span style={{ display: "inline-flex", gap: 5 }} aria-hidden>
+          {BA_ONCALL.map((_, k) => <span key={k} style={{ width: 6, height: 6, borderRadius: "50%", background: k === i ? BW.clay : BW.ruleL }} />)}
+        </span>
+      </div>
+    </div>
   );
 }
 
