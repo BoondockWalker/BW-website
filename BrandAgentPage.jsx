@@ -329,11 +329,11 @@ const BA_TEAM = [
 ];
 
 /* Dark teal for the team section, to break up the run of paper-coloured
-   sections: deep teal ground, borderless cards about 10% darker that darken
-   a little more on hover, and an aqua accent in the headline. */
+   sections: a mid teal ground with clearly darker borderless cards (about
+   45% darker) that deepen again on hover, and an aqua accent in the headline. */
 const BA_TEAM_THEME = {
-  bg: "#1F3E45", texture: true, rail: BA_AQUA, h: BW.chalk50, em: BA_AQUA, body: BW.chalk2,
-  card: "#1C383E", cardHi: "#172E34", cardText: BW.chalk50, cardBody: BW.chalk2, cardBodyHi: BW.chalk50, num: BW.chalk3, mascotTone: "dark",
+  bg: "#2A5059", texture: true, rail: BA_AQUA, h: BW.chalk50, em: BA_AQUA, body: BW.chalk2,
+  card: "#172E34", cardHi: "#12252A", cardText: BW.chalk50, cardBody: BW.chalk2, cardBodyHi: BW.chalk50, num: BW.chalk3, mascotTone: "dark",
   /* the practice colours: Brand rust, Demand plum, Lab forest */
   tag: (t) => (t === "Brand" ? BW.clay : t === "Lab" ? BW.forest : BW.plum), tagHiText: BW.chalk50,
 };
