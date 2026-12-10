@@ -120,6 +120,7 @@ const BW_LAB = {
       { key: "shipped", label: "Shipped", color: "forest" },
       { key: "trial", label: "In trial", color: "brass" },
       { key: "parked", label: "Parked", color: "ink3" },
+      { key: "concept", label: "Concept", color: "sky300" },
     ],
     items: [
       {
@@ -175,7 +176,22 @@ const BW_LAB = {
         result: "Saved editor time, but flagged too many false negatives on technical copy. Parked pending a domain-tuned variant.",
         status: "parked",
         accent: "brass",
-      },
+      },,
+      {
+        n: "07",
+        name: "Client Portal",
+        status: "concept",
+        accent: "sky300",
+        wide: true,
+        client: "Risk advisory firm · anonymized",
+        hypothesis: "A risk advisor's clients should have something worth opening between renewals, not just a PDF and a phone number.",
+        build: "A clickable concept in two versions, one for a family managing its household and one for a company's CFO and audit committee. A morning briefing, live incidents with the one decision they need, coverage in plain terms, the advisor a message away, an annual scorecard, and the year's recap as a book you can page through.",
+        result: "Designed and clickable, to show what the client experience could be. It hasn't been built.",
+        demo: {
+          video: { src: "assets/lab/client-portal-concept.mp4", poster: "assets/lab/client-portal-concept-poster.jpg", label: "Client portal concept · family view", caption: "A sample family's view: the morning dashboard, a wildfire response at their Aspen house where the board-up crew gets authorized, the family's advisor, the annual scorecard, and the year's recap." },
+          overview: "Most insurance and risk relationships still run on PDFs, phone calls and a renewal meeting once a year. This concept imagines the relationship as something a client would actually open. The family view greets the principal with what needs his attention, walks through a wildfire response at the Aspen house and the decision waiting on him, keeps the family's advisor a message away, asks how the firm is doing, and delivers the year's recap as a book the family can page through. A second version does the same for a company's CFO and audit committee. It's a concept: designed and clickable, but never built.",
+        },
+      }
     ],
   },
 
