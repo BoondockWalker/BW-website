@@ -793,21 +793,32 @@ function BATeamCard({ m, tagColor }) {
 const BA_CONT_THEME = { bg: BA_AQUA, tex: "rgba(20,16,12,0.05)", rail: "#1F3E45", h: BW.inkH, em: "#1F5560", body: BW.ink2 };
 
 function BAContinuity() {
+  const isMobile = useMediaQuery("(max-width: 768px)");
+  const isWide = useMediaQuery("(min-width: 1024px)");
   const C = BA_CONT_THEME;
   return (
     <section style={{ background: C.bg, color: C.h, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, position: "relative", overflow: "hidden" }}>
       <div aria-hidden style={{ position: "absolute", inset: 0, background: `repeating-linear-gradient(45deg, ${C.tex} 0 1.5px, transparent 1.5px 6px)`, mixBlendMode: "multiply", pointerEvents: "none" }} />
-      <div style={{ maxWidth: 1180, margin: BA_ALIGN, position: "relative" }}>
+      <div style={{ maxWidth: 1240, margin: BA_ALIGN, position: "relative" }}>
         <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: C.rail, fontWeight: 700, marginBottom: 28 }}>
           <span>§03</span>
           <span style={{ width: 28, height: 1, background: C.rail }} />
           <span>Continuity</span>
         </Reveal>
-        <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 32px", color: C.h, maxWidth: 920 }}>
+        <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 clamp(40px, 5vw, 64px)", color: C.h, maxWidth: 920 }}>
           A brand agent is only as good <em style={{ color: C.em, fontStyle: "italic", fontWeight: 400 }}>as its last update.</em>
         </Reveal>
-        <Reveal kind="rise" delay={150} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(18px, 2.3vw, 22px)", lineHeight: 1.55, color: C.body, margin: 0, maxWidth: 820 }}>
-          Brand Agent is maintained on a retainer, not shipped and forgotten. Quarterly refreshes, new knowledge ingestion as products and messaging change, platform updates, and a usage review so we can see what your team actually asks it and sharpen the answers. If the agent stops being maintained, it keeps working — it just stops learning.
+        {/* the retainer copy, staggered to the right in two short columns (matches "How we build it" in §01) */}
+        <Reveal kind="rise" delay={150} style={{ marginLeft: isWide ? "clamp(0px, 16vw, 260px)" : 0, paddingTop: 32, borderTop: `1px solid rgba(20,16,12,0.22)`, display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: isMobile ? 28 : "clamp(32px, 4vw, 64px)" }}>
+          {[
+            { k: "Kept current", body: "Brand Agent is maintained on a retainer, not shipped and forgotten. Each quarter we refresh it, feed it new knowledge as your products and messaging change, and keep it up to date on the platforms your team uses." },
+            { k: "Getting sharper", body: "A regular usage review shows us what your team actually asks it, so we can sharpen the answers. If the maintenance ever stops, the agent keeps working. It just stops learning." },
+          ].map((col) => (
+            <div key={col.k} style={{ borderLeft: isMobile ? "none" : `1.5px solid ${C.rail}`, paddingLeft: isMobile ? 0 : 22 }}>
+              <div style={{ fontFamily: BW.ffD, fontSize: "clamp(22px, 2.2vw, 28px)", lineHeight: 1.1, letterSpacing: "-0.015em", color: C.h, marginBottom: 12 }}>{col.k}</div>
+              <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(16px, 1.5vw, 18px)", lineHeight: 1.6, color: C.body, margin: 0 }}>{col.body}</p>
+            </div>
+          ))}
         </Reveal>
       </div>
     </section>
