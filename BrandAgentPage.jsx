@@ -343,7 +343,7 @@ const BA_TEAM = [
    sections: a mid teal ground with clearly darker borderless cards (about
    45% darker) that deepen again on hover, and an aqua accent in the headline. */
 const BA_TEAM_THEME = {
-  bg: "#2A5059", texture: true, rail: BA_AQUA, h: BW.chalk50, em: BA_AQUA, body: BW.chalk2,
+  bg: "#264850", texture: true, rail: BA_AQUA, h: BW.chalk50, em: BA_AQUA, body: BW.chalk2,
   card: "#172E34", cardHi: "#12252A", cardText: BW.chalk50, cardBody: BW.chalk2, cardBodyHi: BW.chalk50, num: BW.chalk3, mascotTone: "dark",
   /* the practice colours: Brand rust, Demand plum, Lab forest */
   tag: (t) => (t === "Brand" ? BW.clay : t === "Lab" ? BW.forest : BW.plum), tagHiText: BW.chalk50,
