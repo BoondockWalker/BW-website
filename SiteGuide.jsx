@@ -138,7 +138,7 @@ function SiteGuide() {
   const mono = { fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 700 };
 
   const panel = open && (
-    <div ref={panelRef} id={panelId} role="dialog" aria-label="Ask Bob, the site guide" style={{ width: W, maxHeight: isNarrow ? "68vh" : "min(560px, 72vh)", overflowY: "auto", background: BW.chalk50, border: `1.5px solid ${BW.ink}`, boxShadow: "6px 6px 0 rgba(20,16,12,0.12)", padding: "16px 16px 14px", position: "relative", animation: "bobGuideIn 220ms ease-out" }}>
+    <div ref={panelRef} id={panelId} role="dialog" aria-label="Ask Bob, the site guide" style={{ width: W, maxHeight: isNarrow ? "calc(100vh - 210px)" : "min(760px, calc(100vh - 215px))", overflowY: "auto", background: BW.chalk50, border: `1.5px solid ${BW.ink}`, boxShadow: "6px 6px 0 rgba(20,16,12,0.12)", padding: "20px 20px 16px", position: "relative", animation: "bobGuideIn 220ms ease-out" }}>
       <div style={{ ...mono, color: BW.clay, marginBottom: 8, paddingRight: 28 }}>Bob · Site guide</div>
       <button onClick={closePanel} aria-label="Close Bob's guide" style={{ position: "absolute", top: 8, right: 8, width: 32, height: 32, border: 0, background: "transparent", color: BW.ink3, fontSize: 20, lineHeight: 1, cursor: "pointer" }}>×</button>
 
