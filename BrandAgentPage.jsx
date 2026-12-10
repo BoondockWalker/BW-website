@@ -227,7 +227,8 @@ function BAOrgChart() {
 
       {/* the branches */}
       <svg viewBox="0 0 100 46" preserveAspectRatio="none" style={{ display: "block", width: "100%", height: isNarrow ? 34 : 44, marginTop: 8, overflow: "visible" }} aria-hidden>
-        {team.map((m, idx) => !(m.k in activeIdx) && <path key={m.k} d={branch(idx)} className="ba-branch" fill="none" stroke="rgba(244,236,218,0.2)" strokeWidth={1} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />)}
+        {/* the resting chart, drawn once (trunk, crossbar, one drop per specialist) in a solid colour so no segment doubles up */}
+        <path d={`M 50 0 V 22 M ${colX(0)} 22 H ${colX(team.length - 1)} ${team.map((_, idx) => `M ${colX(idx)} 22 V 46`).join(" ")}`} fill="none" stroke="#4A4640" strokeWidth={1} vectorEffect="non-scaling-stroke" strokeLinecap="square" />
         {team.map((m, idx) => (m.k in activeIdx) && <path key={m.k} d={branch(idx)} className="ba-branch on" fill="none" stroke={BW.brass} strokeWidth={1.6} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />)}
       </svg>
 
