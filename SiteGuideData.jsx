@@ -24,7 +24,7 @@ window.BW_GUIDE = {
     { label: "What do you do?", ids: ["capabilities", "work", "about"] },
     { label: "Something's off with our brand", ids: ["triage-quick", "triage"] },
     { label: "What's the Brand Agent?", ids: ["brand-agent"] },
-    { label: "Meet my whole team", ids: ["team"], hideOn: ["brand-agent.html"] },
+    { label: "Meet my fellow agents", ids: ["team"], hideOn: ["brand-agent.html"] },
     { label: "How do you use AI?", ids: ["lab", "brand-agent", "vesper"] },
     { label: "What does it cost?", ids: ["pricing"] },
     { label: "Talk to someone", ids: ["contact"] },
@@ -63,10 +63,10 @@ window.BW_GUIDE = {
       keywords: ["brand agent", "agent", "ai agent", "bob", "chatbot", "chat bot", "assistant", "on call", "ai that knows our brand", "brand ai"],
     },
     {
-      id: "team", title: "Meet the team", href: "brand-agent.html#team",
+      id: "team", title: "Meet the agents", href: "brand-agent.html#team",
       blurb: "Eight AI specialists across Brand and Demand, each with its own job.",
-      line: "I don't work alone. Here's the rest of the crew: eight specialists, each with its own job, all working from your brand foundation.",
-      keywords: ["whole team", "meet the team", "meet your team", "ai team", "specialists", "agents", "crew", "who else", "strategist", "copywriter", "writer", "designer", "developer", "seo specialist", "lifecycle"],
+      line: "I don't work alone. There are eight other agents, each with its own job, all working from your brand foundation. The bureau's team sets us up, keeps us current and checks the work.",
+      keywords: ["fellow agents", "other agents", "ai team", "agent team", "specialists", "agents", "crew", "who else", "strategist", "copywriter", "writer", "designer", "developer", "seo specialist", "lifecycle"],
     },
     {
       id: "vesper", title: "Vesper", href: "vesper.html",
@@ -194,7 +194,7 @@ window.BW_GUIDE = {
       id: "about", title: "About", href: "about.html",
       blurb: "Who we are, how the bureau is built and the codes we work by.",
       line: "The About page covers who we are, how the bureau is set up and the codes we work by. We've been at it in Cleveland since 2007.",
-      keywords: ["about", "who are you", "team", "people", "principal", "history", "story", "founded", "cleveland", "ohio", "location", "located", "based", "where are you", "culture", "values", "agency", "bureau", "remote"],
+      keywords: ["about", "who are you", "team", "meet the team", "whole team", "people", "leadership", "founder", "mark", "principal", "history", "story", "founded", "cleveland", "ohio", "location", "located", "based", "where are you", "culture", "values", "agency", "bureau", "remote"],
     },
     {
       id: "careers", title: "Careers", href: "about.html",
