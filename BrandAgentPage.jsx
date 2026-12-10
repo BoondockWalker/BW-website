@@ -285,6 +285,8 @@ function BAOrgChart() {
    §01 · THE PROBLEM + HOW WE BUILD IT
    ──────────────────────────────────────────────────────────────────── */
 function BAProblem() {
+  const isMobile = useMediaQuery("(max-width: 768px)");
+  const isWide = useMediaQuery("(min-width: 1024px)");
   const link = { color: "inherit", textDecoration: "none", borderBottom: "1px solid currentColor" };
   return (
     <section id="how" style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
@@ -300,14 +302,23 @@ function BAProblem() {
         <Reveal kind="rise" delay={220} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(19px, 2.4vw, 24px)", lineHeight: 1.55, color: BW.ink2, margin: 0 }}>
           Brand Agent puts the foundation where the work happens. It answers in your voice, holds your positioning, knows what you say and what you don&rsquo;t, and gives every person on the team the same brand sense your founder has.
         </Reveal>
-        <Reveal kind="rise" delay={340} style={{ marginTop: 44, paddingTop: 36, borderTop: `1px solid ${BW.ruleL}` }}>
-          <div style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.26em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 16 }}>How we build it</div>
-          <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2vw, 20px)", lineHeight: 1.6, color: BW.ink2, margin: "0 0 1em" }}>
-            We start with your brand foundation, run through <a href="vesper.html" style={link}>Vesper</a>, our AI-guided brand foundation builder. That gives the agent its core: your voice, story, tenets, positioning, audience and product language. Then we add the things a foundation doesn&rsquo;t usually hold, like product detail, proof points, the objections you hear and how you answer them, and what only your team knows.
-          </p>
-          <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2vw, 20px)", lineHeight: 1.6, color: BW.ink2, margin: 0 }}>
-            Before it goes live, our senior people test it on real tasks and tune it until it sounds like you on a good day rather than a template. We set it up on up to two platforms your team already uses, and run working sessions so everyone knows how to use it, when to trust it, and when to override it.
-          </p>
+      </div>
+
+      {/* How we build it: staggered to the right of the problem copy, in two columns */}
+      <div style={{ maxWidth: 1240, margin: BA_ALIGN }}>
+        <Reveal kind="rise" delay={340} style={{ marginTop: "clamp(44px, 5vw, 72px)", marginLeft: isWide ? "clamp(0px, 16vw, 260px)" : 0, paddingTop: 36, borderTop: `1px solid ${BW.ruleL}` }}>
+          <div style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.26em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 24 }}>How we build it</div>
+          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: isMobile ? 28 : "clamp(32px, 4vw, 64px)" }}>
+            {[
+              { k: "The foundation", body: (<>We start with your brand foundation, run through <a href="vesper.html" style={link}>Vesper</a>, our AI-guided brand foundation builder. That gives the agent its core: your voice, story, tenets, positioning, audience and product language. Then we add the things a foundation doesn&rsquo;t usually hold, like product detail, proof points, the objections you hear and how you answer them, and what only your team knows.</>) },
+              { k: "Tuning and launch", body: (<>Before it goes live, our senior people test it on real tasks and tune it until it sounds like you on a good day rather than a template. We set it up on up to two platforms your team already uses, and run working sessions so everyone knows how to use it, when to trust it, and when to override it.</>) },
+            ].map((col) => (
+              <div key={col.k} style={{ borderLeft: isMobile ? "none" : `1.5px solid ${BW.clay}`, paddingLeft: isMobile ? 0 : 22 }}>
+                <div style={{ fontFamily: BW.ffD, fontSize: "clamp(22px, 2.2vw, 28px)", lineHeight: 1.1, letterSpacing: "-0.015em", color: BW.inkH, marginBottom: 12 }}>{col.k}</div>
+                <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(16px, 1.5vw, 18px)", lineHeight: 1.6, color: BW.ink2, margin: 0 }}>{col.body}</p>
+              </div>
+            ))}
+          </div>
         </Reveal>
       </div>
     </section>
