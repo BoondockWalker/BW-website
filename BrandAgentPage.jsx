@@ -1,15 +1,14 @@
 /* global React, BW, SiteHeader, V3Footer, BAMascot, useMediaQuery */
 /* Brand Agent — standalone page.
    Sections, in order:
-     §01 Hero (ink)
-     §02 The problem (chalk50 — short two-paragraph prose)
-     §03 What's in the build (chalk — 5 cards)
-     §04 The team of agents (chalk50 — 8 role cards)
-     §05 It stays current (plum)
-     §06 Extend it · Lab (forest, id="extend")
-     §07 Fit / not fit (chalk50 — two columns)
-     §08 FAQ (chalk50 — <details> accordion)
-     §09 Closing CTA (clay — mailto)
+     Hero (ink)
+     §01 The problem + how we build it (chalk50 — prose, id="how")
+     §02 The team of agents (chalk50 — 8 role cards, id="team")
+     §03 It stays current (plum)
+     §04 Extend it · Lab (forest, id="extend")
+     §05 Fit / not fit (chalk50 — two columns)
+     §06 FAQ (chalk50 — <details> accordion)
+     §07 Closing CTA (clay — mailto)
 
    Reuses SiteHeader + V3Footer. Hero uses the ink + paper-grain treatment
    from CapHero so Brand Agent reads as a sibling of Capabilities, not a
@@ -25,7 +24,7 @@
 const BA_INQUIRY_HREF = "contact.html?reason=brand-agent";
 
 /* ────────────────────────────────────────────────────────────────────
-   §01 · HERO
+   HERO
    ──────────────────────────────────────────────────────────────────── */
 function BAHero() {
   const isMobile = useMediaQuery("(max-width: 768px)");
@@ -33,7 +32,7 @@ function BAHero() {
   // Bob at work: a small "on call" chat card instead of the site-wide mascot.
   const bob = (
     <div className="ba-bob-in" style={{ position: "relative", justifySelf: "end", alignSelf: "center", width: "min(440px, 100%)", margin: isWide ? "0" : "40px 0 0 auto" }}>
-      {BA_HERO_STYLE === "card" ? <BAOnCall /> : <BAOrbit />}
+      <BAOrbit />
       <BAMoreTeam />
     </div>
   );
@@ -69,8 +68,8 @@ function BAHero() {
           <a href={BA_INQUIRY_HREF} className="ba-btn" style={{ background: BW.clay, color: BW.chalk50, padding: "14px 24px", borderRadius: 999, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, textDecoration: "none" }}>
             Start an inquiry →
           </a>
-          <a href="#build" className="ba-btn" style={{ background: "transparent", color: BW.chalk50, padding: "14px 24px", borderRadius: 999, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, textDecoration: "none", border: `1.5px solid rgba(244,236,218,0.45)` }}>
-            See what&rsquo;s in the build →
+          <a href="#how" className="ba-btn" style={{ background: "transparent", color: BW.chalk50, padding: "14px 24px", borderRadius: 999, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, textDecoration: "none", border: `1.5px solid rgba(244,236,218,0.45)` }}>
+            How it&rsquo;s built →
           </a>
         </Reveal>
         </div>
@@ -81,10 +80,8 @@ function BAHero() {
 }
 
 /* ────────────────────────────────────────────────────────────────────
-   BAOnCall — Bob at work in the hero. A small chat card: a request comes
-   in, Bob types, answers in the client's voice, and the brand checks tick
-   on. Cycles through a few everyday asks. Bob is just the avatar here —
-   a utility, not the centrepiece.
+   The hero scenarios: an everyday ask, the specialists who pick it up,
+   and Bob's answer. BAOrbit cycles through them.
    ──────────────────────────────────────────────────────────────────── */
 const BA_ONCALL = [
   {
@@ -132,122 +129,12 @@ function BAMoreTeam() {
   );
 }
 
-function BAOnCall() {
-  const still = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isNarrow = useMediaQuery("(max-width: 420px)");
-  const [i, setI] = React.useState(0);
-  // stage: 0 empty · 1 ask · 2..(1+n) crew rows appear (working) · then each row completes · reply
-  const [shown, setShown] = React.useState(still ? 9 : 0);    // crew rows visible
-  const [done, setDone] = React.useState(still ? 9 : 0);      // crew rows finished
-  const [ask, setAsk] = React.useState(still);
-  const [reply, setReply] = React.useState(still);
-  const [poke, setPoke] = React.useState({});
-  React.useEffect(() => {
-    if (still) return undefined;
-    const sc = BA_ONCALL[i];
-    const n = sc.crew.length;
-    const plan = [[500, () => setAsk(true)]];
-    sc.crew.forEach((c, k) => plan.push([1300 + k * 450, () => { setShown(k + 1); setPoke((p) => ({ ...p, [c.k]: (p[c.k] || 0) + 1 })); }]));
-    const t0 = 1300 + n * 450 + 700;
-    sc.crew.forEach((_, k) => plan.push([t0 + k * 650, () => setDone(k + 1)]));
-    const tr = t0 + n * 650 + 300;
-    plan.push([tr, () => setReply(true)]);
-    plan.push([tr + 4200, () => { setAsk(false); setShown(0); setDone(0); setReply(false); setI((x) => (x + 1) % BA_ONCALL.length); }]);
-    const timers = plan.map(([t, fn]) => setTimeout(fn, t));
-    return () => timers.forEach(clearTimeout);
-  }, [i, still]);
-  const sc = BA_ONCALL[i];
-  const active = new Set(sc.crew.slice(0, shown).map((c) => c.k));
-  const tagColor = (k) => { const m = BA_TEAM.find((x) => x.k === k); const t = m ? [].concat(m.accent || m.tag)[0] : "Brand"; return t === "Brand" ? BW.clay : t === "Lab" ? BW.forest : BW.plum; };
-  const credit = sc.crew.map((c) => BA_SHORT[c.k]);
-  const creditLine = credit.length > 1 ? `${credit.slice(0, -1).join(", ")} & ${credit[credit.length - 1]}` : credit[0];
-  const av = isNarrow ? 36 : 50;
-
-  return (
-    <div className="ba-oncall" style={{ background: BW.chalk50, color: BW.ink, border: `1px solid rgba(244,236,218,0.35)`, borderRadius: 14, boxShadow: "0 30px 70px -30px rgba(0,0,0,0.65)", overflow: "hidden", fontFamily: BW.ffG }}>
-      <style>{`
-        .ba-oncall .ba-msg { animation: baMsgIn 420ms cubic-bezier(.2,.8,.2,1) both; }
-        @keyframes baMsgIn { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
-        .ba-oncall .ba-live { animation: baLive 2s ease-in-out infinite; }
-        @keyframes baLive { 0%, 100% { box-shadow: 0 0 0 0 rgba(200,150,43,0.55); } 70% { box-shadow: 0 0 0 7px rgba(200,150,43,0); } }
-        .ba-oncall .ba-av { transition: transform 320ms cubic-bezier(.2,.9,.3,1.3), opacity 300ms ease, box-shadow 300ms ease; }
-        .ba-oncall .ba-spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid rgba(20,16,12,0.15); border-top-color: currentColor; animation: baSpin .8s linear infinite; display: inline-block; flex-shrink: 0; }
-        @keyframes baSpin { to { transform: rotate(360deg); } }
-        @media (prefers-reduced-motion: reduce) { .ba-oncall .ba-msg, .ba-oncall .ba-live, .ba-oncall .ba-spin { animation: none; } .ba-oncall .ba-av { transition: none; } }
-      `}</style>
-
-      {/* header: the whole team, the ones on this job lit up */}
-      <div style={{ padding: "12px 14px 10px", borderBottom: `1px solid ${BW.ruleL}`, background: BW.chalk }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 8 }}>
-          <div>
-            <div style={{ fontFamily: BW.ffG, fontWeight: 700, fontSize: 14, color: BW.inkH }}>Your brand agent</div>
-            <div style={{ fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.2em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>Bob + the specialists</div>
-          </div>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.brass, fontWeight: 700 }}>
-            <span className="ba-live" style={{ width: 8, height: 8, borderRadius: "50%", background: BW.brass }} /> On call
-          </span>
-        </div>
-        <div style={{ display: "flex", justifyContent: "space-around", gap: 2 }} aria-hidden>
-          {BA_HERO_TEAM().map((m) => {
-            const on = active.has(m.k);
-            const { move = "wiggle", ...look } = BA_TEAM_BOB[m.k] || {};
-            return (
-              <div key={m.k} className="ba-av" title={m.role} style={{ width: av, height: av - 2, marginTop: -6, display: "flex", flexDirection: "column", alignItems: "center", opacity: on ? 1 : 0.38, transform: on ? "translateY(-3px) scale(1.12)" : "none" }}>
-                <BAMascot role="bob" size={av} bites={false} action={move} actionKey={poke[m.k] || 0} {...look} />
-                <span style={{ width: 14, height: 2, borderRadius: 2, marginTop: -2, background: on ? tagColor(m.k) : "transparent" }} />
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* thread */}
-      <div style={{ padding: "16px 14px 14px", minHeight: 292, display: "flex", flexDirection: "column", gap: 10 }} aria-live="polite">
-        {ask && (
-          <div key={`ask${i}`} className="ba-msg" style={{ alignSelf: "flex-end", maxWidth: "86%", background: BW.ink, color: BW.chalk50, padding: "10px 14px", borderRadius: "14px 14px 4px 14px", fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.45 }}>
-            {sc.ask}
-          </div>
-        )}
-        {sc.crew.slice(0, shown).map((c, k) => {
-          const fin = k < done;
-          const col = tagColor(c.k);
-          return (
-            <div key={`${i}-${c.k}-${k}`} className="ba-msg" style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: BW.ffG, fontSize: 12.5, color: BW.ink2 }}>
-              <span style={{ width: 22, height: 22, borderRadius: "50%", flexShrink: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", background: fin ? col : "transparent", border: `1.5px solid ${col}`, color: fin ? BW.chalk50 : col, fontSize: 11, fontWeight: 700 }}>
-                {fin ? "✓" : <span className="ba-spin" />}
-              </span>
-              <span><strong style={{ color: BW.inkH, fontWeight: 700 }}>{BA_SHORT[c.k]}</strong> · {fin ? c.did : c.doing + "…"}</span>
-            </div>
-          );
-        })}
-        {reply && (
-          <div key={`reply${i}`} className="ba-msg" style={{ alignSelf: "flex-start", maxWidth: "92%", marginTop: 2, background: BW.chalk, border: `1px solid ${BW.ruleL}`, color: BW.ink, padding: "10px 14px 11px", borderRadius: "14px 14px 14px 4px", fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.5 }}>
-            {sc.reply}
-            <div style={{ marginTop: 8, fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.16em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>
-              — Bob, with {creditLine}
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* footer */}
-      <div style={{ padding: "10px 14px 12px", borderTop: `1px solid ${BW.ruleL}`, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.2em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>
-        <span>Trained on your brand foundation</span>
-        <span style={{ display: "inline-flex", gap: 5 }} aria-hidden>
-          {BA_ONCALL.map((_, k) => <span key={k} style={{ width: 6, height: 6, borderRadius: "50%", background: k === i ? BW.clay : BW.ruleL }} />)}
-        </span>
-      </div>
-    </div>
-  );
-}
-
 /* ────────────────────────────────────────────────────────────────────
    BAOrbit — the organic version of the hero: no panel. Five of the
    specialists float loosely around Bob on the dark ground, joined to him
    by faint threads. A request arrives as a speech bubble; the specialists
    it needs brighten, lean in and light their threads; Bob answers below.
    ──────────────────────────────────────────────────────────────────── */
-const BA_HERO_STYLE = (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("hero") === "card") ? "card" : "orbit";
 /* [x%, y%] — a loose pentagon around Bob; status pills hang below each */
 const BA_ORBIT_POS = {
   "01": [50, 8], "02": [90, 37], "03": [80, 82],
@@ -283,7 +170,7 @@ function BAOrbit() {
   sc.crew.slice(0, shown).forEach((c, k) => { activeIdx[c.k] = k; });
   const credit = sc.crew.map((c) => BA_SHORT[c.k]);
   const creditLine = credit.length > 1 ? `${credit.slice(0, -1).join(", ")} & ${credit[credit.length - 1]}` : credit[0];
-  const av = isNarrow ? 40 : 52;
+  const av = isNarrow ? 54 : 74;
   const thread = (k) => {
     const [x, y] = BA_ORBIT_POS[k];
     const cx = 50, cy = 50;
@@ -314,7 +201,7 @@ function BAOrbit() {
       `}</style>
 
       {/* the ask */}
-      <div style={{ minHeight: isNarrow ? 78 : 70, display: "flex", justifyContent: "flex-end", alignItems: "flex-end", marginBottom: 6 }}>
+      <div style={{ minHeight: isNarrow ? 78 : 70, display: "flex", justifyContent: "flex-end", alignItems: "flex-end", marginBottom: 16 }}>
         {ask && (
           <div key={`ask${i}`} className="ba-pop" style={{ maxWidth: "80%", background: BW.chalk50, color: BW.ink, padding: "11px 16px", borderRadius: "22px 22px 6px 22px", fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.45, boxShadow: "0 18px 40px -22px rgba(0,0,0,0.7)" }}>
             {sc.ask}
@@ -333,9 +220,9 @@ function BAOrbit() {
 
         {/* Bob at the centre */}
         <div style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", display: "flex", flexDirection: "column", alignItems: "center" }}>
-          <span className="ba-glow" aria-hidden style={{ position: "absolute", left: "50%", top: "42%", width: 150, height: 150, marginLeft: -75, marginTop: -75, borderRadius: "50%", background: "radial-gradient(circle, rgba(200,150,43,0.28) 0%, rgba(200,150,43,0) 65%)", opacity: reply ? 1 : 0.35, transform: reply ? "scale(1.1)" : "scale(.9)" }} />
-          <div style={{ width: isNarrow ? 70 : 88, position: "relative" }}>
-            <BAMascot role="bob" size={isNarrow ? 70 : 88} tone="dark" glasses tie bites={false} action="nod" actionKey={bobNod} title="Bob, the Brand Agent" />
+          <span className="ba-glow" aria-hidden style={{ position: "absolute", left: "50%", top: "42%", width: 176, height: 176, marginLeft: -88, marginTop: -88, borderRadius: "50%", background: "radial-gradient(circle, rgba(200,150,43,0.28) 0%, rgba(200,150,43,0) 65%)", opacity: reply ? 1 : 0.35, transform: reply ? "scale(1.1)" : "scale(.9)" }} />
+          <div style={{ width: isNarrow ? 86 : 116, position: "relative" }}>
+            <BAMascot role="bob" size={isNarrow ? 86 : 116} tone="dark" glasses tie bites={false} action="nod" actionKey={bobNod} title="Bob, the Brand Agent" />
           </div>
           <span style={{ marginTop: -4, display: "inline-flex", alignItems: "center", gap: 7, fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, whiteSpace: "nowrap", position: "relative" }}>
             <span className="ba-live" style={{ width: 7, height: 7, borderRadius: "50%", background: BW.brass }} /> Bob · on call
@@ -364,7 +251,7 @@ function BAOrbit() {
               </div>
               {on && !isNarrow && (
                 <span key={`${i}-${m.k}`} className="ba-pop" style={{ position: "absolute", top: "100%", marginTop: 6, left: labelLeft, right: x > 62 ? 0 : "auto", transform: labelLeft === "50%" ? "translateX(-50%)" : "none",
-                  display: "inline-flex", alignItems: "center", gap: 6, width: "max-content", maxWidth: 154, fontFamily: BW.ffG, fontSize: 11.5, lineHeight: 1.3, color: fin ? BW.chalk50 : BW.chalk2,
+                  display: "inline-flex", alignItems: "center", gap: 6, width: "max-content", maxWidth: labelLeft === "50%" ? 240 : 154, fontFamily: BW.ffG, fontSize: 11.5, lineHeight: 1.3, color: fin ? BW.chalk50 : BW.chalk2,
                   background: "rgba(20,16,12,0.78)", border: `1px solid ${fin ? BW.brass : "rgba(244,236,218,0.2)"}`, padding: "5px 11px", borderRadius: 12 }}>
                   {fin ? <span style={{ color: BW.brass, fontWeight: 700, flexShrink: 0 }}>✓</span> : <span className="ba-spin" style={{ flexShrink: 0 }} />}
                   {fin ? crew.did : crew.doing + "…"}
@@ -391,11 +278,12 @@ function BAOrbit() {
 }
 
 /* ────────────────────────────────────────────────────────────────────
-   §02 · THE PROBLEM
+   §01 · THE PROBLEM + HOW WE BUILD IT
    ──────────────────────────────────────────────────────────────────── */
 function BAProblem() {
+  const link = { color: "inherit", textDecoration: "none", borderBottom: "1px solid currentColor" };
   return (
-    <section style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
+    <section id="how" style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
       <div style={{ maxWidth: 980, margin: "0 auto" }}>
         <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 32 }}>
           <span>§01</span>
@@ -408,48 +296,14 @@ function BAProblem() {
         <Reveal kind="rise" delay={220} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(19px, 2.4vw, 24px)", lineHeight: 1.55, color: BW.ink2, margin: 0 }}>
           Brand Agent puts the foundation where the work happens. It answers in your voice, holds your positioning, knows what you say and what you don&rsquo;t, and gives every person on the team the same brand sense your founder has.
         </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/* ────────────────────────────────────────────────────────────────────
-   §03 · WHAT'S IN THE BUILD (5 cards)
-   ──────────────────────────────────────────────────────────────────── */
-const BA_BUILD = [
-  { n: "01", t: "Foundation, encoded",   body: (<>We run your brand foundation through <a href="vesper.html" style={{ color: "inherit", textDecoration: "none", borderBottom: `1px solid currentColor` }}>Vesper</a> — our AI-guided brand foundation builder — to generate the agent’s core: voice, story, tenets, positioning, audience, and product language.</>) },
-  { n: "02", t: "Knowledge curation",    body: "We add what the foundation doesn’t capture: product detail, proof points, case language, objections, competitive framing, the things only your team knows." },
-  { n: "03", t: "Voice calibration",     body: "Senior principals test and tune the agent against real tasks until it sounds like you on a good day, not a template." },
-  { n: "04", t: "Deployment",            body: "Set up and configured on up to two platforms your team already uses." },
-  { n: "05", t: "Team training",         body: "Working sessions so your people know how to use it, when to trust it, and when to override it." },
-];
-
-function BABuild() {
-  const isMobile = useMediaQuery("(max-width: 768px)");
-  const isTablet = useMediaQuery("(max-width: 1100px)");
-  const cols = isMobile ? "1fr" : isTablet ? "1fr 1fr" : "repeat(5, 1fr)";
-  return (
-    <section id="build" style={{ background: BW.chalk, color: BW.ink, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
-      <div style={{ maxWidth: 1440, margin: "0 auto" }}>
-        <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 24 }}>
-          <span>§02</span>
-          <span style={{ width: 28, height: 1, background: BW.clay }} />
-          <span>What&rsquo;s in the build</span>
-        </Reveal>
-        <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 56px", color: BW.inkH, maxWidth: 900 }}>
-          Five pieces. <em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>Shipped together.</em>
-        </Reveal>
-
-        <Reveal kind="cascade" stagger={100} style={{ display: "grid", gridTemplateColumns: cols, gap: 20 }}>
-          {BA_BUILD.map((c) => (
-            <div key={c.n} style={{ display: "grid" }}>
-            <div className="ba-build-card" style={{ background: BW.chalk50, border: `1px solid ${BW.ink}`, padding: "28px 24px 32px", display: "flex", flexDirection: "column", gap: 14, minHeight: 240 }}>
-              <div style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.clay, fontWeight: 700 }}>{c.n}</div>
-              <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(22px, 2.2vw, 26px)", lineHeight: 1.1, letterSpacing: "-0.015em", color: BW.inkH }}>{c.t}</div>
-              <p style={{ fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.55, color: BW.ink2, margin: 0 }}>{c.body}</p>
-            </div>
-            </div>
-          ))}
+        <Reveal kind="rise" delay={340} style={{ marginTop: 44, paddingTop: 36, borderTop: `1px solid ${BW.ruleL}` }}>
+          <div style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.26em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 16 }}>How we build it</div>
+          <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2vw, 20px)", lineHeight: 1.6, color: BW.ink2, margin: "0 0 1em" }}>
+            We start with your brand foundation, run through <a href="vesper.html" style={link}>Vesper</a>, our AI-guided brand foundation builder. That gives the agent its core: your voice, story, tenets, positioning, audience and product language. Then we add the things a foundation doesn&rsquo;t usually hold, like product detail, proof points, the objections you hear and how you answer them, and what only your team knows.
+          </p>
+          <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2vw, 20px)", lineHeight: 1.6, color: BW.ink2, margin: 0 }}>
+            Before it goes live, our senior people test it on real tasks and tune it until it sounds like you on a good day rather than a template. We set it up on up to two platforms your team already uses, and run working sessions so everyone knows how to use it, when to trust it, and when to override it.
+          </p>
         </Reveal>
       </div>
     </section>
@@ -457,7 +311,7 @@ function BABuild() {
 }
 
 /* ────────────────────────────────────────────────────────────────────
-   §04 · THE TEAM OF AGENTS
+   §02 · THE TEAM OF AGENTS
    ──────────────────────────────────────────────────────────────────── */
 const BA_TEAM = [
   { k: "01", role: "Brand strategist & researcher", tag: "Brand",  body: "Grounds every output in real customer language and competitive context, and keeps it honest to your positioning, tenets, and audience. Flags the moments a brief would quietly push the brand off-brief." },
@@ -479,7 +333,7 @@ function BATeam() {
     <section id="team" data-bob-hero style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
       <div style={{ maxWidth: 1440, margin: "0 auto" }}>
         <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 24 }}>
-          <span>§03</span>
+          <span>§02</span>
           <span style={{ width: 28, height: 1, background: BW.clay }} />
           <span>The team</span>
         </Reveal>
@@ -546,7 +400,7 @@ function BATeamCard({ m, tagColor }) {
 }
 
 /* ────────────────────────────────────────────────────────────────────
-   §05 · IT STAYS CURRENT
+   §03 · IT STAYS CURRENT
    ──────────────────────────────────────────────────────────────────── */
 function BAContinuity() {
   return (
@@ -554,7 +408,7 @@ function BAContinuity() {
       <div aria-hidden style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.08) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
       <div style={{ maxWidth: 1180, margin: "0 auto", position: "relative" }}>
         <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 28 }}>
-          <span>§04</span>
+          <span>§03</span>
           <span style={{ width: 28, height: 1, background: BW.brass }} />
           <span>Continuity</span>
         </Reveal>
@@ -570,7 +424,7 @@ function BAContinuity() {
 }
 
 /* ────────────────────────────────────────────────────────────────────
-   §06 · EXTEND IT (Lab)
+   §04 · EXTEND IT (Lab)
    ──────────────────────────────────────────────────────────────────── */
 function BAExtend() {
   const isMobile = useMediaQuery("(max-width: 768px)");
@@ -586,7 +440,7 @@ function BAExtend() {
       <div style={{ maxWidth: 1180, margin: "0 auto", position: "relative", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.1fr 1fr", gap: isMobile ? 40 : 72, alignItems: "start" }}>
         <div>
           <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 28 }}>
-            <span>§05</span>
+            <span>§04</span>
             <span style={{ width: 28, height: 1, background: BW.brass }} />
             <span>Extend it · Lab</span>
           </Reveal>
@@ -615,7 +469,7 @@ function BAExtend() {
 }
 
 /* ────────────────────────────────────────────────────────────────────
-   §07 · FIT / NOT FIT
+   §05 · FIT / NOT FIT
    ──────────────────────────────────────────────────────────────────── */
 function BAFit() {
   const isMobile = useMediaQuery("(max-width: 768px)");
@@ -623,7 +477,7 @@ function BAFit() {
     <section style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
       <div style={{ maxWidth: 1180, margin: "0 auto" }}>
         <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 24 }}>
-          <span>§06</span>
+          <span>§05</span>
           <span style={{ width: 28, height: 1, background: BW.clay }} />
           <span>Fit check</span>
         </Reveal>
@@ -668,7 +522,7 @@ function BAFit() {
 }
 
 /* ────────────────────────────────────────────────────────────────────
-   §08 · FAQ (native accordion)
+   §06 · FAQ (native accordion)
    ──────────────────────────────────────────────────────────────────── */
 const BA_FAQ = [
   { q: "Is this a chatbot?", a: "No. It’s a working brand system in agent form. It knows your positioning, voice, and language, and it’s calibrated by senior people until it holds up on real tasks." },
@@ -700,7 +554,7 @@ function BAFaq() {
       `}</style>
       <div style={{ maxWidth: 880, margin: "0 auto" }} className="ba-faq">
         <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 24 }}>
-          <span>§07</span>
+          <span>§06</span>
           <span style={{ width: 28, height: 1, background: BW.clay }} />
           <span>Common questions</span>
         </Reveal>
@@ -746,7 +600,7 @@ function BARelated() {
 }
 
 /* ────────────────────────────────────────────────────────────────────
-   §09 · CLOSING CTA
+   §07 · CLOSING CTA
    ──────────────────────────────────────────────────────────────────── */
 function BACTA() {
   return (
@@ -754,7 +608,7 @@ function BACTA() {
       <div aria-hidden style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.06) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
       <div style={{ maxWidth: 1440, margin: "0 auto", position: "relative" }}>
         <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.chalk2, fontWeight: 700, marginBottom: 36, flexWrap: "wrap" }}>
-          <span>§08</span>
+          <span>§07</span>
           <span style={{ width: 28, height: 1, background: BW.chalk2 }} />
           <span>Start</span>
         </Reveal>
@@ -783,15 +637,13 @@ const BA_MOTION_CSS = `
   .ba-more span { transition: translate 220ms ease; }
   .ba-more:hover, .ba-more:focus-visible { color: #C8962B !important; }
   .ba-more:hover span { translate: 0 3px; }
-  .ba-build-card { transition: translate 260ms cubic-bezier(.2,.8,.2,1), box-shadow 260ms cubic-bezier(.2,.8,.2,1); }
-  .ba-build-card:hover { translate: -4px -4px; box-shadow: 6px 6px 0 #C44A2A; }
   .ba-related { transition: color 200ms ease, padding-right 260ms cubic-bezier(.2,.7,.2,1); }
   .ba-related:hover { color: #C44A2A !important; padding-right: 6px; }
   @media (prefers-reduced-motion: reduce) {
     .ba-rail > span:nth-child(2) { transition: none; transform: none; }
     .ba-bob-in { animation: none; }
-    .ba-btn, .ba-build-card, .ba-related { transition: none; }
-    .ba-btn:hover, .ba-build-card:hover { translate: none; }
+    .ba-btn, .ba-related { transition: none; }
+    .ba-btn:hover { translate: none; }
   }
 `;
 
@@ -801,7 +653,6 @@ function BrandAgentPage() {
       <style>{BA_MOTION_CSS}</style>
       <BAHero />
       <BAProblem />
-      <BABuild />
       <BATeam />
       <BAContinuity />
       <BAExtend />
