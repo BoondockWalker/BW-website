@@ -341,6 +341,7 @@ function BATeam() {
   const isMobile = useMediaQuery("(max-width: 768px)");
   const isTablet = useMediaQuery("(max-width: 1100px)");
   const cols = isMobile ? "1fr" : isTablet ? "1fr 1fr" : "repeat(4, 1fr)";
+  const nCols = isMobile ? 1 : isTablet ? 2 : 4;
   const T = BA_TEAM_THEME;
   const tagColor = T.tag;
   return (
@@ -366,8 +367,19 @@ function BATeam() {
           </span>
         </Reveal>
 
-        <Reveal kind="cascade" stagger={90} style={{ display: "grid", gridTemplateColumns: cols, gap: "clamp(40px, 5vw, 64px) clamp(28px, 3vw, 48px)" }}>
-          {BA_TEAM.map((m) => <div key={m.k} style={{ display: "grid" }}><BATeamCard m={m} tagColor={tagColor} /></div>)}
+        <Reveal kind="cascade" stagger={90} style={{ display: "grid", gridTemplateColumns: cols, gap: 0 }}>
+          {BA_TEAM.map((m, i) => {
+            // divider lines only on the inside of the grid: right edge unless last in its row, bottom edge unless in the last row
+            const lastCol = (i + 1) % nCols === 0 || i === BA_TEAM.length - 1;
+            const lastRow = i >= BA_TEAM.length - (BA_TEAM.length % nCols || nCols);
+            const rule = "1px solid rgba(244,236,218,0.18)";
+            return (
+              <div key={m.k} style={{ display: "grid", padding: `clamp(28px, 3vw, 40px) ${lastCol ? 0 : "clamp(20px, 2.4vw, 36px)"} clamp(28px, 3vw, 40px) ${i % nCols === 0 ? 0 : "clamp(20px, 2.4vw, 36px)"}`,
+                borderRight: lastCol ? "none" : rule, borderBottom: lastRow ? "none" : rule }}>
+                <BATeamCard m={m} tagColor={tagColor} />
+              </div>
+            );
+          })}
         </Reveal>
       </div>
     </section>
