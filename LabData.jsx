@@ -72,7 +72,7 @@ const BW_LAB = {
         stack: "Shared-sheet data · launch scenarios · budget levels · funding priorities",
         status: "Live",
         demo: {
-          video: { src: "assets/lab/budget-planner-demo.mp4", poster: "assets/lab/budget-planner-demo-poster.jpg", label: "Launch Budget Planner · sample data", caption: "A walkthrough with sample data: switching launch timing, stepping the budget down a level at a time, entering an approved amount, then following what gets funded, scaled back or left out." },
+          video: { src: "assets/lab/budget-planner-demo-v2.mp4", poster: "assets/lab/budget-planner-demo-v2-poster.jpg", label: "Launch Budget Planner · sample data", caption: "A walkthrough with sample data: switching launch timing, stepping the budget down a level at a time, entering an approved amount, then following what gets funded, scaled back or left out." },
           overview: "Launch budgets usually get argued line by line in a spreadsheet, and the trade-offs only show up after something has already been cut. The Planner puts them on the table first. Choose a launch timing and a budget, and every area of the plan updates: what's paid for in full, what runs in a smaller form, what's left out, and what that means for the launch. Must-have work never drops below its minimum version, so the conversation starts from a plan the team can actually defend.",
         },
       },
@@ -88,7 +88,7 @@ const BW_LAB = {
         status: "Live",
         caseStudyHref: "case-oneil.html#tool-postage-optimizer",
         demo: {
-          video: { src: "assets/lab/postage-optimizer-demo-v2.mp4", poster: "assets/lab/postage-optimizer-demo-v2-poster.jpg", label: "USPS Promotion Savings Estimator", caption: "A sample health plan moves quickly through the questionnaire, then the estimate: its savings range, a priority roadmap, the promotions it likely qualifies for, and the Mail Growth Incentive." },
+          video: { src: "assets/lab/postage-optimizer-demo-v3.mp4", poster: "assets/lab/postage-optimizer-demo-v3-poster.jpg", label: "USPS Promotion Savings Estimator", caption: "A sample health plan moves quickly through the questionnaire, then the estimate: its savings range, a priority roadmap, the promotions it likely qualifies for, and the Mail Growth Incentive." },
           overview: "USPS runs a calendar of mailing promotions every year, and most mailers qualify for more of them than they claim. The rules are scattered, though, and the answers mailers get from postal reps don't always agree. The Estimator asks a few quick sets of questions and comes back with a ranked roadmap: which promotions fit, roughly what each is worth, when registration closes, and what the mailpiece would need in order to qualify. It's deliberately a directional estimate rather than a quote, so every figure is a range, and the natural next step is a conversation with O'Neil's postal team.",
         },
       },
@@ -120,6 +120,7 @@ const BW_LAB = {
       { key: "shipped", label: "Shipped", color: "forest" },
       { key: "trial", label: "In trial", color: "brass" },
       { key: "parked", label: "Parked", color: "ink3" },
+      { key: "concept", label: "Concept", color: "sky300" },
     ],
     items: [
       {
@@ -175,7 +176,22 @@ const BW_LAB = {
         result: "Saved editor time, but flagged too many false negatives on technical copy. Parked pending a domain-tuned variant.",
         status: "parked",
         accent: "brass",
-      },
+      },,
+      {
+        n: "07",
+        name: "Client Portal",
+        status: "concept",
+        accent: "sky300",
+        wide: true,
+        client: "Risk advisory firm · anonymized",
+        hypothesis: "A risk advisor's clients should have something worth opening between renewals, not just a PDF and a phone number.",
+        build: "A clickable concept in two versions, one for a family managing its household and one for a company's CFO and audit committee. A morning briefing, live incidents with the one decision they need, coverage in plain terms, the advisor a message away, an annual scorecard, and the year's recap as a book you can page through.",
+        result: "Designed and clickable, to show what the client experience could be. It hasn't been built.",
+        demo: {
+          video: { src: "assets/lab/client-portal-concept.mp4", poster: "assets/lab/client-portal-concept-poster.jpg", label: "Client portal concept · family view", caption: "A sample family's view: the morning dashboard, a wildfire response at their Aspen house where the board-up crew gets authorized, the family's advisor, the annual scorecard, and the year's recap." },
+          overview: "Most insurance and risk relationships still run on PDFs, phone calls and a renewal meeting once a year. This concept imagines the relationship as something a client would actually open. The family view greets the principal with what needs his attention, walks through a wildfire response at the Aspen house and the decision waiting on him, keeps the family's advisor a message away, asks how the firm is doing, and delivers the year's recap as a book the family can page through. A second version does the same for a company's CFO and audit committee. It's a concept: designed and clickable, but never built.",
+        },
+      }
     ],
   },
 

@@ -196,9 +196,9 @@ function LabProductionModal({ item, onClose }) {
         {/* Header */}
         <div style={{ display: "flex", flexDirection: "column", gap: 10, paddingRight: 48 }}>
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap", fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", fontWeight: 700, color: BW.ink3 }}>
-            <span>Tool {item.n}</span>
+            <span>{item.kicker || `Tool ${item.n}`}</span>
             <span style={{ color: BW.clay }}>For · {item.client}</span>
-            <span style={{ color: BW.forest }}>● {item.status}</span>
+            <span style={{ color: item.statusColor || BW.forest }}>● {item.status}</span>
           </div>
           <h2 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(32px, 4.4vw, 56px)", lineHeight: 1, letterSpacing: "-0.02em", margin: 0, color: BW.inkH }}>
             {item.name}.
@@ -313,17 +313,23 @@ function LabSpecimens() {
   const isTablet = useMediaQuery("(max-width: 1200px)");
   const d = BW_LAB.specimens;
   const cols = isMobile ? 1 : isTablet ? 2 : 3;
+  const [demoItem, setDemoItem] = React.useState(null);
+  const openDemo = (it) => setDemoItem({ ...it, kicker: `Spec. ${it.n}`, status: statusLabel(it.status), statusColor: BW.sky, client: it.client || "Bureau" });
+  // Wide specimens span the full row; count only the regular ones for the grid maths.
+  const regular = d.items.filter((x) => !(x.wide && cols > 1));
 
   const statusColor = (k) => ({
     shipped: BW.clay300,
     trial: BW.brass,
     parked: "rgba(244,236,218,0.45)",
+    concept: BW.sky300,
   }[k] || BW.chalk2);
 
   const statusLabel = (k) => ({
     shipped: "Shipped",
     trial: "In trial",
     parked: "Parked",
+    concept: "Concept",
   }[k] || k);
 
   return (
@@ -363,8 +369,9 @@ function LabSpecimens() {
             const col = i % cols;
             const row = Math.floor(i / cols);
             const isRightEdge = col === cols - 1;
-            const lastRowStart = d.items.length - (d.items.length % cols || cols);
-            const isLastRow = i >= lastRowStart;
+            const wide = it.wide && cols > 1;
+            const lastRowStart = regular.length - (regular.length % cols || cols);
+            const isLastRow = wide || (i >= lastRowStart && !d.items.slice(i + 1).some((x) => x.wide && cols > 1));
             const checkerTint = (row + col) % 2 === 1;
             const parked = it.status === "parked";
             const accentKey = it.accent || "brass";
@@ -372,16 +379,19 @@ function LabSpecimens() {
             const statusDot = statusColor(it.status);
             return (
               <article key={it.n} style={{
+                gridColumn: wide ? "1 / -1" : undefined,
+                ...(wide ? { display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.15fr)", columnGap: "clamp(24px, 4vw, 56px)", alignItems: "start" } : {}),
                 padding: "32px clamp(16px, 2.4vw, 32px) 36px",
-                borderRight: isRightEdge ? "none" : `1px solid rgba(244,236,218,0.18)`,
+                borderRight: isRightEdge || wide ? "none" : `1px solid rgba(244,236,218,0.18)`,
                 borderBottom: isLastRow ? "none" : `1px solid rgba(244,236,218,0.18)`,
-                display: "flex", flexDirection: "column", gap: 16,
+                ...(wide ? {} : { display: "flex", flexDirection: "column", gap: 16 }),
                 opacity: parked ? 0.78 : 1,
                 position: "relative",
                 background: checkerTint ? "rgba(244,236,218,0.035)" : "transparent",
               }}>
                 {/* Top accent rule — gives each specimen its own identity colour */}
                 <span aria-hidden style={{ position: "absolute", top: 0, left: 0, width: 56, height: 3, background: accentColor }} />
+                <div style={{ display: "flex", flexDirection: "column", gap: 16, flex: 1, minWidth: 0, height: wide ? "100%" : undefined }}>
 
                 <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12 }}>
                   <div style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
@@ -412,11 +422,53 @@ function LabSpecimens() {
                   <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: accentColor, fontWeight: 700, marginBottom: 6 }}>Result</div>
                   <p style={{ fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.55, color: BW.chalk2, margin: 0 }}>{it.result}</p>
                 </div>
+                {it.demo && (
+                  <button type="button" className="bdw-lab-demo-btn bdw-spec-btn" onClick={() => openDemo(it)} style={{
+                    alignSelf: "flex-start", marginTop: 4,
+                    background: BW.sky300, border: `1px solid ${BW.sky300}`, color: BW.ink,
+                    padding: "12px 20px", borderRadius: 999,
+                    fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 700,
+                    cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 10,
+                  }}>
+                    See the concept <span className="bdw-lab-demo-arrow" aria-hidden="true">→</span>
+                  </button>
+                )}
+                </div>
+                {wide && it.demo && it.demo.video && (
+                  <button type="button" onClick={() => openDemo(it)} aria-label={`Play the ${it.name} concept walkthrough`} className="bdw-spec-poster" style={{
+                    position: "relative", display: "block", width: "100%", padding: 0, cursor: "pointer",
+                    border: `1px solid rgba(244,236,218,0.28)`, background: BW.ink, overflow: "hidden",
+                    aspectRatio: "16 / 10", alignSelf: "center",
+                  }}>
+                    <img src={it.demo.video.poster} alt="" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "top", display: "block" }} />
+                    <span aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(20,16,12,0) 45%, rgba(20,16,12,0.55) 100%)" }} />
+                    <span className="bdw-spec-play" aria-hidden style={{
+                      position: "absolute", left: "50%", top: "50%", width: 68, height: 68, marginLeft: -34, marginTop: -34,
+                      borderRadius: "50%", background: BW.sky300, color: BW.ink, display: "flex", alignItems: "center", justifyContent: "center",
+                      boxShadow: "0 12px 28px -10px rgba(20,16,12,0.6)",
+                    }}>
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5 L19 12 L8 19 Z" /></svg>
+                    </span>
+                    <span aria-hidden style={{ position: "absolute", left: 16, bottom: 12, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.chalk50, fontWeight: 700 }}>
+                      Concept walkthrough · 0:54
+                    </span>
+                  </button>
+                )}
               </article>
             );
           })}
         </Reveal>
 
+        <style>{`
+          .bdw-spec-btn:hover, .bdw-spec-btn:focus-visible { background-color: ${BW.chalk50} !important; border-color: ${BW.chalk50} !important; box-shadow: 0 10px 20px -12px rgba(20,16,12,0.6) !important; }
+          .bdw-spec-poster img { transition: transform 700ms cubic-bezier(.2,.7,.2,1); }
+          .bdw-spec-poster:hover img, .bdw-spec-poster:focus-visible img { transform: scale(1.035); }
+          .bdw-spec-play { transition: transform 260ms cubic-bezier(.2,.7,.2,1); }
+          .bdw-spec-poster:hover .bdw-spec-play, .bdw-spec-poster:focus-visible .bdw-spec-play { transform: scale(1.1); }
+          .bdw-spec-poster:focus-visible { outline: 2px solid ${BW.sky300}; outline-offset: 3px; }
+          @media (prefers-reduced-motion: reduce) { .bdw-spec-poster img, .bdw-spec-play { transition: none; } .bdw-spec-poster:hover img, .bdw-spec-poster:hover .bdw-spec-play { transform: none; } }
+        `}</style>
+        <LabProductionModal item={demoItem} onClose={() => setDemoItem(null)} />
         <Reveal kind="fadeIn" delay={200} style={{ marginTop: 28, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
           <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.chalk3, fontWeight: 600 }}>BDW · Lab · Specimen index</span>
           <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.brass, fontWeight: 700 }}>Fig. 05 · Hypotheses in the lab</span>
