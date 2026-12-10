@@ -333,7 +333,8 @@ const BA_TEAM = [
 const BA_TEAM_THEME = {
   bg: "#1F3E45", texture: true, rail: BA_AQUA, h: BW.chalk50, em: BA_AQUA, body: BW.chalk2,
   card: "#2B5660", cardHi: "#336571", cardText: BW.chalk50, cardBody: BW.chalk2, cardBodyHi: BW.chalk50, num: BW.chalk3, mascotTone: "dark",
-  tag: (t) => (t === "Brand" ? BW.clay300 : t === "Lab" ? "#8FC27A" : "#E3A0B8"), tagHiText: BW.ink,
+  /* the practice colours used on dark grounds elsewhere (Capabilities): Brand rust, Demand plum, Lab forest */
+  tag: (t) => (t === "Brand" ? BW.clay : t === "Lab" ? BW.forest300 : BW.plum300), tagHiText: BW.chalk50,
 };
 
 function BATeam() {
@@ -398,7 +399,7 @@ function BATeamCard({ m, tagColor }) {
                 <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: over ? c : T.num, fontWeight: 700, transition: `color 260ms ${ease}` }}>{m.k}</span>
                 <span style={{ display: "flex", gap: 6 }}>
                   {tags.map((t) => { const tc = tagColor(t); return (
-                    <span key={t} style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: over ? T.tagHiText : tc, background: over ? tc : "transparent", fontWeight: 700, padding: "4px 10px", border: `1px solid ${tc}`, borderRadius: 999, transition: `color 260ms ${ease}, background 260ms ${ease}` }}>{t}</span>
+                    <span key={t} style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: T.tagHiText, background: tc, fontWeight: 700, padding: "4px 10px", border: `1px solid ${tc}`, borderRadius: 999, transition: `color 260ms ${ease}, background 260ms ${ease}` }}>{t}</span>
                   ); })}
                 </span>
               </div>
