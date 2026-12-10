@@ -1,28 +1,100 @@
 /* global React, BW, SiteHeader, BW_CAPABILITIES */
 /* Capabilities — Hero + Pillars deep dive. */
 
-/* The pillar's figure object: floats gently on its own and tilts toward
-   the pointer on hover (its frame was enlarged ~10% to give it room). */
-function CapFigTilt({ children }) {
+/* The pillar's figure object. All three tilt toward the pointer on hover.
+   mode "rest" (things lying on the table: the journal, the coffee) sets the
+   object down as the section arrives, a little rotation settling out as it
+   lands with its shadow tightening, then turns it a few degrees as you
+   scroll past, shadow staying put underneath. mode "float" (the brain, a
+   specimen) bobs gently in the air. `steam` adds wisps off the coffee. */
+function CapFigTilt({ children, mode = "rest", steam = false }) {
   const ref = React.useRef(null);
   const [t, setT] = React.useState({ x: 0, y: 0, on: false });
   const still = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rest = mode === "rest";
+  const [landed, setLanded] = React.useState(still || !rest);
+  const [settled, setSettled] = React.useState(still || !rest);
+  const [turn, setTurn] = React.useState(0);
+
+  // set it down when it first comes into view
+  React.useEffect(() => {
+    if (landed) return undefined;
+    const el = ref.current;
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { setLanded(true); io.disconnect(); }
+    }, { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [landed]);
+  React.useEffect(() => {
+    if (!landed || settled) return undefined;
+    const tm = setTimeout(() => setSettled(true), 1250);
+    return () => clearTimeout(tm);
+  }, [landed, settled]);
+
+  // after it has settled, turn it a few degrees with the scroll
+  React.useEffect(() => {
+    if (!rest || still || !settled) return undefined;
+    let raf = 0;
+    const on = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = ref.current.getBoundingClientRect();
+        const k = ((r.top + r.height / 2) - window.innerHeight / 2) / window.innerHeight; // about -1..1 across the screen
+        setTurn(Math.max(-1, Math.min(1, k)) * 6);
+      });
+    };
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => { window.removeEventListener("scroll", on); cancelAnimationFrame(raf); };
+  }, [rest, still, settled]);
+
   const move = (e) => {
     if (still) return;
     const r = ref.current.getBoundingClientRect();
     setT({ x: (e.clientX - r.left) / r.width - 0.5, y: (e.clientY - r.top) / r.height - 0.5, on: true });
   };
+
+  const lift = rest && !landed;
+  const shadow = lift
+    ? "drop-shadow(-14px 42px 34px rgba(20,16,12,0.22))"
+    : `drop-shadow(${(-t.x * 18).toFixed(1)}px ${(16 - t.y * 10).toFixed(1)}px ${t.on ? 24 : 16}px rgba(20,16,12,${t.on ? 0.36 : 0.42}))`;
+  const place = rest
+    ? (landed ? `rotate(${turn.toFixed(2)}deg)` : "translate(-6%, 9%) rotate(-9deg) scale(1.05)")
+    : "none";
+  const placeTx = !rest ? "none" : settled ? "transform 260ms linear" : "transform 1150ms cubic-bezier(.2,1.3,.35,1), opacity 600ms ease";
+
   return (
     <div ref={ref} onMouseMove={move} onMouseLeave={() => setT({ x: 0, y: 0, on: false })} style={{ width: "100%", height: "100%", perspective: 900 }}>
       <div style={{ width: "100%", height: "100%", transform: `scale(${t.on ? 1.05 : 1}) rotateX(${(-t.y * 10).toFixed(2)}deg) rotateY(${(t.x * 12).toFixed(2)}deg)`, transition: t.on ? "transform 120ms ease-out" : "transform 700ms cubic-bezier(.2,.8,.2,1)", transformStyle: "preserve-3d" }}>
-        <div className="cap-fig-float" style={{ width: "100%", height: "100%", filter: `drop-shadow(${(-t.x * 18).toFixed(1)}px ${(18 - t.y * 10).toFixed(1)}px 22px rgba(20,16,12,0.35))`, transition: "filter 300ms ease" }}>
-          {children}
+        <div style={{ width: "100%", height: "100%", filter: shadow, transition: "filter 900ms cubic-bezier(.2,.8,.2,1)" }}>
+          <div className={rest ? "" : "cap-fig-float"} style={{ width: "100%", height: "100%", transform: rest ? place : undefined, opacity: lift ? 0 : 1, transition: placeTx }}>
+            <div style={{ position: "relative", height: "100%", aspectRatio: "1 / 1", maxWidth: "100%", margin: "0 auto" }}>
+              {children}
+              {steam && !still && (
+                <svg className="cap-steam" aria-hidden="true" viewBox="0 0 100 140" style={{ position: "absolute", left: "41%", top: "6%", width: "32%", height: "48%", overflow: "visible", pointerEvents: "none" }}>
+                  <path d="M50 138 C 38 118, 62 104, 48 86 S 40 54, 54 36" />
+                  <path d="M36 138 C 26 120, 46 108, 34 90 S 26 62, 38 44" />
+                  <path d="M64 138 C 74 120, 54 106, 66 88 S 74 58, 62 40" />
+                </svg>
+              )}
+            </div>
+          </div>
         </div>
       </div>
       <style>{`
         .cap-fig-float { animation: capFigFloat 7s ease-in-out infinite; }
         @keyframes capFigFloat { 0%, 100% { transform: translateY(0) rotate(-1.6deg); } 50% { transform: translateY(-12px) rotate(1.6deg); } }
-        @media (prefers-reduced-motion: reduce) { .cap-fig-float { animation: none; } }
+        .cap-steam path { fill: none; stroke: rgba(251,247,238,0.55); stroke-width: 5; stroke-linecap: round; filter: blur(3.5px); opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; animation: capSteam 5.4s ease-in-out infinite; }
+        .cap-steam path:nth-child(2) { animation-delay: 1.8s; }
+        .cap-steam path:nth-child(3) { animation-delay: 3.6s; }
+        @keyframes capSteam {
+          0% { opacity: 0; transform: translateY(14px) scaleX(.7); }
+          25% { opacity: .75; }
+          70% { opacity: .25; }
+          100% { opacity: 0; transform: translateY(-26px) scaleX(1.35); }
+        }
+        @media (prefers-reduced-motion: reduce) { .cap-fig-float, .cap-steam path { animation: none; } }
       `}</style>
     </div>
   );
@@ -305,10 +377,10 @@ function CapPillarSection({ pillar, idx }) {
                 BDW · 2026
               </Reveal>
 
-              {/* Object — wipes in on reveal, then drifts on parallax while in view */}
-              <Reveal kind="wipe" delay={80} style={{ position: "absolute", inset: "5% 0 11%", width: "100%", height: "84%", padding: "3% 2%", boxSizing: "border-box" }}>
-                <Parallax amount={48} style={{ width: "100%", height: "100%" }}>
-                  <CapFigTilt><img src={pillar.objectImg} alt={pillar.objectCap} style={{ width: "100%", height: "100%", objectFit: "contain", filter: pillar.surface === "forest" ? "sepia(0.55) saturate(0.5) hue-rotate(-10deg) brightness(1.18) contrast(0.92)" : "none", mixBlendMode: "normal" }} /></CapFigTilt>
+              {/* Object — the journal and coffee are set down on the table; the brain floats */}
+              <Reveal kind={pillar.surface === "forest" ? "wipe" : "fadeIn"} delay={80} style={{ position: "absolute", inset: "5% 0 11%", width: "100%", height: "84%", padding: "3% 2%", boxSizing: "border-box" }}>
+                <Parallax amount={pillar.surface === "forest" ? 48 : 0} style={{ width: "100%", height: "100%" }}>
+                  <CapFigTilt mode={pillar.surface === "forest" ? "float" : "rest"} steam={pillar.surface === "plum"}><img src={pillar.objectImg} alt={pillar.objectCap} style={{ width: "100%", height: "100%", objectFit: "contain", filter: pillar.surface === "forest" ? "sepia(0.55) saturate(0.5) hue-rotate(-10deg) brightness(1.18) contrast(0.92)" : "none", mixBlendMode: "normal" }} /></CapFigTilt>
                 </Parallax>
               </Reveal>
 
