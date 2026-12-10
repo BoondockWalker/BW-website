@@ -25,6 +25,10 @@
    measure but sit flush with the 1440 container instead of centring. */
 const BA_ALIGN = "0 auto 0 max(0px, calc((100% - 1440px) / 2))";
 
+/* Aqua Splash: the page's light accent. It carries the hero's italic,
+   the team headline, and the Continuity section's ground. */
+const BA_AQUA = "#97CBD1";
+
 const BA_INQUIRY_HREF = "contact.html?reason=brand-agent";
 
 /* ────────────────────────────────────────────────────────────────────
@@ -62,7 +66,7 @@ function BAHero() {
         <Reveal kind="rise" delay={120} as="h1" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: isWide ? "clamp(80px, 8.6vw, 140px)" : "clamp(56px, 12vw, 156px)", lineHeight: 0.88, letterSpacing: "-0.04em", margin: 0, color: BW.chalk50, maxWidth: 1180 }}>
           Your super-<br />
           intelligent<br />
-          <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "italic" }}>dream team.</em>
+          <em style={{ color: BA_AQUA, fontWeight: 400, fontStyle: "italic" }}>dream team.</em>
         </Reveal>
 
         <Reveal kind="rise" delay={300} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2.4vw, 22px)", lineHeight: 1.5, color: BW.chalk2, maxWidth: "52ch", margin: "44px 0 0" }}>
@@ -327,7 +331,7 @@ const BA_TEAM = [
    sections: deep teal ground, slightly lighter teal cards (the little Bobs
    read best on dark), and a pale teal accent in the headline. */
 const BA_TEAM_THEME = {
-  bg: "#1F3E45", texture: true, rail: BW.sky300, h: BW.chalk50, em: BW.sky300, body: BW.chalk2,
+  bg: "#1F3E45", texture: true, rail: BA_AQUA, h: BW.chalk50, em: BA_AQUA, body: BW.chalk2,
   card: "#2B5660", cardHi: "#336571", cardText: BW.chalk50, cardBody: BW.chalk2, cardBodyHi: BW.chalk50, num: BW.chalk3, mascotTone: "dark",
   tag: (t) => (t === "Brand" ? BW.clay300 : t === "Lab" ? "#8FC27A" : "#E3A0B8"), tagHiText: BW.ink,
 };
@@ -413,13 +417,7 @@ function BATeamCard({ m, tagColor }) {
 /* ────────────────────────────────────────────────────────────────────
    §03 · IT STAYS CURRENT
    ──────────────────────────────────────────────────────────────────── */
-/* §03 colour options while we choose (?mix=aqua | ochre | plum) */
-const BA_CONT_THEMES = {
-  plum:  { bg: BW.plum, tex: "rgba(20,16,12,0.08)", rail: BW.brass, h: BW.chalk50, em: BW.brass, body: BW.chalk2 },
-  aqua:  { bg: "#97CBD1", tex: "rgba(20,16,12,0.05)", rail: "#1F3E45", h: BW.inkH, em: "#1F5560", body: BW.ink2 },
-  ochre: { bg: "#D6A848", tex: "rgba(20,16,12,0.06)", rail: BW.ink, h: BW.ink, em: BW.chalk50, body: BW.ink2 },
-};
-const BA_CONT_THEME = BA_CONT_THEMES[(typeof window !== "undefined" && new URLSearchParams(window.location.search).get("mix")) || "aqua"] || BA_CONT_THEMES.aqua;
+const BA_CONT_THEME = { bg: BA_AQUA, tex: "rgba(20,16,12,0.05)", rail: "#1F3E45", h: BW.inkH, em: "#1F5560", body: BW.ink2 };
 
 function BAContinuity() {
   const C = BA_CONT_THEME;
