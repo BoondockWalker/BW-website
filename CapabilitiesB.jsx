@@ -24,7 +24,8 @@ function CapGrowthLoop() {
            light hands off round the loop. Base state is quiet; the
            lit keyframe brightens the top bar, lifts the numeral, and
            drags a glint across the bottom rule. */
-        .bdw-loop-step { position: relative; }
+        .bdw-loop-step { position: relative; transition: background-color 600ms ease; }
+        .bdw-loop-step.lit { background-color: #FBF7EE; }
         .bdw-loop-step .bdw-loop-bar   { transition: transform 420ms cubic-bezier(.2,.7,.2,1), filter 420ms; transform-origin: left; }
         .bdw-loop-step .bdw-loop-num   { transition: transform 420ms cubic-bezier(.2,.7,.2,1); }
         .bdw-loop-step .bdw-loop-arrow { transition: transform 420ms cubic-bezier(.2,.7,.2,1), opacity 420ms; }
@@ -36,7 +37,7 @@ function CapGrowthLoop() {
         .bdw-loop-step.lit .bdw-loop-bar   { transform: scaleX(1.18); filter: brightness(1.12) saturate(1.1); }
         .bdw-loop-step.lit .bdw-loop-num   { transform: translateY(-3px); }
         .bdw-loop-step.lit .bdw-loop-arrow { transform: translateX(6px); opacity: 1; }
-        .bdw-loop-step.lit .bdw-loop-glint { animation: bdw-loop-glint 900ms cubic-bezier(.4,0,.2,1) forwards; }
+        .bdw-loop-step .bdw-loop-glint { display: none; }
 
         @keyframes bdw-loop-glint {
           0%   { opacity: 0; transform: translateX(-30%); }
@@ -49,8 +50,8 @@ function CapGrowthLoop() {
         .bdw-loop-runner {
           position: absolute; top: -4px; left: 0; width: 8px; height: 8px;
           border-radius: 50%; background: currentColor;
-          box-shadow: 0 0 0 4px rgba(196, 74, 42, 0.14);
-          animation: bdw-loop-runner ${loopDur}ms linear infinite;
+          box-shadow: 0 0 0 4px rgba(20, 16, 12, 0.08);
+          margin-left: -4px;
           pointer-events: none;
         }
         @keyframes bdw-loop-runner {
@@ -64,6 +65,7 @@ function CapGrowthLoop() {
 
         @media (prefers-reduced-motion: reduce) {
           .bdw-loop-step, .bdw-loop-step .bdw-loop-bar, .bdw-loop-step .bdw-loop-num, .bdw-loop-step .bdw-loop-arrow { transition: none; transform: none; }
+          .bdw-loop-step.lit { background-color: transparent; }
           .bdw-loop-step .bdw-loop-glint, .bdw-loop-runner { animation: none; opacity: 0; }
         }
       `}</style>
@@ -93,12 +95,27 @@ function CapGrowthLoop() {
 /* LoopBand — the animated row. Keeps the active index in a state
    that ticks through the stations, which drives the `.lit` class. */
 function LoopBand({ steps, stepColors, isMobile, perStep, loopDur }) {
+  // One clock drives both the runner dot and the lit step, so the
+  // highlighted station is always the one the dot is crossing.
   const [lit, setLit] = React.useState(0);
+  const runner = React.useRef(null);
   React.useEffect(() => {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setLit(a => (a + 1) % steps.length), perStep);
-    return () => clearInterval(id);
-  }, [steps.length, perStep]);
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const t0 = performance.now();
+    let raf = 0, last = -1;
+    const tick = (now) => {
+      const t = (now - t0) % loopDur;
+      const i = Math.min(steps.length - 1, Math.floor(t / perStep));
+      if (runner.current) {
+        runner.current.style.left = `${(t / loopDur) * 100}%`;
+        runner.current.style.background = stepColors[i] || BW.clay;
+      }
+      if (i !== last) { last = i; setLit(i); }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [steps.length, perStep, loopDur]);
 
   return (
     <Reveal kind="cascade" delay={240} stagger={80} style={{
@@ -106,11 +123,10 @@ function LoopBand({ steps, stepColors, isMobile, perStep, loopDur }) {
       display: "grid",
       gridTemplateColumns: isMobile ? "1fr" : "repeat(5, 1fr)",
       gap: isMobile ? 16 : 0,
-      borderTop: `1.5px solid ${BW.ink}`,
-      borderBottom: `1.5px solid ${BW.ink}`,
+      borderTop: `1px solid ${BW.ruleL}`,
     }}>
       {/* The traveling runner — rides along the top rule; desktop only. */}
-      {!isMobile && <span aria-hidden className="bdw-loop-runner" />}
+      {!isMobile && <span aria-hidden ref={runner} className="bdw-loop-runner" />}
 
       {steps.map((s, i) => {
         const c = stepColors[i] || BW.clay;
