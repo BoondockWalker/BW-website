@@ -57,7 +57,7 @@ window.BW_GUIDE = {
     },
     {
       id: "brand-agent", title: "Brand Agent", href: "brand-agent.html",
-      blurb: "An AI agent that knows your brand, built from your foundation.",
+      blurb: "A team of AI specialists that knows your brand, built from your foundation.",
       line: "That's me, more or less. The Brand Agent page explains how an agent like me gets built from your brand foundation and kept current, and it answers the usual questions too.",
       keywords: ["brand agent", "agent", "ai agent", "bob", "chatbot", "chat bot", "assistant", "on call", "ai that knows our brand", "brand ai"],
     },
