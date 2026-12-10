@@ -416,8 +416,9 @@ const BA_PRACTICE_NOTE = {
   Brand: "Keeps everything sounding, looking and reading like you.",
   Demand: "Turns that brand into pipeline, from first click to signed deal.",
 };
-function BATeamRoster() {
+function BATeamRoster({ live = false }) {
   const isMobile = useMediaQuery("(max-width: 900px)");
+  const [grp, setGrp] = React.useState(null);
   const groups = ["Brand", "Demand"].map((t) => ({ t, col: t === "Brand" ? BW.clay : BW.plum, members: BA_TEAM.filter((m) => [].concat(m.tag)[0] === t) }));
   return (
     <section id="team" style={{ position: "relative", background: BW.chalk, color: BW.ink, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
@@ -430,19 +431,21 @@ function BATeamRoster() {
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: isMobile ? 56 : "clamp(40px, 5vw, 88px)" }}>
           {groups.map((g) => (
             <div key={g.t}>
-              <Reveal kind="rise" style={{ borderTop: `3px solid ${g.col}`, paddingTop: 18, marginBottom: 8 }}>
+              <Reveal kind="rise" style={{ borderTop: `3px solid ${g.col}`, paddingTop: 18, marginBottom: 8, cursor: live ? "default" : undefined }}>
+                <div onMouseEnter={() => live && setGrp(g.t)} onMouseLeave={() => live && setGrp(null)}>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 14, flexWrap: "wrap" }}>
                   <span style={{ fontFamily: BW.ffD, fontSize: "clamp(30px, 3vw, 40px)", color: g.col, letterSpacing: "-0.02em", lineHeight: 1 }}>{g.t}</span>
                   <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>{g.members.length} specialists</span>
                 </div>
                 <p style={{ fontFamily: BW.ffSerif, fontSize: 16, lineHeight: 1.5, color: BW.ink2, margin: "8px 0 0" }}>{BA_PRACTICE_NOTE[g.t]}</p>
+                </div>
               </Reveal>
               <Reveal kind="cascade" stagger={90}>
                 {g.members.map((m) => {
                   const { move = "wiggle", ...look } = BA_TEAM_BOB[m.k] || {};
                   return (
                     <div key={m.k}>
-                      <BARosterRow m={m} move={move} look={look} />
+                      <BARosterRow m={m} move={move} look={look} live={live} col={g.col} lit={live && grp === g.t} />
                     </div>
                   );
                 })}
@@ -454,17 +457,22 @@ function BATeamRoster() {
     </section>
   );
 }
-function BARosterRow({ m, move, look }) {
+function BARosterRow({ m, move, look, live = false, col, lit = false }) {
   const [hi, setHi] = React.useState(0);
+  const [over, setOver] = React.useState(false);
+  React.useEffect(() => { if (lit) setHi((n) => n + 1); }, [lit]);
+  const on = live && (over || lit);
+  const tint = col === BW.clay ? "rgba(196,74,42,0.07)" : "rgba(94,38,56,0.07)";
   return (
-    <div className="ba-ros-row" onMouseEnter={() => setHi((n) => n + 1)} style={{ display: "grid", gridTemplateColumns: "72px 1fr", gap: 18, alignItems: "start", padding: "22px 10px 22px 0", borderBottom: `1px solid ${BW.ruleL}` }}>
-      <div aria-hidden style={{ width: 80, marginLeft: -8, marginTop: -6 }}>
+    <div className="ba-ros-row" onMouseEnter={() => { setHi((n) => n + 1); setOver(true); }} onMouseLeave={() => setOver(false)}
+      style={{ display: "grid", gridTemplateColumns: "72px 1fr", gap: 18, alignItems: "start", padding: live ? "22px 14px 22px 10px" : "22px 10px 22px 0", borderBottom: `1px solid ${BW.ruleL}`, background: on ? tint : "transparent", boxShadow: on ? `inset 3px 0 0 ${col}` : "none", transition: "background 260ms ease, box-shadow 260ms ease" }}>
+      <div aria-hidden style={{ width: 80, marginLeft: -8, marginTop: -6, transform: on ? "translateX(6px) scale(1.12)" : "none", transformOrigin: "50% 80%", transition: "transform 380ms cubic-bezier(.2,.9,.3,1.25)" }}>
         <BAMascot role="bob" size={80} bites={false} glance action={move} actionKey={hi} {...look} />
       </div>
       <div>
         <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
-          <span style={{ fontFamily: BW.ffM, fontSize: 10.5, letterSpacing: "0.2em", color: BW.ink3, fontWeight: 700 }}>{m.k}</span>
-          <h3 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(21px, 1.9vw, 25px)", lineHeight: 1.12, letterSpacing: "-0.015em", margin: 0, color: BW.inkH }}>{m.role}</h3>
+          <span style={{ fontFamily: BW.ffM, fontSize: 10.5, letterSpacing: "0.2em", color: on ? col : BW.ink3, fontWeight: 700, transition: "color 260ms ease" }}>{m.k}</span>
+          <h3 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(21px, 1.9vw, 25px)", lineHeight: 1.12, letterSpacing: "-0.015em", margin: 0, color: on ? col : BW.inkH, transition: "color 260ms ease" }}>{m.role}</h3>
         </div>
         <p style={{ fontFamily: BW.ffSerif, fontSize: 15.5, lineHeight: 1.55, margin: "8px 0 0", color: BW.ink2 }}>{m.body}</p>
       </div>
@@ -615,6 +623,109 @@ function BATeamLineup() {
             ) : (
               <div className="ba-line-hint" style={{ display: "flex", justifyContent: "center", paddingTop: 30, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.chalk2, fontWeight: 700 }}>
                 {isMobile ? "Tap anyone to meet them" : "Roll over anyone to meet them"}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* C2 — Lineup split into the two practices: Brand on the left, Demand on
+   the right, each on its own coloured stretch of floor. Roll over a
+   practice name and that whole group steps up; roll over a person and
+   they step forward with their profile. */
+function BATeamLineupSplit() {
+  const isMobile = useMediaQuery("(max-width: 900px)");
+  const [cur, setCur] = React.useState(null);
+  const [grp, setGrp] = React.useState(null);
+  const [poke, setPoke] = React.useState({});
+  const av = isMobile ? 70 : 110;
+  const GAP = 56;
+  const groups = ["Brand", "Demand"].map((t) => ({ t, col: t === "Brand" ? BW.clay : BW.plum, members: BA_TEAM.map((m, i) => ({ m, i })).filter(({ m }) => [].concat(m.tag)[0] === t) }));
+  const pick = (i) => { setGrp(null); setCur(i); setPoke((p) => ({ ...p, [i]: (p[i] || 0) + 1 })); };
+  const pickGroup = (t) => {
+    setCur(null); setGrp(t);
+    setPoke((p) => { const n = { ...p }; BA_TEAM.forEach((m, i) => { if ([].concat(m.tag)[0] === t) n[i] = (n[i] || 0) + 1; }); return n; });
+  };
+  const m = cur === null ? null : BA_TEAM[cur];
+  const mg = m ? [].concat(m.tag)[0] : null;
+  const gi = mg === "Demand" ? 1 : 0;
+  const ci = m ? groups[gi].members.findIndex((x) => x.i === cur) : 0;
+  const caretLeft = isMobile ? `calc(${((ci + 0.5) / 4) * 100}% - 8px)` : `calc(${gi} * ((100% - ${GAP}px) / 2 + ${GAP}px) + ${(ci + 0.5) / 4} * ((100% - ${GAP}px) / 2) - 8px)`;
+  const g = grp ? groups.find((x) => x.t === grp) : null;
+  return (
+    <section id="team" style={{ position: "relative", background: "#1F3E45", color: BW.chalk50, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, overflow: "hidden" }}>
+      <div aria-hidden style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.035) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "screen", pointerEvents: "none" }} />
+      <style>{`
+        .ba-line-mem { transition: transform 420ms cubic-bezier(.2,.9,.3,1.25), opacity 320ms ease, filter 320ms ease; }
+        .ba-line-pop { animation: baLinePop 380ms cubic-bezier(.2,.9,.3,1.2) both; }
+        @keyframes baLinePop { from { opacity: 0; transform: translateY(-10px) scale(.97); } to { opacity: 1; transform: none; } }
+        .ba-line-hint { animation: baHint 2.4s ease-in-out infinite; }
+        @keyframes baHint { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+        .ba-grp-label { transition: opacity 260ms ease; }
+        .ba-grp-floor { transition: height 300ms ease, opacity 300ms ease; }
+        @media (prefers-reduced-motion: reduce) { .ba-line-mem { transition: opacity 200ms ease; } .ba-line-pop, .ba-line-hint { animation: none; } }
+      `}</style>
+      <div style={{ maxWidth: 1440, margin: "0 auto", position: "relative" }}>
+        <BATeamHead c={{ rail: BA_AQUA, h: BW.chalk50, em: BA_AQUA, body: BW.chalk2 }} />
+        <div onMouseLeave={() => { if (!isMobile) { setCur(null); setGrp(null); } }}>
+          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: isMobile ? 36 : GAP }}>
+            {groups.map((G) => {
+              const groupOn = grp === G.t || mg === G.t;
+              const groupDim = (grp && grp !== G.t) || (mg && mg !== G.t);
+              return (
+                <div key={G.t}>
+                  <button className="ba-grp-label" onMouseEnter={() => { if (!isMobile) pickGroup(G.t); }} onFocus={() => pickGroup(G.t)} onClick={() => pickGroup(G.t)}
+                    style={{ all: "unset", cursor: "pointer", display: "flex", alignItems: "baseline", gap: 12, marginBottom: 6, opacity: groupDim ? 0.45 : 1 }}>
+                    <span aria-hidden style={{ width: 12, height: 12, borderRadius: 3, background: G.col, boxShadow: "0 0 0 1px rgba(244,236,218,0.4)", alignSelf: "center" }} />
+                    <span style={{ fontFamily: BW.ffD, fontSize: "clamp(28px, 2.8vw, 38px)", lineHeight: 1, letterSpacing: "-0.02em", color: BW.chalk50 }}>{G.t}</span>
+                    <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.chalk3, fontWeight: 700 }}>{G.members.length} specialists</span>
+                  </button>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)" }}>
+                    {G.members.map(({ m: p, i }) => {
+                      const on = cur === i || (grp === G.t && cur === null);
+                      const lift = cur === i;
+                      const dim = (cur !== null && cur !== i) || (grp && grp !== G.t);
+                      const { move = "wiggle", ...look } = BA_TEAM_BOB[p.k] || {};
+                      return (
+                        <button key={p.k} onMouseEnter={() => { if (!isMobile && cur !== i) pick(i); }} onFocus={() => pick(i)} onClick={() => pick(i)} aria-label={`${p.role}: show profile`}
+                          style={{ all: "unset", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, paddingTop: isMobile ? 22 : 48 }}>
+                          <div className="ba-line-mem" style={{ transform: lift ? `translateY(${isMobile ? -6 : -16}px) scale(${isMobile ? 1.12 : 1.22})` : on ? "translateY(-6px) scale(1.06)" : dim ? "scale(.9)" : "none", opacity: dim ? 0.42 : 1, filter: dim ? "saturate(.6)" : "none", transformOrigin: "50% 90%", width: av, height: av - 8 }}>
+                            <BAMascot role="bob" size={av} tone="dark" bites={false} glance action={move} actionKey={poke[i] || 0} {...look} />
+                          </div>
+                          <span style={{ fontFamily: BW.ffM, fontSize: isMobile ? 8.5 : 10, letterSpacing: isMobile ? "0.12em" : "0.2em", textTransform: "uppercase", fontWeight: 700, color: lift ? BA_AQUA : dim ? "rgba(244,236,218,0.35)" : BW.chalk2, transition: "color 300ms ease", whiteSpace: "nowrap" }}>{BA_SHORT[p.k]}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {/* this practice's stretch of floor */}
+                  <div aria-hidden className="ba-grp-floor" style={{ height: groupOn ? 4 : 2, background: G.col, boxShadow: "0 0 0 0.5px rgba(244,236,218,0.25)", marginTop: 14, borderRadius: 2, opacity: groupDim ? 0.4 : 1 }} />
+                </div>
+              );
+            })}
+          </div>
+
+          <div style={{ position: "relative", minHeight: isMobile ? 230 : 190, marginTop: 22 }} aria-live="polite">
+            {m ? (
+              <div key={m.k} className="ba-line-pop" style={{ position: "relative", background: BW.chalk50, color: BW.ink, borderRadius: 18, padding: isMobile ? "22px 20px" : "26px 32px", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "auto 1fr 1.3fr", gap: isMobile ? 10 : "0 32px", alignItems: "start", boxShadow: "0 30px 60px -30px rgba(0,0,0,0.6)", borderTop: `4px solid ${mg === "Brand" ? BW.clay : BW.plum}` }}>
+                <span aria-hidden style={{ position: "absolute", top: -12, left: caretLeft, width: 16, height: 16, background: mg === "Brand" ? BW.clay : BW.plum, transform: "rotate(45deg)", borderRadius: 3, display: isMobile && gi === 0 ? "none" : "block" }} />
+                <span style={{ fontFamily: BW.ffD, fontSize: isMobile ? 44 : 64, lineHeight: 0.85, color: "transparent", WebkitTextStroke: `1.25px ${mg === "Brand" ? BW.clay : BW.plum}`, letterSpacing: "-0.04em" }}>{m.k}</span>
+                <div>
+                  <span style={{ display: "inline-block", fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.chalk50, background: mg === "Brand" ? BW.clay : BW.plum, fontWeight: 700, padding: "4px 10px", borderRadius: 999, marginBottom: 10 }}>{mg}</span>
+                  <h3 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: isMobile ? 26 : "clamp(28px, 2.6vw, 38px)", lineHeight: 1.04, letterSpacing: "-0.02em", margin: 0, color: BW.inkH }}>{m.role}</h3>
+                </div>
+                <p style={{ fontFamily: BW.ffSerif, fontSize: isMobile ? 16 : 17.5, lineHeight: 1.55, margin: "4px 0 0", color: BW.ink2 }}>{m.body}</p>
+              </div>
+            ) : g ? (
+              <div key={g.t} className="ba-line-pop" style={{ paddingTop: 18, textAlign: isMobile ? "left" : (g.t === "Brand" ? "left" : "right") }}>
+                <div style={{ fontFamily: BW.ffD, fontSize: "clamp(24px, 2.4vw, 32px)", lineHeight: 1.2, color: BW.chalk50, letterSpacing: "-0.015em" }}>{BA_PRACTICE_NOTE[g.t]}</div>
+                <div style={{ marginTop: 10, fontFamily: BW.ffM, fontSize: 10.5, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.chalk3, fontWeight: 700 }}>{g.members.map(({ m: p }) => BA_SHORT[p.k]).join(" · ")}</div>
+              </div>
+            ) : (
+              <div className="ba-line-hint" style={{ display: "flex", justifyContent: "center", paddingTop: 30, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.chalk2, fontWeight: 700, textAlign: "center" }}>
+                {isMobile ? "Tap a practice or anyone in it" : "Roll over a practice, or anyone in it"}
               </div>
             )}
           </div>
@@ -928,7 +1039,7 @@ function BrandAgentPage() {
       <style>{BA_MOTION_CSS}</style>
       <BAHero />
       <BAProblem />
-      {BA_TEAM_VARIANT === "roster" ? <BATeamRoster /> : BA_TEAM_VARIANT === "spotlight" ? <BATeamSpotlight /> : BA_TEAM_VARIANT === "lineup" ? <BATeamLineup /> : <BATeam />}
+      {BA_TEAM_VARIANT === "roster" ? <BATeamRoster /> : BA_TEAM_VARIANT === "spotlight" ? <BATeamSpotlight /> : BA_TEAM_VARIANT === "lineup" ? <BATeamLineup /> : BA_TEAM_VARIANT === "lineup2" ? <BATeamLineupSplit /> : BA_TEAM_VARIANT === "roster2" ? <BATeamRoster live /> : <BATeam />}
       <BAContinuity />
       <BAExtend />
       <BAFit />
