@@ -58,6 +58,14 @@ function SiteGuide() {
   const [open, setOpen] = React.useState(false);
   const [q, setQ] = React.useState("");
   const [answer, setAnswer] = React.useState(null); // { line, results, asked }
+  const panelRef = React.useRef(null);
+  // A new answer lands at the top of the panel, but the eye is down at the
+  // chips; bring the panel back to the top so the answer is in view.
+  React.useEffect(() => {
+    if (!answer || !panelRef.current) return;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    panelRef.current.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  }, [answer]);
   const [mood, setMood] = React.useState({ expr: "neutral", action: null, n: 0 });
   const [hidden, setHidden] = React.useState(false);
   const inputRef = React.useRef(null);
@@ -130,25 +138,27 @@ function SiteGuide() {
   const mono = { fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 700 };
 
   const panel = open && (
-    <div id={panelId} role="dialog" aria-label="Ask Bob, the site guide" style={{ width: W, maxHeight: isNarrow ? "68vh" : "min(560px, 72vh)", overflowY: "auto", background: BW.chalk50, border: `1.5px solid ${BW.ink}`, boxShadow: "6px 6px 0 rgba(20,16,12,0.12)", padding: "16px 16px 14px", position: "relative", animation: "bobGuideIn 220ms ease-out" }}>
+    <div ref={panelRef} id={panelId} role="dialog" aria-label="Ask Bob, the site guide" style={{ width: W, maxHeight: isNarrow ? "68vh" : "min(560px, 72vh)", overflowY: "auto", background: BW.chalk50, border: `1.5px solid ${BW.ink}`, boxShadow: "6px 6px 0 rgba(20,16,12,0.12)", padding: "16px 16px 14px", position: "relative", animation: "bobGuideIn 220ms ease-out" }}>
       <div style={{ ...mono, color: BW.clay, marginBottom: 8, paddingRight: 28 }}>Bob · Site guide</div>
       <button onClick={closePanel} aria-label="Close Bob's guide" style={{ position: "absolute", top: 8, right: 8, width: 32, height: 32, border: 0, background: "transparent", color: BW.ink3, fontSize: 20, lineHeight: 1, cursor: "pointer" }}>×</button>
 
       {answer && answer.asked && !answer.preset && <div style={{ fontFamily: BW.ffG, fontSize: 13, color: BW.ink3 || "rgba(20,16,12,0.6)", margin: "0 0 6px" }}>You asked: “{answer.asked}”</div>}
-      <p aria-live="polite" key={answer ? answer.asked + answer.line : "hello"} style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 17, lineHeight: 1.32, margin: "0 0 12px", color: BW.inkH, letterSpacing: "-0.01em", animation: "bobGuideLine 360ms ease-out" }}>
+      <div key={answer ? "a:" + answer.asked + answer.line : "hello"} className={answer ? "bob-guide-answer" : undefined}>
+      <p aria-live="polite" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 17, lineHeight: 1.32, margin: "0 0 12px", color: BW.inkH, letterSpacing: "-0.01em", animation: "bobGuideLine 360ms ease-out" }}>
         {answer ? answer.line : G.greeting}
       </p>
 
       {answer && answer.results.length > 0 && (
         <div style={{ display: "flex", flexDirection: "column", gap: 8, margin: "0 0 14px" }}>
-          {answer.results.map((d) => (
-            <a key={d.id} href={d.href} className="bob-guide-link" style={{ display: "block", textDecoration: "none", color: BW.ink, border: `1px solid ${BW.ink2 || "rgba(20,16,12,0.25)"}`, background: "#fff", padding: "10px 12px" }}>
+          {answer.results.map((d, i) => (
+            <a key={d.id} href={d.href} className="bob-guide-link" style={{ animation: `bobGuideIn 420ms ${120 + i * 90}ms cubic-bezier(.2,.8,.2,1) both`, display: "block", textDecoration: "none", color: BW.ink, border: `1px solid ${BW.ink2 || "rgba(20,16,12,0.25)"}`, background: "#fff", padding: "10px 12px" }}>
               <span style={{ display: "flex", justifyContent: "space-between", gap: 8, fontFamily: BW.ffG, fontSize: 14, fontWeight: 700 }}>{d.title}<span aria-hidden style={{ color: BW.clay }}>→</span></span>
               <span style={{ display: "block", fontFamily: BW.ffSerif, fontSize: 14, lineHeight: 1.4, color: BW.ink3 || "rgba(20,16,12,0.65)", marginTop: 2 }}>{d.blurb}</span>
             </a>
           ))}
         </div>
       )}
+      </div>
 
       <form onSubmit={submit} style={{ display: "flex", border: `1.5px solid ${BW.ink}`, background: "#fff", margin: "0 0 12px" }}>
         <label htmlFor="bob-guide-q" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Ask Bob where to find something</label>
@@ -168,7 +178,7 @@ function SiteGuide() {
 
   return (
     <div style={{ position: "fixed", right: isNarrow ? 8 : 16, bottom: isNarrow ? 4 : 8, zIndex: 9000, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 0, pointerEvents: "none", transition: "opacity 240ms ease, transform 240ms ease", opacity: hidden && !open ? 0 : 1, transform: hidden && !open ? "translateY(16px)" : "none", visibility: hidden && !open ? "hidden" : "visible" }}>
-      <style>{"@keyframes bobGuideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes bobGuideLine{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}.bob-guide-link:hover{border-color:#14100C!important}.bob-guide-chip:hover{background:#14100C!important;color:#FBF7EE!important}.bob-guide-btn:focus-visible{outline:2px solid #C8962B;outline-offset:2px;border-radius:50%}@media (prefers-reduced-motion: reduce){@keyframes bobGuideIn{from{opacity:1}to{opacity:1}}@keyframes bobGuideLine{from{opacity:1}to{opacity:1}}}"}</style>
+      <style>{"@keyframes bobGuideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes bobGuideLine{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}.bob-guide-answer{margin:-8px -10px 0;padding:8px 10px 0;border-radius:6px;animation:bobGuideFlash 1600ms ease-out}@keyframes bobGuideFlash{0%{background:rgba(200,150,43,0);box-shadow:inset 3px 0 0 rgba(196,74,42,0)}15%{background:rgba(200,150,43,.18);box-shadow:inset 3px 0 0 #C44A2A}100%{background:rgba(200,150,43,0);box-shadow:inset 3px 0 0 rgba(196,74,42,0)}}.bob-guide-link:hover{border-color:#14100C!important}.bob-guide-chip:hover{background:#14100C!important;color:#FBF7EE!important}.bob-guide-btn:focus-visible{outline:2px solid #C8962B;outline-offset:2px;border-radius:50%}@media (prefers-reduced-motion: reduce){.bob-guide-answer{animation:none}@keyframes bobGuideIn{from{opacity:1}to{opacity:1}}@keyframes bobGuideLine{from{opacity:1}to{opacity:1}}}"}</style>
       {panel && <div style={{ pointerEvents: "auto", marginBottom: -6, marginRight: isNarrow ? 4 : 8 }}>{panel}</div>}
       <button ref={btnRef} className="bob-guide-btn" onClick={open ? closePanel : openPanel} aria-expanded={open} aria-controls={panelId}
         aria-label={open ? "Close Bob's guide" : "Ask Bob, the site guide, where to find something"} title={open ? undefined : "Ask Bob"}
