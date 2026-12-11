@@ -56,8 +56,8 @@ const BW_LAB = {
 
   production: {
     eyebrow: "§04 / In production",
-    title: "What's running today.",
-    italic: "Quietly, for clients.",
+    title: "What's running",
+    italic: "quietly for clients.",
     standfirst: "Successful outputs of the Lab. Each one started as a hypothesis, cleared its kill criteria, and shipped into the client operation it was built for — where it's been running quietly ever since.",
     items: [
       {
