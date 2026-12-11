@@ -191,6 +191,12 @@ window.BW_GUIDE = {
 
     // ——— The bureau ———
     {
+      id: "backstory", title: "The backstory", href: "backstory.html",
+      blurb: "Where the name comes from: an engineer, a heavy boat and two lakes.",
+      line: "The name comes from a machine a retired engineer built to walk his fishing boat between two lakes. The backstory page tells it properly.",
+      keywords: ["backstory", "name", "why boondock", "boondock walker name", "where does the name", "origin", "story", "history of the name", "what is a boondock walker", "boondocks"],
+    },
+    {
       id: "about", title: "About", href: "about.html",
       blurb: "Who we are, how the bureau is built and the codes we work by.",
       line: "The About page covers who we are, how the bureau is set up and the codes we work by. We've been at it in Cleveland since 2007.",
