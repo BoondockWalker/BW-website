@@ -279,6 +279,7 @@ function V3Footer() {
             <div style={{ marginTop: 22, display: "flex", gap: 18, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.chalk2, fontWeight: 700 }}>
               <span>41.49°N</span><span>·</span><span>81.69°W</span><span>·</span><span>Cleveland, OH</span>
             </div>
+            <img src="assets/hubspot-partner-badge.webp" alt="HubSpot Solutions Partner Program badge" width="64" height="63" style={{ display: "block", marginTop: 24, width: 64, height: "auto" }} />
           </div>
           {[
             // Each column: [heading, [{ label, href, external? }]].
