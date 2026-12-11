@@ -147,7 +147,6 @@ const BW_CAPABILITIES = {
           "AI Ops Playbooks",
           "Model Selection & Eval",
           "Internal AI Training",
-          "First-Party Data Strategy",
           "CRM Segmentation & Personalisation",
           "Workflow Automation",
           "AI-Assisted Research",
