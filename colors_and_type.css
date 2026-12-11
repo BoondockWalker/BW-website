@@ -86,6 +86,17 @@ h1 em, h2 em, h3 em { font-variation-settings: "opsz" 60; }
    down to Light 226 instead of rendering the intended 700. */
 h1[style*="Fraunces"], h2[style*="Fraunces"] { font-variation-settings: "opsz" 60, "SOFT" 30, "wght" 550 !important; font-weight: 550 !important; }
 
+/* Display headlines: no widows, no colliding lines.
+   - text-wrap: pretty keeps a single word from dropping onto its own last
+     line (where widening the headline isn't enough).
+   - Very tight inline leading (under 0.96) let descenders on one line hit
+     ascenders on the next. Lift those to 1, leave 0.96–0.98 alone. */
+h1[style*="Fraunces"], h2[style*="Fraunces"] { text-wrap: pretty; }
+h1[style*="Fraunces"][style*="line-height: 0.8"],
+h2[style*="Fraunces"][style*="line-height: 0.8"],
+h1[style*="Fraunces"][style*="line-height: 0.9"]:not([style*="line-height: 0.96"]):not([style*="line-height: 0.98"]),
+h2[style*="Fraunces"][style*="line-height: 0.9"]:not([style*="line-height: 0.96"]):not([style*="line-height: 0.98"]) { line-height: 1 !important; }
+
 :root {
   /* ---------- Color: Ink (deep warm-black foundation) ---------- */
   --bw-ink-900: #0C0907;        /* deepest */

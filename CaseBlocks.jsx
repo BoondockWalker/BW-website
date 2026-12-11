@@ -856,7 +856,7 @@ function PullquoteBlock({ block }) {
               <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 200, lineHeight: 0.5, color: BW.clay, fontWeight: 400, marginBottom: 8, opacity: 0.85 }}>"</div>
             </Reveal>
             <Reveal kind="wipeUp" delay={150} threshold={0.15}>
-              <p style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: "clamp(28px, 3.4vw, 46px)", lineHeight: 1.22, fontWeight: 300, fontVariationSettings: '"wght" 300', letterSpacing: "-0.02em", color: fg, margin: "0 0 48px", maxWidth: "30ch" }}>
+              <p style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: "clamp(28px, 3.4vw, 46px)", lineHeight: 1.22, fontWeight: 200, fontVariationSettings: '"wght" 200', letterSpacing: "-0.02em", color: fg, margin: "0 0 48px", maxWidth: "30ch" }}>
                 {quote}
               </p>
             </Reveal>
@@ -1255,17 +1255,17 @@ function CaseToc({ blocks }) {
       <li key={it.id}>
         <a href={`#${it.id}`} onClick={onNav} style={{
           display: "grid",
-          gridTemplateColumns: "36px 1fr",
-          gap: 10,
+          gridTemplateColumns: "56px 1fr",
+          gap: 8,
           alignItems: "baseline",
           textDecoration: "none",
-          padding: "8px 0 8px 10px",
+          padding: "8px 0 8px 2px",
           borderLeft: `2px solid ${active ? BW.clay : "transparent"}`,
           transition: "border-color .14s ease",
         }}>
           <span style={{
-            fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.18em", fontWeight: 700,
-            color: active ? BW.clay : BW.ink3,
+            fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.14em", fontWeight: 700,
+            color: active ? BW.clay : BW.ink3, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
           }}>{it.num}</span>
           <span style={{
             fontFamily: BW.ffG, fontSize: 13, lineHeight: 1.35,
@@ -1286,7 +1286,7 @@ function CaseToc({ blocks }) {
         right: 20,
         zIndex: 40,
         maxHeight: "calc(100vh - 180px)",
-        width: 208,
+        width: 224,
         overflow: "auto",
         padding: "16px 14px 18px",
         background: "rgba(251,247,238,0.92)",

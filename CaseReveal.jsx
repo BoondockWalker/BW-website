@@ -197,3 +197,52 @@ function MaskWords({ text, stagger = 60, style, lineHeight = 0.9 }) {
 }
 
 Object.assign(window, { useReveal, Reveal, CountUp, Parallax, MaskWords });
+
+/* No widows in display headlines. After layout (and on resize), any Fraunces
+   h1/h2 whose last line would hold a single word gets its last two words glued
+   with a non-breaking space, so a short line never sits alone. Headlines with
+   deliberate <br>s or block-level parts are left as designed. */
+(function bwNoWidows() {
+  if (typeof window === "undefined" || window.__bwNoWidows) return;
+  window.__bwNoWidows = true;
+  const NBSP = " ";
+  const fix = (h) => {
+    if (h.querySelector("br")) return;
+    if ([...h.querySelectorAll("*")].some((c) => getComputedStyle(c).display === "block")) return;
+    // Find the last whitespace run that separates two words.
+    const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+    const texts = [];
+    while (walker.nextNode()) texts.push(walker.currentNode);
+    for (let i = texts.length - 1; i >= 0; i--) {
+      const t = texts[i];
+      const trimmedEnd = t.data.replace(/\s+$/, "");
+      const idx = trimmedEnd.search(/\s(?=\S*$)/);
+      const before = texts.slice(0, i).some((x) => /\S/.test(x.data)) || /\S\s+\S/.test(trimmedEnd);
+      if (idx > 0 && /\S/.test(trimmedEnd.slice(0, idx))) {
+        t.data = trimmedEnd.slice(0, idx) + NBSP + trimmedEnd.slice(idx + 1) + t.data.slice(trimmedEnd.length);
+        return;
+      }
+      if (/^\s+$/.test(t.data) && before) { t.data = NBSP; return; }
+      // The gap sits at the start of this node (e.g. " vendors." after an <em>).
+      if (idx === 0 && before) { t.data = NBSP + t.data.replace(/^\s+/, ""); return; }
+      if (/\S/.test(t.data)) continue;
+    }
+  };
+  let raf = 0;
+  const run = () => {
+    raf = 0;
+    document.querySelectorAll("h1, h2").forEach((h) => {
+      if (!/Fraunces/.test(h.getAttribute("style") || "")) return;
+      if (h.textContent.trim().split(/\s+/).length < 4) return;
+      fix(h);
+    });
+  };
+  const schedule = () => { if (!raf) raf = requestAnimationFrame(run); };
+  const start = () => {
+    [400, 1200, 2500].forEach((ms) => setTimeout(schedule, ms));
+    const mo = new MutationObserver(schedule);
+    mo.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener("resize", schedule);
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
