@@ -19,7 +19,6 @@ const BW_LAB = {
   thesis: {
     eyebrow: "§02 / Why the Lab exists",
     title: "We build the tools inside our clients' marketing programs.",
-    italic: "The same team that writes the strategy writes the code.",
     standfirst: "A model that scores leads against real sales conversations. An agent that triages inbound like someone who's been on the account for a year. An engine that drafts content in the client's actual voice. Each one lives inside a client's marketing program — not a separate pilot, not a demo, not a SaaS subscription they renew once and forget. Same bureau writes the brand foundation, the strategy, and the code. Same week the problem lands, the first version ships.",
     columns: [
       {
@@ -42,8 +41,8 @@ const BW_LAB = {
 
   rules: {
     eyebrow: "§03 / How the Lab runs",
-    title: "Discipline, not theatre.",
-    italic: "Six house rules.",
+    title: "Six",
+    italic: "house rules.",
     standfirst: "Every Lab engagement runs the same way. Same shape, same shape of bill, same exit. The rules exist because the alternative — an open-ended pilot with no kill criterion — is how agencies waste a year of a client's budget proving nothing.",
     items: [
       { n: "01", head: "Two-week timebox", body: "Every experiment ships, parks, or dies within a fortnight. Anything that wants longer becomes a production engagement with a different shape." },
@@ -57,8 +56,8 @@ const BW_LAB = {
 
   production: {
     eyebrow: "§04 / In production",
-    title: "What's running today.",
-    italic: "Quietly, for clients.",
+    title: "What's running",
+    italic: "quietly for clients.",
     standfirst: "Successful outputs of the Lab. Each one started as a hypothesis, cleared its kill criteria, and shipped into the client operation it was built for — where it's been running quietly ever since.",
     items: [
       {
@@ -115,7 +114,7 @@ const BW_LAB = {
     eyebrow: "§05 / Specimens",
     title: "On the bench.",
     italic: "Hypotheses in motion.",
-    standfirst: "Experiments in flight or recently concluded. We publish the parked ones too — a Lab page that only shows winners isn't a Lab page, it's a brochure.",
+    standfirst: "Experiments in flight or recently concluded. We publish the parked ones too.",
     legend: [
       { key: "shipped", label: "Shipped", color: "forest" },
       { key: "trial", label: "In trial", color: "brass" },
@@ -170,7 +169,7 @@ const BW_LAB = {
 
   receipts: {
     eyebrow: "§06 / Receipts",
-    title: "Numbers we can name.",
+    title: "",
     italic: "Where the Lab has moved a meter.",
     stats: [
       { v: "60s", k: "Inbound time-to-first-touch with the triage agent in production", c: "forest" },
@@ -188,8 +187,8 @@ const BW_LAB = {
     eyebrow: "§07 / Start",
     title: "Bring us a hypothesis.",
     italic: "We'll ship it.",
-    after: "Two weeks. Fixed fee.",
-    body: "Tell us the question you'd ask if you weren't sure it was askable yet. We'll come back with a working experiment, a kill criterion, and an honest answer — whether or not it becomes anything more.",
+    after: "",
+    body: "Tell us the question you'd ask if you weren't sure it was askable yet. Within two weeks, for a fixed fee agreed up front, we'll come back with a working experiment, a kill criterion and an honest answer, whether or not it becomes anything more.",
   },
 };
 
