@@ -99,6 +99,24 @@ function BpSun({ style }) {
 
 /* Water drops running down the glass. Built in CSS so they stay crisp;
    backdrop-filter gives them a little refraction. */
+/* Three drip patterns: rest a while, then roll down in fits and starts, pause
+   partway, roll on, fade at the bottom, and form again at the top. */
+const BP_DRIP_PATTERNS = [
+  // [percent of the loop, fraction of the fall]
+  [[0, 0], [26, 0], [31, 0.14], [40, 0.18], [47, 0.55], [60, 0.6], [74, 1]],
+  [[0, 0], [12, 0], [17, 0.22], [24, 0.25], [30, 0.62], [46, 0.66], [52, 1]],
+  [[0, 0], [38, 0], [42, 0.1], [50, 0.12], [55, 0.34], [62, 0.37], [68, 0.8], [72, 0.82], [78, 1]],
+];
+function bpDripKeyframes() {
+  return BP_DRIP_PATTERNS.map((stops, k) => {
+    const end = stops[stops.length - 1][0];
+    const drip = stops.map(([t, f]) => `${t}% { transform: translateY(calc(var(--fall) * ${f})); }`).join(" ");
+    const trail = stops.map(([t, f]) => `${t}% { transform: scaleY(${f}); }`).join(" ");
+    return `@keyframes bpDrip${k} { 0% { opacity: 0; } 4% { opacity: 1; } ${drip} ${Math.min(end + 8, 96)}% { opacity: 1; transform: translateY(var(--fall)); } ${Math.min(end + 16, 99)}%, 100% { opacity: 0; transform: translateY(var(--fall)); } }\n` +
+      `@keyframes bpTrail${k} { 0% { opacity: 0; } ${stops[1][0]}% { opacity: 0; } ${stops[1][0] + 1}% { opacity: 1; } ${trail} ${Math.min(end + 10, 97)}% { opacity: 0.8; transform: scaleY(1); } 100% { opacity: 0; transform: scaleY(1); } }`;
+  }).join("\n");
+}
+
 const BP_DROP_CSS = `
 .bp-drop { position: absolute; border-radius: 48% 48% 50% 50% / 40% 40% 60% 60%;
   background:
@@ -108,48 +126,32 @@ const BP_DROP_CSS = `
   box-shadow: 0 3px 3px -1px rgba(20,16,12,0.32), 0 0 0 0.5px rgba(20,16,12,0.12);
   -webkit-backdrop-filter: blur(1.4px) brightness(1.14) contrast(1.25) saturate(1.2);
   backdrop-filter: blur(1.4px) brightness(1.14) contrast(1.25) saturate(1.2); }
-.bp-drop-run { position: absolute; animation-name: bpDrip; animation-iteration-count: infinite; animation-timing-function: linear; }
+.bp-drop-run { position: absolute; animation-iteration-count: infinite; animation-timing-function: linear; }
+/* The trail is just a faint wet streak: soft, narrow, broken up in places,
+   and it dries off after the drop has passed. */
 .bp-drop-trail { position: absolute; transform-origin: 50% 0; border-radius: 999px;
-  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 55%, rgba(255,255,255,0.22) 100%);
-  box-shadow: inset 1px 0 0 rgba(20,16,12,0.05), inset -1px 0 0 rgba(20,16,12,0.05);
-  -webkit-backdrop-filter: blur(0.8px) brightness(1.08); backdrop-filter: blur(0.8px) brightness(1.08);
-  animation-name: bpTrail; animation-iteration-count: infinite; animation-timing-function: linear; }
-@keyframes bpDrip {
-  0%, 28% { transform: translateY(0); opacity: 0; }
-  31% { opacity: 1; }
-  36% { transform: translateY(calc(var(--fall) * 0.12)); }
-  48% { transform: translateY(calc(var(--fall) * 0.16)); }
-  56% { transform: translateY(calc(var(--fall) * 0.52)); }
-  70% { transform: translateY(calc(var(--fall) * 0.58)); }
-  82% { transform: translateY(var(--fall)); opacity: 1; }
-  92%, 100% { transform: translateY(var(--fall)); opacity: 0; }
-}
-@keyframes bpTrail {
-  0%, 30% { transform: scaleY(0); opacity: 0; }
-  31% { opacity: 1; }
-  36% { transform: scaleY(0.12); }
-  48% { transform: scaleY(0.16); }
-  56% { transform: scaleY(0.52); }
-  70% { transform: scaleY(0.58); }
-  82% { transform: scaleY(1); opacity: 0.9; }
-  100% { transform: scaleY(1); opacity: 0; }
-}
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.07) 45%, rgba(255,255,255,0.13) 100%);
+  filter: blur(0.8px);
+  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 22px, rgba(0,0,0,0.35) 22px 27px, #000 27px 41px, rgba(0,0,0,0.15) 41px 46px);
+  mask-image: repeating-linear-gradient(to bottom, #000 0 22px, rgba(0,0,0,0.35) 22px 27px, #000 27px 41px, rgba(0,0,0,0.15) 41px 46px);
+  animation-iteration-count: infinite; animation-timing-function: linear; }
+${bpDripKeyframes()}
 @media (prefers-reduced-motion: reduce) { .bp-drop-run, .bp-drop-trail { animation: none !important; } .bp-drop-trail { display: none; } .bp-drop-run { opacity: 1 !important; } }
 `;
 
 function BpDrops({ count = 14, seed = 1, running = true, top = 0, height = 60 }) {
   const rnd = (i, k) => { const x = Math.sin(seed * 97.13 + i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
   const drops = React.useMemo(() => Array.from({ length: count }, (_, i) => ({
-    x: 3 + rnd(i, 1) * 94, y: top + rnd(i, 2) * height, s: 9 + rnd(i, 3) * 17, dur: 8 + rnd(i, 4) * 9,
-    delay: -rnd(i, 5) * 14, fall: 8 + rnd(i, 6) * 18, moving: rnd(i, 7) > 0.4,
+    x: 3 + rnd(i, 1) * 94, y: top + rnd(i, 2) * height, s: 9 + rnd(i, 3) * 17, dur: 11 + rnd(i, 4) * 12,
+    delay: -rnd(i, 5) * 20, fall: 8 + rnd(i, 6) * 22, moving: rnd(i, 7) > 0.1, k: Math.floor(rnd(i, 8) * 3),
   })), [count, seed, top, height]);
   const play = running ? "running" : "paused";
   return (
     <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 6, overflow: "hidden" }}>
       {drops.map((d, i) => (
         <React.Fragment key={i}>
-          {d.moving && <div className="bp-drop-trail" style={{ left: `calc(${d.x}% + ${d.s * 0.32}px)`, top: `calc(${d.y}% + ${d.s * 0.5}px)`, width: d.s * 0.26, height: `${d.fall}vh`, animationDuration: `${d.dur}s`, animationDelay: `${d.delay}s`, animationPlayState: play }} />}
-          <div className={d.moving ? "bp-drop-run" : ""} style={{ position: "absolute", left: `${d.x}%`, top: `${d.y}%`, "--fall": `${d.fall}vh`, animationDuration: `${d.dur}s`, animationDelay: `${d.delay}s`, animationPlayState: play }}>
+          {d.moving && <div className="bp-drop-trail" style={{ left: `calc(${d.x}% + ${d.s * 0.38}px)`, top: `calc(${d.y}% + ${d.s * 0.55}px)`, width: Math.max(2, d.s * 0.2), height: `${d.fall}vh`, animationName: `bpTrail${d.k}`, animationDuration: `${d.dur}s`, animationDelay: `${d.delay}s`, animationPlayState: play }} />}
+          <div className={d.moving ? "bp-drop-run" : ""} style={{ position: "absolute", left: `${d.x}%`, top: `${d.y}%`, "--fall": `${d.fall}vh`, animationName: d.moving ? `bpDrip${d.k}` : "none", animationDuration: `${d.dur}s`, animationDelay: `${d.delay}s`, animationPlayState: play }}>
             <div className="bp-drop" style={{ position: "relative", width: d.s, height: d.s * 1.15 }} />
           </div>
         </React.Fragment>
