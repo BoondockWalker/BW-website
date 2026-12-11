@@ -5,15 +5,15 @@
 
    Type: bold horizontal Fraunces headlines with one phrase dropped into a clay
    slab, Space Grotesk chapter tags, Copernicus captions with marker highlights.
-   No angled type. */
+   No angled type. Objects run big and often bleed off the edges. */
 
 const BP_IMG = "assets/backstory/";
 
 /* Progress of a section as it passes through the viewport (0 → 1), or across
-   its pinned scroll when `pinned` is set. */
+   its pinned scroll when `pinned` is set. Also reports the section's height. */
 function useBpProgress(pinned) {
   const ref = React.useRef(null);
-  const [state, setState] = React.useState({ p: 0, vw: 1440, vh: 900 });
+  const [state, setState] = React.useState({ p: 0, vw: 1440, vh: 900, h: 900, on: false });
   React.useEffect(() => {
     let raf = 0;
     const update = () => {
@@ -21,15 +21,16 @@ function useBpProgress(pinned) {
       const el = ref.current;
       if (!el) return;
       const r = el.getBoundingClientRect();
-      const vh = window.innerHeight;
+      const vh = window.innerHeight, vw = window.innerWidth;
       const p = pinned ? bbClamp(-r.top / Math.max(1, r.height - vh)) : bbClamp((vh - r.top) / (vh + r.height));
-      setState((s) => (Math.abs(s.p - p) < 0.0005 && s.vw === window.innerWidth && s.vh === vh ? s : { p, vw: window.innerWidth, vh }));
+      const on = r.top < vh && r.bottom > 0;
+      setState((s) => (Math.abs(s.p - p) < 0.0005 && s.vw === vw && s.vh === vh && s.h === r.height && s.on === on ? s : { p, vw, vh, h: r.height, on }));
     };
-    const on = () => { if (!raf) raf = requestAnimationFrame(update); };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
-    window.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", on);
-    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
   }, [pinned]);
   return [ref, state];
 }
@@ -38,23 +39,123 @@ const bpReduce = () => typeof window !== "undefined" && window.matchMedia && win
 
 /* A layer that drifts vertically against the scroll. speed > 0 moves slower
    than the page (further away), speed < 0 moves faster (closer). */
-function BpLayer({ p, vh, speed = 0, style, children, className }) {
+function BpLayer({ p, vh, speed = 0, style, children, z }) {
   const y = bpReduce() ? 0 : (0.5 - p) * speed * vh;
-  return <div className={className} style={{ position: "absolute", ...style, transform: `translate3d(0, ${y.toFixed(1)}px, 0) ${style && style.transform ? style.transform : ""}` }}>{children}</div>;
+  const { transform, ...rest } = style || {};
+  return <div style={{ position: "absolute", zIndex: z, ...rest, transform: `translate3d(0, ${y.toFixed(1)}px, 0) ${transform || ""}` }}>{children}</div>;
 }
 
 /* Engraved drawing on a cream cut-paper backing */
-function BpDrawing({ name, alt, style, imgStyle }) {
+function BpDrawing({ name, alt = "", style }) {
   return (
     <div style={{ position: "relative", ...style }}>
-      <img src={`${BP_IMG}${name}-paper.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", filter: "drop-shadow(0 8px 12px rgba(20,16,12,0.18))" }} />
-      <img src={`${BP_IMG}${name}.webp`} alt={alt} style={{ position: "relative", display: "block", width: "100%", height: "auto", ...imgStyle }} />
+      <img src={`${BP_IMG}${name}-paper.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", filter: "drop-shadow(0 10px 14px rgba(20,16,12,0.2))" }} />
+      <img src={`${BP_IMG}${name}.webp`} alt={alt} style={{ position: "relative", display: "block", width: "100%", height: "auto" }} />
     </div>
   );
 }
 
+/* Torn photo */
 function BpPhoto({ name, style }) {
-  return <img src={`${BP_IMG}${name}.webp`} alt="" style={{ display: "block", width: "100%", height: "auto", filter: "drop-shadow(0 10px 16px rgba(20,16,12,0.2))", ...style }} />;
+  return <img src={`${BP_IMG}${name}.webp`} alt="" style={{ display: "block", width: "100%", height: "auto", filter: "drop-shadow(0 12px 18px rgba(20,16,12,0.22))", ...style }} />;
+}
+
+/* Old print: cream border, mounted with black album corners or with tape */
+function BpPrint({ name, mount = "corners", style }) {
+  const corner = (pos) => {
+    const base = { position: "absolute", width: "9%", aspectRatio: "1", background: "#1d1813", boxShadow: "0 1px 2px rgba(0,0,0,0.35)", zIndex: 2 };
+    const clip = { tl: "polygon(0 0, 100% 0, 0 100%)", tr: "polygon(0 0, 100% 0, 100% 100%)", bl: "polygon(0 0, 0 100%, 100% 100%)", br: "polygon(100% 0, 100% 100%, 0 100%)" }[pos];
+    const at = { tl: { left: "-1.5%", top: "-2.5%" }, tr: { right: "-1.5%", top: "-2.5%" }, bl: { left: "-1.5%", bottom: "-2.5%" }, br: { right: "-1.5%", bottom: "-2.5%" } }[pos];
+    return <span key={pos} aria-hidden="true" style={{ ...base, ...at, clipPath: clip }} />;
+  };
+  return (
+    <div style={{ position: "relative", background: "#F3EAD6", padding: "3.2%", boxShadow: "0 14px 24px rgba(20,16,12,0.24), 0 1px 0 rgba(20,16,12,0.1)", ...style }}>
+      <img src={`${BP_IMG}${name}-print.webp`} alt="" style={{ display: "block", width: "100%", height: "auto" }} />
+      {mount === "corners" ? ["tl", "tr", "bl", "br"].map(corner) : (
+        <>
+          <img src={`${BP_IMG}tape-2.webp`} alt="" aria-hidden="true" style={{ position: "absolute", left: "-5%", top: "-6%", width: "26%", transform: "rotate(-28deg)", opacity: 0.9, zIndex: 2 }} />
+          <img src={`${BP_IMG}tape-4.webp`} alt="" aria-hidden="true" style={{ position: "absolute", right: "-5%", top: "-5%", width: "26%", transform: "rotate(24deg)", opacity: 0.9, zIndex: 2 }} />
+        </>
+      )}
+    </div>
+  );
+}
+
+/* Giant chapter numeral, printed in halftone dots */
+function BpNumeral({ n, size, color = BW.ink, opacity = 0.5, style }) {
+  return (
+    <div aria-hidden="true" style={{ position: "absolute", fontFamily: BW.ffD, fontWeight: 800, fontVariationSettings: '"opsz" 144, "wght" 800', fontSize: size, lineHeight: 0.78, letterSpacing: "-0.06em", backgroundImage: `radial-gradient(${color} 33%, transparent 35%)`, backgroundSize: "8px 8px", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", opacity, pointerEvents: "none", ...style }}>{n}</div>
+  );
+}
+
+/* Clay circle with a halftone screen over it */
+function BpSun({ style }) {
+  return (
+    <div aria-hidden="true" style={{ position: "absolute", aspectRatio: "1", borderRadius: "50%", background: BW.clay, mixBlendMode: "multiply", overflow: "hidden", ...style }}>
+      <div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(rgba(20,16,12,0.55) 26%, transparent 29%)", backgroundSize: "10px 10px", opacity: 0.3 }} />
+    </div>
+  );
+}
+
+/* Water drops running down the glass. Built in CSS so they stay crisp;
+   backdrop-filter gives them a little refraction. */
+const BP_DROP_CSS = `
+.bp-drop { position: absolute; border-radius: 48% 48% 50% 50% / 40% 40% 60% 60%;
+  background:
+    radial-gradient(circle at 34% 26%, rgba(255,255,255,0.95) 0 8%, rgba(255,255,255,0.3) 15%, rgba(255,255,255,0) 30%),
+    radial-gradient(circle at 62% 78%, rgba(255,255,255,0.5) 0 6%, rgba(255,255,255,0) 18%),
+    radial-gradient(ellipse at 50% 55%, rgba(255,255,255,0.05) 0 45%, rgba(20,16,12,0.2) 74%, rgba(20,16,12,0.42) 100%);
+  box-shadow: 0 3px 3px -1px rgba(20,16,12,0.32), 0 0 0 0.5px rgba(20,16,12,0.12);
+  -webkit-backdrop-filter: blur(1.4px) brightness(1.14) contrast(1.25) saturate(1.2);
+  backdrop-filter: blur(1.4px) brightness(1.14) contrast(1.25) saturate(1.2); }
+.bp-drop-run { position: absolute; animation-name: bpDrip; animation-iteration-count: infinite; animation-timing-function: linear; }
+.bp-drop-trail { position: absolute; transform-origin: 50% 0; border-radius: 999px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 55%, rgba(255,255,255,0.22) 100%);
+  box-shadow: inset 1px 0 0 rgba(20,16,12,0.05), inset -1px 0 0 rgba(20,16,12,0.05);
+  -webkit-backdrop-filter: blur(0.8px) brightness(1.08); backdrop-filter: blur(0.8px) brightness(1.08);
+  animation-name: bpTrail; animation-iteration-count: infinite; animation-timing-function: linear; }
+@keyframes bpDrip {
+  0%, 28% { transform: translateY(0); opacity: 0; }
+  31% { opacity: 1; }
+  36% { transform: translateY(calc(var(--fall) * 0.12)); }
+  48% { transform: translateY(calc(var(--fall) * 0.16)); }
+  56% { transform: translateY(calc(var(--fall) * 0.52)); }
+  70% { transform: translateY(calc(var(--fall) * 0.58)); }
+  82% { transform: translateY(var(--fall)); opacity: 1; }
+  92%, 100% { transform: translateY(var(--fall)); opacity: 0; }
+}
+@keyframes bpTrail {
+  0%, 30% { transform: scaleY(0); opacity: 0; }
+  31% { opacity: 1; }
+  36% { transform: scaleY(0.12); }
+  48% { transform: scaleY(0.16); }
+  56% { transform: scaleY(0.52); }
+  70% { transform: scaleY(0.58); }
+  82% { transform: scaleY(1); opacity: 0.9; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .bp-drop-run, .bp-drop-trail { animation: none !important; } .bp-drop-trail { display: none; } .bp-drop-run { opacity: 1 !important; } }
+`;
+
+function BpDrops({ count = 14, seed = 1, running = true, top = 0, height = 60 }) {
+  const rnd = (i, k) => { const x = Math.sin(seed * 97.13 + i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+  const drops = React.useMemo(() => Array.from({ length: count }, (_, i) => ({
+    x: 3 + rnd(i, 1) * 94, y: top + rnd(i, 2) * height, s: 9 + rnd(i, 3) * 17, dur: 8 + rnd(i, 4) * 9,
+    delay: -rnd(i, 5) * 14, fall: 8 + rnd(i, 6) * 18, moving: rnd(i, 7) > 0.4,
+  })), [count, seed, top, height]);
+  const play = running ? "running" : "paused";
+  return (
+    <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 6, overflow: "hidden" }}>
+      {drops.map((d, i) => (
+        <React.Fragment key={i}>
+          {d.moving && <div className="bp-drop-trail" style={{ left: `calc(${d.x}% + ${d.s * 0.32}px)`, top: `calc(${d.y}% + ${d.s * 0.5}px)`, width: d.s * 0.26, height: `${d.fall}vh`, animationDuration: `${d.dur}s`, animationDelay: `${d.delay}s`, animationPlayState: play }} />}
+          <div className={d.moving ? "bp-drop-run" : ""} style={{ position: "absolute", left: `${d.x}%`, top: `${d.y}%`, "--fall": `${d.fall}vh`, animationDuration: `${d.dur}s`, animationDelay: `${d.delay}s`, animationPlayState: play }}>
+            <div className="bp-drop" style={{ position: "relative", width: d.s, height: d.s * 1.15 }} />
+          </div>
+        </React.Fragment>
+      ))}
+    </div>
+  );
 }
 
 function BpTag({ n, children, light }) {
@@ -71,9 +172,9 @@ function BpHeadline({ lead, slab, t, size, as = "h2", light }) {
   const Tag = as;
   const words = lead.split(" ");
   return (
-    <Tag style={{ margin: 0, fontFamily: BW.ffD, fontWeight: 650, fontVariationSettings: '"opsz" 144, "SOFT" 0, "wght" 650', fontSize: size || "clamp(56px, 6.2vw, 108px)", lineHeight: 0.94, letterSpacing: "-0.035em", color: light ? BW.chalk50 : BW.ink }}>
+    <Tag style={{ margin: 0, fontFamily: BW.ffD, fontWeight: 650, fontVariationSettings: '"opsz" 144, "SOFT" 0, "wght" 650', fontSize: size || "clamp(56px, 6.4vw, 112px)", lineHeight: 0.94, letterSpacing: "-0.035em", color: light ? BW.chalk50 : BW.ink }}>
       {words.map((w, i) => {
-        const k = bbOut(bbSeg(t, i * 0.12, 0.35 + i * 0.12));
+        const k = bbOut(bbSeg(t, i * 0.1, 0.32 + i * 0.1));
         return (
           <span key={i} style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom", padding: "0 0.06em 0.12em 0", margin: "0 0 -0.12em 0" }}>
             <span style={{ display: "inline-block", transform: `translateY(${(1 - k) * 110}%)` }}>{w}&nbsp;</span>
@@ -89,50 +190,35 @@ function BpHeadline({ lead, slab, t, size, as = "h2", light }) {
   );
 }
 
-function BpCaption({ text, t, maxWidth = 440, light }) {
+function BpCaption({ text, t, maxWidth = 460, light }) {
   return (
-    <p style={{ margin: "26px 0 0", maxWidth, fontFamily: BW.ffSerif, fontSize: "clamp(17px, 1.35vw, 20px)", lineHeight: 1.55, color: light ? BW.chalk50 : BW.inkH, opacity: bbSeg(t, 0, 0.3), transform: `translateY(${(1 - bbSeg(t, 0, 0.3)) * 14}px)`, background: light ? "transparent" : "rgba(244,236,218,0.9)", padding: light ? 0 : "12px 16px 14px" }}>
+    <p style={{ margin: "26px 0 0", maxWidth, fontFamily: BW.ffSerif, fontSize: "clamp(17px, 1.35vw, 20px)", lineHeight: 1.55, color: light ? BW.chalk50 : BW.inkH, opacity: bbSeg(t, 0, 0.3), transform: `translateY(${(1 - bbSeg(t, 0, 0.3)) * 14}px)`, background: light ? "transparent" : "rgba(244,236,218,0.92)", padding: light ? 0 : "12px 16px 14px", boxShadow: light ? "none" : "0 6px 14px rgba(20,16,12,0.08)" }}>
       <BBMarked t={bbSeg(t, 0.2, 1)} text={text} />
     </p>
   );
 }
 
-/* Text block used by the flowing (unpinned) scenes */
-function BpText({ n, tag, lead, slab, text, t, style }) {
+function BpText({ n, tag, lead, slab, text, t, style, size }) {
   return (
-    <div style={{ position: "relative", zIndex: 3, ...style }}>
+    <div style={{ position: "relative", zIndex: 5, ...style }}>
       <div style={{ opacity: bbSeg(t, 0, 0.15), marginBottom: 18 }}><BpTag n={n}>{tag}</BpTag></div>
-      <BpHeadline lead={lead} slab={slab} t={bbSeg(t, 0.05, 0.6)} />
+      <BpHeadline lead={lead} slab={slab} t={bbSeg(t, 0.05, 0.6)} size={size} />
       <BpCaption text={text} t={bbSeg(t, 0.45, 1)} />
     </div>
   );
 }
 
-/* ---------- Scenes ---------- */
-
-function BpIntro() {
-  const [ref, { p, vw, vh }] = useBpProgress(false);
-  const narrow = vw < 760;
-  const load = useBpLoad();
+function BpMapTag({ n, children }) {
   return (
-    <section ref={ref} style={{ position: "relative", minHeight: narrow ? "100vh" : "112vh", overflow: "clip" }}>
-      <BpLayer p={p} vh={vh} speed={0.5} style={{ right: narrow ? "-30%" : "-3%", top: narrow ? "8%" : "8%", width: narrow ? "80%" : "36%", aspectRatio: "1", borderRadius: "50%", background: BW.clay, mixBlendMode: "multiply", opacity: 0.95 }} />
-      <BpLayer p={p} vh={vh} speed={0.25} style={{ right: narrow ? "-40%" : "-6%", top: narrow ? "52%" : "40%", width: narrow ? "130%" : "70%", opacity: 0.9 * load }}>
-        <img src={`${BP_IMG}walker-sketch.webp`} alt="" style={{ width: "100%", display: "block" }} />
-      </BpLayer>
-      <div style={{ position: "relative", zIndex: 3, padding: narrow ? "140px 20px 0" : "clamp(170px, 22vh, 240px) clamp(20px, 5vw, 64px) 0", maxWidth: 1440, margin: "0 auto" }}>
-        <div style={{ opacity: load, marginBottom: 22 }}><BpTag>The backstory</BpTag></div>
-        <BpHeadline as="h1" lead="Where the name" slab="comes from." t={load} size={narrow ? 54 : "clamp(72px, 8.4vw, 148px)"} />
-        <p style={{ margin: "30px 0 0", maxWidth: 520, fontFamily: BW.ffSerif, fontSize: narrow ? 18 : "clamp(19px, 1.5vw, 22px)", lineHeight: 1.55, color: BW.inkH, opacity: bbSeg(load, 0.6, 1) }}>
-          It's a story about a retired engineer, a heavy boat, two lakes and a lot of brush in between.
-        </p>
-        <div style={{ marginTop: 48, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.2em", textTransform: "uppercase", fontWeight: 700, color: BW.ink2, opacity: (1 - bbSeg(p, 0.3, 0.45)) * bbSeg(load, 0.8, 1) }}>Scroll to follow along ↓</div>
-      </div>
-    </section>
+    <span style={{ display: "inline-flex", alignItems: "stretch", fontFamily: BW.ffG, fontSize: 13, letterSpacing: "0.12em", textTransform: "uppercase", fontWeight: 700, whiteSpace: "nowrap", boxShadow: "0 4px 10px rgba(20,16,12,0.2)" }}>
+      <span style={{ background: BW.clay, color: BW.chalk50, padding: "7px 10px 6px" }}>{n}</span>
+      <span style={{ background: BW.ink, color: BW.chalk50, padding: "7px 12px 6px" }}>{children}</span>
+    </span>
   );
 }
 
-/* A short load-in for the first screen */
+/* ---------- Scenes ---------- */
+
 function useBpLoad() {
   const [t, setT] = React.useState(0);
   React.useEffect(() => {
@@ -150,68 +236,103 @@ function useBpLoad() {
   return t;
 }
 
+function BpIntro() {
+  const [ref, { p, vw, vh }] = useBpProgress(false);
+  const narrow = vw < 760;
+  const load = useBpLoad();
+  const flyIn = bbOut(bbSeg(load, 0.55, 0.9));
+  return (
+    <section ref={ref} style={{ position: "relative", minHeight: "100vh", overflow: "clip" }}>
+      <BpLayer p={p} vh={vh} speed={0.55} style={{ right: narrow ? "-40%" : "-8%", top: narrow ? "6%" : "4%", width: narrow ? "95%" : "48%" }}><BpSun style={{ position: "relative", width: "100%", opacity: load }} /></BpLayer>
+      <BpLayer p={p} vh={vh} speed={0.18} style={{ right: narrow ? "-28%" : "-6%", bottom: narrow ? "4%" : "-4%", width: narrow ? "120%" : "64%", opacity: bbSeg(load, 0.2, 0.7), transform: `translateX(${(1 - bbOut(bbSeg(load, 0.2, 0.9))) * 12}%)` }}>
+        <BpDrawing name="walker" alt="Patent-style drawing of the Boondock Walker" />
+      </BpLayer>
+      <div style={{ position: "relative", zIndex: 5, padding: narrow ? "130px 20px 0" : "clamp(160px, 22vh, 230px) clamp(20px, 5vw, 64px) 0", maxWidth: 1440, margin: "0 auto" }}>
+        <div style={{ opacity: load, marginBottom: 22 }}><BpTag>The backstory</BpTag></div>
+        <div style={{ position: "relative", display: "inline-block" }}>
+          <BpHeadline as="h1" lead="What's with" slab="the name?" t={load} size={narrow ? 60 : "clamp(80px, 9.4vw, 168px)"} />
+          {/* a trout fly hooked on the corner of the slab */}
+          <img src={`${BP_IMG}fly.webp`} alt="" aria-hidden="true" style={{ position: "absolute", right: narrow ? "-14%" : "-17%", bottom: narrow ? "-26%" : "-30%", width: narrow ? "30%" : "26%", transform: `rotate(${bbLerp(40, 12, flyIn)}deg) translateY(${(1 - flyIn) * -40}%)`, opacity: flyIn, filter: "drop-shadow(0 8px 10px rgba(20,16,12,0.25))" }} />
+        </div>
+        <p style={{ margin: "34px 0 0", maxWidth: 500, fontFamily: BW.ffSerif, fontSize: narrow ? 18 : "clamp(19px, 1.5vw, 22px)", lineHeight: 1.55, color: BW.inkH, opacity: bbSeg(load, 0.6, 1), background: "rgba(244,236,218,0.85)", padding: "10px 14px 12px", marginLeft: -14 }}>
+          The short answer is a retired engineer, a heavy boat and two lakes. The longer answer is more fun, so keep scrolling.
+        </p>
+        <div style={{ marginTop: 40, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.2em", textTransform: "uppercase", fontWeight: 700, color: BW.ink2, opacity: (1 - bbSeg(p, 0.3, 0.42)) * bbSeg(load, 0.8, 1) }}>Scroll ↓</div>
+      </div>
+    </section>
+  );
+}
+
 function BpTinker() {
   const [ref, { p, vw, vh }] = useBpProgress(false);
   const narrow = vw < 760;
-  const t = bbSeg(p, 0.12, 0.5);
-  const inn = bbOut(bbSeg(p, 0.05, 0.4));
+  const t = bbSeg(p, 0.1, 0.42);
+  const inn = bbOut(bbSeg(p, 0.04, 0.36));
   const collage = (
-    <div style={{ position: "relative", width: "100%", height: "100%" }}>
-      <BpLayer p={p} vh={vh} speed={0.18} style={{ right: "2%", top: "4%", width: "78%", transform: `rotate(2deg) translateX(${(1 - inn) * 18}%)`, opacity: inn }}><BpPhoto name="workshop" /></BpLayer>
-      <BpLayer p={p} vh={vh} speed={-0.12} style={{ left: "0%", top: "48%", width: "64%", transform: `rotate(-3deg) translateY(${(1 - inn) * 20}%)`, opacity: inn }}><BpDrawing name="tools" alt="Engraved drawing of hand tools: two wrenches, pliers, a screwdriver and a hammer" /></BpLayer>
-      <BpLayer p={p} vh={vh} speed={-0.3} style={{ right: "6%", top: "58%", width: "26%", opacity: inn }}>
-        <div style={{ transform: bpReduce() ? "none" : `rotate(${p * 300}deg)` }}><BpDrawing name="gear" alt="" /></div>
+    <>
+      <BpLayer p={p} vh={vh} speed={0.55} z={0} style={{ right: narrow ? "-40%" : "-14%", top: narrow ? "-8%" : "-4%", width: narrow ? "90%" : "44%", opacity: inn }}>
+        <div style={{ transform: bpReduce() ? "none" : `rotate(${p * 320}deg)` }}><BpDrawing name="gear" /></div>
       </BpLayer>
-      <BpLayer p={p} vh={vh} speed={0.3} style={{ left: "30%", top: "0%", width: "52%", height: "1.6%", minHeight: 6, background: BW.brass, transformOrigin: "left center", transform: `scaleX(${inn})` }} />
-    </div>
+      <BpNumeral n="01" size={narrow ? "62vw" : "36vw"} style={{ right: narrow ? "-6%" : "2%", bottom: narrow ? "30%" : "-4%" }} />
+      <BpLayer p={p} vh={vh} speed={0.2} z={1} style={{ right: narrow ? "4%" : "16%", top: narrow ? "40%" : "12%", width: narrow ? "86%" : "40%", transform: `rotate(2.5deg) translateX(${(1 - inn) * 20}%)`, opacity: inn }}>
+        <BpPrint name="workshop" mount="corners" />
+      </BpLayer>
+      <BpLayer p={p} vh={vh} speed={-0.18} z={2} style={{ right: narrow ? "-10%" : "-4%", top: narrow ? "64%" : "50%", width: narrow ? "110%" : "56%", transform: `rotate(-5deg) translateY(${(1 - inn) * 24}%)`, opacity: inn }}>
+        <BpDrawing name="tools" alt="Engraved drawing of hand tools: two wrenches, pliers, a screwdriver and a hammer" />
+      </BpLayer>
+    </>
   );
+  const text = "Like most good ideas, this one was powered by a little obsession: a retired [[World War II engineer]] who couldn't leave a machine alone.";
   return (
-    <section ref={ref} style={{ position: "relative", minHeight: narrow ? "auto" : "135vh", padding: narrow ? "40px 20px 80px" : 0, overflow: "clip" }}>
-      {narrow ? (
-        <>
-          <BpText n="01" tag="The tinkerer" lead="He couldn't stop" slab="tinkering." t={bbSeg(p, 0.05, 0.4)} text="Like most good ideas, this one was powered by a little obsession. A retired [[World War II engineer]] who couldn't leave a machine alone." />
-          <div style={{ position: "relative", height: "90vw", marginTop: 30 }}>{collage}</div>
-        </>
-      ) : (
-        <>
-          <BpText n="01" tag="The tinkerer" lead="He couldn't stop" slab="tinkering." t={t} style={{ position: "absolute", left: "clamp(20px, 5vw, 64px)", top: "30%", maxWidth: 700 }} text="Like most good ideas, this one was powered by a little obsession. A retired [[World War II engineer]] who couldn't leave a machine alone." />
-          <div style={{ position: "absolute", right: "3%", top: "14%", width: "52%", height: "72%" }}>{collage}</div>
-        </>
-      )}
+    <section ref={ref} style={{ position: "relative", minHeight: narrow ? "190vw" : "112vh", overflow: "clip" }}>
+      {collage}
+      <BpText n="01" tag="The tinkerer" lead="He couldn't stop" slab="tinkering." t={t} text={text} size={narrow ? 46 : undefined}
+        style={narrow ? { padding: "30px 20px 0" } : { position: "absolute", left: "clamp(20px, 5vw, 64px)", top: "16%", maxWidth: 720 }} />
     </section>
   );
 }
 
 function BpLake() {
-  const [ref, { p, vw, vh }] = useBpProgress(false);
+  const [ref, { p, vw, vh, h, on }] = useBpProgress(false);
   const narrow = vw < 760;
-  const t = bbSeg(p, 0.12, 0.5);
-  const inn = bbOut(bbSeg(p, 0.05, 0.4));
-  const sunRise = bbOut(bbSeg(p, 0.05, 0.55));
-  const collage = (
-    <div style={{ position: "relative", width: "100%", height: "100%" }}>
-      <BpLayer p={p} vh={vh} speed={0.45} style={{ left: "38%", top: `${bbLerp(30, 0, sunRise)}%`, width: "46%", aspectRatio: "1", borderRadius: "50%", background: BW.clay, mixBlendMode: "multiply" }} />
-      <BpLayer p={p} vh={vh} speed={0.2} style={{ left: "16%", top: "30%", width: "82%", transform: `rotate(1.5deg) translateX(${(1 - inn) * -14}%)`, opacity: inn }}><BpPhoto name="lake" /></BpLayer>
-      <BpLayer p={p} vh={vh} speed={0.02} style={{ left: "0%", top: "8%", width: "62%", transform: `rotate(-2.5deg) translateY(${(1 - inn) * -16}%)`, opacity: inn }}><BpPhoto name="cabin" /></BpLayer>
-      <BpLayer p={p} vh={vh} speed={-0.22} style={{ left: "34%", top: "66%", width: "56%", transform: `rotate(-4deg)`, opacity: bbSeg(p, 0.15, 0.35) }}><BpDrawing name="tackle" alt="Engraved drawing of fishing tackle: a reel, a jointed lure, line and a rod" /></BpLayer>
-    </div>
-  );
+  const t = bbSeg(p, 0.1, 0.42);
+  const inn = bbOut(bbSeg(p, 0.04, 0.36));
+  const sunRise = bbOut(bbSeg(p, 0.05, 0.5));
+  const cast = bbOut(bbSeg(p, 0.3, 0.62));
+  // Rod and line, laid out in px so the line meets the rod tip at any size.
+  const rodW = vw * (narrow ? 1.1 : 0.62), rodH = rodW * (59 / 1200), ang = (-12 * Math.PI) / 180;
+  const rodX = vw * (narrow ? -0.3 : -0.04), rodY = h * (narrow ? 0.9 : 0.86);
+  const tipX = rodX + rodW * Math.cos(ang), tipY = rodY + rodW * Math.sin(ang);
+  const lureW = vw * (narrow ? 0.5 : 0.24), lureH = lureW * (483 / 1200);
+  const lureX = vw * (narrow ? 0.46 : 0.7), lureY = h * (narrow ? 0.55 : 0.6);
+  const eyeX = lureX + lureW * 0.015, eyeY = lureY + lureH * 0.27;
+  const sag = Math.max(60, (eyeX - tipX) * 0.35);
+  const line = `M${tipX.toFixed(1)},${tipY.toFixed(1)} Q${((tipX + eyeX) / 2).toFixed(1)},${(Math.min(tipY, eyeY) - sag).toFixed(1)} ${eyeX.toFixed(1)},${eyeY.toFixed(1)}`;
   const text = "He was also the grandfather of one of our founding partners. When he wasn't in the workshop, he was at his [[summer cabin]], out on the water with his friends.";
   return (
-    <section ref={ref} style={{ position: "relative", minHeight: narrow ? "auto" : "140vh", padding: narrow ? "40px 20px 80px" : 0, overflow: "clip" }}>
-      {/* a clay wedge sweeping up from the lower right */}
-      <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: BW.clay, opacity: 0.92, mixBlendMode: "multiply", clipPath: `polygon(100% ${bbLerp(100, 72, bbOut(bbSeg(p, 0.2, 0.6)))}%, 100% 100%, ${bbLerp(100, 64, bbOut(bbSeg(p, 0.2, 0.6)))}% 100%)` }} />
-      {narrow ? (
-        <>
-          <BpText n="02" tag="The cabin" lead="Summers" slab="on the lake." t={bbSeg(p, 0.05, 0.4)} text={text} />
-          <div style={{ position: "relative", height: "100vw", marginTop: 30 }}>{collage}</div>
-        </>
-      ) : (
-        <>
-          <div style={{ position: "absolute", left: "4%", top: "12%", width: "52%", height: "76%" }}>{collage}</div>
-          <BpText n="02" tag="The cabin" lead="Summers" slab="on the lake." t={t} style={{ position: "absolute", right: "clamp(20px, 5vw, 64px)", top: "30%", maxWidth: 520 }} text={text} />
-        </>
-      )}
+    <section ref={ref} style={{ position: "relative", minHeight: narrow ? "200vw" : "120vh", overflow: "clip" }}>
+      <BpLayer p={p} vh={vh} speed={0.45} z={0} style={{ left: narrow ? "-20%" : "22%", top: `${bbLerp(narrow ? 40 : 34, narrow ? 30 : 2, sunRise)}%`, width: narrow ? "80%" : "38%" }}><BpSun style={{ position: "relative", width: "100%" }} /></BpLayer>
+      <BpNumeral n="02" size={narrow ? "62vw" : "34vw"} style={{ left: narrow ? "-4%" : "-1%", top: narrow ? "32%" : "-2%" }} />
+      <BpLayer p={p} vh={vh} speed={0.14} z={1} style={{ left: narrow ? "4%" : "3%", top: narrow ? "40%" : "10%", width: narrow ? "70%" : "38%", transform: `rotate(-2.5deg) translateY(${(1 - inn) * -14}%)`, opacity: inn }}>
+        <BpPrint name="cabin" mount="tape" />
+      </BpLayer>
+      <BpLayer p={p} vh={vh} speed={0.02} z={1} style={{ left: narrow ? "18%" : "22%", top: narrow ? "56%" : "40%", width: narrow ? "86%" : "44%", transform: `rotate(1.5deg) translateX(${(1 - inn) * -12}%)`, opacity: inn }}><BpPhoto name="lake" /></BpLayer>
+      <BpLayer p={p} vh={vh} speed={-0.25} z={3} style={{ left: narrow ? "-12%" : "-5%", top: narrow ? "68%" : "50%", width: narrow ? "60%" : "30%", transform: `rotate(-8deg) scale(${bbLerp(0.9, 1, inn)})`, opacity: inn }}>
+        <BpDrawing name="reel" alt="Engraved drawing of a bait-casting reel" />
+      </BpLayer>
+      {/* Rod, cast line and lure */}
+      <img src={`${BP_IMG}rod.webp`} alt="" aria-hidden="true" style={{ position: "absolute", zIndex: 3, left: rodX, top: rodY - rodH / 2, width: rodW, transformOrigin: "0 50%", transform: `rotate(-12deg)`, opacity: inn, filter: "drop-shadow(0 6px 6px rgba(20,16,12,0.25))" }} />
+      <svg aria-hidden="true" width={vw} height={h} viewBox={`0 0 ${vw} ${h}`} style={{ position: "absolute", left: 0, top: 0, zIndex: 3, overflow: "visible", pointerEvents: "none" }}>
+        <path d={line} fill="none" stroke={BW.ink} strokeWidth="1.6" pathLength="1" strokeDasharray="1 1" strokeDashoffset={1 - cast} />
+      </svg>
+      <div style={{ position: "absolute", zIndex: 4, left: lureX, top: lureY, width: lureW, opacity: bbSeg(cast, 0.85, 1), transform: `rotate(${bbLerp(-30, 6, bbOut(bbSeg(p, 0.55, 0.75)))}deg)`, transformOrigin: "2% 27%" }}>
+        <BpDrawing name="lure" alt="Engraved drawing of a jointed wooden fishing lure" />
+      </div>
+      {/* Clay wedge */}
+      <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: 2, background: BW.clay, opacity: 0.92, mixBlendMode: "multiply", clipPath: `polygon(100% ${bbLerp(100, 66, bbOut(bbSeg(p, 0.2, 0.6)))}%, 100% 100%, ${bbLerp(100, 58, bbOut(bbSeg(p, 0.2, 0.6)))}% 100%)` }} />
+      <BpText n="02" tag="The cabin" lead="Summers" slab="on the lake." t={t} text={text} size={narrow ? 48 : undefined}
+        style={narrow ? { padding: "30px 20px 0" } : { position: "absolute", right: "clamp(20px, 5vw, 64px)", top: "14%", maxWidth: 520 }} />
+      <BpDrops count={narrow ? 9 : 16} seed={2} running={on} top={0} height={70} />
     </section>
   );
 }
@@ -219,55 +340,86 @@ function BpLake() {
 function BpBoondocks() {
   const [ref, { p, vw, vh }] = useBpProgress(false);
   const narrow = vw < 760;
-  const t = bbSeg(p, 0.1, 0.45);
-  const inn = bbOut(bbSeg(p, 0.05, 0.4));
-  const route = bbSeg(p, 0.3, 0.7);
-  const tagO = bbSeg(p, 0.5, 0.6);
+  const t = bbSeg(p, 0.08, 0.4);
+  const inn = bbOut(bbSeg(p, 0.04, 0.36));
+  const route = bbSeg(p, 0.3, 0.62);
   const text = "The fishing was better on the next lake over. Getting there meant hauling a heavy boat through a long stretch of overgrown backcountry, the kind people call [[the boondocks]].";
   return (
-    <section ref={ref} style={{ position: "relative", minHeight: narrow ? "auto" : "135vh", padding: narrow ? "40px 20px 60px" : 0, overflow: "clip" }}>
-      <div style={narrow ? {} : { position: "absolute", left: "clamp(20px, 5vw, 64px)", top: "8%", maxWidth: 620, zIndex: 3 }}>
-        <BpText n="03" tag="The problem" lead="The fishing was" slab="better over there." t={narrow ? bbSeg(p, 0.03, 0.3) : t} text={text} />
-      </div>
-      <div style={{ position: narrow ? "relative" : "absolute", left: 0, right: 0, top: narrow ? 0 : "30%", height: narrow ? "130vw" : "62%", marginTop: narrow ? 30 : 0 }}>
-        <BpLayer p={p} vh={vh} speed={0.35} style={{ left: "-2%", top: "0%", width: narrow ? "80%" : "44%", transform: `rotate(-2deg) translateX(${(1 - inn) * -10}%)`, opacity: inn }}><BpPhoto name="pines" /></BpLayer>
-        <BpLayer p={p} vh={vh} speed={0.05} style={{ left: narrow ? "8%" : "26%", top: narrow ? "22%" : "14%", width: narrow ? "92%" : "52%", transform: "rotate(1deg)", opacity: inn }}><BpPhoto name="brush" /></BpLayer>
-        <BpLayer p={p} vh={vh} speed={-0.08} style={{ right: "-2%", top: narrow ? "56%" : "36%", width: narrow ? "78%" : "40%", transform: `rotate(-1.5deg) translateX(${(1 - inn) * 10}%)`, opacity: inn }}><BpPhoto name="lake2" /></BpLayer>
-        {/* Map route across the collage */}
-        <svg viewBox="0 0 1000 600" preserveAspectRatio="none" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible", zIndex: 2 }} aria-hidden="true">
-          <path d="M40,120 C220,60 300,330 470,300 S760,170 930,430" fill="none" stroke={BW.ink} strokeWidth="3.5" strokeDasharray="12 10" pathLength="1000" style={{ strokeDasharray: `12 10`, clipPath: `inset(0 ${(1 - route) * 100}% 0 0)` }} vectorEffect="non-scaling-stroke" />
-          <circle cx="40" cy="120" r="9" fill={BW.clay} opacity={bbSeg(p, 0.28, 0.32)} />
-          <circle cx="930" cy="430" r="9" fill={BW.clay} opacity={bbSeg(p, 0.66, 0.7)} />
-        </svg>
-        <div style={{ position: "absolute", left: narrow ? "10%" : "40%", top: narrow ? "46%" : "50%", zIndex: 3, opacity: tagO, transform: `translateY(${(1 - tagO) * 10}px)` }}><BpMapTag n="A">The boondocks</BpMapTag></div>
-        <div style={{ position: "absolute", right: narrow ? "4%" : "6%", top: narrow ? "92%" : "88%", zIndex: 3, opacity: bbSeg(p, 0.62, 0.72) }}><BpMapTag n="B">The next lake over</BpMapTag></div>
-      </div>
+    <section ref={ref} style={{ position: "relative", minHeight: narrow ? "200vw" : "122vh", overflow: "clip" }}>
+      <BpNumeral n="03" size={narrow ? "62vw" : "34vw"} style={{ right: narrow ? "-4%" : "-1%", bottom: narrow ? "auto" : "-6%", top: narrow ? "4%" : "auto" }} />
+      {/* Kraft strip behind the headline */}
+      <BpLayer p={p} vh={vh} speed={0.1} z={1} style={{ left: narrow ? "-8%" : "-2%", top: narrow ? "1%" : "9%", width: narrow ? "120%" : "52%", transform: `rotate(-1.5deg) translateX(${(1 - inn) * -14}%)`, opacity: inn }}>
+        <img src={`${BP_IMG}kraft.webp`} alt="" style={{ width: "100%", display: "block", filter: "drop-shadow(0 10px 16px rgba(20,16,12,0.2))" }} />
+      </BpLayer>
+      {/* The survey map with the route between the two lakes */}
+      <BpLayer p={p} vh={vh} speed={-0.06} z={2} style={{ right: narrow ? "-24%" : "-4%", top: narrow ? "44%" : "20%", width: narrow ? "128%" : "66%", transform: `rotate(1.5deg) translateY(${(1 - inn) * 10}%)`, opacity: inn }}>
+        <div style={{ position: "relative" }}>
+          <img src={`${BP_IMG}topo.webp`} alt="An old survey map of two lakes with overgrown country between them" style={{ width: "100%", display: "block", filter: "drop-shadow(0 16px 24px rgba(20,16,12,0.24))" }} />
+          <svg viewBox="0 0 1300 720" preserveAspectRatio="xMidYMid meet" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }} aria-hidden="true">
+            <path d="M300,230 C380,330 470,250 560,330 S700,470 790,430 S930,520 990,500" fill="none" stroke={BW.clay} strokeWidth="9" strokeLinecap="round" strokeDasharray="22 16" pathLength="1000" style={{ clipPath: `inset(0 ${(1 - route) * 100}% 0 0)` }} />
+            <circle cx="300" cy="230" r={16 * bbOut(bbSeg(p, 0.28, 0.34))} fill={BW.clay} stroke={BW.chalk50} strokeWidth="4" />
+            <circle cx="990" cy="500" r={16 * bbOut(bbSeg(p, 0.6, 0.66))} fill={BW.clay} stroke={BW.chalk50} strokeWidth="4" />
+          </svg>
+          <div style={{ position: "absolute", left: "17%", top: "22%", opacity: bbSeg(p, 0.3, 0.38) }}><BpMapTag n="A">Lake one</BpMapTag></div>
+          <div style={{ position: "absolute", left: "38%", top: "48%", opacity: bbSeg(p, 0.42, 0.5) }}><BpMapTag n="↓">The boondocks</BpMapTag></div>
+          <div style={{ position: "absolute", left: "70%", top: "74%", opacity: bbSeg(p, 0.6, 0.68) }}><BpMapTag n="B">The next lake over</BpMapTag></div>
+          <img src={`${BP_IMG}tape-1.webp`} alt="" aria-hidden="true" style={{ position: "absolute", left: "-3%", top: "-5%", width: "14%", transform: "rotate(-30deg)", opacity: 0.9 }} />
+          <img src={`${BP_IMG}tape-3.webp`} alt="" aria-hidden="true" style={{ position: "absolute", right: "-2%", bottom: "-5%", width: "14%", transform: "rotate(-24deg)", opacity: 0.9 }} />
+        </div>
+      </BpLayer>
+      <BpLayer p={p} vh={vh} speed={-0.24} z={3} style={{ left: narrow ? "2%" : "4%", top: narrow ? "128%" : "64%", width: narrow ? "62%" : "30%", transform: `rotate(-3.5deg)`, opacity: inn }}>
+        <BpPrint name="brush" mount="corners" />
+      </BpLayer>
+      <BpText n="03" tag="The problem" lead="The fishing was" slab="better over there." t={t} text={text} size={narrow ? 44 : undefined}
+        style={narrow ? { padding: "30px 20px 0" } : { position: "absolute", left: "clamp(20px, 5vw, 64px)", top: "11%", maxWidth: 640 }} />
     </section>
   );
 }
 
-function BpMapTag({ n, children }) {
+/* The Boondock Walker carrying the boat. The boat is longer than the cart and
+   overhangs both ends; the frame and tiller sit in front of the hull. */
+function BpWalker({ roll = 0, boat = 1, walker = 1 }) {
+  const spin = roll * 360;
   return (
-    <span style={{ display: "inline-flex", alignItems: "stretch", fontFamily: BW.ffG, fontSize: 13, letterSpacing: "0.12em", textTransform: "uppercase", fontWeight: 700, whiteSpace: "nowrap" }}>
-      <span style={{ background: BW.clay, color: BW.chalk50, padding: "7px 10px 6px" }}>{n}</span>
-      <span style={{ background: BW.ink, color: BW.chalk50, padding: "7px 12px 6px" }}>{children}</span>
-    </span>
+    <div style={{ position: "relative", aspectRatio: "1342 / 684" }}>
+      <img src={`${BP_IMG}walker-paper.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: walker, filter: "drop-shadow(0 10px 14px rgba(20,16,12,0.2))" }} />
+      {boat > 0 && (
+        <div style={{ position: "absolute", left: "-18%", top: "-15.1%", width: "136%", aspectRatio: "1330 / 378", opacity: boat }}>
+          <img src={`${BP_IMG}boat-paper.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", filter: "drop-shadow(0 10px 14px rgba(20,16,12,0.2))" }} />
+          <img src={`${BP_IMG}boat.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+        </div>
+      )}
+      <div style={{ position: "absolute", inset: 0, opacity: walker }}>
+        <img src={`${BP_IMG}walker-body.webp`} alt="The Boondock Walker carrying the boat" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+        {[["rear", 150], ["front", 1087]].map(([k, cx]) => (
+          <img key={k} src={`${BP_IMG}wheel-${k}.webp`} alt="" style={{ position: "absolute", left: `${((cx - 104) / 1342) * 100}%`, top: `${((528 - 104) / 684) * 100}%`, width: `${(208 / 1342) * 100}%`, transform: `rotate(${spin}deg)` }} />
+        ))}
+      </div>
+    </div>
   );
 }
 
-/* The Boondock Walker with the boat aboard, wheels turning */
-function BpWalker({ roll = 0, boat = 1, boatY = 0, style }) {
+/* The cart on its own, able to fold: the tiller folds down, the wheels
+   swing 90° flat on their axles (and the frame drops to the ground), then the
+   front half hinges over onto the back half. All values 0 → 1. */
+function BpFoldingCart({ roll = 0, tiller = 0, wheels = 0, half = 0 }) {
   const spin = roll * 360;
+  const W = 1342, H = 684;
+  const pct = (v, d) => `${(v / d) * 100}%`;
+  const wheel = (name, left, top, w, h) => (
+    <img src={`${BP_IMG}fold-wheel-${name}.webp`} alt="" style={{ position: "absolute", left: pct(left, W), top: pct(top, H), width: pct(w, W), height: pct(h, H), transformOrigin: "50% 50%", transform: `perspective(900px) rotateX(${(wheels * 86).toFixed(1)}deg) rotate(${spin}deg)` }} />
+  );
   return (
-    <div style={{ position: "relative", aspectRatio: "1342 / 684", ...style }}>
-      <img src={`${BP_IMG}walker-paper.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", filter: "drop-shadow(0 8px 12px rgba(20,16,12,0.18))" }} />
-      <img src={`${BP_IMG}walker-body.webp`} alt="The Boondock Walker carrying the boat" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
-      {[["rear", 150], ["front", 1087]].map(([k, cx]) => (
-        <img key={k} src={`${BP_IMG}wheel-${k}.webp`} alt="" style={{ position: "absolute", left: `${((cx - 104) / 1342) * 100}%`, top: `${((528 - 104) / 684) * 100}%`, width: `${(208 / 1342) * 100}%`, transform: `rotate(${spin}deg)` }} />
-      ))}
-      <div style={{ position: "absolute", left: "1.5%", width: "80%", bottom: `${100 - 39.5 + 0}%`, aspectRatio: "1330 / 378", transform: `translateY(${28 + boatY}%)`, opacity: boat }}>
-        <img src={`${BP_IMG}boat-paper.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", filter: "drop-shadow(0 8px 12px rgba(20,16,12,0.18))" }} />
-        <img src={`${BP_IMG}boat.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+    <div style={{ position: "relative", aspectRatio: "1342 / 684", filter: "drop-shadow(0 0 1.5px #FBF7EE) drop-shadow(0 0 1.5px #FBF7EE) drop-shadow(0 0 1.5px #FBF7EE) drop-shadow(0 10px 12px rgba(20,16,12,0.22))" }}>
+      <div style={{ position: "absolute", inset: 0, transform: `translateY(${(wheels * 22).toFixed(2)}%)` }}>
+        {wheel("rear", -12, 351, 354, 354)}
+        {wheel("front", 920, 358, 340, 326)}
+        <img src={`${BP_IMG}fold-rearhalf.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+        {/* front half hinges over at the top of the frame */}
+        <div style={{ position: "absolute", inset: 0, transformOrigin: `${pct(745, W)} ${pct(270, H)}`, transform: `rotate(${(-180 * half).toFixed(1)}deg)` }}>
+          <img src={`${BP_IMG}fold-fronthalf.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+          <img src={`${BP_IMG}fold-tiller.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", transformOrigin: `${pct(1100, W)} ${pct(342, H)}`, transform: `rotate(${(68 * tiller).toFixed(1)}deg)` }} />
+        </div>
       </div>
     </div>
   );
@@ -278,35 +430,43 @@ function BpPortage() {
   const narrow = vw < 760;
   const travel = bbEase(bbSeg(p, 0.05, 0.95));
   const bob = bpReduce() ? 0 : Math.sin(p * 80) * 0.6;
-  const t = bbSeg(p, 0.02, 0.4);
-  const nameT = bbSeg(p, 0.35, 0.6);
-  // Forest strip: photos repeated along a wide track that slides left.
-  const track = ["pines", "brush", "pines", "brush", "pines"];
+  const nameT = bbSeg(p, 0.3, 0.55);
+  const track = [["pines", "tape"], ["brush-print", "corners"], ["pines-print", "tape"], ["brush", null], ["cabin-print", "corners"], ["pines", null]];
   return (
     <section ref={ref} data-bob-hero style={{ position: "relative", height: narrow ? "320vh" : "380vh" }}>
       <div style={{ position: "sticky", top: 0, height: "100vh", overflow: "hidden" }}>
         <div aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: `url(${BP_IMG}paper.webp)`, backgroundSize: "cover" }} />
-        {/* far layer */}
-        <div style={{ position: "absolute", left: 0, top: narrow ? "38%" : "22%", display: "flex", gap: "2vw", width: "max-content", transform: `translateX(${-travel * (narrow ? 140 : 60)}vw)` }}>
-          {track.map((n, i) => (
-            <img key={i} src={`${BP_IMG}${n}.webp`} alt="" style={{ height: narrow ? "30vh" : "46vh", width: "auto", display: "block", transform: `rotate(${i % 2 ? 1.5 : -1.5}deg) translateY(${i % 2 ? 4 : -4}%)`, filter: "drop-shadow(0 10px 16px rgba(20,16,12,0.2))" }} />
-          ))}
+        <BpNumeral n="05" size={narrow ? "70vw" : "40vw"} style={{ right: "-2%", top: "-4%", transform: `translateX(${-travel * 10}vw)` }} />
+        <BpSun style={{ right: narrow ? "-30%" : "6%", top: narrow ? "12%" : "4%", width: narrow ? "70vw" : "26vw", transform: `translateX(${-travel * 6}vw)` }} />
+        {/* forest track, sliding past */}
+        <div style={{ position: "absolute", left: "4vw", top: narrow ? "34%" : "20%", display: "flex", alignItems: "center", gap: "3vw", width: "max-content", transform: `translateX(${-travel * (narrow ? 260 : 130)}vw)` }}>
+          {track.map(([n, mount], i) => {
+            const style = { height: narrow ? "30vh" : "52vh", width: "auto", transform: `rotate(${i % 2 ? 2 : -2}deg) translateY(${i % 2 ? 5 : -4}%)` };
+            if (n.endsWith("-print")) return <div key={i} style={{ ...style, aspectRatio: "1260 / 690", height: narrow ? "28vh" : "46vh" }}><BpPrint name={n.replace("-print", "")} mount={mount} style={{ height: "100%" }} /></div>;
+            return (
+              <div key={i} style={{ position: "relative", flex: "none" }}>
+                <img src={`${BP_IMG}${n}.webp`} alt="" style={{ ...style, display: "block", filter: "drop-shadow(0 12px 18px rgba(20,16,12,0.22))" }} />
+                {mount === "tape" && <img src={`${BP_IMG}tape-2.webp`} alt="" aria-hidden="true" style={{ position: "absolute", left: "40%", top: "-4%", width: "22%", transform: "rotate(-6deg)", opacity: 0.9 }} />}
+              </div>
+            );
+          })}
         </div>
-        {/* near layer: a clay ground band moving faster */}
-        <div aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: narrow ? "22%" : "20%", background: BW.clay, mixBlendMode: "multiply", opacity: 0.92 }} />
-        <div aria-hidden="true" style={{ position: "absolute", left: 0, bottom: narrow ? "20%" : "18%", width: "300vw", height: 4, backgroundImage: `repeating-linear-gradient(90deg, ${BW.ink} 0 22px, transparent 22px 40px)`, transform: `translateX(${-travel * 120}vw)` }} />
-        {/* The walker */}
-        <div style={{ position: "absolute", left: narrow ? "4%" : "34%", bottom: narrow ? "19%" : "17%", width: narrow ? "92%" : "48%", transform: `translateY(${bob}%)` }}>
-          <BpWalker roll={travel * 6} />
+        {/* near layer: clay ground band and a dashed trail moving faster */}
+        <div aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: narrow ? "22%" : "21%", background: BW.clay, mixBlendMode: "multiply", opacity: 0.94 }} />
+        <div aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: narrow ? "22%" : "21%", backgroundImage: "radial-gradient(rgba(20,16,12,0.5) 26%, transparent 29%)", backgroundSize: "10px 10px", opacity: 0.22, transform: `translateX(${-(travel * 400) % 10}px)` }} />
+        <div aria-hidden="true" style={{ position: "absolute", left: 0, bottom: narrow ? "21%" : "20%", width: "400vw", height: 5, backgroundImage: `repeating-linear-gradient(90deg, ${BW.ink} 0 26px, transparent 26px 46px)`, transform: `translateX(${-travel * 200}vw)` }} />
+        {/* The walker with the boat aboard */}
+        <div style={{ position: "absolute", left: narrow ? "14%" : "30%", bottom: narrow ? "20.5%" : "19.5%", width: narrow ? "74%" : "42%", transform: `translateY(${bob}%)` }}>
+          <BpWalker roll={travel * 7} />
         </div>
         {/* Text */}
-        <div style={{ position: "absolute", left: "clamp(20px, 5vw, 64px)", top: narrow ? 100 : "14%", zIndex: 3, maxWidth: narrow ? "calc(100% - 40px)" : 620 }}>
-          <div style={{ opacity: bbSeg(t, 0, 0.2), marginBottom: 18 }}><BpTag n="05">The portage</BpTag></div>
-          <BpHeadline lead="They called it" slab="the Boondock Walker." t={nameT} size={narrow ? 40 : "clamp(48px, 5.4vw, 92px)"} />
-          <BpCaption t={bbSeg(p, 0.55, 0.75)} text="He and his friends [[walked the boat]] through the brush on it, and the contraption earned a name that stuck." />
+        <div style={{ position: "absolute", left: "clamp(20px, 5vw, 64px)", top: narrow ? 96 : "11%", zIndex: 5, maxWidth: narrow ? "calc(100% - 40px)" : 640 }}>
+          <div style={{ opacity: bbSeg(p, 0, 0.06), marginBottom: 18 }}><BpTag n="05">The portage</BpTag></div>
+          <BpHeadline lead="They called it" slab="the Boondock Walker." t={nameT} size={narrow ? 40 : "clamp(52px, 5.6vw, 98px)"} />
+          <BpCaption t={bbSeg(p, 0.5, 0.7)} text="He and his friends [[walked the boat]] through the brush on it, and the contraption earned a name that stuck." />
         </div>
         {/* Progress along the route */}
-        <div style={{ position: "absolute", right: "clamp(20px, 5vw, 64px)", bottom: narrow ? "6%" : "6%", left: narrow ? "clamp(20px, 5vw, 64px)" : "auto", width: narrow ? "auto" : 340, display: "flex", alignItems: "center", gap: 12, zIndex: 3 }}>
+        <div style={{ position: "absolute", right: "clamp(20px, 5vw, 64px)", bottom: "6%", left: narrow ? "clamp(20px, 5vw, 64px)" : "auto", width: narrow ? "auto" : 380, display: "flex", alignItems: "center", gap: 12, zIndex: 5 }}>
           <BpMapTag n="A">Lake one</BpMapTag>
           <div style={{ position: "relative", flex: 1, height: 4, background: "rgba(251,247,238,0.4)" }}>
             <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${travel * 100}%`, background: BW.chalk50 }} />
@@ -319,46 +479,112 @@ function BpPortage() {
   );
 }
 
+const BP_WATER_CSS = `
+.bp-bob { animation: bpBob 3.4s ease-in-out infinite; transform-origin: 50% 80%; }
+@keyframes bpBob { 0%, 100% { transform: translateY(0) rotate(-0.7deg); } 50% { transform: translateY(-2.5%) rotate(0.7deg); } }
+.bp-ripple { position: absolute; border: 2px solid rgba(251,247,238,0.7); border-radius: 50%; animation: bpRipple 2.6s ease-out infinite; }
+@keyframes bpRipple { 0% { transform: scale(0.2); opacity: 0.9; } 100% { transform: scale(1.6); opacity: 0; } }
+.bp-wake { position: absolute; height: 3px; border-radius: 3px; background: linear-gradient(90deg, rgba(251,247,238,0.85), rgba(251,247,238,0)); animation: bpWake 1.8s linear infinite; }
+@keyframes bpWake { 0% { transform: translateX(0) scaleX(0.4); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateX(60px) scaleX(1.2); opacity: 0; } }
+.bp-glint { position: absolute; height: 2px; background: rgba(251,247,238,0.75); border-radius: 2px; animation: bpGlint 4s ease-in-out infinite; }
+@keyframes bpGlint { 0%, 100% { opacity: 0; transform: translateX(-10px); } 50% { opacity: 1; transform: translateX(10px); } }
+@media (prefers-reduced-motion: reduce) { .bp-bob, .bp-ripple, .bp-wake, .bp-glint { animation: none !important; } }
+`;
+
 function BpNewWater() {
-  const [ref, { p, vw, vh }] = useBpProgress(true);
+  const [ref, { p, vw, vh, on }] = useBpProgress(true);
   const narrow = vw < 760;
-  const arrive = bbEase(bbSeg(p, 0.0, 0.3));
-  const fold = bbEase(bbSeg(p, 0.35, 0.65));
-  const launch = bbEase(bbSeg(p, 0.6, 0.85));
-  const lakeIn = bbOut(bbSeg(p, 0.0, 0.35));
-  const bob = bpReduce() ? 0 : Math.sin(p * 60) * 0.5 * launch;
-  const t = bbSeg(p, 0.3, 0.6);
+  const reduce = bpReduce();
+  const arrive = bbEase(bbSeg(p, 0.0, 0.18));   // cart rolls in with the boat aboard
+  const launch = bbEase(bbSeg(p, 0.2, 0.32));   // boat slides off into the water
+  const fTiller = bbEase(bbSeg(p, 0.32, 0.37)); // tiller folds down
+  const fWheels = bbEase(bbSeg(p, 0.36, 0.44)); // wheels swing flat
+  const fHalf = bbEase(bbSeg(p, 0.44, 0.53));   // front half folds over
+  const stow = bbEase(bbSeg(p, 0.54, 0.64));    // folded cart goes aboard
+  const cruise = bbSeg(p, 0.68, 1);             // and they motor off
+  const leap = bbSeg(p, 0.76, 0.94);            // a trout jumps
+  const lakeIn = bbOut(bbSeg(p, 0.0, 0.25));
+  const set = bbEase(bbSeg(p, 0.15, 1));        // the sun goes down
+  const t = bbSeg(p, 0.34, 0.56);
+
+  // Layout, in % of the stage.
+  const waterH = narrow ? 38 : 44;              // water strip height, % from bottom
+  const rigW = narrow ? 62 : 34;
+  const rigLeft = bbLerp(-60, narrow ? 30 : 46, arrive);
+  const shore = waterH + (narrow ? 1 : 2);      // cart wheels sit on the shoreline
+  const boatW = rigW * 1.36;
+  const rigH = rigW * (684 / 1342) * (vw / vh); // cart height in % of stage height
+  const boatH = boatW * (378 / 1330) * (vw / vh);
+  // On the cart the hull bottom (72% down the boat image) rests on the cradles (39.5% down the cart).
+  const onCartBottom = shore + rigH * (1 - 0.395) - boatH * 0.28;
+  const inWaterBottom = waterH * 0.42 - boatH * 0.6;
+  const boatBottom = bbLerp(onCartBottom, inWaterBottom, launch);
+  const boatLeft = rigLeft - rigW * 0.18 + bbLerp(0, narrow ? -14 : -22, launch) - bbEase(cruise) * (narrow ? 70 : 60);
+  const afloat = launch > 0.98;
+  // Where the folded cart sits inside the boat (stage coords), and its path there.
+  const inBoatLeft = boatLeft + boatW * 0.24;
+  const inBoatBottom = boatBottom + boatH * 0.3;
+  const cartLeft = bbLerp(rigLeft, inBoatLeft, stow);
+  const cartBottom = bbLerp(shore, inBoatBottom, stow) + Math.sin(stow * Math.PI) * (narrow ? 4 : 12);
+  const stowed = stow >= 1;
+  const cartEl = <BpFoldingCart roll={arrive * 3} tiller={fTiller} wheels={fWheels} half={fHalf} />;
+
   return (
-    <section ref={ref} data-bob-hero style={{ position: "relative", height: narrow ? "300vh" : "320vh" }}>
+    <section ref={ref} data-bob-hero style={{ position: "relative", height: narrow ? "340vh" : "360vh" }}>
+      <style>{BP_WATER_CSS}</style>
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
+        <filter id="bpWaterFx" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.004 0.05" numOctaves="2" seed="4">
+            {!reduce && <animate attributeName="baseFrequency" dur="10s" values="0.004 0.05;0.005 0.062;0.004 0.05" repeatCount="indefinite" />}
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" scale="16" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
       <div style={{ position: "sticky", top: 0, height: "100vh", overflow: "hidden" }}>
         <div aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: `url(${BP_IMG}paper.webp)`, backgroundSize: "cover" }} />
-        {/* setting sun */}
-        <div aria-hidden="true" style={{ position: "absolute", right: narrow ? "-20%" : "8%", top: `${bbLerp(6, 18, p)}%`, width: narrow ? "70vw" : "30vw", aspectRatio: "1", borderRadius: "50%", background: BW.clay, mixBlendMode: "multiply" }} />
-        {/* the far lake: water only, rising up from the bottom */}
-        <div aria-hidden="true" style={{ position: "absolute", left: "-2%", right: "-2%", bottom: 0, height: narrow ? "34%" : "44%", overflow: "hidden", transform: `translateY(${(1 - lakeIn) * 60}%)`, clipPath: "polygon(0 3%, 6% 0, 14% 2.5%, 23% 0.5%, 31% 3%, 40% 1%, 52% 3.5%, 61% 0.5%, 70% 2.5%, 79% 0, 88% 3%, 100% 1%, 100% 100%, 0 100%)" }}>
-          <img src={`${BP_IMG}lake2-water.webp`} alt="" style={{ position: "absolute", left: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} />
+        {/* the sky warms as the sun sets */}
+        <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse 80% 60% at 70% ${100 - waterH}%, rgba(200,150,43,0.55), rgba(196,74,42,0.18) 45%, rgba(196,74,42,0) 75%)`, mixBlendMode: "multiply", opacity: set }} />
+        <BpNumeral n="06" size={narrow ? "70vw" : "38vw"} style={{ left: "-1%", top: "-4%" }} />
+        <BpSun style={{ zIndex: 1, right: narrow ? "-24%" : "8%", top: `${bbLerp(narrow ? 18 : 6, narrow ? 54 : 50, set)}%`, width: narrow ? "76vw" : "32vw" }} />
+        {/* the far lake: water only, rippling, in front of the setting sun */}
+        <div aria-hidden="true" style={{ position: "absolute", zIndex: 2, left: "-2%", right: "-2%", bottom: 0, height: `${waterH}%`, overflow: "hidden", transform: `translateY(${(1 - lakeIn) * 60}%)`, clipPath: "polygon(0 3%, 6% 0, 14% 2.5%, 23% 0.5%, 31% 3%, 40% 1%, 52% 3.5%, 61% 0.5%, 70% 2.5%, 79% 0, 88% 3%, 100% 1%, 100% 100%, 0 100%)" }}>
+          <img src={`${BP_IMG}lake2-water.webp`} alt="" style={{ position: "absolute", left: "-2%", width: "104%", height: "104%", top: "-2%", objectFit: "cover", objectPosition: "center top", filter: reduce ? "none" : "url(#bpWaterFx)" }} />
+          {/* sun glow on the water */}
+          <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, rgba(196,74,42,${0.12 + set * 0.25}), rgba(196,74,42,0) 60%)`, mixBlendMode: "multiply" }} />
+          {Array.from({ length: 9 }, (_, i) => (
+            <span key={i} className="bp-glint" style={{ left: `${(narrow ? 62 : 70) + ((i * 37) % 20) - 10}%`, top: `${8 + i * 9}%`, width: `${30 + ((i * 53) % 70)}px`, animationDelay: `${-i * 0.45}s`, opacity: set }} />
+          ))}
         </div>
-        {/* the walker arrives, folds, and the boat launches */}
-        <div style={{ position: "absolute", left: `${bbLerp(-50, narrow ? 4 : 30, arrive)}%`, bottom: narrow ? "32%" : "42%", width: narrow ? "92%" : "46%", transform: `translateY(${bbLerp(0, narrow ? 30 : 38, launch) + bob}%)` }}>
-          <div style={{ position: "relative", aspectRatio: "1342 / 684" }}>
-            {/* the frame folds down into the boat */}
-            <div style={{ position: "absolute", inset: 0, transformOrigin: "50% 42%", transform: `scale(${bbLerp(1, 0.22, fold)}) translateY(${fold * -40}%)`, opacity: 1 - bbSeg(p, 0.6, 0.66) }}>
-              <BpWalker roll={arrive * 2} boat={0} />
-            </div>
-            <div style={{ position: "absolute", left: "1.5%", width: "80%", bottom: "60.5%", aspectRatio: "1330 / 378", transform: `translateY(${bbLerp(28, 70, fold)}%)` }}>
-              <img src={`${BP_IMG}boat-paper.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", filter: "drop-shadow(0 8px 12px rgba(20,16,12,0.18))" }} />
-              <img src={`${BP_IMG}boat.webp`} alt="The boat on the water, with the folded walker aboard" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
-              {/* folded walker riding inside */}
-              <img src={`${BP_IMG}walker.webp`} alt="" style={{ position: "absolute", left: "38%", top: "4%", width: "22%", opacity: bbSeg(p, 0.6, 0.66) }} />
-            </div>
+        {/* a trout jumps */}
+        {leap > 0 && leap < 1 && (
+          <img src={`${BP_IMG}trout.webp`} alt="" aria-hidden="true" style={{ position: "absolute", zIndex: 3, width: narrow ? "50%" : "24%", left: `${bbLerp(narrow ? 40 : 60, narrow ? 60 : 78, leap)}%`, bottom: `${waterH - 8 + Math.sin(leap * Math.PI) * (narrow ? 20 : 26)}%`, transform: `rotate(${bbLerp(-26, 36, leap)}deg)`, opacity: Math.min(1, Math.sin(leap * Math.PI) * 3), filter: "drop-shadow(0 10px 14px rgba(20,16,12,0.25))" }} />
+        )}
+        {/* the cart: arrives, folds on the shore, then is carried aboard */}
+        {!stowed && (
+          <div style={{ position: "absolute", zIndex: stow > 0.5 ? 6 : 4, left: `${cartLeft}%`, bottom: `${cartBottom}%`, width: `${rigW}%` }}>{cartEl}</div>
+        )}
+        {/* the boat */}
+        <div style={{ position: "absolute", zIndex: 5, left: `${boatLeft}%`, bottom: `${boatBottom}%`, width: `${boatW}%`, aspectRatio: "1330 / 378" }}>
+          <div className={afloat ? "bp-bob" : ""} style={{ position: "absolute", inset: 0, WebkitMaskImage: `linear-gradient(to bottom, #000 ${bbLerp(100, 60, launch)}%, transparent ${bbLerp(100, 78, launch)}%)`, maskImage: `linear-gradient(to bottom, #000 ${bbLerp(100, 60, launch)}%, transparent ${bbLerp(100, 78, launch)}%)` }}>
+            <img src={`${BP_IMG}boat-paper.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", filter: "drop-shadow(0 10px 14px rgba(20,16,12,0.2))" }} />
+            {stowed && <div style={{ position: "absolute", left: "24%", bottom: "30%", width: `${(rigW / boatW) * 100}%` }}>{cartEl}</div>}
+            <img src={`${BP_IMG}boat.webp`} alt="The boat on the far lake, with the folded walker riding aboard" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
           </div>
+          {/* waterline ripples and a wake off the stern while it motors away */}
+          {afloat && (
+            <div aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, top: "58%", height: "20%" }}>
+              {[12, 44, 76].map((x, i) => <span key={i} className="bp-ripple" style={{ left: `${x}%`, top: 0, width: "18%", height: "60%", animationDelay: `${-i * 0.8}s` }} />)}
+              {cruise > 0.02 && [0, 1, 2, 3].map((i) => <span key={`w${i}`} className="bp-wake" style={{ left: `${96 + i * 2}%`, top: `${10 + i * 18}%`, width: `${40 + i * 14}%`, animationDelay: `${-i * 0.4}s` }} />)}
+            </div>
+          )}
         </div>
         {/* Text */}
-        <div style={{ position: "absolute", left: "clamp(20px, 5vw, 64px)", top: narrow ? 100 : "14%", zIndex: 3, maxWidth: narrow ? "calc(100% - 40px)" : 560 }}>
-          <div style={{ opacity: bbSeg(t, 0, 0.2), marginBottom: 18 }}><BpTag n="06">New water</BpTag></div>
+        <div style={{ position: "absolute", left: "clamp(20px, 5vw, 64px)", top: narrow ? 96 : "13%", zIndex: 6, maxWidth: narrow ? "calc(100% - 40px)" : 560 }}>
+          <div style={{ opacity: bbSeg(p, 0.3, 0.36), marginBottom: 18 }}><BpTag n="06">New water</BpTag></div>
           <BpHeadline lead="Then it" slab="folded up." t={t} size={narrow ? 48 : undefined} />
-          <BpCaption t={bbSeg(p, 0.6, 0.8)} text="At the far shore it folded up small enough to [[ride along in the boat]], ready for the next lake." />
+          <BpCaption t={bbSeg(p, 0.5, 0.66)} text="At the far shore it folded up small enough to [[ride along in the boat]], and off they went to the next lake." />
         </div>
+        <BpDrops count={narrow ? 8 : 14} seed={6} running={on} top={0} height={55} />
       </div>
     </section>
   );
@@ -369,14 +595,17 @@ function BpClose() {
   const narrow = vw < 760;
   const t = bbSeg(p, 0.15, 0.5);
   return (
-    <section ref={ref} style={{ position: "relative", background: BW.ink, color: BW.chalk50, padding: narrow ? "100px 20px 110px" : "clamp(120px, 16vh, 180px) clamp(20px, 5vw, 64px)", overflow: "clip", borderBottom: `1.5px solid ${BW.ink}` }}>
-      <BpLayer p={p} vh={vh} speed={0.4} style={{ right: narrow ? "-30%" : "-4%", top: "6%", width: narrow ? "80%" : "36%", opacity: 0.16 }}>
+    <section ref={ref} style={{ position: "relative", backgroundColor: BW.ink, backgroundImage: `url(${BP_IMG}charcoal.webp)`, backgroundSize: "cover", color: BW.chalk50, padding: narrow ? "100px 20px 110px" : "clamp(120px, 16vh, 180px) clamp(20px, 5vw, 64px)", overflow: "clip", borderBottom: `1.5px solid ${BW.ink}` }}>
+      <BpLayer p={p} vh={vh} speed={0.4} style={{ right: narrow ? "-40%" : "-10%", top: "-4%", width: narrow ? "100%" : "48%", opacity: 0.22 }}>
         <div style={{ transform: bpReduce() ? "none" : `rotate(${p * 160}deg)`, filter: "invert(1)" }}><img src={`${BP_IMG}gear.webp`} alt="" style={{ width: "100%", display: "block" }} /></div>
       </BpLayer>
-      <div style={{ position: "relative", maxWidth: 1440, margin: "0 auto" }}>
+      <BpLayer p={p} vh={vh} speed={-0.2} style={{ right: narrow ? "-20%" : "6%", bottom: narrow ? "-6%" : "4%", width: narrow ? "70%" : "34%", opacity: 0.9, transform: "rotate(-6deg)" }}>
+        <BpDrawing name="net" alt="" />
+      </BpLayer>
+      <div style={{ position: "relative", zIndex: 2, maxWidth: 1440, margin: "0 auto" }}>
         <div style={{ opacity: bbSeg(t, 0, 0.2), marginBottom: 20 }}><BpTag light>Why the name stuck</BpTag></div>
-        <BpHeadline lead="It still describes" slab="the job." t={t} light size={narrow ? 48 : "clamp(60px, 7vw, 124px)"} />
-        <p style={{ margin: "32px 0 0", maxWidth: 620, fontFamily: BW.ffSerif, fontSize: narrow ? 18 : "clamp(19px, 1.5vw, 23px)", lineHeight: 1.55, color: "rgba(251,247,238,0.86)", opacity: bbSeg(t, 0.6, 1) }}>
+        <BpHeadline lead="It still describes" slab="the job." t={t} light size={narrow ? 48 : "clamp(64px, 7.4vw, 132px)"} />
+        <p style={{ margin: "32px 0 0", maxWidth: 620, fontFamily: BW.ffSerif, fontSize: narrow ? 18 : "clamp(19px, 1.5vw, 23px)", lineHeight: 1.55, color: "rgba(251,247,238,0.88)", opacity: bbSeg(t, 0.6, 1) }}>
           We help brands leave familiar water, find a way through the overgrown middle and arrive somewhere new, with the messaging and meaning to match. It's more than a name to us. It's how we like to work.
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 14, marginTop: 40, opacity: bbSeg(t, 0.8, 1) }}>
@@ -391,6 +620,7 @@ function BpClose() {
 function BackstoryPage() {
   return (
     <main style={{ position: "relative", backgroundImage: `url(${BP_IMG}paper.webp)`, backgroundSize: "1600px auto", backgroundRepeat: "repeat", backgroundColor: BW.chalk }}>
+      <style>{BP_DROP_CSS}</style>
       <BpIntro />
       <BpTinker />
       <BpLake />
