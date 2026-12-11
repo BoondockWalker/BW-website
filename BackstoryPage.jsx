@@ -122,10 +122,10 @@ const BP_DROP_CSS = `
   background:
     radial-gradient(circle at 34% 26%, rgba(255,255,255,0.95) 0 8%, rgba(255,255,255,0.3) 15%, rgba(255,255,255,0) 30%),
     radial-gradient(circle at 62% 78%, rgba(255,255,255,0.5) 0 6%, rgba(255,255,255,0) 18%),
-    radial-gradient(ellipse at 50% 55%, rgba(255,255,255,0.05) 0 45%, rgba(20,16,12,0.2) 74%, rgba(20,16,12,0.42) 100%);
+    radial-gradient(ellipse at 50% 55%, rgba(255,255,255,0) 0 45%, rgba(20,16,12,0.18) 74%, rgba(20,16,12,0.38) 100%);
   box-shadow: 0 3px 3px -1px rgba(20,16,12,0.32), 0 0 0 0.5px rgba(20,16,12,0.12);
-  -webkit-backdrop-filter: blur(1.4px) brightness(1.14) contrast(1.25) saturate(1.2);
-  backdrop-filter: blur(1.4px) brightness(1.14) contrast(1.25) saturate(1.2); }
+  -webkit-backdrop-filter: blur(1.4px) brightness(1.04) contrast(1.12) saturate(0.85);
+  backdrop-filter: blur(1.4px) brightness(1.04) contrast(1.12) saturate(0.85); }
 .bp-drop-run { position: absolute; animation-iteration-count: infinite; animation-timing-function: linear; }
 /* The trail is just a faint wet streak: soft, narrow, broken up in places,
    and it dries off after the drop has passed. */
