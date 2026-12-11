@@ -42,7 +42,7 @@ window.BW_CASE_DETAIL = {
   blocks: [
     /* -- Logo on cream ------------------------------------------- */
     {
-      kind: "fullbleed",
+      kind: "logo",
       src: `${NB_BASE}/logo.svg`,
       alt: "NewBridge Cleveland — mosaic logo lockup",
       caption: { label: "fig. 01 · Logo", title: "The NewBridge mark — a mosaic identity for a mosaic mission" },

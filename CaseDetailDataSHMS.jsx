@@ -36,20 +36,6 @@ window.BW_CASE_DETAIL = {
   },
 
   blocks: [
-    /* -- Academic mark — full-bleed on cream ---------------------- */
-    {
-      kind: "fullbleed",
-      src: `${SHMS_BASE}/academic-mark.png`,
-      alt: "Sacred Heart Major Seminary — Academic Mark, two-color lockup with the rampant-lion shield and grey wordmark",
-      caption: { label: "fig. 01 · Academic Mark", title: "The refined academic mark — formal lockup with the rampant-lion shield" },
-      surface: "#FBF7EE",
-      height: "min(22vh, 200px)",
-      fit: "contain",
-      imageMaxWidth: "min(50%, 560px)",
-      imagePadding: "40px 28px",
-      padTop: 112,
-    },
-
     /* -- The Brief / problem prose -------------------------------- */
     {
       kind: "prose",

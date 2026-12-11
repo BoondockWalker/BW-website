@@ -43,7 +43,7 @@ window.BW_CASE_DETAIL = {
   blocks: [
     /* -- Logo on cream ------------------------------------------- */
     {
-      kind: "fullbleed",
+      kind: "logo",
       src: `${CW_BASE}/logo.svg`,
       alt: "Cleveland Whiskey — primary logo lockup, rust red on cream",
       caption: { label: "fig. 01 · Logo", title: "The Cleveland Whiskey mark — rust red on cream" },

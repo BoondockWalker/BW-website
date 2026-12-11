@@ -40,7 +40,7 @@ window.BW_CASE_DETAIL = {
   blocks: [
     /* -- Logo on cream ------------------------------------------- */
     {
-      kind: "fullbleed",
+      kind: "logo",
       src: `${MT_BASE}/logo.svg`,
       alt: "Maker Town — primary logo lockup",
       caption: { label: "fig. 01 · Logo", title: "The Maker Town primary mark" },

@@ -40,7 +40,7 @@ window.BW_CASE_DETAIL = {
   blocks: [
     /* -- Logo on cream ------------------------------------------- */
     {
-      kind: "fullbleed",
+      kind: "logo",
       src: `${NL_BASE}/logo.svg`,
       alt: "Nature's Legacy — primary logo lockup",
       caption: { label: "fig. 01 · Logo", title: "The Nature's Legacy mark" },

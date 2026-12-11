@@ -39,7 +39,7 @@ window.BW_CASE_DETAIL = {
   blocks: [
     /* -- Envera logo — full-bleed contained on cream -------------- */
     {
-      kind: "fullbleed",
+      kind: "logo",
       src: `${ENVERA_BASE}/envera-logo.svg`,
       alt: "Envera wordmark — amber + tangerine duotone",
       caption: { label: "fig. 01 · Logo", title: "The Envera wordmark — amber over tangerine" },
