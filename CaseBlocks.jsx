@@ -72,7 +72,6 @@ function CaseHeroFullBleed({ d }) {
   const ledger = [
     { k: "Client",   v: d.client },
     { k: "Industry", v: d.industry },
-    { k: "Year",     v: d.year },
     { k: "Pillars",  v: (d.pillars || []).join(" · ") },
     { k: "Outcome",  v: d.outcome },
   ];
@@ -158,7 +157,7 @@ function CaseHeroFullBleed({ d }) {
         fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.34em", textTransform: "uppercase",
         color: "rgba(244,236,218,0.5)", fontWeight: 700, whiteSpace: "nowrap",
       }}>
-        Case №{d.no} · {d.year}
+        Case №{d.no}
       </div>
 
       {/* CONTENT — editorial grid, content begins below the floating header.
@@ -241,13 +240,13 @@ function CaseHeroFullBleed({ d }) {
       {/* Ledger rail at the very bottom of the cover plate */}
       <div style={{
         position: "relative", zIndex: 3,
-        display: "grid", gridTemplateColumns: isNarrow ? "repeat(2, 1fr)" : isMobile ? "repeat(3, 1fr)" : `repeat(${ledger.length}, 1fr)`,
+        display: "grid", gridTemplateColumns: isMobile ? "repeat(2, 1fr)" : `repeat(${ledger.length}, 1fr)`,
         borderTop: `1px solid rgba(244,236,218,0.14)`,
       }}>
         {ledger.map((row, i) => (
           <div key={row.k} style={{
             padding: "14px clamp(16px, 4vw, 28px)",
-            borderRight: i < ledger.length - 1 ? `1px solid rgba(244,236,218,0.14)` : "none",
+            borderRight: (isMobile ? i % 2 === 0 : i < ledger.length - 1) ? `1px solid rgba(244,236,218,0.14)` : "none",
             borderBottom: isMobile ? `1px solid rgba(244,236,218,0.14)` : "none",
           }}>
             <div style={{
@@ -311,7 +310,7 @@ function ProseBlock({ block }) {
       </div>
   );
   return (
-    <section style={{ background: BW.chalk50, color: BW.ink, padding: pad, fontFamily: BW.ffG }}>
+    <section data-case-intro={aside ? "" : undefined} style={{ background: BW.chalk50, color: BW.ink, padding: pad, fontFamily: BW.ffG }}>
       {aside ? (
         <div style={{
           maxWidth: MAX_W, margin: CASE_ALIGN,
@@ -1324,11 +1323,38 @@ function CaseToc({ blocks }) {
   const isNarrow = useMediaQuery("(max-width: 1200px)");
   // Desktop rail can be tucked away into a small tab; the choice is
   // remembered per visitor so it stays out of the way on every case.
-  const [collapsed, setCollapsed] = React.useState(() => {
+  const [userCollapsed, setCollapsed] = React.useState(() => {
     try { return window.localStorage.getItem("bw-case-index") === "collapsed"; } catch (e) { return false; }
   });
+  // While the brief and its Services list (which share the right column)
+  // are on screen, the rail waits as the small tab; it slides out once the
+  // reader has scrolled past them. Opening the tab overrides this.
+  const [introPassed, setIntroPassed] = React.useState(true);
+  const [forcedOpen, setForcedOpen] = React.useState(false);
+  React.useEffect(() => {
+    if (isNarrow) return undefined;
+    const intro = document.querySelector("[data-case-intro]");
+    if (!intro) { setIntroPassed(true); return undefined; }
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      // Passed once the bottom of the services column clears the rail's top.
+      const aside = intro.querySelector("aside") || intro;
+      setIntroPassed(aside.getBoundingClientRect().bottom < 140);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [isNarrow, items]);
   const toggleCollapsed = (next) => {
     setCollapsed(next);
+    setForcedOpen(!next);
     try { window.localStorage.setItem("bw-case-index", next ? "collapsed" : "open"); } catch (e) { /* ignore */ }
   };
 
@@ -1373,8 +1399,10 @@ function CaseToc({ blocks }) {
   if (!items.length) return null;
 
   // Shared row renderer — same for desktop sidebar and mobile sheet.
-  const renderRow = (it, { onNav } = {}) => {
+  const renderRow = (it, { onNav, compact = false } = {}) => {
     const active = it.id === activeId;
+    const numColor = active ? BW.clay : BW.ink3;
+    const labelColor = active ? BW.ink : BW.ink2;
     return (
       <li key={it.id}>
         <a href={`#${it.id}`} onClick={onNav} style={{
@@ -1383,18 +1411,18 @@ function CaseToc({ blocks }) {
           gap: 10,
           alignItems: "baseline",
           textDecoration: "none",
-          padding: "8px 0 8px 10px",
+          padding: compact ? "5px 0 5px 10px" : "8px 0 8px 10px",
           borderLeft: `2px solid ${active ? BW.clay : "transparent"}`,
           transition: "border-color .14s ease",
         }}>
           <span style={{
             fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.18em", fontWeight: 700,
-            color: active ? BW.clay : BW.ink3, whiteSpace: "nowrap",
+            color: numColor, whiteSpace: "nowrap",
           }}>{it.num || "—"}</span>
           <span style={{
-            fontFamily: BW.ffG, fontSize: 13, lineHeight: 1.35,
+            fontFamily: BW.ffG, fontSize: 13, lineHeight: compact ? 1.25 : 1.35,
             fontWeight: active ? 600 : 500,
-            color: active ? BW.ink : BW.ink2,
+            color: labelColor,
           }}>{it.label}</span>
         </a>
       </li>
@@ -1403,6 +1431,7 @@ function CaseToc({ blocks }) {
 
   // Desktop: sticky right rail, collapsible to a small tab
   if (!isNarrow) {
+    const collapsed = userCollapsed || (!introPassed && !forcedOpen);
     const active = items.find((it) => it.id === activeId);
     const ease = "cubic-bezier(.2,.7,.2,1)";
     return (
@@ -1423,13 +1452,13 @@ function CaseToc({ blocks }) {
           alignItems: "center",
           gap: 10,
           padding: "10px 14px",
-          background: "rgba(251,247,238,0.92)",
-          border: `1px solid ${BW.ruleL}`,
+          background: "rgba(235,226,205,0.95)",
+          border: "1px solid rgba(20,16,12,0.08)",
           backdropFilter: "blur(6px)",
           WebkitBackdropFilter: "blur(6px)",
           cursor: "pointer",
           fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.24em",
-          textTransform: "uppercase", fontWeight: 700, color: BW.ink3,
+          textTransform: "uppercase", fontWeight: 700, color: BW.ink2,
           opacity: collapsed ? 1 : 0,
           transform: collapsed ? "none" : "translateX(12px)",
           pointerEvents: collapsed ? "auto" : "none",
@@ -1450,9 +1479,9 @@ function CaseToc({ blocks }) {
         maxHeight: "calc(100vh - 180px)",
         width: 208,
         overflow: "auto",
-        padding: "16px 14px 18px",
-        background: "rgba(251,247,238,0.92)",
-        border: `1px solid ${BW.ruleL}`,
+        padding: "14px 14px 12px",
+        background: "rgba(235,226,205,0.95)",
+        border: "1px solid rgba(20,16,12,0.08)",
         backdropFilter: "blur(6px)",
         WebkitBackdropFilter: "blur(6px)",
         fontFamily: BW.ffG,
@@ -1465,7 +1494,7 @@ function CaseToc({ blocks }) {
       }}>
         <div style={{
           display: "flex", justifyContent: "space-between", alignItems: "center",
-          paddingBottom: 10, marginBottom: 10, borderBottom: `1px solid ${BW.ruleL}`,
+          paddingBottom: 10, marginBottom: 10, borderBottom: "1px solid rgba(20,16,12,0.14)",
         }}>
           <span style={{
             fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.26em", textTransform: "uppercase",
@@ -1484,13 +1513,14 @@ function CaseToc({ blocks }) {
             }}
           >Hide <span aria-hidden style={{ fontSize: 11, lineHeight: 1 }}>→</span></button>
         </div>
-        <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 2 }}>
-          {items.map((it) => renderRow(it))}
+        <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 0 }}>
+          {items.map((it) => renderRow(it, { compact: true }))}
         </ul>
       </nav>
       <style>{`
         .bw-toc-hide:hover { color: ${BW.clay} !important; }
-        .bw-toc-tab:hover { border-color: ${BW.ink3} !important; color: ${BW.ink} !important; }
+        .bw-toc-tab:hover { border-color: rgba(20,16,12,0.3) !important; color: ${BW.ink} !important; }
+        nav[aria-label="Case sections"] a:hover span:last-child { color: ${BW.ink} !important; }
       `}</style>
       </>
     );
