@@ -520,6 +520,11 @@ function BpPortage() {
 const BP_BOAT_RIM = "3% 33%, 8% 38%, 14% 45%, 20% 49.5%, 30% 51%, 82% 51%";
 const BP_BOAT_FRONT = `polygon(0 33%, ${BP_BOAT_RIM}, 82% -10%, 110% -10%, 110% 110%, -10% 110%, -10% 33%)`;
 const BP_BOAT_BACK = `polygon(-10% -10%, 82% -10%, 82% 51%, 30% 51%, 20% 49.5%, 14% 45%, 8% 38%, 3% 33%, -10% 33%)`;
+/* Fade the hull into the water once it's afloat (applied to the boat drawings only). */
+const bpWaterline = (launch) => {
+  const m = `linear-gradient(to bottom, #000 ${bbLerp(100, 60, launch)}%, transparent ${bbLerp(100, 78, launch)}%)`;
+  return { WebkitMaskImage: m, maskImage: m };
+};
 
 const BP_WATER_CSS = `
 .bp-bob { animation: bpBob 3.4s ease-in-out infinite; transform-origin: 50% 80%; }
@@ -614,16 +619,18 @@ function BpNewWater() {
         )}
         {/* the boat */}
         <div style={{ position: "absolute", zIndex: 5, left: `${boatLeft}%`, bottom: `${boatBottom}%`, width: `${boatW}%`, aspectRatio: "1330 / 378" }}>
-          <div className={afloat ? "bp-bob" : ""} style={{ position: "absolute", inset: 0, WebkitMaskImage: `linear-gradient(to bottom, #000 ${bbLerp(100, 60, launch)}%, transparent ${bbLerp(100, 78, launch)}%)`, maskImage: `linear-gradient(to bottom, #000 ${bbLerp(100, 60, launch)}%, transparent ${bbLerp(100, 78, launch)}%)` }}>
+          <div className={afloat ? "bp-bob" : ""} style={{ position: "absolute", inset: 0 }}>
             {/* The boat is split along its near rim: the far side, seats and floor sit
                 behind the cart; the near side of the hull (and the outboard) sit in front. */}
-            <img src={`${BP_IMG}boat-paper.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", filter: "drop-shadow(0 10px 14px rgba(20,16,12,0.2))" }} />
-            <img src={`${BP_IMG}boat.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", clipPath: BP_BOAT_BACK }} />
+            <img src={`${BP_IMG}boat-paper.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", filter: "drop-shadow(0 10px 14px rgba(20,16,12,0.2))", ...bpWaterline(launch) }} />
+            <img src={`${BP_IMG}boat.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", clipPath: BP_BOAT_BACK, ...bpWaterline(launch) }} />
             {inBoat && (
-              <div style={{ position: "absolute", left: `${inBoatLeftPct}%`, bottom: `${bbLerp(95, 22, lower)}%`, width: `${(rigW / boatW) * 100}%` }}>{cartEl}</div>
+              <div style={{ position: "absolute", inset: 0, zIndex: 1, isolation: "isolate", clipPath: "polygon(-20% -400%, 120% -400%, 120% 51%, -20% 51%)" }}>
+                <div style={{ position: "absolute", left: `${inBoatLeftPct}%`, bottom: `${bbLerp(95, 22, lower)}%`, width: `${(rigW / boatW) * 100}%` }}>{cartEl}</div>
+              </div>
             )}
-            <img src={`${BP_IMG}boat-paper.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", clipPath: BP_BOAT_FRONT }} />
-            <img src={`${BP_IMG}boat.webp`} alt="The boat on the far lake, with the folded walker riding aboard" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", clipPath: BP_BOAT_FRONT }} />
+            <img src={`${BP_IMG}boat-paper.webp`} alt="" style={{ position: "absolute", zIndex: 2, inset: 0, width: "100%", height: "100%", clipPath: BP_BOAT_FRONT, ...bpWaterline(launch) }} />
+            <img src={`${BP_IMG}boat.webp`} alt="The boat on the far lake, with the folded walker riding aboard" style={{ position: "absolute", zIndex: 2, inset: 0, width: "100%", height: "100%", clipPath: BP_BOAT_FRONT, ...bpWaterline(launch) }} />
           </div>
           {/* waterline ripples and a wake off the stern while it motors away */}
           {afloat && (
