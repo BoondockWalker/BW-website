@@ -38,20 +38,6 @@ window.BW_CASE_DETAIL = {
   },
 
   blocks: [
-    /* -- Logo on cream ------------------------------------------- */
-    {
-      kind: "fullbleed",
-      src: `${CK_BASE}/logo.svg`,
-      alt: "Central Kitchen — primary mark, brass + ink roundel",
-      caption: { label: "fig. 01 · Logo", title: "The Central Kitchen mark — brass on ink" },
-      surface: "#FBF7EE",
-      height: "min(24vh, 220px)",
-      fit: "contain",
-      imageMaxWidth: "min(50%, 560px)",
-      imagePadding: "48px 28px",
-      padTop: 112,
-    },
-
     /* -- The Brief / problem prose ------------------------------- */
     {
       kind: "prose",

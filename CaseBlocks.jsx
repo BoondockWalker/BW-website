@@ -270,10 +270,13 @@ function CaseHeroFullBleed({ d }) {
    PROSE — descriptive copy. Optional H2, optional drop cap, 1- or 2-col.
    ========================================================================= */
 function ProseBlock({ block }) {
-  const { eyebrow, title, body = [], columns = 1, dropCap = false, align = "left", maxWidth = 760, accent = BW.clay } = block;
-  return (
-    <section style={{ background: BW.chalk50, color: BW.ink, padding: SECTION_PAD, fontFamily: BW.ffG }}>
-      <div style={{ maxWidth: MAX_W, margin: align === "center" ? "0 auto" : CASE_ALIGN, textAlign: align }}>
+  const { eyebrow, title, body = [], columns = 1, dropCap = false, align = "left", maxWidth = 760, accent = BW.clay, aside, followsProse } = block;
+  // Back-to-back prose sections already have the previous section's bottom
+  // padding between them, so the second one starts close.
+  const pad = followsProse ? "clamp(8px, 2vw, 24px) clamp(20px, 5vw, 64px) clamp(64px, 9vw, 120px)" : SECTION_PAD;
+  const isMobile = useMediaQuery("(max-width: 900px)");
+  const main = (
+      <div style={{ maxWidth: aside ? "none" : MAX_W, margin: aside ? 0 : (align === "center" ? "0 auto" : CASE_ALIGN), textAlign: align, minWidth: 0 }}>
         {eyebrow && (
           <Reveal kind="rise">
             <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: accent, fontWeight: 700, marginBottom: 28, justifyContent: align === "center" ? "center" : "flex-start" }}>
@@ -305,6 +308,95 @@ function ProseBlock({ block }) {
             ))}
           </div>
         </Reveal>
+      </div>
+  );
+  return (
+    <section style={{ background: BW.chalk50, color: BW.ink, padding: pad, fontFamily: BW.ffG }}>
+      {aside ? (
+        <div style={{
+          maxWidth: MAX_W, margin: CASE_ALIGN,
+          display: "grid",
+          gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 1fr) minmax(280px, 380px)",
+          gap: isMobile ? 56 : "clamp(56px, 7vw, 120px)",
+          alignItems: "start",
+        }}>
+          {main}
+          <ServicesAside services={aside} accent={accent} topOffset={isMobile ? 0 : 6} />
+        </div>
+      ) : main}
+    </section>
+  );
+}
+
+/* Services list, compact, for the right-hand column beside the brief. */
+function ServicesAside({ services: block, accent = BW.clay, topOffset = 0 }) {
+  const { eyebrow = "Our Services", services = [], note } = block;
+  return (
+    <Reveal kind="rise" delay={200}>
+      <aside aria-label={eyebrow} style={{ marginTop: topOffset }}>
+        <div style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: accent, fontWeight: 700, paddingBottom: 14, borderBottom: `1px solid ${BW.ink}` }}>
+          {eyebrow}
+        </div>
+        <ol style={{ listStyle: "none", padding: 0, margin: 0 }}>
+          {services.map((sv, i) => (
+            <li key={sv} style={{ display: "grid", gridTemplateColumns: "30px 1fr", alignItems: "baseline", padding: "13px 0", borderBottom: `1px solid ${BW.ruleL}`, fontFamily: BW.ffG, fontSize: 15.5, fontWeight: 500, color: BW.ink, letterSpacing: "-0.005em", lineHeight: 1.3 }}>
+              <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.2em", color: "rgba(20,16,12,0.4)", fontWeight: 700 }}>{String(i + 1).padStart(2, "0")}</span>
+              <span>{sv}</span>
+            </li>
+          ))}
+        </ol>
+        {note && (
+          <p style={{ fontFamily: BW.ffSerif, fontSize: 14, lineHeight: 1.55, color: BW.ink3, margin: "16px 0 0", fontStyle: "italic" }}>{note}</p>
+        )}
+      </aside>
+    </Reveal>
+  );
+}
+
+/* =========================================================================
+   LOGO SHOWCASE — the identity we made, shown large. Optional `variants`
+   (alternate lockups, reversed, icon) stack in a column to the right:
+   variants: [{ src, alt, bg, label, padding }]
+   ========================================================================= */
+function LogoBlock({ block }) {
+  const { src, alt, caption, variants = [], panel = "#F3ECDD", logoMaxWidth = "min(74%, 780px)" } = block;
+  const isMobile = useMediaQuery("(max-width: 900px)");
+  const hasVariants = variants.length > 0;
+  const tileH = "clamp(300px, 34vw, 500px)";
+  return (
+    <section style={{ background: BW.chalk50, padding: "clamp(48px, 6vw, 88px) clamp(20px, 5vw, 64px) 0", fontFamily: BW.ffG }}>
+      <div style={{ maxWidth: MAX_W, margin: CASE_ALIGN }}>
+        <Reveal kind="wipe" threshold={0.05}>
+          <div style={{
+            display: "grid",
+            gridTemplateColumns: hasVariants && !isMobile ? "minmax(0, 2fr) minmax(0, 1fr)" : "1fr",
+            gap: 16,
+          }}>
+            <div style={{ background: panel, height: isMobile ? "clamp(220px, 56vw, 340px)" : tileH, display: "flex", alignItems: "center", justifyContent: "center", padding: "clamp(28px, 4vw, 56px)", boxSizing: "border-box" }}>
+              <img src={src} alt={alt || ""} style={{ maxWidth: hasVariants ? "82%" : logoMaxWidth, maxHeight: "72%", width: "100%", height: "auto", objectFit: "contain", display: "block" }} />
+            </div>
+            {hasVariants && (
+              <div style={{ display: "grid", gridTemplateRows: isMobile ? "none" : `repeat(${variants.length}, 1fr)`, gridTemplateColumns: isMobile ? `repeat(${Math.min(variants.length, 2)}, 1fr)` : "1fr", gap: 16, height: isMobile ? "auto" : tileH }}>
+                {variants.map((v, i) => (
+                  <div key={i} style={{ position: "relative", background: v.bg || panel, display: "flex", alignItems: "center", justifyContent: "center", padding: v.padding || "clamp(20px, 3vw, 36px)", boxSizing: "border-box", minHeight: isMobile ? 160 : 0, overflow: "hidden" }}>
+                    <img src={v.src} alt={v.alt || ""} style={{ maxWidth: "78%", maxHeight: "70%", width: "100%", height: "auto", objectFit: "contain", display: "block", filter: v.filter || "none" }} />
+                    {v.label && (
+                      <span style={{ position: "absolute", left: 14, bottom: 12, fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 700, color: v.labelColor || "rgba(20,16,12,0.5)" }}>{v.label}</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </Reveal>
+        {caption && (
+          <Reveal kind="rise" delay={200}>
+            <div style={{ paddingTop: 16, display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
+              <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 14, color: BW.ink3 }}>{caption.label || "fig."}</span>
+              <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 18, color: BW.ink }}>{caption.title || caption}</span>
+            </div>
+          </Reveal>
+        )}
       </div>
     </section>
   );
@@ -1187,6 +1279,7 @@ const CASE_BLOCKS = {
   prose:        ProseBlock,
   services:     ServicesBlock,
   fullbleed:    FullBleedImage,
+  logo:         LogoBlock,
   floating:     FloatingImage,
   imagetext:    ImageTextBlock,
   multi:        MultiImageBlock,
@@ -1512,7 +1605,24 @@ function CaseToc({ blocks }) {
   );
 }
 
-function CaseBlocks({ blocks }) {
+/* The Services ledger sits beside the brief instead of in its own band:
+   when a services block and the first prose block are neighbours near the
+   top of a case, fold the services into that prose block's right column. */
+function mergeBriefAndServices(blocks) {
+  const list = blocks || [];
+  const head = list.slice(0, 4);
+  const si = head.findIndex((b) => b.kind === "services");
+  const pi = head.findIndex((b) => b.kind === "prose" && !b.aside && (b.columns || 1) === 1);
+  const merged = (si < 0 || pi < 0 || Math.abs(si - pi) !== 1) ? list : list
+    .map((b, i) => (i === pi ? { ...b, aside: list[si] } : b))
+    .filter((_, i) => i !== si);
+  return merged.map((b, i) => (
+    b.kind === "prose" && i > 0 && merged[i - 1].kind === "prose" && !b.surface ? { ...b, followsProse: true } : b
+  ));
+}
+
+function CaseBlocks({ blocks: rawBlocks }) {
+  const blocks = React.useMemo(() => mergeBriefAndServices(rawBlocks), [rawBlocks]);
   return (
     <>
       <CaseToc blocks={blocks} />
