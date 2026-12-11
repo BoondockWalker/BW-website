@@ -330,8 +330,8 @@ function AboutBackstoryTeaser() {
             <span style={{ background: BW.ink, color: BW.chalk50, padding: "5px 8px 4px" }}>Story</span> The backstory
           </Reveal>
           <Reveal kind="rise" delay={120} as="h2" style={{ margin: 0, fontFamily: BW.ffD, fontWeight: 650, fontSize: "clamp(44px, 5vw, 84px)", lineHeight: 0.96, letterSpacing: "-0.035em", color: BW.ink }}>
-            Where the name<br />
-            <span style={{ display: "inline-block", marginTop: "0.08em", padding: "0.02em 0.14em 0.1em", background: BW.clay, color: BW.chalk50 }}>comes from.</span>
+            What's with<br />
+            <span style={{ display: "inline-block", marginTop: "0.08em", padding: "0.02em 0.14em 0.1em", background: BW.clay, color: BW.chalk50 }}>the name?</span>
           </Reveal>
           <Reveal kind="rise" delay={240} as="p" style={{ margin: "24px 0 30px", maxWidth: 460, fontFamily: BW.ffSerif, fontSize: "clamp(17px, 1.35vw, 20px)", lineHeight: 1.55, color: BW.inkH }}>
             A retired engineer, a heavy boat, two lakes and the machine he built to get between them. It's a short story, and it's best told with a little scrolling.

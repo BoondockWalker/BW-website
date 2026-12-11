@@ -69,31 +69,34 @@ function BackstoryBuild() {
   const sheetH = sheetW * (9 / 16);
 
   // Slow camera push across the whole beat
-  const push = bbLerp(1.08, 1, bbEase(p));
+  // ...then pull back a little when the longer boat lands, so the whole rig fits
+  const push = bbLerp(1.08, 1, bbEase(bbSeg(p, 0, 0.7))) - 0.14 * bbIn(p, 0.74, 0.9);
   const pan = bbLerp(2, -1.5, p);
 
-  const sun = bbIn(p, 0.0, 0.3);
-  const lake = bbIn(p, 0.04, 0.26);
-  const pines = bbIn(p, 0.08, 0.3);
-  const wedge = bbIn(p, 0.12, 0.34);
-  const bar = bbIn(p, 0.18, 0.32);
-  const sketch = bbIn(p, 0.22, 0.34);
+  const sun = bbIn(p, -0.3, 0.12);
+  const lake = bbIn(p, -0.25, 0.1);
+  const pines = bbIn(p, -0.2, 0.14);
+  const wedge = bbIn(p, -0.15, 0.18);
+  const bar = bbIn(p, 0.0, 0.16);
+  const sheetIn = bbIn(p, 0.04, 0.2);
+  const sketch = bbIn(p, 0.16, 0.28);
   const boat = bbIn(p, 0.78, 0.92);
   const settle = bbSeg(p, 0.88, 0.96);
-  const word = bbOut(bbSeg(p, 0.02, 0.08));
-  const caption = bbSeg(p, 0.16, 0.26);
-  const mark = bbSeg(p, 0.22, 0.55);
+  const word = 1;
+  const caption = bbSeg(p, 0.08, 0.18);
+  const mark = bbSeg(p, 0.14, 0.5);
 
-  const machine = { left: 34, top: 40, width: 56 };   // % of sheet
+  const machine = { left: 38, top: 41, width: 54 };   // % of sheet
   const machineH = machine.width * (684 / 1342) * (16 / 9); // in % of sheet height
   const cradleY = machine.top + machineH * 0.395;
-  const boatW = machine.width * 0.8;
+  const boatW = machine.width * 1.36;   // the boat is longer than the cart and overhangs both ends
+  const boatLeft = machine.left - machine.width * 0.18;
   const boatH = boatW * (378 / 1330) * (16 / 9);
   const boatTop = cradleY - boatH * 0.72;
   const calloutFade = 1 - bbSeg(p, 0.8, 0.9);
 
   return (
-    <section ref={ref} id="backstory-build" data-bob-hero style={{ position: "relative", height: "420vh" }}>
+    <section ref={ref} id="backstory-build" data-bob-hero style={{ position: "relative", height: "380vh" }}>
       <div onMouseMove={onMove} style={{ position: "sticky", top: 0, height: "100vh", overflow: "hidden", background: BW.chalk, backgroundImage: `url(${BB_IMG}paper.webp)`, backgroundSize: "cover" }}>
         {/* The sheet */}
         <div style={{ position: "absolute", left: "50%", top: narrow ? "70%" : "50%", width: sheetW, height: sheetH, transform: `translate(-50%, -50%) translateX(${pan}%) scale(${push})`, transformOrigin: "55% 60%" }}>
@@ -103,6 +106,7 @@ function BackstoryBuild() {
           {/* Sun */}
           <div style={{ position: "absolute", right: "9%", top: "5%", width: "33%", aspectRatio: "1", borderRadius: "50%", background: BW.clay, transform: `${depth(10)} translateY(${(1 - sun) * 18}%) scale(${bbLerp(0.86, 1, sun)})`, opacity: bbLerp(0, 1, sun), mixBlendMode: "multiply" }} />
 
+          <div aria-hidden="true" style={{ position: "absolute", right: "9%", top: "5%", width: "33%", aspectRatio: "1", borderRadius: "50%", backgroundImage: `radial-gradient(rgba(20,16,12,0.5) 28%, transparent 31%)`, backgroundSize: "9px 9px", mixBlendMode: "multiply", opacity: sun * 0.35, transform: `${depth(10)} translateY(${(1 - sun) * 18}%) scale(${bbLerp(0.86, 1, sun)})` }} />
           {/* Lake photo, torn */}
           <img src={`${BB_IMG}lake.webp`} alt="" style={{ position: "absolute", right: "-2%", top: "38%", width: "47%", transform: `${depth(16)} translateX(${(1 - lake) * 30}%) rotate(${bbLerp(4, 1.2, lake)}deg)`, opacity: lake, mixBlendMode: "multiply", filter: "contrast(1.05)" }} />
 
@@ -115,9 +119,23 @@ function BackstoryBuild() {
           {/* Brass bar */}
           <div style={{ position: "absolute", left: "48%", top: "9%", width: "44%", height: "1.4%", background: BW.brass, transformOrigin: "left center", transform: `${depth(12)} scaleX(${bar})`, mixBlendMode: "multiply" }} />
 
-          {/* The Boondock Walker, inking itself in */}
+          {/* Graph-paper patent sheet behind the machine */}
+          <img src={`${BB_IMG}graph.webp`} alt="" style={{ position: "absolute", left: "27%", top: "16%", width: "72%", transform: `${depth(8)} rotate(${bbLerp(4, -1.5, sheetIn)}deg) translateY(${(1 - sheetIn) * 30}%)`, opacity: sheetIn, filter: "drop-shadow(0 14px 22px rgba(20,16,12,0.22))" }} />
+          <img src={`${BB_IMG}tape-1.webp`} alt="" style={{ position: "absolute", left: "26%", top: "14%", width: "8%", transform: `rotate(-24deg) ${depth(8)}`, opacity: sheetIn * 0.88 }} />
+          <img src={`${BB_IMG}tape-3.webp`} alt="" style={{ position: "absolute", left: "91%", top: "13.5%", width: "8%", transform: `rotate(20deg) ${depth(8)}`, opacity: sheetIn * 0.88 }} />
+          {/* Giant chapter numeral, halftone */}
+          <div aria-hidden="true" style={{ position: "absolute", left: "1%", bottom: "-14%", fontFamily: BW.ffD, fontWeight: 800, fontSize: sheetW * 0.3, lineHeight: 0.8, letterSpacing: "-0.06em", backgroundImage: `radial-gradient(${BW.ink} 32%, transparent 34%)`, backgroundSize: "7px 7px", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", opacity: 0.55, transform: depth(3) }}>04</div>
+          {/* Cut-paper backing for the machine (sits behind the boat) */}
           <div style={{ position: "absolute", left: `${machine.left}%`, top: `${machine.top}%`, width: `${machine.width}%`, aspectRatio: "1342 / 684", transform: depth(4) }}>
             <img src={`${BB_IMG}walker-paper.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: sketch, filter: "drop-shadow(0 6px 10px rgba(20,16,12,0.16))", WebkitMaskImage: `linear-gradient(90deg, #000 ${sketch * 100}%, transparent ${sketch * 100 + 8}%)`, maskImage: `linear-gradient(90deg, #000 ${sketch * 100}%, transparent ${sketch * 100 + 8}%)` }} />
+          </div>
+          {/* The boat settles onto the cradles */}
+          <div style={{ position: "absolute", left: `${boatLeft}%`, top: `${boatTop}%`, width: `${boatW}%`, aspectRatio: "1330 / 378", opacity: boat, transform: `${depth(4)} translateY(${(1 - boat) * -55}%) rotate(${bbLerp(-3, 0, boat) + Math.sin(settle * Math.PI) * 0.6}deg)`, transformOrigin: "50% 100%" }}>
+            <img src={`${BB_IMG}boat-paper.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", filter: "drop-shadow(0 8px 12px rgba(20,16,12,0.2))" }} />
+            <img src={`${BB_IMG}boat.webp`} alt="Patent-style drawing of an aluminum fishing boat" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+          </div>
+          {/* The Boondock Walker, inking itself in */}
+          <div style={{ position: "absolute", left: `${machine.left}%`, top: `${machine.top}%`, width: `${machine.width}%`, aspectRatio: "1342 / 684", transform: depth(4) }}>
             <img src={`${BB_IMG}walker-sketch.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: sketch, WebkitMaskImage: `linear-gradient(90deg, #000 ${sketch * 100}%, transparent ${sketch * 100 + 8}%)`, maskImage: `linear-gradient(90deg, #000 ${sketch * 100}%, transparent ${sketch * 100 + 8}%)` }} />
             {BB_PARTS.map((part) => {
               const t = bbIn(p, part.at[0], part.at[1]);
@@ -173,11 +191,6 @@ function BackstoryBuild() {
             </svg>
           </div>
 
-          {/* The boat settles onto the cradles */}
-          <div style={{ position: "absolute", left: `${machine.left + machine.width * 0.015}%`, top: `${boatTop}%`, width: `${boatW}%`, aspectRatio: "1330 / 378", opacity: boat, transform: `${depth(4)} translateY(${(1 - boat) * -55}%) rotate(${bbLerp(-3, 0, boat) + Math.sin(settle * Math.PI) * 0.6}deg)`, transformOrigin: "50% 100%" }}>
-            <img src={`${BB_IMG}boat-paper.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", filter: "drop-shadow(0 8px 12px rgba(20,16,12,0.2))" }} />
-            <img src={`${BB_IMG}boat.webp`} alt="Patent-style drawing of an aluminum fishing boat" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
-          </div>
         </div>
 
         {/* Type layer */}
@@ -187,7 +200,7 @@ function BackstoryBuild() {
           </div>
           <h2 style={{ margin: 0, fontFamily: BW.ffD, fontWeight: 650, fontVariationSettings: '"opsz" 144, "SOFT" 0, "wght" 650', fontSize: narrow ? 56 : "clamp(64px, 6.4vw, 112px)", lineHeight: 0.92, letterSpacing: "-0.035em", color: BW.ink }}>
             {["He", "built"].map((w, i) => {
-              const t = bbOut(bbSeg(p, 0.03 + i * 0.03, 0.1 + i * 0.03));
+              const t = bbOut(bbSeg(p, -0.12 + i * 0.03, -0.02 + i * 0.03));
               return (
                 <span key={w} style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom", padding: "0 0.06em 0.12em 0", margin: "0 0 -0.12em 0" }}>
                   <span style={{ display: "inline-block", transform: `translateY(${(1 - t) * 110}%)` }}>{w}&nbsp;</span>
@@ -196,11 +209,11 @@ function BackstoryBuild() {
             })}
             <br />
             <span style={{ position: "relative", display: "inline-block", marginTop: "0.08em", padding: "0.02em 0.14em 0.1em", lineHeight: 0.95 }}>
-              <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: BW.clay, transformOrigin: "left center", transform: `scaleX(${bbOut(bbSeg(p, 0.1, 0.18))})` }} />
-              <span style={{ position: "relative", color: BW.chalk50, opacity: bbSeg(p, 0.15, 0.2), display: "inline-block", transform: `translateX(${(1 - bbOut(bbSeg(p, 0.15, 0.21))) * -10}px)` }}>something.</span>
+              <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: BW.clay, transformOrigin: "left center", transform: `scaleX(${bbOut(bbSeg(p, 0.0, 0.08))})` }} />
+              <span style={{ position: "relative", color: BW.chalk50, opacity: bbSeg(p, 0.05, 0.1), display: "inline-block", transform: `translateX(${(1 - bbOut(bbSeg(p, 0.05, 0.11))) * -10}px)` }}>something.</span>
             </span>
           </h2>
-          <p style={{ margin: "28px 0 0", fontFamily: BW.ffSerif, fontSize: narrow ? 16 : "clamp(17px, 1.35vw, 20px)", lineHeight: 1.55, color: BW.inkH, opacity: caption, transform: `translateY(${(1 - caption) * 14}px)`, background: "rgba(244,236,218,0.9)", padding: "12px 16px 14px", boxShadow: "0 1px 0 rgba(20,16,12,0.08)" }}>
+          <p style={{ margin: "28px 0 0", fontFamily: BW.ffSerif, fontSize: narrow ? 16 : "clamp(17px, 1.35vw, 20px)", lineHeight: 1.55, color: BW.inkH, opacity: caption * (1 - bbSeg(p, 0.76, 0.84)), transform: `translateY(${(1 - caption) * 14}px)`, background: "rgba(244,236,218,0.9)", padding: "12px 16px 14px", boxShadow: "0 1px 0 rgba(20,16,12,0.08)" }}>
             <BBMarked t={mark} text="To do the hauling, he put together [[four wheels]], a motor, a set of gears and a chain, a steel frame to carry the boat, and [[a way to steer]]." />
           </p>
         </div>
