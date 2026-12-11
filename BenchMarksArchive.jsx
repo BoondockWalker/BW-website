@@ -32,6 +32,16 @@ const TYPE_OPTIONS = [
 ];
 
 /* ───── URL helpers ───── */
+/* Tags were condensed from ~30 to 10; keep old links (e.g. ?tag=claude) working. */
+const BM_TAG_ALIASES = {
+  identity: "brand", observation: "marketing", color: "design",
+  ai: "ai-and-systems", claude: "ai-and-systems", productivity: "ai-and-systems", workflow: "ai-and-systems", systems: "ai-and-systems",
+  loyalty: "customer-experience",
+  resilience: "character", discipline: "character", humility: "character", purpose: "character", growth: "character",
+  opportunity: "gratitude", journey: "gratitude", sports: "health",
+  family: "life", generational: "life", dogs: "life", humor: "life", weekend: "life",
+};
+
 function readFiltersFromUrl() {
   if (typeof window === "undefined") return { types: [], year: "", month: "", tags: [], sort: "desc", page: 1 };
   const p = new URLSearchParams(window.location.search);
@@ -40,7 +50,8 @@ function readFiltersFromUrl() {
     types: splitMulti(p.get("type")),
     year: p.get("year") || "",
     month: p.get("month") || "",
-    tags: splitMulti(p.get("tag")),
+    // Old tag links (before the tags were condensed) map onto the new set.
+    tags: [...new Set(splitMulti(p.get("tag")).map(t => BM_TAG_ALIASES[t] || t))],
     sort: p.get("sort") === "asc" ? "asc" : "desc",
     page: Math.max(1, parseInt(p.get("page") || "1", 10) || 1),
   };
