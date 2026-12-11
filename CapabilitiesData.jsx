@@ -101,8 +101,6 @@ const BW_CAPABILITIES = {
   catalog: {
     eyebrow: "§05 / Services",
     title: "What you can hire us for.",
-    italic: "all of it,",
-    after: "or any one piece.",
     note: "",
     columns: [
       {
