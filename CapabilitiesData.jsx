@@ -122,6 +122,7 @@ const BW_CAPABILITIES = {
         head: "Demand",
         items: [
           "Lifecycle & Email Programs",
+          "Lead Nurture Campaigns",
           "Lead Scoring & Routing",
           "Thought Leadership & Editorial",
           "Social & Short-Form Video",
