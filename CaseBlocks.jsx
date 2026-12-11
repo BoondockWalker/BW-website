@@ -336,14 +336,13 @@ function ServicesAside({ services: block, accent = BW.clay, topOffset = 0 }) {
         <div style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: accent, fontWeight: 700, paddingBottom: 14, borderBottom: `1px solid ${BW.ink}` }}>
           {eyebrow}
         </div>
-        <ol style={{ listStyle: "none", padding: 0, margin: 0 }}>
-          {services.map((sv, i) => (
-            <li key={sv} style={{ display: "grid", gridTemplateColumns: "30px 1fr", alignItems: "baseline", padding: "13px 0", borderBottom: `1px solid ${BW.ruleL}`, fontFamily: BW.ffG, fontSize: 15.5, fontWeight: 500, color: BW.ink, letterSpacing: "-0.005em", lineHeight: 1.3 }}>
-              <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.2em", color: "rgba(20,16,12,0.4)", fontWeight: 700 }}>{String(i + 1).padStart(2, "0")}</span>
-              <span>{sv}</span>
+        <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
+          {services.map((sv) => (
+            <li key={sv} style={{ padding: "13px 0", borderBottom: `1px solid ${BW.ruleL}`, fontFamily: BW.ffG, fontSize: 15.5, fontWeight: 500, color: BW.ink, letterSpacing: "-0.005em", lineHeight: 1.3 }}>
+              {sv}
             </li>
           ))}
-        </ol>
+        </ul>
         {note && (
           <p style={{ fontFamily: BW.ffSerif, fontSize: 14, lineHeight: 1.55, color: BW.ink3, margin: "16px 0 0", fontStyle: "italic" }}>{note}</p>
         )}
@@ -425,7 +424,6 @@ function ServicesBlock({ block }) {
             <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(2, 1fr)", gap: "0 56px" }}>
               {services.map((s, i) => (
                 <div key={s} style={{ padding: "18px 0", borderTop: i < 2 ? `1px solid ${BW.ruleL}` : "none", borderBottom: `1px solid ${BW.ruleL}`, fontFamily: BW.ffG, fontSize: 17, fontWeight: 500, color: BW.ink, letterSpacing: "-0.005em", display: "flex", alignItems: "center", gap: 14 }}>
-                  <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.2em", color: "rgba(20,16,12,0.4)", fontWeight: 700, minWidth: 22 }}>{String(i + 1).padStart(2, "0")}</span>
                   <span>{s}</span>
                 </div>
               ))}
