@@ -55,10 +55,12 @@ function FNMasthead({ filterCount, totalCount }) {
           <span>{filterCount} of {totalCount} notes filed</span>
         </Reveal>
         {/* Wordmark — plain rise, not the word mask (crops at 0.88 line-height) */}
-        <Reveal kind="rise" delay={120} as="h1" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 12vw, 156px)", lineHeight: 0.88, letterSpacing: "-0.02em", margin: "clamp(28px,4vw,44px) 0 clamp(20px,3vw,32px)", color: BW.inkH }}>
+        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 1fr) minmax(380px, 0.95fr)", gap: isMobile ? 24 : "clamp(28px, 4vw, 64px)", alignItems: "center", marginTop: "clamp(24px, 3.4vw, 40px)" }}>
+          <Reveal kind="rise" delay={120} as="h1" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: isMobile ? "clamp(56px, 15vw, 96px)" : "clamp(64px, 7.4vw, 118px)", lineHeight: 0.88, letterSpacing: "-0.02em", margin: 0, whiteSpace: "nowrap", color: BW.inkH }}>
           Field <em style={{ color: BW.clay, fontStyle: "normal", fontWeight: 400 }}>Notes.</em>
         </Reveal>
-        <PublicationSwitcher current="Blog" ruled />
+          <PublicationSwitcher current="Blog" stacked />
+        </div>
       </div>
     </section>
   );
