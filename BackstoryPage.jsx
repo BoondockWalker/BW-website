@@ -664,7 +664,7 @@ function BpClose() {
       <BpLayer p={p} vh={vh} speed={-0.2} style={{ right: narrow ? "-20%" : "6%", bottom: narrow ? "-6%" : "4%", width: narrow ? "70%" : "34%", opacity: 0.9, transform: "rotate(-6deg)" }}>
         <BpDrawing name="net" alt="" />
       </BpLayer>
-      <BpDrops count={narrow ? 9 : 16} seed={9} running={on} top={0} height={70} dark />
+      <BpDrops count={narrow ? 6 : 10} seed={9} running={on} top={0} height={70} dark />
       <div style={{ position: "relative", zIndex: 2, maxWidth: 1440, margin: "0 auto" }}>
         <div style={{ opacity: bbSeg(t, 0, 0.2), marginBottom: 20 }}><BpTag light>Why the name stuck</BpTag></div>
         <BpHeadline lead="It still describes" slab="the job." t={t} light size={narrow ? 48 : "clamp(64px, 7.4vw, 132px)"} />
