@@ -918,19 +918,28 @@ function CaseAdjacent({ prev, next }) {
   const isMobile = useMediaQuery("(max-width: 768px)");
   const Tile = ({ c, label, side }) => {
     if (!c) return <div />;
+    const img = c.heroImage || c.image;
     return (
       <Reveal kind={side === "left" || isMobile ? "slideL" : "slideR"} threshold={0.2}>
-        <a href={c.href || `case.html?id=${c.slug}`} style={{ position: "relative", padding: "clamp(36px, 6vw, 60px) clamp(24px, 5vw, 48px)", background: c.tone, color: BW.chalk50, textDecoration: "none", display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: 280, overflow: "hidden", borderRight: !isMobile && side === "left" ? `1px solid rgba(244,236,218,0.18)` : "none", borderBottom: isMobile && side === "left" ? `1px solid rgba(244,236,218,0.18)` : "none" }}>
-          <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(135deg, rgba(20,16,12,0.16) 0 2px, transparent 2px 9px)", mixBlendMode: "multiply" }} />
-          <div style={{ position: "relative", display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.chalk2, fontWeight: 700 }}>
+        <a href={c.href || `case.html?id=${c.slug}`} className={`bw-adj ${side === "left" ? "bw-adj-prev" : "bw-adj-next"}`} style={{ position: "relative", overflow: "hidden", isolation: "isolate", minHeight: isMobile ? 380 : 460, padding: "clamp(36px, 6vw, 60px) clamp(24px, 5vw, 48px)", background: c.tone, color: BW.chalk50, textDecoration: "none", display: "flex", flexDirection: "column", justifyContent: "space-between", borderRight: !isMobile && side === "left" ? "1px solid rgba(244,236,218,0.18)" : "none" }}>
+          {/* The case's own hero image, washed in its tone */}
+          {img && <img className="bw-adj-img" src={img} alt="" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", zIndex: -3, filter: "grayscale(0.35) contrast(1.05)" }} />}
+          <div aria-hidden="true" className="bw-adj-wash" style={{ position: "absolute", inset: 0, zIndex: -2, background: c.tone, mixBlendMode: "multiply", opacity: img ? 0.88 : 1 }} />
+          <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: -1, background: "linear-gradient(180deg, rgba(10,8,6,0) 30%, rgba(10,8,6,0.55) 100%)" }} />
+          <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: -1, background: "repeating-linear-gradient(135deg, rgba(20,16,12,0.14) 0 2px, transparent 2px 9px)", mixBlendMode: "multiply" }} />
+          <div style={{ position: "relative", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.chalk2, fontWeight: 700 }}>
             <span>{label}</span>
             <span>Case №{c.no}</span>
           </div>
           <div style={{ position: "relative" }}>
-            <div style={{ fontFamily: BW.ffG, fontSize: 18, fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase", color: BW.chalk50, marginBottom: 10 }}>{c.client}</div>
-            <p style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 28, lineHeight: 1.15, margin: "0 0 24px", color: BW.chalk50, fontWeight: 400, letterSpacing: "-0.015em", maxWidth: "22ch" }}>{c.pull}</p>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 10, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, paddingBottom: 4, borderBottom: `1.5px solid ${BW.brass}` }}>
-              {side === "left" ? "← Read previous" : "Read next →"}
+            {c.clientLogo ? (
+              <img src={c.clientLogo} alt={c.client} style={{ display: "block", height: Math.min(c.clientLogoHeight || 44, 48), width: "auto", maxWidth: "60%", marginBottom: 18, filter: c.clientLogoInvert ? "brightness(0) invert(1)" : "none", opacity: 0.95 }} />
+            ) : (
+              <div style={{ fontFamily: BW.ffG, fontSize: 18, fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase", color: BW.chalk50, marginBottom: 10 }}>{c.client}</div>
+            )}
+            <p style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: "clamp(24px, 2.4vw, 32px)", lineHeight: 1.15, margin: "0 0 24px", color: BW.chalk50, fontWeight: 400, letterSpacing: "-0.015em", maxWidth: "22ch" }}>{c.pull}</p>
+            <div className="bw-adj-cta" style={{ display: "inline-flex", alignItems: "center", gap: 10, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, paddingBottom: 4, borderBottom: `1.5px solid ${BW.brass}` }}>
+              {side === "left" ? <><span className="bw-adj-arr">←</span> Read previous</> : <>Read next <span className="bw-adj-arr">→</span></>}
             </div>
           </div>
         </a>
@@ -939,6 +948,16 @@ function CaseAdjacent({ prev, next }) {
   };
   return (
     <section style={{ background: BW.ink, color: BW.chalk50, fontFamily: BW.ffG, borderTop: `1px solid ${BW.ruleL}` }}>
+      <style>{`
+        .bw-adj-img { transform: scale(1.04); transition: transform 900ms cubic-bezier(.2,.7,.2,1), filter 600ms ease; }
+        .bw-adj:hover .bw-adj-img, .bw-adj:focus-visible .bw-adj-img { transform: scale(1.1); filter: grayscale(0) contrast(1.05); }
+        .bw-adj-wash { transition: opacity 600ms ease; }
+        .bw-adj:hover .bw-adj-wash, .bw-adj:focus-visible .bw-adj-wash { opacity: 0.72; }
+        .bw-adj-arr { display: inline-block; transition: transform 240ms cubic-bezier(.2,.7,.2,1); }
+        .bw-adj-next:hover .bw-adj-arr { transform: translateX(4px); }
+        .bw-adj-prev:hover .bw-adj-arr { transform: translateX(-4px); }
+        @media (prefers-reduced-motion: reduce) { .bw-adj-img, .bw-adj-arr { transition: none; } .bw-adj:hover .bw-adj-img { transform: scale(1.04); } }
+      `}</style>
       <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(32px, 5vw, 44px) clamp(20px, 5vw, 64px) 0" }}>
         <Reveal kind="rise">
           <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, flexWrap: "wrap" }}>

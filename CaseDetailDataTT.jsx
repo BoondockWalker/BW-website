@@ -125,18 +125,17 @@ window.BW_CASE_DETAIL = {
 
     /* -- Campaign system, 4-up — one per vertical ---------------- */
     {
-      kind: "multi",
+      kind: "slider",
       eyebrow: "§05 · Advertising Campaign",
       title: "\"To be integral is to ___.\" Four verticals. One promise.",
-      cols: 2,
-      gap: 28,
+      slideHeight: 620,
       surface: "#FBF7EE",
       padding: "clamp(56px, 8vw, 100px) clamp(20px, 5vw, 56px)",
       items: [
-        { src: `${TT_BASE}/tt-campaign-infinities.webp`,         alt: "Campaign — measure boundaries in infinities (Aerospace & Defense)", caption: "Aerospace & Defense · measure boundaries in infinities", shadow: true },
-        { src: `${TT_BASE}/tt-campaign-not-manufactured.webp`,   alt: "Campaign — the most important things we provide aren't manufactured (Medical)", caption: "Medical · what we provide isn't manufactured", shadow: true },
-        { src: `${TT_BASE}/tt-campaign-value.webp`,              alt: "Campaign — embrace value over volume (Industrial)", caption: "Industrial · value over volume", shadow: true },
-        { src: `${TT_BASE}/tt-campaign-propel.webp`,             alt: "Campaign — propel partnerships beyond products (Rail / Aerospace)", caption: "Rail · partnerships beyond products", shadow: true },
+        { src: `${TT_BASE}/tt-campaign-infinities.webp`,         alt: "Campaign — measure boundaries in infinities (Aerospace & Defense)", caption: "Aerospace & Defense · measure boundaries in infinities", width: 620 },
+        { src: `${TT_BASE}/tt-campaign-not-manufactured.webp`,   alt: "Campaign — the most important things we provide aren't manufactured (Medical)", caption: "Medical · what we provide isn't manufactured", width: 620 },
+        { src: `${TT_BASE}/tt-campaign-value.webp`,              alt: "Campaign — embrace value over volume (Industrial)", caption: "Industrial · value over volume", width: 620 },
+        { src: `${TT_BASE}/tt-campaign-propel.webp`,             alt: "Campaign — propel partnerships beyond products (Rail / Aerospace)", caption: "Rail · partnerships beyond products", width: 620 },
       ],
     },
 
