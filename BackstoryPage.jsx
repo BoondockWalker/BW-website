@@ -99,6 +99,24 @@ function BpSun({ style }) {
 
 /* Water drops running down the glass. Built in CSS so they stay crisp;
    backdrop-filter gives them a little refraction. */
+/* Three drip patterns: rest a while, then roll down in fits and starts, pause
+   partway, roll on, fade at the bottom, and form again at the top. */
+const BP_DRIP_PATTERNS = [
+  // [percent of the loop, fraction of the fall]
+  [[0, 0], [26, 0], [31, 0.14], [40, 0.18], [47, 0.55], [60, 0.6], [74, 1]],
+  [[0, 0], [12, 0], [17, 0.22], [24, 0.25], [30, 0.62], [46, 0.66], [52, 1]],
+  [[0, 0], [38, 0], [42, 0.1], [50, 0.12], [55, 0.34], [62, 0.37], [68, 0.8], [72, 0.82], [78, 1]],
+];
+function bpDripKeyframes() {
+  return BP_DRIP_PATTERNS.map((stops, k) => {
+    const end = stops[stops.length - 1][0];
+    const drip = stops.map(([t, f]) => `${t}% { transform: translateY(calc(var(--fall) * ${f})); }`).join(" ");
+    const trail = stops.map(([t, f]) => `${t}% { transform: scaleY(${f}); }`).join(" ");
+    return `@keyframes bpDrip${k} { 0% { opacity: 0; } 4% { opacity: 1; } ${drip} ${Math.min(end + 8, 96)}% { opacity: 1; transform: translateY(var(--fall)); } ${Math.min(end + 16, 99)}%, 100% { opacity: 0; transform: translateY(var(--fall)); } }\n` +
+      `@keyframes bpTrail${k} { 0% { opacity: 0; } ${stops[1][0]}% { opacity: 0; } ${stops[1][0] + 1}% { opacity: 1; } ${trail} ${Math.min(end + 10, 97)}% { opacity: 0.8; transform: scaleY(1); } 100% { opacity: 0; transform: scaleY(1); } }`;
+  }).join("\n");
+}
+
 const BP_DROP_CSS = `
 .bp-drop { position: absolute; border-radius: 48% 48% 50% 50% / 40% 40% 60% 60%;
   background:
@@ -108,48 +126,32 @@ const BP_DROP_CSS = `
   box-shadow: 0 3px 3px -1px rgba(20,16,12,0.32), 0 0 0 0.5px rgba(20,16,12,0.12);
   -webkit-backdrop-filter: blur(1.4px) brightness(1.14) contrast(1.25) saturate(1.2);
   backdrop-filter: blur(1.4px) brightness(1.14) contrast(1.25) saturate(1.2); }
-.bp-drop-run { position: absolute; animation-name: bpDrip; animation-iteration-count: infinite; animation-timing-function: linear; }
+.bp-drop-run { position: absolute; animation-iteration-count: infinite; animation-timing-function: linear; }
+/* The trail is just a faint wet streak: soft, narrow, broken up in places,
+   and it dries off after the drop has passed. */
 .bp-drop-trail { position: absolute; transform-origin: 50% 0; border-radius: 999px;
-  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 55%, rgba(255,255,255,0.22) 100%);
-  box-shadow: inset 1px 0 0 rgba(20,16,12,0.05), inset -1px 0 0 rgba(20,16,12,0.05);
-  -webkit-backdrop-filter: blur(0.8px) brightness(1.08); backdrop-filter: blur(0.8px) brightness(1.08);
-  animation-name: bpTrail; animation-iteration-count: infinite; animation-timing-function: linear; }
-@keyframes bpDrip {
-  0%, 28% { transform: translateY(0); opacity: 0; }
-  31% { opacity: 1; }
-  36% { transform: translateY(calc(var(--fall) * 0.12)); }
-  48% { transform: translateY(calc(var(--fall) * 0.16)); }
-  56% { transform: translateY(calc(var(--fall) * 0.52)); }
-  70% { transform: translateY(calc(var(--fall) * 0.58)); }
-  82% { transform: translateY(var(--fall)); opacity: 1; }
-  92%, 100% { transform: translateY(var(--fall)); opacity: 0; }
-}
-@keyframes bpTrail {
-  0%, 30% { transform: scaleY(0); opacity: 0; }
-  31% { opacity: 1; }
-  36% { transform: scaleY(0.12); }
-  48% { transform: scaleY(0.16); }
-  56% { transform: scaleY(0.52); }
-  70% { transform: scaleY(0.58); }
-  82% { transform: scaleY(1); opacity: 0.9; }
-  100% { transform: scaleY(1); opacity: 0; }
-}
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.07) 45%, rgba(255,255,255,0.13) 100%);
+  filter: blur(0.8px);
+  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 22px, rgba(0,0,0,0.35) 22px 27px, #000 27px 41px, rgba(0,0,0,0.15) 41px 46px);
+  mask-image: repeating-linear-gradient(to bottom, #000 0 22px, rgba(0,0,0,0.35) 22px 27px, #000 27px 41px, rgba(0,0,0,0.15) 41px 46px);
+  animation-iteration-count: infinite; animation-timing-function: linear; }
+${bpDripKeyframes()}
 @media (prefers-reduced-motion: reduce) { .bp-drop-run, .bp-drop-trail { animation: none !important; } .bp-drop-trail { display: none; } .bp-drop-run { opacity: 1 !important; } }
 `;
 
 function BpDrops({ count = 14, seed = 1, running = true, top = 0, height = 60 }) {
   const rnd = (i, k) => { const x = Math.sin(seed * 97.13 + i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
   const drops = React.useMemo(() => Array.from({ length: count }, (_, i) => ({
-    x: 3 + rnd(i, 1) * 94, y: top + rnd(i, 2) * height, s: 9 + rnd(i, 3) * 17, dur: 8 + rnd(i, 4) * 9,
-    delay: -rnd(i, 5) * 14, fall: 8 + rnd(i, 6) * 18, moving: rnd(i, 7) > 0.4,
+    x: 3 + rnd(i, 1) * 94, y: top + rnd(i, 2) * height, s: 9 + rnd(i, 3) * 17, dur: 11 + rnd(i, 4) * 12,
+    delay: -rnd(i, 5) * 20, fall: 8 + rnd(i, 6) * 22, moving: rnd(i, 7) > 0.1, k: Math.floor(rnd(i, 8) * 3),
   })), [count, seed, top, height]);
   const play = running ? "running" : "paused";
   return (
     <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 6, overflow: "hidden" }}>
       {drops.map((d, i) => (
         <React.Fragment key={i}>
-          {d.moving && <div className="bp-drop-trail" style={{ left: `calc(${d.x}% + ${d.s * 0.32}px)`, top: `calc(${d.y}% + ${d.s * 0.5}px)`, width: d.s * 0.26, height: `${d.fall}vh`, animationDuration: `${d.dur}s`, animationDelay: `${d.delay}s`, animationPlayState: play }} />}
-          <div className={d.moving ? "bp-drop-run" : ""} style={{ position: "absolute", left: `${d.x}%`, top: `${d.y}%`, "--fall": `${d.fall}vh`, animationDuration: `${d.dur}s`, animationDelay: `${d.delay}s`, animationPlayState: play }}>
+          {d.moving && <div className="bp-drop-trail" style={{ left: `calc(${d.x}% + ${d.s * 0.38}px)`, top: `calc(${d.y}% + ${d.s * 0.55}px)`, width: Math.max(2, d.s * 0.2), height: `${d.fall}vh`, animationName: `bpTrail${d.k}`, animationDuration: `${d.dur}s`, animationDelay: `${d.delay}s`, animationPlayState: play }} />}
+          <div className={d.moving ? "bp-drop-run" : ""} style={{ position: "absolute", left: `${d.x}%`, top: `${d.y}%`, "--fall": `${d.fall}vh`, animationName: d.moving ? `bpDrip${d.k}` : "none", animationDuration: `${d.dur}s`, animationDelay: `${d.delay}s`, animationPlayState: play }}>
             <div className="bp-drop" style={{ position: "relative", width: d.s, height: d.s * 1.15 }} />
           </div>
         </React.Fragment>
@@ -399,27 +401,37 @@ function BpWalker({ roll = 0, boat = 1, walker = 1 }) {
   );
 }
 
-/* The cart on its own, able to fold: the tiller folds down, the wheels
-   swing 90° flat on their axles (and the frame drops to the ground), then the
-   front half hinges over onto the back half. All values 0 → 1. */
-function BpFoldingCart({ roll = 0, tiller = 0, wheels = 0, half = 0 }) {
+/* The cart on its own, able to fold up for real: the left and right sections
+   (each with its wheel) slide in toward the motor, telescoping behind it, then
+   swing toward the viewer on hinges at the motor, like closing a pair of doors.
+   Perspective does the foreshortening, so it reads as a dimensional fold.
+   roll spins the spokes; slide and hinge run 0 → 1. */
+function BpFoldingCart({ roll = 0, slide = 0, hinge = 0 }) {
   const spin = roll * 360;
   const W = 1342, H = 684;
   const pct = (v, d) => `${(v / d) * 100}%`;
-  const wheel = (name, left, top, w, h) => (
-    <img src={`${BP_IMG}fold-wheel-${name}.webp`} alt="" style={{ position: "absolute", left: pct(left, W), top: pct(top, H), width: pct(w, W), height: pct(h, H), transformOrigin: "50% 50%", transform: `perspective(900px) rotateX(${(wheels * 86).toFixed(1)}deg) rotate(${spin}deg)` }} />
+  const halo = "drop-shadow(0 0 1.5px #FBF7EE) drop-shadow(0 0 1.5px #FBF7EE) drop-shadow(0 0 1.5px #FBF7EE)";
+  const hub = (k, cx) => (
+    <img src={`${BP_IMG}wheel-${k}.webp`} alt="" style={{ position: "absolute", left: pct(cx - 104, W), top: pct(528 - 104, H), width: pct(208, W), transform: `rotate(${spin}deg)` }} />
   );
+  const angle = hinge * 72;                       // stop short of edge-on so the wings stay readable
+  const shade = (k) => `${halo} brightness(${(1 - 0.28 * Math.sin((angle * Math.PI) / 180) * k).toFixed(3)}) drop-shadow(0 12px 14px rgba(20,16,12,${(0.18 + 0.12 * hinge).toFixed(2)}))`;
+  // left section slides right toward the motor, then swings toward us on a hinge at its right edge
+  const leftT = `perspective(1400px) translateX(${(slide * 13).toFixed(2)}%) rotateY(${angle.toFixed(1)}deg)`;
+  const rightT = `perspective(1400px) translateX(${(-slide * 12).toFixed(2)}%) rotateY(${(-angle).toFixed(1)}deg)`;
   return (
-    <div style={{ position: "relative", aspectRatio: "1342 / 684", filter: "drop-shadow(0 0 1.5px #FBF7EE) drop-shadow(0 0 1.5px #FBF7EE) drop-shadow(0 0 1.5px #FBF7EE) drop-shadow(0 10px 12px rgba(20,16,12,0.22))" }}>
-      <div style={{ position: "absolute", inset: 0, transform: `translateY(${(wheels * 22).toFixed(2)}%)` }}>
-        {wheel("rear", -12, 351, 354, 354)}
-        {wheel("front", 920, 358, 340, 326)}
-        <img src={`${BP_IMG}fold-rearhalf.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
-        {/* front half hinges over at the top of the frame */}
-        <div style={{ position: "absolute", inset: 0, transformOrigin: `${pct(745, W)} ${pct(270, H)}`, transform: `rotate(${(-180 * half).toFixed(1)}deg)` }}>
-          <img src={`${BP_IMG}fold-fronthalf.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
-          <img src={`${BP_IMG}fold-tiller.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", transformOrigin: `${pct(1100, W)} ${pct(342, H)}`, transform: `rotate(${(68 * tiller).toFixed(1)}deg)` }} />
-        </div>
+    <div style={{ position: "relative", aspectRatio: "1342 / 684" }}>
+      <div style={{ position: "absolute", inset: 0, zIndex: hinge > 0.3 ? 3 : 1, transformOrigin: `${pct(478, W)} 60%`, transform: leftT, filter: shade(1) }}>
+        <img src={`${BP_IMG}fold-left.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+        {hub("rear", 150)}
+      </div>
+      <div style={{ position: "absolute", inset: 0, zIndex: hinge > 0.3 ? 3 : 1, transformOrigin: `${pct(698, W)} 60%`, transform: rightT, filter: shade(1) }}>
+        <img src={`${BP_IMG}fold-right.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+        {hub("front", 1087)}
+      </div>
+      {/* the motor stays put and sits in front, so the sections slide in behind it */}
+      <div style={{ position: "absolute", inset: 0, zIndex: 2, filter: `${halo} drop-shadow(0 10px 12px rgba(20,16,12,0.2))` }}>
+        <img src={`${BP_IMG}fold-mid.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
       </div>
     </div>
   );
@@ -496,16 +508,15 @@ function BpNewWater() {
   const narrow = vw < 760;
   const reduce = bpReduce();
   const arrive = bbEase(bbSeg(p, 0.0, 0.18));   // cart rolls in with the boat aboard
-  const launch = bbEase(bbSeg(p, 0.2, 0.32));   // boat slides off into the water
-  const fTiller = bbEase(bbSeg(p, 0.32, 0.37)); // tiller folds down
-  const fWheels = bbEase(bbSeg(p, 0.36, 0.44)); // wheels swing flat
-  const fHalf = bbEase(bbSeg(p, 0.44, 0.53));   // front half folds over
-  const stow = bbEase(bbSeg(p, 0.54, 0.64));    // folded cart goes aboard
-  const cruise = bbSeg(p, 0.68, 1);             // and they motor off
+  const launch = bbEase(bbSeg(p, 0.2, 0.3));    // boat slides off into the water, right at the shore
+  const fSlide = bbEase(bbSeg(p, 0.3, 0.38));   // ends telescope in toward the motor
+  const fHinge = bbEase(bbSeg(p, 0.38, 0.46));  // and swing toward us on their hinges
+  const stow = bbEase(bbSeg(p, 0.46, 0.55));    // folded cart goes straight aboard
+  const cruise = bbSeg(p, 0.6, 1);              // only then do they motor off
   const leap = bbSeg(p, 0.76, 0.94);            // a trout jumps
   const lakeIn = bbOut(bbSeg(p, 0.0, 0.25));
   const set = bbEase(bbSeg(p, 0.15, 1));        // the sun goes down
-  const t = bbSeg(p, 0.34, 0.56);
+  const t = bbSeg(p, 0.3, 0.5);
 
   // Layout, in % of the stage.
   const waterH = narrow ? 38 : 44;              // water strip height, % from bottom
@@ -519,15 +530,15 @@ function BpNewWater() {
   const onCartBottom = shore + rigH * (1 - 0.395) - boatH * 0.28;
   const inWaterBottom = waterH * 0.42 - boatH * 0.6;
   const boatBottom = bbLerp(onCartBottom, inWaterBottom, launch);
-  const boatLeft = rigLeft - rigW * 0.18 + bbLerp(0, narrow ? -14 : -22, launch) - bbEase(cruise) * (narrow ? 70 : 60);
+  const boatLeft = rigLeft - rigW * 0.18 + bbLerp(0, narrow ? -4 : -6, launch) - bbEase(cruise) * (narrow ? 70 : 60);
   const afloat = launch > 0.98;
   // Where the folded cart sits inside the boat (stage coords), and its path there.
-  const inBoatLeft = boatLeft + boatW * 0.24;
-  const inBoatBottom = boatBottom + boatH * 0.3;
+  const inBoatLeft = boatLeft + boatW * 0.18;
+  const inBoatBottom = boatBottom + boatH * 0.12;
   const cartLeft = bbLerp(rigLeft, inBoatLeft, stow);
   const cartBottom = bbLerp(shore, inBoatBottom, stow) + Math.sin(stow * Math.PI) * (narrow ? 4 : 12);
   const stowed = stow >= 1;
-  const cartEl = <BpFoldingCart roll={arrive * 3} tiller={fTiller} wheels={fWheels} half={fHalf} />;
+  const cartEl = <BpFoldingCart roll={arrive * 3} slide={fSlide} hinge={fHinge} />;
 
   return (
     <section ref={ref} data-bob-hero style={{ position: "relative", height: narrow ? "340vh" : "360vh" }}>
@@ -567,7 +578,7 @@ function BpNewWater() {
         <div style={{ position: "absolute", zIndex: 5, left: `${boatLeft}%`, bottom: `${boatBottom}%`, width: `${boatW}%`, aspectRatio: "1330 / 378" }}>
           <div className={afloat ? "bp-bob" : ""} style={{ position: "absolute", inset: 0, WebkitMaskImage: `linear-gradient(to bottom, #000 ${bbLerp(100, 60, launch)}%, transparent ${bbLerp(100, 78, launch)}%)`, maskImage: `linear-gradient(to bottom, #000 ${bbLerp(100, 60, launch)}%, transparent ${bbLerp(100, 78, launch)}%)` }}>
             <img src={`${BP_IMG}boat-paper.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", filter: "drop-shadow(0 10px 14px rgba(20,16,12,0.2))" }} />
-            {stowed && <div style={{ position: "absolute", left: "24%", bottom: "30%", width: `${(rigW / boatW) * 100}%` }}>{cartEl}</div>}
+            {stowed && <div style={{ position: "absolute", left: "18%", bottom: "12%", width: `${(rigW / boatW) * 100}%` }}>{cartEl}</div>}
             <img src={`${BP_IMG}boat.webp`} alt="The boat on the far lake, with the folded walker riding aboard" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
           </div>
           {/* waterline ripples and a wake off the stern while it motors away */}
@@ -580,9 +591,9 @@ function BpNewWater() {
         </div>
         {/* Text */}
         <div style={{ position: "absolute", left: "clamp(20px, 5vw, 64px)", top: narrow ? 96 : "13%", zIndex: 6, maxWidth: narrow ? "calc(100% - 40px)" : 560 }}>
-          <div style={{ opacity: bbSeg(p, 0.3, 0.36), marginBottom: 18 }}><BpTag n="06">New water</BpTag></div>
+          <div style={{ opacity: bbSeg(p, 0.26, 0.32), marginBottom: 18 }}><BpTag n="06">New water</BpTag></div>
           <BpHeadline lead="Then it" slab="folded up." t={t} size={narrow ? 48 : undefined} />
-          <BpCaption t={bbSeg(p, 0.5, 0.66)} text="At the far shore it folded up small enough to [[ride along in the boat]], and off they went to the next lake." />
+          <BpCaption t={bbSeg(p, 0.46, 0.6)} text="At the far shore it folded up small enough to [[ride along in the boat]], and off they went to the next lake." />
         </div>
         <BpDrops count={narrow ? 8 : 14} seed={6} running={on} top={0} height={55} />
       </div>
