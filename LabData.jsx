@@ -188,7 +188,7 @@ const BW_LAB = {
     title: "Bring us a hypothesis.",
     italic: "We'll ship it.",
     after: "",
-    body: "Tell us the question you'd ask if you weren't sure it was askable yet. We'll come back with a working experiment, a kill criterion, and an honest answer — whether or not it becomes anything more.",
+    body: "Tell us the question you'd ask if you weren't sure it was askable yet. Within two weeks, for a fixed fee agreed up front, we'll come back with a working experiment, a kill criterion and an honest answer, whether or not it becomes anything more.",
   },
 };
 
