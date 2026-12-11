@@ -123,7 +123,7 @@ const BW_CAPABILITIES = {
         items: [
           "Lifecycle & Email Programs",
           "Lead Scoring & Routing",
-          "Editorial & Thought Leadership",
+          "Thought Leadership & Editorial",
           "Social & Short-Form Video",
           "Creator & Customer Stories",
           "Paid Social, Search & Creative",
