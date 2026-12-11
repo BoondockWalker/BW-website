@@ -198,7 +198,6 @@ function CapCatalog() {
               <div key={col.head} style={{ borderRight: !isMobile && i < 2 ? `1px solid ${BW.ruleL}` : "none", borderBottom: isMobile && i < 2 ? `1px solid ${BW.ruleL}` : "none", padding: "32px clamp(16px, 3vw, 28px)" }}>
                 <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 24 }}>
                   <h3 style={{ fontFamily: BW.ffG, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", fontWeight: 700, color: c, margin: 0 }}>{col.head}</h3>
-                  <span style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", color: BW.ink3, fontWeight: 600 }}>{String(col.items.length).padStart(2, "0")} services</span>
                 </div>
                 <ul style={{ margin: 0, padding: 0, listStyle: "none" }}>
                   {col.items.map((it, j) => {
