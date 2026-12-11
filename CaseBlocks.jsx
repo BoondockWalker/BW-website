@@ -1229,6 +1229,15 @@ function CaseToc({ blocks }) {
   const [activeId, setActiveId] = React.useState(null);
   const [sheetOpen, setSheetOpen] = React.useState(false);
   const isNarrow = useMediaQuery("(max-width: 1200px)");
+  // Desktop rail can be tucked away into a small tab; the choice is
+  // remembered per visitor so it stays out of the way on every case.
+  const [collapsed, setCollapsed] = React.useState(() => {
+    try { return window.localStorage.getItem("bw-case-index") === "collapsed"; } catch (e) { return false; }
+  });
+  const toggleCollapsed = (next) => {
+    setCollapsed(next);
+    try { window.localStorage.setItem("bw-case-index", next ? "collapsed" : "open"); } catch (e) { /* ignore */ }
+  };
 
   const items = React.useMemo(() => (blocks || [])
     .filter((b) => b.eyebrow)
@@ -1299,10 +1308,48 @@ function CaseToc({ blocks }) {
     );
   };
 
-  // Desktop: sticky right rail
+  // Desktop: sticky right rail, collapsible to a small tab
   if (!isNarrow) {
+    const active = items.find((it) => it.id === activeId);
+    const ease = "cubic-bezier(.2,.7,.2,1)";
     return (
-      <nav aria-label="Case sections" style={{
+      <>
+      <button
+        type="button"
+        onClick={() => toggleCollapsed(false)}
+        aria-label="Show case index"
+        aria-hidden={!collapsed}
+        tabIndex={collapsed ? 0 : -1}
+        className="bw-toc-tab"
+        style={{
+          position: "fixed",
+          top: 128,
+          right: 20,
+          zIndex: 40,
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 10,
+          padding: "10px 14px",
+          background: "rgba(251,247,238,0.92)",
+          border: `1px solid ${BW.ruleL}`,
+          backdropFilter: "blur(6px)",
+          WebkitBackdropFilter: "blur(6px)",
+          cursor: "pointer",
+          fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.24em",
+          textTransform: "uppercase", fontWeight: 700, color: BW.ink3,
+          opacity: collapsed ? 1 : 0,
+          transform: collapsed ? "none" : "translateX(12px)",
+          pointerEvents: collapsed ? "auto" : "none",
+          transition: `opacity .22s ease ${collapsed ? ".12s" : "0s"}, transform .32s ${ease} ${collapsed ? ".12s" : "0s"}`,
+        }}
+      >
+        <span aria-hidden style={{ fontSize: 12, lineHeight: 1, color: BW.ink }}>☰</span>
+        <span>Index</span>
+        {active && active.num && (
+          <span style={{ color: BW.clay }}>{active.num}</span>
+        )}
+      </button>
+      <nav aria-label="Case sections" aria-hidden={collapsed} style={{
         position: "fixed",
         top: 128,
         right: 20,
@@ -1316,16 +1363,43 @@ function CaseToc({ blocks }) {
         backdropFilter: "blur(6px)",
         WebkitBackdropFilter: "blur(6px)",
         fontFamily: BW.ffG,
+        opacity: collapsed ? 0 : 1,
+        transform: collapsed ? "translateX(24px) scale(.97)" : "none",
+        transformOrigin: "top right",
+        visibility: collapsed ? "hidden" : "visible",
+        pointerEvents: collapsed ? "none" : "auto",
+        transition: `opacity .2s ease, transform .32s ${ease}, visibility 0s linear ${collapsed ? ".32s" : "0s"}`,
       }}>
         <div style={{
-          fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.26em", textTransform: "uppercase",
-          color: BW.ink3, fontWeight: 700,
+          display: "flex", justifyContent: "space-between", alignItems: "center",
           paddingBottom: 10, marginBottom: 10, borderBottom: `1px solid ${BW.ruleL}`,
-        }}>Case index</div>
+        }}>
+          <span style={{
+            fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.26em", textTransform: "uppercase",
+            color: BW.ink3, fontWeight: 700,
+          }}>Case index</span>
+          <button
+            type="button"
+            onClick={() => toggleCollapsed(true)}
+            aria-label="Hide case index"
+            className="bw-toc-hide"
+            style={{
+              background: "none", border: "none", padding: "2px 0 2px 8px", cursor: "pointer",
+              fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase",
+              fontWeight: 700, color: BW.ink3,
+              display: "inline-flex", alignItems: "center", gap: 6,
+            }}
+          >Hide <span aria-hidden style={{ fontSize: 11, lineHeight: 1 }}>→</span></button>
+        </div>
         <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 2 }}>
           {items.map((it) => renderRow(it))}
         </ul>
       </nav>
+      <style>{`
+        .bw-toc-hide:hover { color: ${BW.clay} !important; }
+        .bw-toc-tab:hover { border-color: ${BW.ink3} !important; color: ${BW.ink} !important; }
+      `}</style>
+      </>
     );
   }
 
