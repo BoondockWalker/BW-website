@@ -818,7 +818,7 @@ function BMActions({ artifactId, layout, mobilePrev, mobileNext, mobile, onShare
       flexDirection: stack ? "column" : "row",
       flexWrap: stack ? "nowrap" : "wrap",
       gap: 10,
-      alignItems: stack ? "stretch" : "center",
+      alignItems: stack ? "flex-start" : "center",
     }}>
       {showMobileNav && (
         <NavIconBtn label="Previous artifact" onClick={mobilePrev} dir="prev" />
@@ -835,7 +835,7 @@ function BMActions({ artifactId, layout, mobilePrev, mobileNext, mobile, onShare
           border: `1.5px solid ${BW.ink}`, background: copied ? BW.ink : "transparent",
           color: copied ? BW.brass : BW.ink, textDecoration: "none",
           cursor: "pointer", transition: "all 200ms",
-          flex: stack ? "0 0 auto" : "1 1 auto",
+          flex: "0 0 auto",
         }}
       >
         {copied ? "Permalink copied" : "Copy permalink"}
@@ -858,7 +858,7 @@ function BMActions({ artifactId, layout, mobilePrev, mobileNext, mobile, onShare
             cursor: (!onShare || sharing) ? "default" : "pointer",
             opacity: (!onShare || sharing) ? 0.7 : 1,
             transition: "all 200ms",
-            flex: stack ? "0 0 auto" : "1 1 auto",
+            flex: "0 0 auto",
           }}
         >
           {shareLabel}
