@@ -1219,7 +1219,10 @@ function parseEyebrow(eyebrow) {
   // "§07 · AI-Powered Assessment" → { num: "§07", label: "AI-Powered Assessment" }
   const parts = (eyebrow || "").split(/\s*·\s*/);
   if (parts.length <= 1) return { num: "", label: eyebrow || "" };
-  return { num: parts[0].trim(), label: parts.slice(1).join(" · ").trim() };
+  const head = parts[0].trim();
+  // Only section numbers ("§07") go in the marker column; a word prefix such
+  // as "Category" or "Tagline" is dropped there so it never crowds the label.
+  return { num: /^§\s*\d+/.test(head) ? head : "", label: parts.slice(1).join(" · ").trim() };
 }
 
 function CaseToc({ blocks }) {
@@ -1274,17 +1277,17 @@ function CaseToc({ blocks }) {
       <li key={it.id}>
         <a href={`#${it.id}`} onClick={onNav} style={{
           display: "grid",
-          gridTemplateColumns: "56px 1fr",
-          gap: 8,
+          gridTemplateColumns: "36px 1fr",
+          gap: 10,
           alignItems: "baseline",
           textDecoration: "none",
-          padding: "8px 0 8px 2px",
+          padding: "8px 0 8px 10px",
           borderLeft: `2px solid ${active ? BW.clay : "transparent"}`,
           transition: "border-color .14s ease",
         }}>
           <span style={{
-            fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.14em", fontWeight: 700,
-            color: active ? BW.clay : BW.ink3, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
+            fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.18em", fontWeight: 700,
+            color: active ? BW.clay : BW.ink3, whiteSpace: "nowrap",
           }}>{it.num}</span>
           <span style={{
             fontFamily: BW.ffG, fontSize: 13, lineHeight: 1.35,
@@ -1305,7 +1308,7 @@ function CaseToc({ blocks }) {
         right: 20,
         zIndex: 40,
         maxHeight: "calc(100vh - 180px)",
-        width: 224,
+        width: 208,
         overflow: "auto",
         padding: "16px 14px 18px",
         background: "rgba(251,247,238,0.92)",
