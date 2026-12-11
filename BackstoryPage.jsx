@@ -122,10 +122,10 @@ const BP_DROP_CSS = `
   background:
     radial-gradient(circle at 34% 26%, rgba(255,255,255,0.95) 0 8%, rgba(255,255,255,0.3) 15%, rgba(255,255,255,0) 30%),
     radial-gradient(circle at 62% 78%, rgba(255,255,255,0.5) 0 6%, rgba(255,255,255,0) 18%),
-    radial-gradient(ellipse at 50% 55%, rgba(255,255,255,0.05) 0 45%, rgba(20,16,12,0.2) 74%, rgba(20,16,12,0.42) 100%);
+    radial-gradient(ellipse at 50% 55%, rgba(255,255,255,0) 0 45%, rgba(20,16,12,0.18) 74%, rgba(20,16,12,0.38) 100%);
   box-shadow: 0 3px 3px -1px rgba(20,16,12,0.32), 0 0 0 0.5px rgba(20,16,12,0.12);
-  -webkit-backdrop-filter: blur(1.4px) brightness(1.14) contrast(1.25) saturate(1.2);
-  backdrop-filter: blur(1.4px) brightness(1.14) contrast(1.25) saturate(1.2); }
+  -webkit-backdrop-filter: blur(1.4px) brightness(1.04) contrast(1.12) saturate(0.85);
+  backdrop-filter: blur(1.4px) brightness(1.04) contrast(1.12) saturate(0.85); }
 .bp-drop-run { position: absolute; animation-iteration-count: infinite; animation-timing-function: linear; }
 /* The trail is just a faint wet streak: soft, narrow, broken up in places,
    and it dries off after the drop has passed. */
@@ -401,11 +401,13 @@ function BpWalker({ roll = 0, boat = 1, walker = 1 }) {
   );
 }
 
-/* The cart on its own, able to fold up for real: the left and right sections
+/* The cart on its own, able to fold up for real. The left and right sections
    (each with its wheel) slide in toward the motor, telescoping behind it, then
-   swing toward the viewer on hinges at the motor, like closing a pair of doors.
-   Perspective does the foreshortening, so it reads as a dimensional fold.
-   roll spins the spokes; slide and hinge run 0 → 1. */
+   swing a full 90° toward the viewer on hinges at the motor's edges. As each
+   side turns edge-on, its wheel becomes a single tyre seen straight on, so the
+   folded cart is the motor flanked by two tyres. Perspective does the
+   foreshortening. roll spins the spokes; slide and hinge run 0 → 1. */
+const BP_MOTOR_L = 34, BP_MOTOR_R = 53;          // motor edges, % of cart width
 function BpFoldingCart({ roll = 0, slide = 0, hinge = 0 }) {
   const spin = roll * 360;
   const W = 1342, H = 684;
@@ -414,25 +416,38 @@ function BpFoldingCart({ roll = 0, slide = 0, hinge = 0 }) {
   const hub = (k, cx) => (
     <img src={`${BP_IMG}wheel-${k}.webp`} alt="" style={{ position: "absolute", left: pct(cx - 104, W), top: pct(528 - 104, H), width: pct(208, W), transform: `rotate(${spin}deg)` }} />
   );
-  const angle = hinge * 72;                       // stop short of edge-on so the wings stay readable
-  const shade = (k) => `${halo} brightness(${(1 - 0.28 * Math.sin((angle * Math.PI) / 180) * k).toFixed(3)}) drop-shadow(0 12px 14px rgba(20,16,12,${(0.18 + 0.12 * hinge).toFixed(2)}))`;
-  // left section slides right toward the motor, then swings toward us on a hinge at its right edge
-  const leftT = `perspective(1400px) translateX(${(slide * 13).toFixed(2)}%) rotateY(${angle.toFixed(1)}deg)`;
-  const rightT = `perspective(1400px) translateX(${(-slide * 12).toFixed(2)}%) rotateY(${(-angle).toFixed(1)}deg)`;
+  const angle = hinge * 90;
+  const rad = (angle * Math.PI) / 180;
+  const sideFade = 1 - bbSeg(angle, 58, 84);      // the flat side fades as it turns edge-on...
+  const treadIn = bbSeg(angle, 52, 80);           // ...and the tyre, seen head-on, takes over
+  const sL = slide * 10, sR = slide * 10;         // how far each end telescopes in (% of width)
+  const wing = (originX, dx, sign) => ({
+    position: "absolute", inset: 0, zIndex: hinge > 0.3 ? 3 : 1,
+    transformOrigin: `${originX}% 60%`,
+    transform: `perspective(1400px) translateX(${dx.toFixed(2)}%) rotateY(${(sign * angle).toFixed(1)}deg)`,
+    filter: `${halo} brightness(${(1 - 0.3 * Math.sin(rad)).toFixed(3)}) drop-shadow(0 12px 14px rgba(20,16,12,0.2))`,
+    opacity: sideFade,
+  });
+  // head-on tyre: about the wheel's height, a little larger as it comes toward us
+  const tread = (x) => (
+    <img src={`${BP_IMG}tread.webp`} alt="" style={{ position: "absolute", zIndex: 4, left: `${x}%`, top: `${(528 / H) * 100}%`, height: "50%", transform: `translate(-50%, -50%) scaleX(${bbLerp(0.35, 1, treadIn)})`, opacity: treadIn, filter: `${halo} drop-shadow(0 10px 12px rgba(20,16,12,0.25))` }} />
+  );
   return (
     <div style={{ position: "relative", aspectRatio: "1342 / 684" }}>
-      <div style={{ position: "absolute", inset: 0, zIndex: hinge > 0.3 ? 3 : 1, transformOrigin: `${pct(478, W)} 60%`, transform: leftT, filter: shade(1) }}>
+      {/* left wing pivots on the motor's left edge, right wing on its right edge */}
+      <div style={wing(BP_MOTOR_L - sL, sL, 1)}>
         <img src={`${BP_IMG}fold-left.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
         {hub("rear", 150)}
       </div>
-      <div style={{ position: "absolute", inset: 0, zIndex: hinge > 0.3 ? 3 : 1, transformOrigin: `${pct(698, W)} 60%`, transform: rightT, filter: shade(1) }}>
+      <div style={wing(BP_MOTOR_R + sR, -sR, -1)}>
         <img src={`${BP_IMG}fold-right.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
         {hub("front", 1087)}
       </div>
-      {/* the motor stays put and sits in front, so the sections slide in behind it */}
       <div style={{ position: "absolute", inset: 0, zIndex: 2, filter: `${halo} drop-shadow(0 10px 12px rgba(20,16,12,0.2))` }}>
         <img src={`${BP_IMG}fold-mid.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
       </div>
+      {treadIn > 0 && tread(BP_MOTOR_L - 1)}
+      {treadIn > 0 && tread(BP_MOTOR_R + 1)}
     </div>
   );
 }
@@ -494,12 +509,12 @@ function BpPortage() {
 const BP_WATER_CSS = `
 .bp-bob { animation: bpBob 3.4s ease-in-out infinite; transform-origin: 50% 80%; }
 @keyframes bpBob { 0%, 100% { transform: translateY(0) rotate(-0.7deg); } 50% { transform: translateY(-2.5%) rotate(0.7deg); } }
-.bp-ripple { position: absolute; border: 2px solid rgba(251,247,238,0.7); border-radius: 50%; animation: bpRipple 2.6s ease-out infinite; }
+.bp-ripple { position: absolute; border: 1.5px solid rgba(251,247,238,0.4); border-radius: 50%; filter: blur(0.8px); animation: bpRipple 3s ease-out infinite; }
 @keyframes bpRipple { 0% { transform: scale(0.2); opacity: 0.9; } 100% { transform: scale(1.6); opacity: 0; } }
-.bp-wake { position: absolute; height: 3px; border-radius: 3px; background: linear-gradient(90deg, rgba(251,247,238,0.85), rgba(251,247,238,0)); animation: bpWake 1.8s linear infinite; }
-@keyframes bpWake { 0% { transform: translateX(0) scaleX(0.4); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateX(60px) scaleX(1.2); opacity: 0; } }
-.bp-glint { position: absolute; height: 2px; background: rgba(251,247,238,0.75); border-radius: 2px; animation: bpGlint 4s ease-in-out infinite; }
-@keyframes bpGlint { 0%, 100% { opacity: 0; transform: translateX(-10px); } 50% { opacity: 1; transform: translateX(10px); } }
+.bp-wake { position: absolute; height: 7px; border-radius: 50%; background: radial-gradient(ellipse at 20% 50%, rgba(251,247,238,0.42), rgba(251,247,238,0) 70%); filter: blur(2px); animation: bpWake 2.4s ease-out infinite; }
+@keyframes bpWake { 0% { transform: translateX(0) scaleX(0.4); opacity: 0; } 25% { opacity: 0.8; } 100% { transform: translateX(70px) scaleX(1.4); opacity: 0; } }
+.bp-glint { position: absolute; height: 5px; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(255,246,226,0.55), rgba(255,246,226,0) 70%); filter: blur(1.6px); mix-blend-mode: screen; animation: bpGlint 5s ease-in-out infinite; }
+@keyframes bpGlint { 0%, 100% { opacity: 0; transform: translateX(-6px) scaleX(0.7); } 50% { opacity: 0.9; transform: translateX(6px) scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .bp-bob, .bp-ripple, .bp-wake, .bp-glint { animation: none !important; } }
 `;
 
@@ -508,11 +523,11 @@ function BpNewWater() {
   const narrow = vw < 760;
   const reduce = bpReduce();
   const arrive = bbEase(bbSeg(p, 0.0, 0.18));   // cart rolls in with the boat aboard
-  const launch = bbEase(bbSeg(p, 0.2, 0.3));    // boat slides off into the water, right at the shore
+  const launch = bbEase(bbSeg(p, 0.2, 0.3));    // boat slides off the cart to the shoreline
   const fSlide = bbEase(bbSeg(p, 0.3, 0.38));   // ends telescope in toward the motor
   const fHinge = bbEase(bbSeg(p, 0.38, 0.46));  // and swing toward us on their hinges
-  const stow = bbEase(bbSeg(p, 0.46, 0.55));    // folded cart goes straight aboard
-  const cruise = bbSeg(p, 0.6, 1);              // only then do they motor off
+  const stow = bbEase(bbSeg(p, 0.46, 0.58));    // folded cart is lifted over and lowered into the boat
+  const cruise = bbSeg(p, 0.6, 1);              // only then does the boat head out
   const leap = bbSeg(p, 0.76, 0.94);            // a trout jumps
   const lakeIn = bbOut(bbSeg(p, 0.0, 0.25));
   const set = bbEase(bbSeg(p, 0.15, 1));        // the sun goes down
@@ -528,16 +543,24 @@ function BpNewWater() {
   const boatH = boatW * (378 / 1330) * (vw / vh);
   // On the cart the hull bottom (72% down the boat image) rests on the cradles (39.5% down the cart).
   const onCartBottom = shore + rigH * (1 - 0.395) - boatH * 0.28;
-  const inWaterBottom = waterH * 0.42 - boatH * 0.6;
-  const boatBottom = bbLerp(onCartBottom, inWaterBottom, launch);
-  const boatLeft = rigLeft - rigW * 0.18 + bbLerp(0, narrow ? -4 : -6, launch) - bbEase(cruise) * (narrow ? 70 : 60);
+  // At the shoreline the hull sits just below the water's edge; once loaded it heads out, lower and closer.
+  const shoreBottom = waterH - boatH * 0.62;
+  const outBottom = waterH * 0.42 - boatH * 0.6;
+  const go = bbEase(cruise);
+  const boatBottom = bbLerp(bbLerp(onCartBottom, shoreBottom, launch), outBottom, bbEase(bbSeg(cruise, 0, 0.35)));
+  const boatLeft = rigLeft - rigW * 0.18 + bbLerp(0, narrow ? -4 : -8, launch) - go * (narrow ? 150 : 115);
   const afloat = launch > 0.98;
-  // Where the folded cart sits inside the boat (stage coords), and its path there.
-  const inBoatLeft = boatLeft + boatW * 0.18;
-  const inBoatBottom = boatBottom + boatH * 0.12;
-  const cartLeft = bbLerp(rigLeft, inBoatLeft, stow);
-  const cartBottom = bbLerp(shore, inBoatBottom, stow) + Math.sin(stow * Math.PI) * (narrow ? 4 : 12);
-  const stowed = stow >= 1;
+  // The folded cart (motor + two tyres) sits in the middle of the boat; it is lifted from the
+  // shore to a point above the boat, then lowered in behind the near side of the hull.
+  const bundleCx = ((BP_MOTOR_L + BP_MOTOR_R) / 2) / 100;   // bundle centre, fraction of cart width
+  const inBoatLeftPct = 50 - bundleCx * (rigW / boatW) * 100; // cart left inside the boat, % of boat width
+  const hoverLeft = boatLeft + boatW * (inBoatLeftPct / 100);
+  const hoverBottom = boatBottom + boatH * 0.95;
+  const carry = bbEase(bbSeg(stow, 0, 0.6));                  // over to the boat
+  const lower = bbEase(bbSeg(stow, 0.6, 1));                  // and down into it
+  const cartLeft = bbLerp(rigLeft, hoverLeft, carry);
+  const cartBottom = bbLerp(shore, hoverBottom, carry) + Math.sin(carry * Math.PI) * (narrow ? 4 : 8);
+  const inBoat = stow >= 0.6;
   const cartEl = <BpFoldingCart roll={arrive * 3} slide={fSlide} hinge={fHinge} />;
 
   return (
@@ -562,8 +585,8 @@ function BpNewWater() {
           <img src={`${BP_IMG}lake2-water.webp`} alt="" style={{ position: "absolute", left: "-2%", width: "104%", height: "104%", top: "-2%", objectFit: "cover", objectPosition: "center top", filter: reduce ? "none" : "url(#bpWaterFx)" }} />
           {/* sun glow on the water */}
           <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, rgba(196,74,42,${0.12 + set * 0.25}), rgba(196,74,42,0) 60%)`, mixBlendMode: "multiply" }} />
-          {Array.from({ length: 9 }, (_, i) => (
-            <span key={i} className="bp-glint" style={{ left: `${(narrow ? 62 : 70) + ((i * 37) % 20) - 10}%`, top: `${8 + i * 9}%`, width: `${30 + ((i * 53) % 70)}px`, animationDelay: `${-i * 0.45}s`, opacity: set }} />
+          {Array.from({ length: 16 }, (_, i) => (
+            <span key={i} className="bp-glint" style={{ left: `${(narrow ? 66 : 74) + ((i * 37) % 18) - 9 + i * 0.4}%`, top: `${6 + i * 5.5}%`, width: `${18 + ((i * 53) % 44) + i * 3}px`, animationDelay: `${-i * 0.37}s`, opacity: 0.4 + set * 0.6 }} />
           ))}
         </div>
         {/* a trout jumps */}
@@ -571,14 +594,18 @@ function BpNewWater() {
           <img src={`${BP_IMG}trout.webp`} alt="" aria-hidden="true" style={{ position: "absolute", zIndex: 3, width: narrow ? "50%" : "24%", left: `${bbLerp(narrow ? 40 : 60, narrow ? 60 : 78, leap)}%`, bottom: `${waterH - 8 + Math.sin(leap * Math.PI) * (narrow ? 20 : 26)}%`, transform: `rotate(${bbLerp(-26, 36, leap)}deg)`, opacity: Math.min(1, Math.sin(leap * Math.PI) * 3), filter: "drop-shadow(0 10px 14px rgba(20,16,12,0.25))" }} />
         )}
         {/* the cart: arrives, folds on the shore, then is carried aboard */}
-        {!stowed && (
-          <div style={{ position: "absolute", zIndex: stow > 0.5 ? 6 : 4, left: `${cartLeft}%`, bottom: `${cartBottom}%`, width: `${rigW}%` }}>{cartEl}</div>
+        {!inBoat && (
+          <div style={{ position: "absolute", zIndex: stow > 0.2 ? 6 : 4, left: `${cartLeft}%`, bottom: `${cartBottom}%`, width: `${rigW}%` }}>{cartEl}</div>
         )}
         {/* the boat */}
         <div style={{ position: "absolute", zIndex: 5, left: `${boatLeft}%`, bottom: `${boatBottom}%`, width: `${boatW}%`, aspectRatio: "1330 / 378" }}>
           <div className={afloat ? "bp-bob" : ""} style={{ position: "absolute", inset: 0, WebkitMaskImage: `linear-gradient(to bottom, #000 ${bbLerp(100, 60, launch)}%, transparent ${bbLerp(100, 78, launch)}%)`, maskImage: `linear-gradient(to bottom, #000 ${bbLerp(100, 60, launch)}%, transparent ${bbLerp(100, 78, launch)}%)` }}>
             <img src={`${BP_IMG}boat-paper.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", filter: "drop-shadow(0 10px 14px rgba(20,16,12,0.2))" }} />
-            {stowed && <div style={{ position: "absolute", left: "18%", bottom: "12%", width: `${(rigW / boatW) * 100}%` }}>{cartEl}</div>}
+            {inBoat && (
+              <div style={{ position: "absolute", inset: 0, clipPath: "polygon(0 -400%, 100% -400%, 100% 30%, 0 30%)" }}>
+                <div style={{ position: "absolute", left: `${inBoatLeftPct}%`, bottom: `${bbLerp(95, 26, lower)}%`, width: `${(rigW / boatW) * 100}%` }}>{cartEl}</div>
+              </div>
+            )}
             <img src={`${BP_IMG}boat.webp`} alt="The boat on the far lake, with the folded walker riding aboard" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
           </div>
           {/* waterline ripples and a wake off the stern while it motors away */}
