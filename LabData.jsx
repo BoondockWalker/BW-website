@@ -19,7 +19,7 @@ const BW_LAB = {
   thesis: {
     eyebrow: "§02 / Why the Lab exists",
     title: "We build the tools inside our clients' marketing programs.",
-    standfirst: "A model that scores leads against real sales conversations. An agent that triages inbound like someone who's been on the account for a year. An engine that drafts content in the client's actual voice. Each one lives inside a client's marketing program, not in a separate pilot, a demo or a SaaS subscription that gets renewed once and forgotten. The same team that writes the strategy writes the code, along with the brand foundation underneath both, so the first version usually ships the same week the problem lands.",
+    standfirst: "A model that scores leads against real sales conversations. An agent that triages inbound like someone who's been on the account for a year. An engine that drafts content in the client's actual voice. Each one lives inside a client's marketing program — not a separate pilot, not a demo, not a SaaS subscription they renew once and forget. Same bureau writes the brand foundation, the strategy, and the code. Same week the problem lands, the first version ships.",
     columns: [
       {
         n: "01",
