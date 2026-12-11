@@ -6,7 +6,6 @@ const FN_TAGS = [
   { key: "Demand",    color: "#5E2638", short: "Demand" },
   { key: "Lab",       color: "#2E4626", short: "Lab" },
   { key: "Voice",     color: "#3F6976", short: "Voice" },
-  { key: "Receipts",  color: "#C8962B", short: "Receipts" },
 ];
 
 const FN_AUTHORS = {
