@@ -62,21 +62,25 @@ function useReveal(opts = {}) {
       el.classList.add("on");
       return;
     }
+    // Reveals that start fully clipped (wipe, wipeUp, maskUp) never register as
+    // intersecting, so they would never fire below the fold. Watch their
+    // (unclipped) parent instead.
+    const target = (opts.clipped && el.parentElement) || el;
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => {
         if (e.isIntersecting) {
           el.classList.add("on");
-          io.unobserve(el);
+          io.disconnect();
         }
       });
-    }, { threshold: opts.threshold ?? REVEAL_THR, rootMargin: opts.rootMargin || "0px 0px -8% 0px" });
-    io.observe(el);
+    }, { threshold: opts.clipped ? 0 : (opts.threshold ?? REVEAL_THR), rootMargin: opts.rootMargin || "0px 0px -8% 0px" });
+    io.observe(target);
     // Fallback — if already in viewport at observe time, fire immediately.
     // Guards against IO callback skipping initial intersection in some contexts.
-    const r = el.getBoundingClientRect();
+    const r = target.getBoundingClientRect();
     if (r.top < window.innerHeight && r.bottom > 0) {
       el.classList.add("on");
-      io.unobserve(el);
+      io.disconnect();
     }
     return () => io.disconnect();
   }, []);
@@ -85,7 +89,7 @@ function useReveal(opts = {}) {
 
 /* Reveal — single primitive */
 function Reveal({ kind = "rise", delay = 0, stagger, threshold, as = "div", style, children, ...rest }) {
-  const ref = useReveal({ threshold });
+  const ref = useReveal({ threshold, clipped: kind === "wipe" || kind === "wipeUp" || kind === "maskUp" });
   const Tag = as;
   const inner = stagger
     ? React.Children.map(children, (c, i) =>

@@ -856,7 +856,7 @@ function PullquoteBlock({ block }) {
               <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 200, lineHeight: 0.5, color: BW.clay, fontWeight: 400, marginBottom: 8, opacity: 0.85 }}>"</div>
             </Reveal>
             <Reveal kind="wipeUp" delay={150} threshold={0.15}>
-              <p style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: "clamp(28px, 3.4vw, 46px)", lineHeight: 1.22, fontWeight: 400, letterSpacing: "-0.02em", color: fg, margin: "0 0 48px", maxWidth: "30ch" }}>
+              <p style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: "clamp(28px, 3.4vw, 46px)", lineHeight: 1.22, fontWeight: 300, fontVariationSettings: '"wght" 300', letterSpacing: "-0.02em", color: fg, margin: "0 0 48px", maxWidth: "30ch" }}>
                 {quote}
               </p>
             </Reveal>
