@@ -127,6 +127,15 @@ const BP_DROP_CSS = `
   -webkit-backdrop-filter: blur(1.4px) brightness(1.04) contrast(1.12) saturate(0.85);
   backdrop-filter: blur(1.4px) brightness(1.04) contrast(1.12) saturate(0.85); }
 .bp-drop-run { position: absolute; animation-iteration-count: infinite; animation-timing-function: linear; }
+.bp-drops-dark .bp-drop {
+  background:
+    radial-gradient(circle at 34% 26%, rgba(255,255,255,0.95) 0 8%, rgba(255,255,255,0.35) 16%, rgba(255,255,255,0) 32%),
+    radial-gradient(circle at 60% 80%, rgba(255,255,255,0.55) 0 8%, rgba(255,255,255,0) 22%),
+    radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.06) 0 50%, rgba(255,255,255,0.16) 78%, rgba(255,255,255,0.28) 100%);
+  box-shadow: 0 3px 4px -1px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.18);
+  -webkit-backdrop-filter: blur(1.4px) brightness(1.35) contrast(1.1);
+  backdrop-filter: blur(1.4px) brightness(1.35) contrast(1.1); }
+.bp-drops-dark .bp-drop-trail { background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.05) 45%, rgba(255,255,255,0.1) 100%); }
 /* The trail is just a faint wet streak: soft, narrow, broken up in places,
    and it dries off after the drop has passed. */
 .bp-drop-trail { position: absolute; transform-origin: 50% 0; border-radius: 999px;
@@ -139,7 +148,7 @@ ${bpDripKeyframes()}
 @media (prefers-reduced-motion: reduce) { .bp-drop-run, .bp-drop-trail { animation: none !important; } .bp-drop-trail { display: none; } .bp-drop-run { opacity: 1 !important; } }
 `;
 
-function BpDrops({ count = 14, seed = 1, running = true, top = 0, height = 60 }) {
+function BpDrops({ count = 14, seed = 1, running = true, top = 0, height = 60, dark = false }) {
   const rnd = (i, k) => { const x = Math.sin(seed * 97.13 + i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
   const drops = React.useMemo(() => Array.from({ length: count }, (_, i) => ({
     x: 3 + rnd(i, 1) * 94, y: top + rnd(i, 2) * height, s: 9 + rnd(i, 3) * 17, dur: 11 + rnd(i, 4) * 12,
@@ -147,7 +156,7 @@ function BpDrops({ count = 14, seed = 1, running = true, top = 0, height = 60 })
   })), [count, seed, top, height]);
   const play = running ? "running" : "paused";
   return (
-    <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 6, overflow: "hidden" }}>
+    <div aria-hidden="true" className={dark ? "bp-drops-dark" : ""} style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 6, overflow: "hidden" }}>
       {drops.map((d, i) => (
         <React.Fragment key={i}>
           {d.moving && <div className="bp-drop-trail" style={{ left: `calc(${d.x}% + ${d.s * 0.38}px)`, top: `calc(${d.y}% + ${d.s * 0.55}px)`, width: Math.max(2, d.s * 0.2), height: `${d.fall}vh`, animationName: `bpTrail${d.k}`, animationDuration: `${d.dur}s`, animationDelay: `${d.delay}s`, animationPlayState: play }} />}
@@ -506,6 +515,17 @@ function BpPortage() {
   );
 }
 
+/* The boat drawing split along its near rim (the sheer line), in % of the
+   drawing. The outboard motor stays with the front layer. */
+const BP_BOAT_RIM = "3% 33%, 8% 38%, 14% 45%, 20% 49.5%, 30% 51%, 82% 51%";
+const BP_BOAT_FRONT = `polygon(0 33%, ${BP_BOAT_RIM}, 82% -10%, 110% -10%, 110% 110%, -10% 110%, -10% 33%)`;
+const BP_BOAT_BACK = `polygon(-10% -10%, 82% -10%, 82% 51%, 30% 51%, 20% 49.5%, 14% 45%, 8% 38%, 3% 33%, -10% 33%)`;
+/* Fade the hull into the water once it's afloat (applied to the boat drawings only). */
+const bpWaterline = (launch) => {
+  const m = `linear-gradient(to bottom, #000 ${bbLerp(100, 60, launch)}%, transparent ${bbLerp(100, 78, launch)}%)`;
+  return { WebkitMaskImage: m, maskImage: m };
+};
+
 const BP_WATER_CSS = `
 .bp-bob { animation: bpBob 3.4s ease-in-out infinite; transform-origin: 50% 80%; }
 @keyframes bpBob { 0%, 100% { transform: translateY(0) rotate(-0.7deg); } 50% { transform: translateY(-2.5%) rotate(0.7deg); } }
@@ -599,14 +619,18 @@ function BpNewWater() {
         )}
         {/* the boat */}
         <div style={{ position: "absolute", zIndex: 5, left: `${boatLeft}%`, bottom: `${boatBottom}%`, width: `${boatW}%`, aspectRatio: "1330 / 378" }}>
-          <div className={afloat ? "bp-bob" : ""} style={{ position: "absolute", inset: 0, WebkitMaskImage: `linear-gradient(to bottom, #000 ${bbLerp(100, 60, launch)}%, transparent ${bbLerp(100, 78, launch)}%)`, maskImage: `linear-gradient(to bottom, #000 ${bbLerp(100, 60, launch)}%, transparent ${bbLerp(100, 78, launch)}%)` }}>
-            <img src={`${BP_IMG}boat-paper.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", filter: "drop-shadow(0 10px 14px rgba(20,16,12,0.2))" }} />
+          <div className={afloat ? "bp-bob" : ""} style={{ position: "absolute", inset: 0 }}>
+            {/* The boat is split along its near rim: the far side, seats and floor sit
+                behind the cart; the near side of the hull (and the outboard) sit in front. */}
+            <img src={`${BP_IMG}boat-paper.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", filter: "drop-shadow(0 10px 14px rgba(20,16,12,0.2))", ...bpWaterline(launch) }} />
+            <img src={`${BP_IMG}boat.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", clipPath: BP_BOAT_BACK, ...bpWaterline(launch) }} />
             {inBoat && (
-              <div style={{ position: "absolute", inset: 0, clipPath: "polygon(0 -400%, 100% -400%, 100% 30%, 0 30%)" }}>
-                <div style={{ position: "absolute", left: `${inBoatLeftPct}%`, bottom: `${bbLerp(95, 26, lower)}%`, width: `${(rigW / boatW) * 100}%` }}>{cartEl}</div>
+              <div style={{ position: "absolute", inset: 0, zIndex: 1, isolation: "isolate", clipPath: "polygon(-20% -400%, 120% -400%, 120% 51%, -20% 51%)" }}>
+                <div style={{ position: "absolute", left: `${inBoatLeftPct}%`, bottom: `${bbLerp(95, 22, lower)}%`, width: `${(rigW / boatW) * 100}%` }}>{cartEl}</div>
               </div>
             )}
-            <img src={`${BP_IMG}boat.webp`} alt="The boat on the far lake, with the folded walker riding aboard" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+            <img src={`${BP_IMG}boat-paper.webp`} alt="" style={{ position: "absolute", zIndex: 2, inset: 0, width: "100%", height: "100%", clipPath: BP_BOAT_FRONT, ...bpWaterline(launch) }} />
+            <img src={`${BP_IMG}boat.webp`} alt="The boat on the far lake, with the folded walker riding aboard" style={{ position: "absolute", zIndex: 2, inset: 0, width: "100%", height: "100%", clipPath: BP_BOAT_FRONT, ...bpWaterline(launch) }} />
           </div>
           {/* waterline ripples and a wake off the stern while it motors away */}
           {afloat && (
@@ -629,7 +653,7 @@ function BpNewWater() {
 }
 
 function BpClose() {
-  const [ref, { p, vw, vh }] = useBpProgress(false);
+  const [ref, { p, vw, vh, on }] = useBpProgress(false);
   const narrow = vw < 760;
   const t = bbSeg(p, 0.15, 0.5);
   return (
@@ -640,6 +664,7 @@ function BpClose() {
       <BpLayer p={p} vh={vh} speed={-0.2} style={{ right: narrow ? "-20%" : "6%", bottom: narrow ? "-6%" : "4%", width: narrow ? "70%" : "34%", opacity: 0.9, transform: "rotate(-6deg)" }}>
         <BpDrawing name="net" alt="" />
       </BpLayer>
+      <BpDrops count={narrow ? 9 : 16} seed={9} running={on} top={0} height={70} dark />
       <div style={{ position: "relative", zIndex: 2, maxWidth: 1440, margin: "0 auto" }}>
         <div style={{ opacity: bbSeg(t, 0, 0.2), marginBottom: 20 }}><BpTag light>Why the name stuck</BpTag></div>
         <BpHeadline lead="It still describes" slab="the job." t={t} light size={narrow ? 48 : "clamp(64px, 7.4vw, 132px)"} />
