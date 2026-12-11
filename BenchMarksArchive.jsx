@@ -38,7 +38,7 @@ const BM_TAG_ALIASES = {
   ai: "ai-and-systems", claude: "ai-and-systems", productivity: "ai-and-systems", workflow: "ai-and-systems", systems: "ai-and-systems",
   loyalty: "customer-experience",
   resilience: "character", discipline: "character", humility: "character", purpose: "character", growth: "character",
-  opportunity: "gratitude", journey: "gratitude", sports: "entertainment",
+  opportunity: "gratitude", journey: "gratitude", sports: "pop-culture", entertainment: "pop-culture",
   family: "life", generational: "life", dogs: "life", humor: "life", weekend: "life",
 };
 
