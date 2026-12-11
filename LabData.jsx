@@ -41,8 +41,8 @@ const BW_LAB = {
 
   rules: {
     eyebrow: "§03 / How the Lab runs",
-    title: "Discipline, not theatre.",
-    italic: "Six house rules.",
+    title: "Six",
+    italic: "house rules.",
     standfirst: "Every Lab engagement runs the same way. Same shape, same shape of bill, same exit. The rules exist because the alternative — an open-ended pilot with no kill criterion — is how agencies waste a year of a client's budget proving nothing.",
     items: [
       { n: "01", head: "Two-week timebox", body: "Every experiment ships, parks, or dies within a fortnight. Anything that wants longer becomes a production engagement with a different shape." },
