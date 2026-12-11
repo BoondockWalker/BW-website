@@ -114,7 +114,7 @@ const BW_LAB = {
     eyebrow: "§05 / Specimens",
     title: "On the bench.",
     italic: "Hypotheses in motion.",
-    standfirst: "Experiments in flight or recently concluded. We publish the parked ones too — a Lab page that only shows winners isn't a Lab page, it's a brochure.",
+    standfirst: "Experiments in flight or recently concluded. We publish the parked ones too.",
     legend: [
       { key: "shipped", label: "Shipped", color: "forest" },
       { key: "trial", label: "In trial", color: "brass" },
