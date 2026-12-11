@@ -399,6 +399,32 @@ function BpWalker({ roll = 0, boat = 1, walker = 1 }) {
   );
 }
 
+/* The cart on its own, able to fold: the tiller folds down, the wheels
+   swing 90° flat on their axles (and the frame drops to the ground), then the
+   front half hinges over onto the back half. All values 0 → 1. */
+function BpFoldingCart({ roll = 0, tiller = 0, wheels = 0, half = 0 }) {
+  const spin = roll * 360;
+  const W = 1342, H = 684;
+  const pct = (v, d) => `${(v / d) * 100}%`;
+  const wheel = (name, left, top, w, h) => (
+    <img src={`${BP_IMG}fold-wheel-${name}.webp`} alt="" style={{ position: "absolute", left: pct(left, W), top: pct(top, H), width: pct(w, W), height: pct(h, H), transformOrigin: "50% 50%", transform: `perspective(900px) rotateX(${(wheels * 86).toFixed(1)}deg) rotate(${spin}deg)` }} />
+  );
+  return (
+    <div style={{ position: "relative", aspectRatio: "1342 / 684", filter: "drop-shadow(0 0 1.5px #FBF7EE) drop-shadow(0 0 1.5px #FBF7EE) drop-shadow(0 0 1.5px #FBF7EE) drop-shadow(0 10px 12px rgba(20,16,12,0.22))" }}>
+      <div style={{ position: "absolute", inset: 0, transform: `translateY(${(wheels * 22).toFixed(2)}%)` }}>
+        {wheel("rear", -12, 351, 354, 354)}
+        {wheel("front", 920, 358, 340, 326)}
+        <img src={`${BP_IMG}fold-rearhalf.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+        {/* front half hinges over at the top of the frame */}
+        <div style={{ position: "absolute", inset: 0, transformOrigin: `${pct(745, W)} ${pct(270, H)}`, transform: `rotate(${(-180 * half).toFixed(1)}deg)` }}>
+          <img src={`${BP_IMG}fold-fronthalf.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+          <img src={`${BP_IMG}fold-tiller.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", transformOrigin: `${pct(1100, W)} ${pct(342, H)}`, transform: `rotate(${(68 * tiller).toFixed(1)}deg)` }} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function BpPortage() {
   const [ref, { p, vw, vh }] = useBpProgress(true);
   const narrow = vw < 760;
@@ -469,31 +495,39 @@ function BpNewWater() {
   const [ref, { p, vw, vh, on }] = useBpProgress(true);
   const narrow = vw < 760;
   const reduce = bpReduce();
-  const arrive = bbEase(bbSeg(p, 0.0, 0.2));
-  const lift = bbEase(bbSeg(p, 0.22, 0.32));    // boat lifts off the cart
-  const fold = bbEase(bbSeg(p, 0.32, 0.5));     // cart folds up
-  const stow = bbEase(bbSeg(p, 0.48, 0.58));    // folded cart goes aboard
-  const launch = bbEase(bbSeg(p, 0.58, 0.7));   // boat slides onto the water
-  const cruise = bbSeg(p, 0.7, 1);              // and motors off across the lake
+  const arrive = bbEase(bbSeg(p, 0.0, 0.18));   // cart rolls in with the boat aboard
+  const launch = bbEase(bbSeg(p, 0.2, 0.32));   // boat slides off into the water
+  const fTiller = bbEase(bbSeg(p, 0.32, 0.37)); // tiller folds down
+  const fWheels = bbEase(bbSeg(p, 0.36, 0.44)); // wheels swing flat
+  const fHalf = bbEase(bbSeg(p, 0.44, 0.53));   // front half folds over
+  const stow = bbEase(bbSeg(p, 0.54, 0.64));    // folded cart goes aboard
+  const cruise = bbSeg(p, 0.68, 1);             // and they motor off
   const leap = bbSeg(p, 0.76, 0.94);            // a trout jumps
   const lakeIn = bbOut(bbSeg(p, 0.0, 0.25));
   const set = bbEase(bbSeg(p, 0.15, 1));        // the sun goes down
   const t = bbSeg(p, 0.34, 0.56);
 
-  // Layout, in % of the stage: the cart and the (longer) boat.
+  // Layout, in % of the stage.
   const waterH = narrow ? 38 : 44;              // water strip height, % from bottom
   const rigW = narrow ? 62 : 34;
-  const rigLeft = bbLerp(-60, narrow ? 24 : 42, arrive);
-  const shore = waterH + (narrow ? 1 : 2);      // cart wheels sit just above the waterline
+  const rigLeft = bbLerp(-60, narrow ? 30 : 46, arrive);
+  const shore = waterH + (narrow ? 1 : 2);      // cart wheels sit on the shoreline
   const boatW = rigW * 1.36;
   const rigH = rigW * (684 / 1342) * (vw / vh); // cart height in % of stage height
   const boatH = boatW * (378 / 1330) * (vw / vh);
-  // On the cart: hull bottom (72% down the boat image) rests on the cradles (39.5% down the cart).
+  // On the cart the hull bottom (72% down the boat image) rests on the cradles (39.5% down the cart).
   const onCartBottom = shore + rigH * (1 - 0.395) - boatH * 0.28;
-  const inWaterBottom = waterH * 0.42 - boatH * 0.6;  // hull sits down in the water, closer to us
-  const boatBottom = bbLerp(onCartBottom + lift * boatH * 0.2, inWaterBottom, launch);
-  const boatLeft = rigLeft - rigW * 0.18 + bbLerp(0, narrow ? -4 : -8, launch) - bbEase(cruise) * (narrow ? 70 : 64);
+  const inWaterBottom = waterH * 0.42 - boatH * 0.6;
+  const boatBottom = bbLerp(onCartBottom, inWaterBottom, launch);
+  const boatLeft = rigLeft - rigW * 0.18 + bbLerp(0, narrow ? -14 : -22, launch) - bbEase(cruise) * (narrow ? 70 : 60);
   const afloat = launch > 0.98;
+  // Where the folded cart sits inside the boat (stage coords), and its path there.
+  const inBoatLeft = boatLeft + boatW * 0.24;
+  const inBoatBottom = boatBottom + boatH * 0.3;
+  const cartLeft = bbLerp(rigLeft, inBoatLeft, stow);
+  const cartBottom = bbLerp(shore, inBoatBottom, stow) + Math.sin(stow * Math.PI) * (narrow ? 4 : 12);
+  const stowed = stow >= 1;
+  const cartEl = <BpFoldingCart roll={arrive * 3} tiller={fTiller} wheels={fWheels} half={fHalf} />;
 
   return (
     <section ref={ref} data-bob-hero style={{ position: "relative", height: narrow ? "340vh" : "360vh" }}>
@@ -525,20 +559,16 @@ function BpNewWater() {
         {leap > 0 && leap < 1 && (
           <img src={`${BP_IMG}trout.webp`} alt="" aria-hidden="true" style={{ position: "absolute", zIndex: 3, width: narrow ? "50%" : "24%", left: `${bbLerp(narrow ? 40 : 60, narrow ? 60 : 78, leap)}%`, bottom: `${waterH - 8 + Math.sin(leap * Math.PI) * (narrow ? 20 : 26)}%`, transform: `rotate(${bbLerp(-26, 36, leap)}deg)`, opacity: Math.min(1, Math.sin(leap * Math.PI) * 3), filter: "drop-shadow(0 10px 14px rgba(20,16,12,0.25))" }} />
         )}
-        {/* the cart: arrives on the shore, then folds up */}
-        <div style={{ position: "absolute", zIndex: 4, left: `${rigLeft}%`, bottom: `${shore}%`, width: `${rigW}%`, opacity: 1 - stow }}>
-          <div style={{ transformOrigin: "50% 100%", transform: `scaleY(${bbLerp(1, 0.35, fold)}) scaleX(${bbLerp(1, 0.86, fold)})`, opacity: 1 - bbSeg(fold, 0.6, 1) }}>
-            <BpWalker roll={arrive * 3} boat={0} />
-          </div>
-          <img src={`${BP_IMG}folded.webp`} alt="" aria-hidden="true" style={{ position: "absolute", left: "8%", bottom: "2%", width: "84%", opacity: bbSeg(fold, 0.55, 1) }} />
-        </div>
+        {/* the cart: arrives, folds on the shore, then is carried aboard */}
+        {!stowed && (
+          <div style={{ position: "absolute", zIndex: stow > 0.5 ? 6 : 4, left: `${cartLeft}%`, bottom: `${cartBottom}%`, width: `${rigW}%` }}>{cartEl}</div>
+        )}
         {/* the boat */}
         <div style={{ position: "absolute", zIndex: 5, left: `${boatLeft}%`, bottom: `${boatBottom}%`, width: `${boatW}%`, aspectRatio: "1330 / 378" }}>
           <div className={afloat ? "bp-bob" : ""} style={{ position: "absolute", inset: 0, WebkitMaskImage: `linear-gradient(to bottom, #000 ${bbLerp(100, 60, launch)}%, transparent ${bbLerp(100, 78, launch)}%)`, maskImage: `linear-gradient(to bottom, #000 ${bbLerp(100, 60, launch)}%, transparent ${bbLerp(100, 78, launch)}%)` }}>
             <img src={`${BP_IMG}boat-paper.webp`} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", filter: "drop-shadow(0 10px 14px rgba(20,16,12,0.2))" }} />
+            {stowed && <div style={{ position: "absolute", left: "24%", bottom: "30%", width: `${(rigW / boatW) * 100}%` }}>{cartEl}</div>}
             <img src={`${BP_IMG}boat.webp`} alt="The boat on the far lake, with the folded walker riding aboard" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
-            {/* folded cart riding aboard */}
-            <img src={`${BP_IMG}folded.webp`} alt="" aria-hidden="true" style={{ position: "absolute", left: "26%", top: `${bbLerp(-40, 4, stow)}%`, width: "48%", opacity: stow }} />
           </div>
           {/* waterline ripples and a wake off the stern while it motors away */}
           {afloat && (
