@@ -144,7 +144,6 @@ const BW_CAPABILITIES = {
           "Custom Applications",
           "Lead Gen Tools",
           "AI Ops Playbooks",
-          "Model Selection & Eval",
           "Internal AI Training",
           "CRM Segmentation & Personalisation",
           "Workflow Automation",
