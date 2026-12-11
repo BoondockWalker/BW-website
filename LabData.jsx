@@ -178,7 +178,7 @@ const BW_LAB = {
     ],
     // TODO: replace anonymized attribution with a real client quote + named attribution.
     pull: {
-      quote: "It stopped feeling like a vendor relationship. They were shipping things on Thursday that we'd asked about on Monday.",
+      quote: "It's very much a partner relationship. They were shipping things on Thursday that we'd asked about on Monday.",
       attrib: "TODO — real client name + title",
     },
   },

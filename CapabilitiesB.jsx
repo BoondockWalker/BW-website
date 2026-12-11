@@ -301,7 +301,7 @@ function CapEvidence() {
           </div>
           <blockquote style={{ margin: 0, padding: 0, position: "relative" }}>
             <span aria-hidden="true" style={{ position: "absolute", right: "100%", top: 0, marginRight: "0.15em", fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(28px, 4.5vw, 48px)", lineHeight: 1.18, color: BW.clay300 }}>“</span>
-            <p style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 300, fontVariationSettings: '"wght" 300', fontSize: "clamp(28px, 4.5vw, 48px)", lineHeight: 1.18, letterSpacing: "-0.02em", color: BW.chalk, margin: 0, maxWidth: "30ch", textAlign: "left" }}>
+            <p style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 200, fontVariationSettings: '"wght" 200', fontSize: "clamp(28px, 4.5vw, 48px)", lineHeight: 1.18, letterSpacing: "-0.02em", color: BW.chalk, margin: 0, maxWidth: "30ch", textAlign: "left" }}>
               {d.pull.quote}
               <span style={{ color: BW.clay300, marginLeft: "0.15em" }}>”</span>
             </p>

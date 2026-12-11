@@ -193,7 +193,7 @@ function V3Pillars() {
           <span style={{ width: 28, height: 1, background: BW.clay300 }} />
           <span>Capabilities · Three Pillars / One Arc</span>
         </div>
-        <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(48px, 9vw, 96px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.92, margin: 0, color: BW.chalk, maxWidth: 1180 }}>
+        <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(48px, 9vw, 96px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.92, margin: 0, color: BW.chalk, maxWidth: "none" }}>
           We do the <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "normal" }}>three things</em> most teams need from <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "normal" }}>several</em> vendors.
         </h2>
       </Reveal>
