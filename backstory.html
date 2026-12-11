@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="robots" content="noindex, nofollow" />
-<title>Backstory motion test — Boondock Walker</title>
+<title>The backstory — Boondock Walker</title>
+<meta name="description" content="Where the name Boondock Walker comes from: a retired engineer, a heavy boat, two lakes and the machine he built to get between them." />
 <link rel="stylesheet" href="colors_and_type.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <style>
   html, body { margin: 0; padding: 0; background: #F4ECDA; color: #14100C; }
   *, *::before, *::after { box-sizing: border-box; }
+  a { color: inherit; }
   body { font-family: 'Space Grotesk', system-ui, sans-serif; }
-  .bt-note { max-width: 720px; margin: 0 auto; padding: 120px 24px; font-family: 'Fraunces', Georgia, serif; font-size: 20px; line-height: 1.5; color: rgba(20,16,12,0.72); }
+  ::selection { background: #C8962B; color: #14100C; }
 </style>
 </head>
 <body>
@@ -23,18 +24,26 @@
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 
 <script type="text/babel" src="Primitives.jsx"></script>
+<script type="text/babel" src="CaseReveal.jsx"></script>
+<script type="text/babel" src="V3Sections2.jsx"></script>
+<script type="text/babel" src="SiteHeader.jsx"></script>
+<script type="text/babel" src="BAMascot.jsx"></script>
+<script type="text/babel" src="SiteGuideData.jsx"></script>
+<script type="text/babel" src="SiteGuide.jsx"></script>
 <script type="text/babel" src="BackstoryBuild.jsx"></script>
+<script type="text/babel" src="BackstoryPage.jsx"></script>
+
 <script type="text/babel" data-presets="env,react">
-function BackstoryTest() {
+function BackstoryRoot() {
   return (
-    <div>
-      <div className="bt-note">Motion test: beat 04 of the backstory. Scroll down.</div>
-      <BackstoryBuild />
-      <div className="bt-note">End of test.</div>
+    <div style={{ background: BW.chalk, minHeight: "100vh" }}>
+      <SiteHeader current="About" sticky={true} />
+      <BackstoryPage />
+      <V3Footer />
     </div>
   );
 }
-ReactDOM.createRoot(document.getElementById("root")).render(<BackstoryTest />);
+ReactDOM.createRoot(document.getElementById("root")).render(<BackstoryRoot />);
 </script>
 </body>
 </html>

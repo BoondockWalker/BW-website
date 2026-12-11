@@ -313,6 +313,47 @@ function AboutHeroDiagram() {
   );
 }
 
+/* Backstory teaser: points to the full scroll story on backstory.html */
+function AboutBackstoryTeaser() {
+  const isMobile = useMediaQuery("(max-width: 900px)");
+  return (
+    <section style={{ position: "relative", overflow: "clip", backgroundColor: BW.chalk, backgroundImage: "url(assets/backstory/paper.webp)", backgroundSize: "1600px auto", borderBottom: `0.75px solid ${BW.ink}`, padding: "clamp(56px, 7vw, 104px) clamp(20px, 5vw, 64px)" }}>
+      <style>{`
+        .ab-bs-link { display: inline-flex; align-items: center; gap: 10px; background: ${BW.ink}; color: ${BW.chalk50}; padding: 15px 24px; border-radius: 999px; font-family: ${BW.ffG}; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; text-decoration: none; transition: background-color 200ms, translate 220ms cubic-bezier(.2,.7,.2,1); }
+        .ab-bs-link:hover, .ab-bs-link:focus-visible { background: ${BW.clay}; translate: 0 -2px; }
+        .ab-bs-link .arr { display: inline-block; transition: transform 220ms cubic-bezier(.2,.7,.2,1); }
+        .ab-bs-link:hover .arr { transform: translateX(4px); }
+      `}</style>
+      <div style={{ maxWidth: 1240, margin: AB_ALIGN, display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 5fr) minmax(0, 6fr)", gap: isMobile ? 36 : "clamp(40px, 5vw, 80px)", alignItems: "center" }}>
+        <div>
+          <Reveal kind="rise" style={{ fontFamily: BW.ffG, fontSize: 13, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, color: BW.ink, display: "flex", alignItems: "center", gap: 10, marginBottom: 18 }}>
+            <span style={{ background: BW.ink, color: BW.chalk50, padding: "5px 8px 4px" }}>Story</span> The backstory
+          </Reveal>
+          <Reveal kind="rise" delay={120} as="h2" style={{ margin: 0, fontFamily: BW.ffD, fontWeight: 650, fontSize: "clamp(44px, 5vw, 84px)", lineHeight: 0.96, letterSpacing: "-0.035em", color: BW.ink }}>
+            Where the name<br />
+            <span style={{ display: "inline-block", marginTop: "0.08em", padding: "0.02em 0.14em 0.1em", background: BW.clay, color: BW.chalk50 }}>comes from.</span>
+          </Reveal>
+          <Reveal kind="rise" delay={240} as="p" style={{ margin: "24px 0 30px", maxWidth: 460, fontFamily: BW.ffSerif, fontSize: "clamp(17px, 1.35vw, 20px)", lineHeight: 1.55, color: BW.inkH }}>
+            A retired engineer, a heavy boat, two lakes and the machine he built to get between them. It's a short story, and it's best told with a little scrolling.
+          </Reveal>
+          <Reveal kind="rise" delay={340}>
+            <a className="ab-bs-link" href="backstory.html">Read the backstory <span className="arr">→</span></a>
+          </Reveal>
+        </div>
+        <Reveal kind="rise" delay={200} style={{ position: "relative" }}>
+          <div aria-hidden="true" style={{ position: "absolute", right: "4%", top: "-12%", width: "46%", aspectRatio: "1", borderRadius: "50%", background: BW.clay, mixBlendMode: "multiply" }} />
+          <Parallax amount={-40}>
+            <div style={{ position: "relative", aspectRatio: "1342 / 684" }}>
+              <img src="assets/backstory/walker-paper.webp" alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", filter: "drop-shadow(0 8px 12px rgba(20,16,12,0.18))" }} />
+              <img src="assets/backstory/walker.webp" alt="Patent-style drawing of the Boondock Walker" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+            </div>
+          </Parallax>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 /* Rules, pinned to the scroll (desktop): the big number and the rule's
    title stay put on the left and change as you scroll, while the notes move
    past on the right. The note nearest the reading line is the active one. */
@@ -676,5 +717,6 @@ window.AboutHero = AboutHero;
 window.AboutCodes = AboutCodes;
 window.AboutBuild = AboutBuild;
 window.AboutLeader = AboutLeader;
+window.AboutBackstoryTeaser = AboutBackstoryTeaser;
 window.AboutShelfLedger = AboutShelfLedger;
 window.AboutCTA = AboutCTA;

@@ -48,6 +48,7 @@ function AboutPage() {
     <div style={{ background: BW.chalk, minHeight: "100vh" }}>
       <SiteHeader current="About" sticky={true} />
       <AboutHero showDiagram={tweaks.showDiagram} />
+      <AboutBackstoryTeaser />
       <AboutCodes codes={AB_CODES} />
       {tweaks.showBuild && <AboutBuild panels={AB_BUILD} />}
       <AboutLeader lead={AB_LEAD} />

@@ -65,7 +65,7 @@ function BackstoryBuild() {
 
   const narrow = vp.w < 760;
   // The collage is composed on a 16:9 sheet that always covers the viewport.
-  const sheetW = Math.max(vp.w, vp.h * (16 / 9)) * (narrow ? 1.9 : 1);
+  const sheetW = narrow ? vp.w * 1.35 : Math.max(vp.w, vp.h * (16 / 9));
   const sheetH = sheetW * (9 / 16);
 
   // Slow camera push across the whole beat
@@ -93,10 +93,10 @@ function BackstoryBuild() {
   const calloutFade = 1 - bbSeg(p, 0.8, 0.9);
 
   return (
-    <section ref={ref} id="backstory-build" style={{ position: "relative", height: "420vh", background: BW.chalk }}>
-      <div onMouseMove={onMove} style={{ position: "sticky", top: 0, height: "100vh", overflow: "hidden", background: BW.chalk }}>
+    <section ref={ref} id="backstory-build" data-bob-hero style={{ position: "relative", height: "420vh" }}>
+      <div onMouseMove={onMove} style={{ position: "sticky", top: 0, height: "100vh", overflow: "hidden", background: BW.chalk, backgroundImage: `url(${BB_IMG}paper.webp)`, backgroundSize: "cover" }}>
         {/* The sheet */}
-        <div style={{ position: "absolute", left: "50%", top: "50%", width: sheetW, height: sheetH, transform: `translate(-50%, -50%) translateX(${pan}%) scale(${push})`, transformOrigin: "55% 60%" }}>
+        <div style={{ position: "absolute", left: "50%", top: narrow ? "70%" : "50%", width: sheetW, height: sheetH, transform: `translate(-50%, -50%) translateX(${pan}%) scale(${push})`, transformOrigin: "55% 60%" }}>
           {/* Paper */}
           <div style={{ position: "absolute", inset: "-4%", backgroundImage: `url(${BB_IMG}paper.webp)`, backgroundSize: "cover", backgroundPosition: "center" }} />
 
@@ -181,11 +181,7 @@ function BackstoryBuild() {
         </div>
 
         {/* Type layer */}
-        <div style={{ position: "absolute", left: "clamp(20px, 5vw, 64px)", top: narrow ? 92 : 104, display: "flex", alignItems: "center", gap: 12, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.28em", textTransform: "uppercase", fontWeight: 700, color: BW.ink, zIndex: 2 }}>
-          <span style={{ width: 8, height: 8, borderRadius: "50%", background: BW.clay }} />
-          The backstory <span style={{ color: BW.ink3 }}>· 04 / 06</span>
-        </div>
-        <div style={{ position: "absolute", left: "clamp(20px, 5vw, 64px)", ...(narrow ? { bottom: 40 } : { top: "24%" }), maxWidth: narrow ? "calc(100% - 40px)" : "min(27vw, 400px)", zIndex: 2 }}>
+        <div style={{ position: "absolute", left: "clamp(20px, 5vw, 64px)", ...(narrow ? { top: 96 } : { top: "24%" }), maxWidth: narrow ? "calc(100% - 40px)" : "min(27vw, 400px)", zIndex: 2 }}>
           <div style={{ fontFamily: BW.ffG, fontSize: narrow ? 12 : 13, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, color: BW.ink, marginBottom: 18, opacity: word, display: "flex", alignItems: "center", gap: 10 }}>
             <span style={{ background: BW.ink, color: BW.chalk50, padding: "5px 8px 4px" }}>04</span> The build
           </div>
