@@ -169,8 +169,8 @@ const BW_LAB = {
 
   receipts: {
     eyebrow: "§06 / Receipts",
-    title: "Numbers we can name.",
-    italic: "Where the Lab has moved a meter.",
+    title: "Where the Lab has",
+    italic: "moved a meter.",
     stats: [
       { v: "60s", k: "Inbound time-to-first-touch with the triage agent in production", c: "forest" },
       { v: "2×", k: "Editor approval rate on voice-cloned drafts versus cold drafts", c: "brass" },
