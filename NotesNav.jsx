@@ -147,16 +147,13 @@ function PublicationSwitcher({ current, ruled, stacked }) {
                   {p.name}<span style={{ color: BW.clay }}>.</span>
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, fontFamily: BW.ffM, fontSize: 10, letterSpacing: isMobile ? "0.16em" : "0.22em", textTransform: "uppercase", fontWeight: 700, marginBottom: 4 }}>
-                    <span style={{ color: on ? BW.chalk3 : BW.ink3 }}>{p.cadence}</span>
-                    {on
-                      ? <span style={{ color: BW.brass, display: "inline-flex", alignItems: "center", gap: 8, whiteSpace: "nowrap", flexShrink: 0 }}><span style={{ width: 7, height: 7, borderRadius: "50%", background: BW.brass }} />You're reading</span>
-                      : <span style={{ color: BW.clay, whiteSpace: "nowrap", flexShrink: 0 }}>Read <span className="bdw-pub-arrow" aria-hidden="true">→</span></span>}
-                  </div>
                   <p style={{ fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.45, margin: 0, color: on ? BW.chalk2 : BW.ink2 }}>{p.blurb}</p>
-                  {p.meta && (
-                    <div style={{ marginTop: 6, fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: "0.2em", textTransform: "uppercase", fontWeight: 600, color: on ? BW.chalk3 : BW.ink3 }}>{p.meta}</div>
-                  )}
+                  <div style={{ marginTop: 6, display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "baseline", columnGap: 12, rowGap: 6, fontFamily: BW.ffM, fontSize: 9.5, letterSpacing: isMobile ? "0.16em" : "0.2em", textTransform: "uppercase", fontWeight: 600 }}>
+                    <span style={{ color: on ? BW.chalk3 : BW.ink3, whiteSpace: "nowrap" }}>{p.meta || ""}</span>
+                    {on
+                      ? <span style={{ color: BW.brass, fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 8, whiteSpace: "nowrap", flexShrink: 0 }}><span style={{ width: 7, height: 7, borderRadius: "50%", background: BW.brass }} />You're reading</span>
+                      : <span style={{ color: BW.clay, fontWeight: 700, whiteSpace: "nowrap", flexShrink: 0 }}>Read <span className="bdw-pub-arrow" aria-hidden="true">→</span></span>}
+                  </div>
                 </div>
               </Tag>
             </div>

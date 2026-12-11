@@ -55,7 +55,7 @@ const BW_BENCHMARKS = {
         ],
         signoff: "— MN",
       },
-      tags: ["character", "health"],
+      tags: ["character", "pop-culture"],
       relatedSlug: null,
       publishedAt: "2026-05-17",
       social: { igCaption: null, igCardSrc: null },

@@ -1288,7 +1288,7 @@ function CaseToc({ blocks }) {
           <span style={{
             fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.18em", fontWeight: 700,
             color: active ? BW.clay : BW.ink3, whiteSpace: "nowrap",
-          }}>{it.num}</span>
+          }}>{it.num || "—"}</span>
           <span style={{
             fontFamily: BW.ffG, fontSize: 13, lineHeight: 1.35,
             fontWeight: active ? 600 : 500,
