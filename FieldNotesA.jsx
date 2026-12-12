@@ -59,7 +59,7 @@ function FNMasthead({ filterCount, totalCount }) {
           <Reveal kind="rise" delay={120} as="h1" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: isMobile ? "clamp(56px, 15vw, 96px)" : "clamp(64px, 7.4vw, 118px)", lineHeight: 0.88, letterSpacing: "-0.02em", margin: 0, whiteSpace: "nowrap", color: BW.inkH }}>
           Field <em style={{ color: BW.clay, fontStyle: "normal", fontWeight: 400 }}>Notes.</em>
         </Reveal>
-          <PublicationSwitcher current="Blog" stacked />
+          <PublicationSwitcher current="Blog" stacked offBg={BW.chalk50} />
         </div>
       </div>
     </section>
