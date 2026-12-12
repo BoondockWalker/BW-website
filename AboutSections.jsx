@@ -436,7 +436,6 @@ function AboutCodes({ codes }) {
       <div style={{ maxWidth: 1240, margin: AB_ALIGN }}>
         <Reveal kind="rise" style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: 14, borderBottom: `0.75px solid ${BW.ruleD}`, marginBottom: "clamp(36px, 4vw, 56px)", flexWrap: "wrap", gap: 12 }}>
           <Eyebrow color={BW.clay300} light>The codes we work by</Eyebrow>
-          <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.24em", textTransform: "uppercase", color: "rgba(244,236,218,0.74)", fontWeight: 700 }}>{codes.length} principles · revised yearly</span>
         </Reveal>
         <Reveal kind="rise" delay={120} as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "normal", fontSize: "clamp(36px, 5.5vw, 72px)", lineHeight: 0.98, letterSpacing: "-0.015em", margin: "0 0 clamp(36px, 4vw, 56px)", color: BW.chalk50, maxWidth: "20ch" }}>
           Rules of the <span style={{ color: BW.clay300 }}>Boondock Bench.</span>
