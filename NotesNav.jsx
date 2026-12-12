@@ -103,7 +103,7 @@ function pubLatest() {
   return { blog, bench };
 }
 
-function PublicationSwitcher({ current, ruled, stacked }) {
+function PublicationSwitcher({ current, ruled, stacked, offBg = "#EBE2CD" }) {
   const isMobile = useMediaQuery("(max-width: 760px)");
   const latest = pubLatest();
   const pubs = [
@@ -136,7 +136,7 @@ function PublicationSwitcher({ current, ruled, stacked }) {
                   gridTemplateColumns: isMobile ? "1fr" : "auto 1fr",
                   columnGap: "clamp(18px, 2.4vw, 32px)", rowGap: 6, alignItems: "center",
                   padding: isMobile ? "16px 18px" : "clamp(16px, 1.8vw, 22px) clamp(20px, 2.4vw, 28px)",
-                  background: on ? BW.ink : "#EBE2CD",
+                  background: on ? BW.ink : offBg,
                   color: on ? BW.chalk50 : BW.ink,
                   borderRadius: 6,
                   textDecoration: "none",
