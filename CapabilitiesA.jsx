@@ -118,8 +118,6 @@ function CapHero() {
       <div style={{ position: "relative", padding: "clamp(48px, 8vw, 96px) clamp(20px, 5vw, 64px) clamp(56px, 8vw, 96px)", maxWidth: 1440, margin: "0 auto", zIndex: 3 }}>
         <Reveal kind="rise">
           <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 36, flexWrap: "wrap" }}>
-            <span>§02</span>
-            <span style={{ width: 28, height: 1, background: BW.brass }} />
             <span>Capabilities</span>
           </div>
         </Reveal>
@@ -295,8 +293,6 @@ function CapPillarSection({ pillar, idx }) {
       <div style={{ position: "relative", maxWidth: 1440, margin: "0 auto", padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)" }}>
         {/* Top label rail — pillar #N */}
         <Reveal kind="rise" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: s.accent, fontWeight: 700, marginBottom: 28, flexWrap: "wrap" }}>
-          <span>§03 · {pillar.n}</span>
-          <span style={{ width: 28, height: 1, background: s.accent }} />
           <span>Pillar {pillar.n} · {pillar.tag}</span>
         </Reveal>
 

@@ -259,7 +259,7 @@ function BMToday({ artifact, isArchive, onPrev, onNext, onShare, sharing, shareT
     return (
       <section style={{ background: BW.chalk, borderBottom: `1.5px solid ${BW.ink}` }}>
         <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(56px, 8vw, 96px) clamp(20px, 5vw, 64px)" }}>
-          <Eyebrow>§02 · Today</Eyebrow>
+          <Eyebrow>Today</Eyebrow>
           <div style={{ marginTop: 28, padding: "64px 32px", border: `1.5px dashed ${BW.ruleL}`, textAlign: "center" }}>
             <h2 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(36px, 6vw, 64px)", lineHeight: 1.04, letterSpacing: "-0.02em", margin: "0 0 14px", color: BW.inkH }}>
               First artifact lands soon.
@@ -883,8 +883,6 @@ function BMDesk({ desk }) {
     <section style={{ background: BW.chalk50, color: BW.ink, borderBottom: `1.5px solid ${BW.ink}` }}>
       <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(48px, 6vw, 80px) clamp(20px, 5vw, 64px)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 24, flexWrap: "wrap" }}>
-          <span>§03</span>
-          <span style={{ width: 28, height: 1, background: BW.clay }} />
           <span>Currently on the desk</span>
           <span style={{ flex: 1, height: 1, background: BW.ruleL, minWidth: 32 }} />
         </div>
@@ -954,12 +952,6 @@ function BMRecentPosts({ posts }) {
     <section style={{ background: BW.ink, color: BW.chalk50, borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.04) 0 1.5px, transparent 1.5px 8px)", pointerEvents: "none" }} />
       <div style={{ position: "relative", maxWidth: 1440, margin: "0 auto", padding: "clamp(48px, 7vw, 88px) clamp(20px, 5vw, 64px)" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 24, flexWrap: "wrap" }}>
-          <span>§02</span>
-          <span style={{ width: 28, height: 1, background: BW.brass }} />
-          <span>From Field Notes</span>
-          <span style={{ flex: 1, height: 1, background: "rgba(244,236,218,0.18)", minWidth: 32 }} />
-        </div>
 
         <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(36px, 5vw, 64px)", lineHeight: 1, letterSpacing: "-0.02em", margin: "0 0 44px", color: BW.chalk50, maxWidth: "20ch" }}>
           From the field.
@@ -1042,8 +1034,6 @@ function BMEdits({ edits }) {
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.04) 0 1.5px, transparent 1.5px 8px)", pointerEvents: "none" }} />
       <div style={{ position: "relative", maxWidth: 1440, margin: "0 auto", padding: "clamp(48px, 7vw, 88px) clamp(20px, 5vw, 64px)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 24, flexWrap: "wrap" }}>
-          <span>§04</span>
-          <span style={{ width: 28, height: 1, background: BW.brass }} />
           <span>Last week's edits to thinking</span>
           <span style={{ flex: 1, height: 1, background: "rgba(244,236,218,0.18)", minWidth: 32 }} />
         </div>
@@ -1164,8 +1154,6 @@ function BMRecent({ artifacts, todayId }) {
     <section style={{ background: BW.chalk, borderBottom: `1.5px solid ${BW.ink}` }}>
       <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(48px, 6vw, 80px) clamp(20px, 5vw, 64px)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 24, flexWrap: "wrap" }}>
-          <span>§05</span>
-          <span style={{ width: 28, height: 1, background: BW.clay }} />
           <span>Recent benchmarks</span>
           <span style={{ flex: 1, height: 1, background: BW.ruleL, minWidth: 32 }} />
           <span style={{ color: BW.ink2 }}>{sorted.length} artifacts</span>

@@ -16,7 +16,11 @@ If a draft sounds like it could be on the back of a B2B brochure or in a startup
 
 ## Eyebrows
 
-Use eyebrows (the small mono labels above headlines) **sparingly**. They don't belong on every section. Keep one only when it names something the headline doesn't (e.g. "The Lab", "Brand Triage", or a label that stands in for a headline). Don't number sections (§01, §02…) on marketing pages.
+Eyebrows (the small mono labels above headlines) are part of the brand's technical, field-manual feel, but use them **sparingly**, not on every section.
+
+- **Keep:** page mastheads (e.g. "Vol. XII · BDW Field Manual", "About the model · Cleveland 41.49°N"), labels that name something the headline doesn't ("The Lab", "Form 04-T · Brand Triage", "Featured case", "Co-Founder & President"), and status/metadata tags ("Tool 01 · Live", "Spec. 01 · In trial", "Pillar 01").
+- **Drop:** eyebrows that just restate their headline ("Services" over "What you can hire us for", "Start" over a CTA headline).
+- **§ section numbers** only where they do a job: case studies (they drive the case index) and the Brand Triage form steps. Not on other marketing pages.
 
 ## House terminology
 
