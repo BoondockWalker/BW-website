@@ -14,6 +14,10 @@ The bureau's voice is **conversational and approachable**.
 
 If a draft sounds like it could be on the back of a B2B brochure or in a startup manifesto, rewrite it.
 
+## Eyebrows
+
+Use eyebrows (the small mono labels above headlines) **sparingly**. They don't belong on every section. Keep one only when it names something the headline doesn't (e.g. "The Lab", "Brand Triage", or a label that stands in for a headline). Don't number sections (§01, §02…) on marketing pages.
+
 ## House terminology
 
 - The firm is a **bureau**, not an agency.

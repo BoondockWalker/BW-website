@@ -53,7 +53,7 @@ function V3Triage() {
       <div style={{ maxWidth: 1440, margin: "0 auto", position: "relative" }}>
         {/* Eyebrow */}
         <Reveal kind="rise" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 28, flexWrap: "wrap" }}>
-          <span>§06</span><span style={{ width: 28, height: 1, background: BW.clay }} /><span>Form 04-T · Brand Triage</span>
+          <span>Brand Triage</span>
         </Reveal>
 
         {/* Headline + intro side-by-side */}
