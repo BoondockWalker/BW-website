@@ -103,7 +103,7 @@ function AboutHero({ showDiagram }) {
           alignItems: "end",
         }}>
           <Reveal kind="rise" delay={520} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(18px, 2vw, 24px)", lineHeight: 1.45, margin: 0, color: BW.ink2, maxWidth: "44ch", alignSelf: "start" }}>
-            Most agencies sell you a fixed team and ask the work to fit around it. We do it the other way: each engagement gets a team built around your brand — the right mix of strategy, voice, demand, and lab work, with the senior names you hired on the file from day one.
+            Most agencies sell you a fixed team and ask the work to fit around it. We do it the other way: each engagement gets a team built around your brand — the right mix of strategy, voice, demand, and lab work, with the senior names you hired on it, from day one.
           </Reveal>
           {showDiagram && !isMobile && (
             <Reveal kind="fadeIn" delay={680} style={{ alignSelf: "end", justifySelf: "end", width: "100%", maxWidth: 600 }}>
@@ -115,7 +115,7 @@ function AboutHero({ showDiagram }) {
         <Reveal kind="cascade" stagger={120} delay={820} style={{ marginTop: "clamp(36px, 5vw, 64px)", paddingTop: 24, borderTop: `0.75px solid ${BW.ink}`, display: "flex", flexWrap: "wrap", gap: "clamp(20px, 3vw, 48px)", fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700 }}>
           <span>— Founded 2007</span>
           <span>— A team per engagement</span>
-          <span>— Senior hands on the file, no B-team</span>
+          <span>— Senior hands on the work, no B-team</span>
           <span style={{ color: BW.clay }}>— Booking Q3 2026</span>
         </Reveal>
       </div>

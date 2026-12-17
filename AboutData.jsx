@@ -32,7 +32,7 @@ const AB_BUILD = [
   {
     label: "01 · Senior names",
     title: "The principals do the work.",
-    body: "Other shops put senior names on the pitch deck and hand the file to a junior. We don't have a junior layer to hand it to. The names you hire are the hands on the file — every meeting, every revision, every Zoom.",
+    body: "Other shops put senior names on the pitch deck and hand the work to a junior. We don't have a junior layer to hand it to. The names you hire are the ones in the room — every meeting, every revision, every Zoom.",
     metric: "0",
     metricLabel: "B-team layers",
   },
