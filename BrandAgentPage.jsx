@@ -291,8 +291,6 @@ function BAProblem() {
     <section id="how" style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
       <div style={{ maxWidth: 980, margin: BA_ALIGN }}>
         <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 32 }}>
-          <span>§01</span>
-          <span style={{ width: 28, height: 1, background: BW.clay }} />
           <span>The problem</span>
         </Reveal>
         <Reveal kind="rise" delay={100} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(19px, 2.4vw, 24px)", lineHeight: 1.55, color: BW.ink, margin: "0 0 1.1em" }}>
@@ -358,11 +356,6 @@ function BATeam() {
     <section id="team" data-bob-hero style={{ position: "relative", scrollMarginTop: 90, background: T.bg, color: T.h, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
       {T.texture && <div aria-hidden style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.035) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "screen", pointerEvents: "none" }} />}
       <div style={{ maxWidth: 1440, margin: "0 auto", position: "relative" }}>
-        <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: T.rail, fontWeight: 700, marginBottom: 24 }}>
-          <span>§02</span>
-          <span style={{ width: 28, height: 1, background: T.rail }} />
-          <span>The team</span>
-        </Reveal>
         <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 24px", color: T.h, maxWidth: 1000 }}>
           You&rsquo;re not hiring one agent. <em style={{ color: T.em, fontStyle: "italic", fontWeight: 400 }}>You&rsquo;re hiring a team.</em>
         </Reveal>
@@ -393,11 +386,6 @@ const BA_TEAM_VARIANT = (typeof window !== "undefined" && new URLSearchParams(wi
 function BATeamHead({ c, intro = true }) {
   return (
     <>
-      <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: c.rail, fontWeight: 700, marginBottom: 24 }}>
-        <span>§02</span>
-        <span style={{ width: 28, height: 1, background: c.rail }} />
-        <span>The team</span>
-      </Reveal>
       <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 24px", color: c.h, maxWidth: 1000 }}>
         You&rsquo;re not hiring one agent. <em style={{ color: c.em, fontStyle: "italic", fontWeight: 400 }}>You&rsquo;re hiring a team.</em>
       </Reveal>
@@ -799,11 +787,6 @@ function BAContinuity() {
     <section style={{ background: C.bg, color: C.h, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, position: "relative", overflow: "hidden" }}>
       <div aria-hidden style={{ position: "absolute", inset: 0, background: `repeating-linear-gradient(45deg, ${C.tex} 0 1.5px, transparent 1.5px 6px)`, mixBlendMode: "multiply", pointerEvents: "none" }} />
       <div style={{ maxWidth: 1240, margin: BA_ALIGN, position: "relative" }}>
-        <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: C.rail, fontWeight: 700, marginBottom: 28 }}>
-          <span>§03</span>
-          <span style={{ width: 28, height: 1, background: C.rail }} />
-          <span>Continuity</span>
-        </Reveal>
         <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 clamp(40px, 5vw, 64px)", color: C.h, maxWidth: 920 }}>
           A brand agent is only as good <em style={{ color: C.em, fontStyle: "italic", fontWeight: 400 }}>as its last update.</em>
         </Reveal>
@@ -840,11 +823,6 @@ function BAExtend() {
       <div aria-hidden style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.04) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "screen", pointerEvents: "none" }} />
       <div style={{ maxWidth: 1180, margin: BA_ALIGN, position: "relative", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.1fr 1fr", gap: isMobile ? 40 : 72, alignItems: "start" }}>
         <div>
-          <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 28 }}>
-            <span>§04</span>
-            <span style={{ width: 28, height: 1, background: BW.brass }} />
-            <span>Extend it · Lab</span>
-          </Reveal>
           <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 24px", color: BW.chalk50 }}>
             Built to <em style={{ color: BW.brass, fontStyle: "italic", fontWeight: 400 }}>grow with you.</em>
           </Reveal>
@@ -931,11 +909,6 @@ function BAFitFaq() {
         .ba-faq-mail:hover { color: ${BW.clay}; }
       `}</style>
       <div style={{ maxWidth: 1240, margin: BA_ALIGN }}>
-        <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 24 }}>
-          <span>§05</span>
-          <span style={{ width: 28, height: 1, background: BW.clay }} />
-          <span>Fit check</span>
-        </Reveal>
         <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 clamp(32px, 4vw, 48px)", color: BW.inkH, maxWidth: 900 }}>
           Who it&rsquo;s for, <em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>and who it isn&rsquo;t.</em>
         </Reveal>
@@ -962,7 +935,6 @@ function BAFitFaq() {
         {/* the questions */}
         <div className="ba-faq" style={{ marginTop: "clamp(56px, 7vw, 96px)", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 0.8fr) minmax(0, 1.5fr)", gap: isMobile ? 24 : "clamp(40px, 5vw, 88px)", alignItems: "start" }}>
           <div style={{ position: isMobile ? "static" : "sticky", top: 120 }}>
-            <Reveal kind="fadeIn" style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 16 }}>Common questions</Reveal>
             <Reveal kind="rise" as="h3" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(32px, 4vw, 48px)", lineHeight: 1, letterSpacing: "-0.025em", margin: "0 0 16px", color: BW.inkH }}>
               The questions we hear most.
             </Reveal>
@@ -1017,11 +989,6 @@ function BACTA() {
     <section style={{ background: BW.clay, color: BW.chalk50, padding: "clamp(72px, 12vw, 140px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, position: "relative", overflow: "hidden" }}>
       <div aria-hidden style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.06) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
       <div style={{ maxWidth: 1440, margin: "0 auto", position: "relative" }}>
-        <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.chalk2, fontWeight: 700, marginBottom: 36, flexWrap: "wrap" }}>
-          <span>§06</span>
-          <span style={{ width: 28, height: 1, background: BW.chalk2 }} />
-          <span>Start</span>
-        </Reveal>
         <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontSize: "clamp(44px, 8.4vw, 124px)", fontWeight: 400, letterSpacing: "-0.03em", lineHeight: 0.9, margin: "0 0 40px", color: BW.chalk50 }}>
           Put your brand <em style={{ color: BW.ink, fontStyle: "normal", fontWeight: 400 }}>to work.</em>
         </Reveal>

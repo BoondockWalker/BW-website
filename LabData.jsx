@@ -3,7 +3,7 @@
 
 const BW_LAB = {
   hero: {
-    eyebrow: "§01 / The Lab",
+    eyebrow: "The Lab",
     title: "The Lab.",
     titleItalic: "A bureau for ideas that used to cost millions.",
     spine: "The marketers write the hypothesis. The engineers ship it. Same room, same week.",
@@ -17,7 +17,7 @@ const BW_LAB = {
   },
 
   thesis: {
-    eyebrow: "§02 / Why the Lab exists",
+    eyebrow: "",
     title: "We build the tools inside our clients' marketing programs.",
     standfirst: "A model that scores leads against real sales conversations. An agent that triages inbound like someone who's been on the account for a year. An engine that drafts content in the client's actual voice. Each one lives inside a client's marketing program — not a separate pilot, not a demo, not a SaaS subscription they renew once and forget. Same bureau writes the brand foundation, the strategy, and the code. Same week the problem lands, the first version ships.",
     columns: [
@@ -40,7 +40,7 @@ const BW_LAB = {
   },
 
   rules: {
-    eyebrow: "§03 / How the Lab runs",
+    eyebrow: "",
     title: "Six",
     italic: "house rules.",
     standfirst: "Every Lab engagement runs the same way. Same shape, same shape of bill, same exit. The rules exist because the alternative — an open-ended pilot with no kill criterion — is how agencies waste a year of a client's budget proving nothing.",
@@ -55,7 +55,7 @@ const BW_LAB = {
   },
 
   production: {
-    eyebrow: "§04 / In production",
+    eyebrow: "",
     title: "What's running",
     italic: "quietly for clients.",
     standfirst: "Successful outputs of the Lab. Each one started as a hypothesis, cleared its kill criteria, and shipped into the client operation it was built for — where it's been running quietly ever since.",
@@ -111,7 +111,7 @@ const BW_LAB = {
   },
 
   specimens: {
-    eyebrow: "§05 / Specimens",
+    eyebrow: "Specimens",
     title: "On the bench.",
     italic: "Hypotheses in motion.",
     standfirst: "Experiments in flight or recently concluded. We publish the parked ones too.",
@@ -168,7 +168,7 @@ const BW_LAB = {
   },
 
   receipts: {
-    eyebrow: "§06 / Receipts",
+    eyebrow: "",
     title: "",
     italic: "Where the Lab has moved a meter.",
     stats: [
@@ -184,7 +184,7 @@ const BW_LAB = {
   },
 
   cta: {
-    eyebrow: "§07 / Start",
+    eyebrow: "",
     title: "Bring us a hypothesis.",
     italic: "We'll ship it.",
     after: "",

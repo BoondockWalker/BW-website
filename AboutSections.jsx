@@ -434,10 +434,6 @@ function AboutCodes({ codes }) {
       {/* Subtle diagonal texture, matching the Lab and Capabilities sections */}
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: -1, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.035) 0 1.5px, transparent 1.5px 6px)", pointerEvents: "none" }} />
       <div style={{ maxWidth: 1240, margin: AB_ALIGN }}>
-        <Reveal kind="rise" style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: 14, borderBottom: `0.75px solid ${BW.ruleD}`, marginBottom: "clamp(36px, 4vw, 56px)", flexWrap: "wrap", gap: 12 }}>
-          <Eyebrow color={BW.clay300} light>The codes we work by</Eyebrow>
-          <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.24em", textTransform: "uppercase", color: "rgba(244,236,218,0.74)", fontWeight: 700 }}>{codes.length} principles · revised yearly</span>
-        </Reveal>
         <Reveal kind="rise" delay={120} as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "normal", fontSize: "clamp(36px, 5.5vw, 72px)", lineHeight: 0.98, letterSpacing: "-0.015em", margin: "0 0 clamp(36px, 4vw, 56px)", color: BW.chalk50, maxWidth: "20ch" }}>
           Rules of the <span style={{ color: BW.clay300 }}>Boondock Bench.</span>
         </Reveal>
@@ -467,10 +463,6 @@ function AboutBuild({ panels }) {
   return (
     <section style={{ background: BW.ink, color: BW.chalk50, padding: "clamp(56px, 7vw, 112px) clamp(20px, 5vw, 64px)", borderBottom: `0.75px solid ${BW.ink}` }}>
       <div style={{ maxWidth: 1240, margin: AB_ALIGN }}>
-        <Reveal kind="rise" style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingBottom: 14, borderBottom: `0.75px solid ${BW.ruleD}`, marginBottom: "clamp(36px, 4vw, 56px)", flexWrap: "wrap", gap: 12 }}>
-          <Eyebrow color={BW.brass} light>How the bureau is built</Eyebrow>
-          <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.chalk3, fontWeight: 700 }}>The structural argument</span>
-        </Reveal>
         <Reveal kind="rise" delay={120} as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "normal", fontSize: "clamp(36px, 5.5vw, 72px)", lineHeight: 0.98, letterSpacing: "-0.015em", margin: "0 0 clamp(40px, 5vw, 64px)", color: BW.chalk50, maxWidth: "22ch" }}>
           The shape of the team is the value of the team.
         </Reveal>
@@ -674,7 +666,6 @@ function AboutCTA() {
       <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.06) 0 1.5px, transparent 1.5px 6px)", pointerEvents: "none" }} />
       <div style={{ maxWidth: 1240, margin: AB_ALIGN, position: "relative", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.5fr 1fr", gap: "clamp(36px, 4vw, 64px)", alignItems: "end" }}>
         <div>
-          <Reveal kind="rise"><Eyebrow color={BW.chalk50} light>Engagement</Eyebrow></Reveal>
           <Reveal kind="rise" delay={120} as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "normal", fontSize: "clamp(40px, 7vw, 96px)", lineHeight: 0.98, letterSpacing: "-0.02em", margin: "24px 0 clamp(20px, 3vw, 32px)", color: BW.chalk50, maxWidth: "16ch" }}>
             We don't take projects. We take engagements.
           </Reveal>

@@ -3,7 +3,7 @@
 
 const BW_CAPABILITIES = {
   hero: {
-    eyebrow: "§02 / Capabilities",
+    eyebrow: "Capabilities",
     title: "Three practices.",
     titleItalic: "One story arc.",
     standfirst: "Brand alone gets nods. Pipeline alone gets discounted. We build them as one system — so the story earns belief and the belief turns into qualified buyers.",
@@ -84,7 +84,7 @@ const BW_CAPABILITIES = {
   ],
 
   growthLoop: {
-    eyebrow: "§04 / The engagement loop",
+    eyebrow: "",
     title: "We work across",
     italic: "the whole loop.",
     after: "",
@@ -99,7 +99,7 @@ const BW_CAPABILITIES = {
   },
 
   catalog: {
-    eyebrow: "§05 / Services",
+    eyebrow: "",
     title: "What you can hire us for.",
     note: "",
     columns: [
@@ -155,7 +155,7 @@ const BW_CAPABILITIES = {
   },
 
   evidence: {
-    eyebrow: "§06 / Receipts",
+    eyebrow: "",
     title: "The outcomes.",
     italic: "A few numbers we can share.",
     stats: [
@@ -171,7 +171,7 @@ const BW_CAPABILITIES = {
   },
 
   process: {
-    eyebrow: "§07 / How an engagement runs",
+    eyebrow: "",
     title: "There's no formula. There's a",
     italic: "discipline.",
     after: "We call it GUIDE.",
@@ -186,7 +186,7 @@ const BW_CAPABILITIES = {
   },
 
   cta: {
-    eyebrow: "§08 / Start",
+    eyebrow: "",
     title: "If your story isn't closing,",
     italic: "let's fix the story",
     after: "and the close.",

@@ -47,11 +47,6 @@ function V3Hero() {
 
       {/* MAIN PHRASE */}
       <div style={{ position: "relative", padding: "clamp(48px, 8vw, 80px) clamp(20px, 5vw, 64px)", zIndex: 3 }}>
-        <div style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 32, display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
-          <span>§01</span>
-          <span style={{ width: 28, height: 1, background: BW.brass }} />
-          <span>The Thesis · A field manual for closing</span>
-        </div>
         <h1 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(64px, 16vw, 196px)", lineHeight: 0.86, letterSpacing: "-0.015em", margin: 0, color: BW.chalk50, maxWidth: 1100 }}>
           Brands built<br/>for the <em style={{ color: BW.ink, fontWeight: 400, fontStyle: "italic" }}>long</em> <em style={{ color: BW.ink, fontWeight: 400, fontStyle: "italic" }}>road.</em>
         </h1>
