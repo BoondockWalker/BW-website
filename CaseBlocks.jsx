@@ -8,11 +8,11 @@
    Composition is data-driven via window.BW_CASE_DETAIL.blocks (array of {kind, ...}). */
 
 const SECTION_PAD = "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)";
-const MAX_W = 1440; // the site-wide container; with 64px gutters every section shares the hero's left edge
+const MAX_W = 1200; // content width; the column is 1328 with the two 64px gutters
 const GUTTER = "clamp(20px, 5vw, 64px)";
 /* Narrower containers sit flush left inside the 1440 container rather than
    centring, so every section starts on the same left edge. */
-const CASE_ALIGN = "0 auto 0 max(0px, calc((100% - 1440px) / 2))";
+const CASE_ALIGN = "0 auto 0 max(0px, calc((100% - 1200px) / 2))";
 /* Keep a block's own vertical padding but always use the standard gutter. */
 function padX(p) {
   const parts = String(p).match(/(?:[^\s(]+|\([^)]*\))+/g) || [];
@@ -165,7 +165,7 @@ function CaseHeroFullBleed({ d }) {
       <div style={{
         position: "relative", zIndex: 3,
         flex: 1, display: "flex", flexDirection: "column",
-        padding: isMobile ? "140px clamp(20px, 5vw, 48px) 0" : `150px max(${GUTTER}, calc((100% - 1440px) / 2)) 0`,
+        padding: isMobile ? "140px clamp(20px, 5vw, 48px) 0" : `150px max(${GUTTER}, calc((100% - 1200px) / 2)) 0`,
       }}>
         {/* Eyebrow row — left-side case label only */}
         <div style={{
@@ -460,7 +460,7 @@ function FullBleedImage({ block }) {
       </Reveal>
       {caption && (
         <Reveal kind="rise" delay={200}>
-          <div style={{ maxWidth: MAX_W, margin: CASE_ALIGN, padding: "18px clamp(20px, 5vw, 64px) 0", display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
+          <div style={{ maxWidth: 1328, margin: "0 auto", padding: "18px clamp(20px, 5vw, 64px) 0", display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
             <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 14, color: BW.ink3, fontWeight: 400, letterSpacing: "-0.005em" }}>{caption.label || "fig."}</span>
             <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 18, color: caption.fg || BW.ink, fontWeight: 400, letterSpacing: "-0.005em" }}>{caption.title || caption}</span>
           </div>
@@ -1047,7 +1047,7 @@ function CaseAdjacent({ prev, next }) {
         .bw-adj-prev:hover .bw-adj-arr { transform: translateX(-4px); }
         @media (prefers-reduced-motion: reduce) { .bw-adj-img, .bw-adj-arr { transition: none; } .bw-adj:hover .bw-adj-img { transform: scale(1.04); } }
       `}</style>
-      <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(32px, 5vw, 44px) clamp(20px, 5vw, 64px) 0" }}>
+      <div style={{ maxWidth: 1328, margin: "0 auto", padding: "clamp(32px, 5vw, 44px) clamp(20px, 5vw, 64px) 0" }}>
         <Reveal kind="rise">
           <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, flexWrap: "wrap" }}>
             <span>Adjacent cases</span>
@@ -1102,7 +1102,7 @@ function VideoBlock({ block }) {
       </Reveal>
       {caption && (
         <Reveal kind="rise" delay={200}>
-          <div style={{ maxWidth: MAX_W, margin: CASE_ALIGN, padding: "18px clamp(20px, 5vw, 64px) 0", display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
+          <div style={{ maxWidth: 1328, margin: "0 auto", padding: "18px clamp(20px, 5vw, 64px) 0", display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
             <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 14, color: BW.ink3, fontWeight: 400, letterSpacing: "-0.005em" }}>{caption.label || "fig."}</span>
             <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 18, color: caption.fg || BW.ink, fontWeight: 400, letterSpacing: "-0.005em" }}>{caption.title || caption}</span>
           </div>
@@ -1212,7 +1212,7 @@ function AiToolsBlock({ block }) {
   const items = b.items || [];
   return (
     <section id={b.id || "ai-tools"} style={{ background: BW.chalk, borderBottom: `1.5px solid ${BW.ink}`, color: BW.ink, fontFamily: BW.ffG }}>
-      <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(64px, 9vw, 112px) clamp(20px, 5vw, 64px)" }}>
+      <div style={{ maxWidth: 1328, margin: "0 auto", padding: "clamp(64px, 9vw, 112px) clamp(20px, 5vw, 64px)" }}>
         {b.eyebrow && (
           <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.forest, fontWeight: 700, marginBottom: 24 }}>
             <span>{b.eyebrow}</span>

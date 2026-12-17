@@ -92,10 +92,12 @@ h1[style*="Fraunces"], h2[style*="Fraunces"] { font-variation-settings: "opsz" 6
    - Very tight inline leading (under 0.96) let descenders on one line hit
      ascenders on the next. Lift those to 1, leave 0.96–0.98 alone. */
 h1[style*="Fraunces"], h2[style*="Fraunces"] { text-wrap: pretty; }
-h1[style*="Fraunces"][style*="line-height: 0.8"],
-h2[style*="Fraunces"][style*="line-height: 0.8"],
-h1[style*="Fraunces"][style*="line-height: 0.9"]:not([style*="line-height: 0.96"]):not([style*="line-height: 0.98"]),
-h2[style*="Fraunces"][style*="line-height: 0.9"]:not([style*="line-height: 0.96"]):not([style*="line-height: 0.98"]) { line-height: 1 !important; }
+h1[style*="Fraunces"][style*="line-height: 0.8"]:not([data-tight]),
+h2[style*="Fraunces"][style*="line-height: 0.8"]:not([data-tight]),
+h1[style*="Fraunces"][style*="line-height: 0.9"]:not([style*="line-height: 0.96"]):not([style*="line-height: 0.98"]):not([data-tight]),
+h2[style*="Fraunces"][style*="line-height: 0.9"]:not([style*="line-height: 0.96"]):not([style*="line-height: 0.98"]):not([data-tight]) { line-height: 1 !important; }
+/* data-tight opts a display headline out (e.g. the home hero, whose lines
+   don't stack descender-over-ascender). */
 
 :root {
   /* ---------- Color: Ink (deep warm-black foundation) ---------- */

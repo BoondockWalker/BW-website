@@ -41,7 +41,7 @@ function V3Cases() {
   ];
   return (
     <section id="work" style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(56px, 8vw, 100px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
-      <div style={{ maxWidth: 1440, margin: "0 auto" }}>
+      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
         <Reveal kind="rise" style={{ display: "flex", flexDirection: isMobile ? "column" : "row", justifyContent: "space-between", alignItems: isMobile ? "flex-start" : "flex-end", gap: isMobile ? 24 : 0, marginBottom: 48 }}>
           <div>
             <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(48px, 9vw, 84px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.94, margin: 0, color: BW.inkH, maxWidth: 900 }}>
@@ -108,7 +108,7 @@ function V3Lab() {
     <section id="the-lab" data-bob-hero style={{ background: BW.plum, color: BW.chalk50, padding: isMobile ? "clamp(56px, 8vw, 100px) clamp(20px, 5vw, 64px)" : "clamp(56px, 8vw, 100px) 0 clamp(40px, 6vw, 80px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, position: "relative", clipPath: isMobile ? undefined : "inset(0 0 -200% 0)" }}>
       {/* faint grid */}
       <div style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(${BW.chalk50} 1px, transparent 1px), linear-gradient(90deg, ${BW.chalk50} 1px, transparent 1px)`, backgroundSize: "60px 60px", opacity: 0.04, pointerEvents: "none" }} />
-      <div style={{ maxWidth: 1440, margin: isMobile ? "0 auto" : "0 auto 0 max(0px, calc((100% - 1504px) / 2))", position: "relative" }}>
+      <div style={{ maxWidth: 1200, margin: isMobile ? "0 auto" : "0 auto 0 max(0px, calc((100% - 1264px) / 2))", position: "relative" }}>
         <Reveal kind="rise" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay300, fontWeight: 700, marginBottom: 36, flexWrap: "wrap" }}>
           <span>The Lab</span>
         </Reveal>
@@ -216,7 +216,7 @@ function V3Trust() {
   const cols = isMobile ? 2 : isTablet ? 3 : 6;
   return (
     <section style={{ background: BW.chalk, color: BW.ink, padding: "clamp(56px, 8vw, 80px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
-      <div style={{ maxWidth: 1440, margin: "0 auto" }}>
+      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
         <Reveal kind="rise" style={{ display: "flex", flexDirection: isMobile ? "column" : "row", justifyContent: "space-between", alignItems: isMobile ? "flex-start" : "baseline", gap: isMobile ? 12 : 0, marginBottom: 28 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, flexWrap: "wrap" }}>
             <span>Teams we've shipped for</span>
@@ -242,7 +242,7 @@ function V3CTA() {
   return (
     <section id="contact" style={{ background: BW.clay, color: BW.chalk50, padding: "clamp(72px, 12vw, 140px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, position: "relative", overflow: "hidden" }}>
       <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.06) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
-      <Reveal kind="rise" style={{ maxWidth: 1440, margin: "0 auto", position: "relative" }}>
+      <Reveal kind="rise" style={{ maxWidth: 1200, margin: "0 auto", position: "relative" }}>
         <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(56px, 13vw, 124px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.9, margin: "0 0 40px", color: BW.chalk50, maxWidth: 1200 }}>
           If your story <em style={{ color: BW.brass, fontStyle: "normal", fontWeight: 400 }}>isn't closing,</em> let's fix the story <em style={{ color: BW.ink, fontStyle: "normal", fontWeight: 400 }}>and the close.</em>
         </h2>
@@ -261,7 +261,7 @@ function V3Footer() {
   const isMobile = useMediaQuery("(max-width: 768px)");
   return (
     <footer style={{ background: BW.ink, color: "rgba(244,236,218,0.78)", padding: "clamp(48px, 8vw, 72px) clamp(20px, 5vw, 64px) 36px", fontFamily: BW.ffG }}>
-      <div style={{ maxWidth: 1440, margin: "0 auto" }}>
+      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.6fr 1fr 1fr 1fr", gap: isMobile ? 32 : 48, paddingBottom: 40, borderBottom: `1px solid rgba(244,236,218,0.18)` }}>
           <div>
             <div style={{ display: "flex", alignItems: "center", marginBottom: 18 }}>

@@ -142,7 +142,7 @@ function NightSky() {
 
 /* Sections share one left edge with the hero (the site's 1440 container);
    narrower measures sit flush left inside it rather than centring. */
-const VS_ALIGN = "0 auto 0 max(0px, calc((100% - 1440px) / 2))";
+const VS_ALIGN = "0 auto 0 max(0px, calc((100% - 1200px) / 2))";
 
 /* §02 — GUIDE, walked through step by step. A bar runs across the top of
    the band and a light settles on each step in turn (letter fills and
@@ -356,7 +356,7 @@ function VesperPage() {
           moment at the top of the page. */}
       <section style={{ background: "radial-gradient(ellipse at 60% 0%, #233a52 0%, #1C2B3A 45%, #121c27 100%)", borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden", color: BW.chalk50 }}>
         <NightSky />
-        <div style={{ maxWidth: 1568, margin: "0 auto", padding: "clamp(48px, 8vw, 96px) clamp(20px, 5vw, 64px) clamp(48px, 6vw, 80px)", position: "relative", zIndex: 2 }}>
+        <div style={{ maxWidth: 1328, margin: "0 auto", padding: "clamp(48px, 8vw, 96px) clamp(20px, 5vw, 64px) clamp(48px, 6vw, 80px)", position: "relative", zIndex: 2 }}>
           {/* Editorial nameplate */}
           <Reveal kind="fadeIn" style={{ display: "flex", flexDirection: isMobile ? "column" : "row", gap: isMobile ? 24 : 40, alignItems: isMobile ? "flex-start" : "flex-end", justifyContent: "space-between", paddingBottom: 28, borderBottom: `1px solid rgba(251,247,238,0.28)` }}>
             <div style={{ display: "flex", alignItems: "center", gap: 18 }}>

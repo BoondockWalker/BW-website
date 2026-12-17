@@ -47,7 +47,7 @@ function FNMasthead({ filterCount, totalCount }) {
   const months = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
   return (
     <section style={{ background: BW.chalk, color: BW.ink, fontFamily: BW.ffG, borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
-      <div style={{ maxWidth: 1568, margin: "0 auto", padding: "clamp(24px, 4vw, 40px) clamp(20px, 5vw, 64px) clamp(48px, 6vw, 72px)" }}>
+      <div style={{ maxWidth: 1328, margin: "0 auto", padding: "clamp(24px, 4vw, 40px) clamp(20px, 5vw, 64px) clamp(48px, 6vw, 72px)" }}>
         {/* Masthead top rail */}
         <Reveal kind="fadeIn" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 14, borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink, fontWeight: 700, flexWrap: "wrap", gap: 12 }}>
           <span>Vol. XII · BDW Field Manual</span>
@@ -70,7 +70,7 @@ function FNMasthead({ filterCount, totalCount }) {
 function FNFilterRail({ activeTag, setActiveTag, themed }) {
   return (
     <div style={{ background: BW.ink, color: BW.chalk, borderBottom: `1.5px solid ${BW.ink}`, position: "sticky", top: 0, zIndex: 20 }}>
-      <div style={{ maxWidth: 1568, margin: "0 auto", padding: "14px clamp(20px, 5vw, 64px)", display: "flex", alignItems: "center", gap: "clamp(12px, 2vw, 24px)", flexWrap: "wrap" }}>
+      <div style={{ maxWidth: 1328, margin: "0 auto", padding: "14px clamp(20px, 5vw, 64px)", display: "flex", alignItems: "center", gap: "clamp(12px, 2vw, 24px)", flexWrap: "wrap" }}>
         <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.chalk3, fontWeight: 700 }}>Filter ·</span>
         {[{ key: "All", color: BW.chalk50 }, ...FN_TAGS].map((t) => {
           const active = activeTag === t.key;
@@ -120,7 +120,7 @@ function FNFeatured({ note, themed }) {
   return (
     <article style={{ background: BW.chalk50, borderBottom: `1.5px solid ${BW.ink}` }}>
       <style>{FN_MOTION_CSS}</style>
-      <a href={`note.html?slug=${note.slug}`} className="bdw-fn-featured" style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.2fr 1fr", maxWidth: 1568, margin: "0 auto", padding: "0 clamp(20px, 5vw, 64px)", textDecoration: "none", color: "inherit" }}>
+      <a href={`note.html?slug=${note.slug}`} className="bdw-fn-featured" style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.2fr 1fr", maxWidth: 1328, margin: "0 auto", padding: "0 clamp(20px, 5vw, 64px)", textDecoration: "none", color: "inherit" }}>
         <div style={{ borderRight: !isMobile ? `1.5px solid ${BW.ink}` : "none", borderBottom: isMobile ? `1.5px solid ${BW.ink}` : "none", padding: "44px 0 48px", paddingRight: !isMobile ? "clamp(28px, 4vw, 56px)" : 0 }}>
             <Reveal kind="fadeIn" style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: c, fontWeight: 700, marginBottom: 18, display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
               <span>★ Latest issue</span>

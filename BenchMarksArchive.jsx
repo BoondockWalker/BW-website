@@ -129,7 +129,7 @@ function BMArchiveMasthead({ totalCount, filteredCount }) {
   const isMobile = useMediaQuery("(max-width: 900px)");
   return (
     <section style={{ background: BW.chalk50, color: BW.ink, borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, position: "relative" }}>
-      <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(24px, 4vw, 40px) clamp(20px, 5vw, 64px) clamp(36px, 5vw, 56px)" }}>
+      <div style={{ maxWidth: 1328, margin: "0 auto", padding: "clamp(24px, 4vw, 40px) clamp(20px, 5vw, 64px) clamp(36px, 5vw, 56px)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 28, flexWrap: "wrap" }}>
           <span>BenchMarks · the archive</span>
           <span style={{ width: 28, height: 1, background: BW.clay }} />
@@ -386,7 +386,7 @@ function BenchMarksArchivePage() {
       <BMArchiveMasthead totalCount={publishedArtifacts.length} filteredCount={filtered.length} />
 
       <section style={{ background: BW.chalk, borderBottom: `1.5px solid ${BW.ink}` }}>
-        <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(28px, 4vw, 48px) clamp(20px, 5vw, 64px) clamp(56px, 6vw, 80px)" }}>
+        <div style={{ maxWidth: 1328, margin: "0 auto", padding: "clamp(28px, 4vw, 48px) clamp(20px, 5vw, 64px) clamp(56px, 6vw, 80px)" }}>
           <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(240px, 280px) minmax(0, 1fr)", gap: "clamp(20px, 3vw, 40px)", alignItems: "start" }}>
             <Reveal kind="fadeIn" delay={150} style={{ alignSelf: "stretch" }}><BMFilterRail filters={filters} setFilters={setFilters} facets={facets} isMobile={isMobile} /></Reveal>
 
@@ -456,7 +456,7 @@ function BMBrowse({ artifacts }) {
 
   return (
     <section id="browse" style={{ background: BW.chalk, borderBottom: `1.5px solid ${BW.ink}`, scrollMarginTop: 80 }}>
-      <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(48px, 6vw, 80px) clamp(20px, 5vw, 64px)" }}>
+      <div style={{ maxWidth: 1328, margin: "0 auto", padding: "clamp(48px, 6vw, 80px) clamp(20px, 5vw, 64px)" }}>
 
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(240px, 280px) minmax(0, 1fr)", gap: "clamp(20px, 3vw, 40px)", alignItems: "start" }}>
           <Reveal kind="fadeIn" delay={150} style={{ alignSelf: "stretch" }}><BMFilterRail filters={filters} setFilters={setFilters} facets={facets} isMobile={isMobile} /></Reveal>
