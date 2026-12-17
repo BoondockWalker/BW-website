@@ -258,7 +258,7 @@ function BpIntro() {
       <BpLayer p={p} vh={vh} speed={0.18} style={{ right: narrow ? "-28%" : "-6%", bottom: narrow ? "4%" : "-4%", width: narrow ? "120%" : "64%", opacity: bbSeg(load, 0.2, 0.7), transform: `translateX(${(1 - bbOut(bbSeg(load, 0.2, 0.9))) * 12}%)` }}>
         <BpDrawing name="walker" alt="Patent-style drawing of the Boondock Walker" />
       </BpLayer>
-      <div style={{ position: "relative", zIndex: 5, padding: narrow ? "130px 20px 0" : "clamp(160px, 22vh, 230px) clamp(20px, 5vw, 64px) 0", maxWidth: 1440, margin: "0 auto" }}>
+      <div style={{ position: "relative", zIndex: 5, padding: narrow ? "130px 20px 0" : "clamp(160px, 22vh, 230px) clamp(20px, 5vw, 64px) 0", maxWidth: 1328, margin: "0 auto" }}>
         <div style={{ opacity: load, marginBottom: 22 }}><BpTag>The backstory</BpTag></div>
         <div style={{ position: "relative", display: "inline-block" }}>
           <BpHeadline as="h1" lead="What's with" slab="the name?" t={load} size={narrow ? 60 : "clamp(80px, 9.4vw, 168px)"} />
@@ -665,7 +665,7 @@ function BpClose() {
         <BpDrawing name="net" alt="" />
       </BpLayer>
       <BpDrops count={narrow ? 6 : 10} seed={9} running={on} top={0} height={70} dark />
-      <div style={{ position: "relative", zIndex: 2, maxWidth: 1312, margin: "0 auto" }}>
+      <div style={{ position: "relative", zIndex: 2, maxWidth: 1200, margin: "0 auto" }}>
         <div style={{ opacity: bbSeg(t, 0, 0.2), marginBottom: 20 }}><BpTag light>Why the name stuck</BpTag></div>
         <BpHeadline lead="It still describes" slab="the job." t={t} light size={narrow ? 48 : "clamp(64px, 7.4vw, 132px)"} />
         <p style={{ margin: "32px 0 0", maxWidth: 620, fontFamily: BW.ffSerif, fontSize: narrow ? 18 : "clamp(19px, 1.5vw, 23px)", lineHeight: 1.55, color: "rgba(251,247,238,0.88)", opacity: bbSeg(t, 0.6, 1) }}>

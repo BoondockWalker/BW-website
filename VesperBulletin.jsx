@@ -20,7 +20,7 @@ function V3VesperBulletin() {
       }}
     >
       <div style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(${BW.chalk50} 1px, transparent 1px), linear-gradient(90deg, ${BW.chalk50} 1px, transparent 1px)`, backgroundSize: "48px 48px", opacity: 0.04, pointerEvents: "none" }} />
-      <div style={{ maxWidth: 1440, margin: "0 auto", padding: "16px clamp(20px, 5vw, 64px)", position: "relative", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "auto 1fr auto", gap: isMobile ? 14 : 28, alignItems: "center" }}>
+      <div style={{ maxWidth: 1328, margin: "0 auto", padding: "16px clamp(20px, 5vw, 64px)", position: "relative", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "auto 1fr auto", gap: isMobile ? 14 : 28, alignItems: "center" }}>
         {/* badge */}
         <div style={{ display: "flex", alignItems: "center", gap: 12, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700 }}>
           <span style={{ width: 8, height: 8, background: BW.brass, borderRadius: "50%", boxShadow: `0 0 0 4px rgba(200,150,43,0.18)` }} />

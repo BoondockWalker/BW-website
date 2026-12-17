@@ -182,7 +182,7 @@ function BMMasthead() {
   const months = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
   return (
     <section style={{ background: BW.chalk50, color: BW.ink, fontFamily: BW.ffG, position: "relative" }}>
-      <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(24px, 4vw, 40px) clamp(20px, 5vw, 64px) clamp(40px, 6vw, 64px)" }}>
+      <div style={{ maxWidth: 1328, margin: "0 auto", padding: "clamp(24px, 4vw, 40px) clamp(20px, 5vw, 64px) clamp(40px, 6vw, 64px)" }}>
         {/* Masthead top rail — note: archive-vs-today state lives on the §02
             eyebrow, not here, so this rail always reads "Refreshed daily". */}
         <Reveal kind="fadeIn" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 14, borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink, fontWeight: 700, flexWrap: "wrap", gap: 12 }}>
@@ -211,7 +211,7 @@ function BMCuratorStrip({ curator }) {
   const photoSize = isMobile ? 40 : 46;
   return (
     <section style={{ background: `linear-gradient(rgba(20,16,12,0.14), rgba(20,16,12,0.14)), ${BW.chalk}`, color: BW.ink }}>
-      <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(14px, 1.6vw, 18px) clamp(20px, 5vw, 64px)" }}>
+      <div style={{ maxWidth: 1328, margin: "0 auto", padding: "clamp(14px, 1.6vw, 18px) clamp(20px, 5vw, 64px)" }}>
         <div style={{
           display: "flex", alignItems: "center", gap: isMobile ? 12 : 16,
           flexWrap: "wrap",
@@ -258,7 +258,7 @@ function BMToday({ artifact, isArchive, onPrev, onNext, onShare, sharing, shareT
   if (!artifact) {
     return (
       <section style={{ background: BW.chalk, borderBottom: `1.5px solid ${BW.ink}` }}>
-        <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(56px, 8vw, 96px) clamp(20px, 5vw, 64px)" }}>
+        <div style={{ maxWidth: 1328, margin: "0 auto", padding: "clamp(56px, 8vw, 96px) clamp(20px, 5vw, 64px)" }}>
           <Eyebrow>Today</Eyebrow>
           <div style={{ marginTop: 28, padding: "64px 32px", border: `1.5px dashed ${BW.ruleL}`, textAlign: "center" }}>
             <h2 style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(36px, 6vw, 64px)", lineHeight: 1.04, letterSpacing: "-0.02em", margin: "0 0 14px", color: BW.inkH }}>
@@ -279,7 +279,7 @@ function BMToday({ artifact, isArchive, onPrev, onNext, onShare, sharing, shareT
 
   return (
     <section style={{ background: BW.chalk, borderBottom: `1.5px solid ${BW.ink}` }}>
-      <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(36px, 5vw, 64px) clamp(20px, 5vw, 64px) clamp(56px, 7vw, 88px)" }}>
+      <div style={{ maxWidth: 1328, margin: "0 auto", padding: "clamp(36px, 5vw, 64px) clamp(20px, 5vw, 64px) clamp(56px, 7vw, 88px)" }}>
 
         {/* Two-column layout: square artifact | content stack.
             On desktop: left = artifact square, right = full content stack.
@@ -881,7 +881,7 @@ function BMDesk({ desk }) {
 
   return (
     <section style={{ background: BW.chalk50, color: BW.ink, borderBottom: `1.5px solid ${BW.ink}` }}>
-      <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(48px, 6vw, 80px) clamp(20px, 5vw, 64px)" }}>
+      <div style={{ maxWidth: 1328, margin: "0 auto", padding: "clamp(48px, 6vw, 80px) clamp(20px, 5vw, 64px)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 24, flexWrap: "wrap" }}>
           <span>Currently on the desk</span>
           <span style={{ flex: 1, height: 1, background: BW.ruleL, minWidth: 32 }} />
@@ -951,7 +951,7 @@ function BMRecentPosts({ posts }) {
   return (
     <section style={{ background: BW.ink, color: BW.chalk50, borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.04) 0 1.5px, transparent 1.5px 8px)", pointerEvents: "none" }} />
-      <div style={{ position: "relative", maxWidth: 1440, margin: "0 auto", padding: "clamp(48px, 7vw, 88px) clamp(20px, 5vw, 64px)" }}>
+      <div style={{ position: "relative", maxWidth: 1328, margin: "0 auto", padding: "clamp(48px, 7vw, 88px) clamp(20px, 5vw, 64px)" }}>
 
         <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(36px, 5vw, 64px)", lineHeight: 1, letterSpacing: "-0.02em", margin: "0 0 44px", color: BW.chalk50, maxWidth: "20ch" }}>
           From the field.
@@ -1032,7 +1032,7 @@ function BMEdits({ edits }) {
   return (
     <section style={{ background: BW.ink, color: BW.chalk50, borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.04) 0 1.5px, transparent 1.5px 8px)", pointerEvents: "none" }} />
-      <div style={{ position: "relative", maxWidth: 1440, margin: "0 auto", padding: "clamp(48px, 7vw, 88px) clamp(20px, 5vw, 64px)" }}>
+      <div style={{ position: "relative", maxWidth: 1328, margin: "0 auto", padding: "clamp(48px, 7vw, 88px) clamp(20px, 5vw, 64px)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 24, flexWrap: "wrap" }}>
           <span>Last week's edits to thinking</span>
           <span style={{ flex: 1, height: 1, background: "rgba(244,236,218,0.18)", minWidth: 32 }} />
@@ -1152,7 +1152,7 @@ function BMRecent({ artifacts, todayId }) {
 
   return (
     <section style={{ background: BW.chalk, borderBottom: `1.5px solid ${BW.ink}` }}>
-      <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(48px, 6vw, 80px) clamp(20px, 5vw, 64px)" }}>
+      <div style={{ maxWidth: 1328, margin: "0 auto", padding: "clamp(48px, 6vw, 80px) clamp(20px, 5vw, 64px)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 24, flexWrap: "wrap" }}>
           <span>Recent benchmarks</span>
           <span style={{ flex: 1, height: 1, background: BW.ruleL, minWidth: 32 }} />
@@ -1186,7 +1186,7 @@ function BMRecent({ artifacts, todayId }) {
 function BMFooter() {
   return (
     <footer style={{ background: BW.ink, color: BW.chalk50, fontFamily: BW.ffG, padding: "44px clamp(20px, 5vw, 64px)", borderTop: `1.5px solid ${BW.ink}` }}>
-      <div style={{ maxWidth: 1312, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 32, alignItems: "start" }}>
+      <div style={{ maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 32, alignItems: "start" }}>
         <div>
           <img src="assets/BW-lockup-color.svg?v=8" alt="Boondock Walker" style={{ height: 39, display: "block" }} />
           <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.chalk3, marginTop: 14 }}>The bureau · est. 2007 · Cleveland</div>

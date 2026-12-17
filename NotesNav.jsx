@@ -14,7 +14,7 @@ function NotesNav({ current }) {
   ];
   return (
     <div style={{ background: BW.chalk, borderBottom: `1px solid ${BW.ruleL}`, fontFamily: BW.ffG }}>
-      <div style={{ maxWidth: 1440, margin: "0 auto", padding: "12px clamp(20px, 5vw, 64px)", display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+      <div style={{ maxWidth: 1328, margin: "0 auto", padding: "12px clamp(20px, 5vw, 64px)", display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
         <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.ink3, fontWeight: 700 }}>
           Field&nbsp;Notes /
         </span>
