@@ -13,7 +13,7 @@ function V3Thesis() {
   ];
   return (
     <section id="thesis" style={{ background: BW.chalk50, color: BW.ink, borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
-      <div style={{ padding: "clamp(56px, 8vw, 100px) clamp(20px, 5vw, 64px) clamp(40px, 6vw, 80px)", maxWidth: 1568, margin: "0 auto" }}>
+      <div style={{ padding: "clamp(56px, 8vw, 100px) clamp(20px, 5vw, 64px) clamp(40px, 6vw, 80px)", maxWidth: 1440, margin: "0 auto" }}>
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.4fr 1fr", gap: isMobile ? 40 : 80, alignItems: "start" }}>
           <Reveal kind="rise">
             <p style={{ fontFamily: BW.ffD, fontSize: "clamp(32px, 6vw, 56px)", lineHeight: 1.08, fontStyle: "normal", margin: "0 0 32px", color: BW.inkH, letterSpacing: "-0.015em", fontWeight: 400 }}>
@@ -171,12 +171,12 @@ function V3Pillars() {
         }
       `}</style>
 
-      <Reveal kind="rise" style={{ padding: "0 clamp(20px, 5vw, 64px) clamp(56px, 7vw, 96px)", maxWidth: 1568, margin: "0 auto" }}>
+      <Reveal kind="rise" style={{ padding: "0 clamp(20px, 5vw, 64px) clamp(56px, 7vw, 96px)", maxWidth: 1440, margin: "0 auto" }}>
         <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(48px, 9vw, 96px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.92, margin: 0, color: BW.chalk, maxWidth: "none" }}>
           We do the <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "normal" }}>three things</em> most teams need from <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "normal" }}>several</em> vendors.
         </h2>
       </Reveal>
-      <Reveal kind="cascade" stagger={160} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", borderTop: `1px solid rgba(244,236,218,0.18)`, maxWidth: 1568, margin: "0 auto" }}>
+      <Reveal kind="cascade" stagger={160} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", borderTop: `1px solid rgba(244,236,218,0.18)`, maxWidth: 1440, margin: "0 auto" }}>
         {pillars.map((p, i) => (
           <a
             key={p.n}
@@ -233,7 +233,7 @@ function V3BrandAgentFeature() {
   return (
     <section id="brand-agent-feature" style={{ position: "relative", background: BW.ink, color: BW.chalk50, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, overflow: "hidden" }}>
       <div aria-hidden style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.025) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "screen", pointerEvents: "none" }} />
-      <div style={{ position: "relative", maxWidth: 1440, margin: "0 auto", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.3fr 1fr", gap: isMobile ? 32 : 72, alignItems: "end" }}>
+      <div style={{ position: "relative", maxWidth: 1312, margin: "0 auto", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.3fr 1fr", gap: isMobile ? 32 : 72, alignItems: "end" }}>
         <div>
           <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(48px, 10vw, 112px)", lineHeight: 0.9, letterSpacing: "-0.03em", margin: 0, color: BW.chalk50 }}>
             Your super-<br />

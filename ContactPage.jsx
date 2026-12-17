@@ -92,7 +92,7 @@ function ContactMasthead() {
       {/* Subtle diagonal texture, matching the Lab and Capabilities sections */}
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: -1, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.04) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
       <style>{CONTACT_MOTION_CSS}</style>
-      <div style={{ padding: "clamp(56px, 8vw, 88px) clamp(20px, 5vw, 64px) clamp(40px, 6vw, 56px)", maxWidth: 1568, margin: "0 auto" }}>
+      <div style={{ padding: "clamp(56px, 8vw, 88px) clamp(20px, 5vw, 64px) clamp(40px, 6vw, 56px)", maxWidth: 1440, margin: "0 auto" }}>
         <Reveal kind="fadeIn" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 32, flexWrap: "wrap" }}>
           <span>Start a Conversation</span>
         </Reveal>

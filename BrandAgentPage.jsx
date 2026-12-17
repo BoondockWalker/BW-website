@@ -22,7 +22,7 @@
 
 /* Every section shares the hero's left edge: narrower sections keep their
    measure but sit flush with the 1440 container instead of centring. */
-const BA_ALIGN = "0 auto 0 max(0px, calc((100% - 1440px) / 2))";
+const BA_ALIGN = "0 auto 0 max(0px, calc((100% - 1312px) / 2))";
 
 /* Aqua Splash: the page's light accent. It carries the hero's italic,
    the team headline, and the Continuity section's ground. */
@@ -54,7 +54,7 @@ function BAHero() {
 
       <SiteHeader current="Capabilities" tone="dark" />
 
-      <div style={{ position: "relative", padding: "clamp(48px, 8vw, 96px) clamp(20px, 5vw, 64px) clamp(56px, 8vw, 96px)", maxWidth: 1568, margin: "0 auto", zIndex: 3, display: isWide ? "grid" : "block", gridTemplateColumns: isWide ? "minmax(0, 1.45fr) minmax(0, 1fr)" : undefined, gap: isWide ? "clamp(24px, 4vw, 64px)" : undefined, alignItems: "center" }}>
+      <div style={{ position: "relative", padding: "clamp(48px, 8vw, 96px) clamp(20px, 5vw, 64px) clamp(56px, 8vw, 96px)", maxWidth: 1440, margin: "0 auto", zIndex: 3, display: isWide ? "grid" : "block", gridTemplateColumns: isWide ? "minmax(0, 1.45fr) minmax(0, 1fr)" : undefined, gap: isWide ? "clamp(24px, 4vw, 64px)" : undefined, alignItems: "center" }}>
         <div>
         <Reveal kind="fadeIn" className="ba-rail" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 36, flexWrap: "wrap" }}>
           <span>Brand</span>
@@ -355,7 +355,7 @@ function BATeam() {
   return (
     <section id="team" data-bob-hero style={{ position: "relative", scrollMarginTop: 90, background: T.bg, color: T.h, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
       {T.texture && <div aria-hidden style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.035) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "screen", pointerEvents: "none" }} />}
-      <div style={{ maxWidth: 1440, margin: "0 auto", position: "relative" }}>
+      <div style={{ maxWidth: 1312, margin: "0 auto", position: "relative" }}>
         <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 24px", color: T.h, maxWidth: 1000 }}>
           You&rsquo;re not hiring one agent. <em style={{ color: T.em, fontStyle: "italic", fontWeight: 400 }}>You&rsquo;re hiring a team.</em>
         </Reveal>
@@ -415,7 +415,7 @@ function BATeamRoster({ live = false }) {
         /* when a row lifts into a card, hide the divider above it so no hairline pokes out beside the card */
         .ba-ros-cell:has(+ .ba-ros-cell > .ba-ros-row:hover) > .ba-ros-row { border-bottom-color: transparent !important; }
       `}</style>
-      <div style={{ maxWidth: 1440, margin: "0 auto", position: "relative" }}>
+      <div style={{ maxWidth: 1312, margin: "0 auto", position: "relative" }}>
         <BATeamHead c={{ rail: BW.clay, h: BW.inkH, em: BW.clay, body: BW.ink2 }} />
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: isMobile ? 56 : "clamp(40px, 5vw, 88px)" }}>
           {groups.map((g) => (
@@ -504,7 +504,7 @@ function BATeamSpotlight() {
         @keyframes baSpotBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
         @media (prefers-reduced-motion: reduce) { .ba-spot-in, .ba-spot-bar { animation: none; } }
       `}</style>
-      <div style={{ maxWidth: 1440, margin: "0 auto", position: "relative" }}>
+      <div style={{ maxWidth: 1312, margin: "0 auto", position: "relative" }}>
         <BATeamHead c={{ rail: BA_AQUA, h: BW.chalk50, em: BA_AQUA, body: BW.chalk2 }} />
         {isMobile ? (
           <div>
@@ -579,7 +579,7 @@ function BATeamLineup() {
         @keyframes baHint { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
         @media (prefers-reduced-motion: reduce) { .ba-line-mem { transition: opacity 200ms ease; } .ba-line-pop, .ba-line-hint { animation: none; } }
       `}</style>
-      <div style={{ maxWidth: 1440, margin: "0 auto", position: "relative" }}>
+      <div style={{ maxWidth: 1312, margin: "0 auto", position: "relative" }}>
         <BATeamHead c={{ rail: BA_AQUA, h: BW.chalk50, em: BA_AQUA, body: BW.chalk2 }} />
         <div onMouseLeave={() => { if (!isMobile) setCur(null); }}>
           {/* the lineup */}
@@ -662,7 +662,7 @@ function BATeamLineupSplit() {
         .ba-grp-floor { transition: height 300ms ease, opacity 300ms ease; }
         @media (prefers-reduced-motion: reduce) { .ba-line-mem { transition: opacity 200ms ease; } .ba-line-pop, .ba-line-hint { animation: none; } }
       `}</style>
-      <div style={{ maxWidth: 1440, margin: "0 auto", position: "relative" }}>
+      <div style={{ maxWidth: 1312, margin: "0 auto", position: "relative" }}>
         <BATeamHead c={{ rail: BA_AQUA, h: BW.chalk50, em: BA_AQUA, body: BW.chalk2 }} />
         <div onMouseLeave={() => { if (!isMobile) { setCur(null); setGrp(null); } }}>
           <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: isMobile ? 36 : GAP }}>
@@ -988,7 +988,7 @@ function BACTA() {
   return (
     <section style={{ background: BW.clay, color: BW.chalk50, padding: "clamp(72px, 12vw, 140px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, position: "relative", overflow: "hidden" }}>
       <div aria-hidden style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.06) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
-      <div style={{ maxWidth: 1440, margin: "0 auto", position: "relative" }}>
+      <div style={{ maxWidth: 1312, margin: "0 auto", position: "relative" }}>
         <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontSize: "clamp(44px, 8.4vw, 124px)", fontWeight: 400, letterSpacing: "-0.03em", lineHeight: 0.9, margin: "0 0 40px", color: BW.chalk50 }}>
           Put your brand <em style={{ color: BW.ink, fontStyle: "normal", fontWeight: 400 }}>to work.</em>
         </Reveal>
