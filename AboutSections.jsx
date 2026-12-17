@@ -79,7 +79,7 @@ function AboutHero({ showDiagram }) {
       {/* Subtle diagonal texture, matching the Lab and Capabilities sections */}
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: -1, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.04) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
       <AboutBgPattern />
-      <div style={{ maxWidth: 1440, margin: "0 auto", padding: "clamp(24px, 4vw, 40px) clamp(20px, 5vw, 64px) clamp(48px, 6vw, 80px)", position: "relative", zIndex: 1 }}>
+      <div style={{ maxWidth: 1568, margin: "0 auto", padding: "clamp(24px, 4vw, 40px) clamp(20px, 5vw, 64px) clamp(48px, 6vw, 80px)", position: "relative", zIndex: 1 }}>
         {/* Top editorial rail */}
         <Reveal kind="fadeIn" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 14, borderBottom: `0.75px solid ${BW.ink}`, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700, flexWrap: "wrap", gap: 12 }}>
           <span>About the model</span>

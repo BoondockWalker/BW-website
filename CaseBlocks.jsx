@@ -165,7 +165,7 @@ function CaseHeroFullBleed({ d }) {
       <div style={{
         position: "relative", zIndex: 3,
         flex: 1, display: "flex", flexDirection: "column",
-        padding: isMobile ? "140px clamp(20px, 5vw, 48px) 0" : `150px ${GUTTER} 0`,
+        padding: isMobile ? "140px clamp(20px, 5vw, 48px) 0" : `150px max(${GUTTER}, calc((100% - 1440px) / 2)) 0`,
       }}>
         {/* Eyebrow row — left-side case label only */}
         <div style={{
