@@ -134,7 +134,7 @@ function FeaturedCase({ c }) {
           </Reveal>
           <Reveal kind="rise" delay={720} style={{ display: "inline-block" }}>
             <a href={c.href || `case.html?id=${c.slug}`} style={{ display: "inline-flex", alignItems: "center", gap: 12, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase", color: BW.ink, background: BW.brass, padding: "13px 22px", borderRadius: 999, fontWeight: 700, textDecoration: "none", cursor: "pointer" }}>
-              Read the full file →
+              Read the full case study →
             </a>
           </Reveal>
         </div>
