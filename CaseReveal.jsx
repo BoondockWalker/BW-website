@@ -44,6 +44,8 @@ const REVEAL_THR  = 0.12;      // intersection threshold
     [data-rv="slideR"]{opacity:0;transform:translate3d(40px,0,0);transition:opacity 900ms ${REVEAL_EASE},transform 900ms ${REVEAL_EASE}}
     [data-rv="slideR"].on{opacity:1;transform:translate3d(0,0,0)}
 
+    [data-rv].settled, [data-rv].settled > *{transition-delay:0s!important}
+
     @media (prefers-reduced-motion: reduce){
       [data-rv]{transition:none!important;clip-path:none!important;transform:none!important;opacity:1!important}
       [data-rv="cascade"] > *{transition:none!important;transform:none!important;opacity:1!important}
@@ -58,8 +60,17 @@ function useReveal(opts = {}) {
   React.useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let settleTimer = 0;
+    // Once the entrance has played, drop the reveal's own transition delays
+    // (including the per-child cascade stagger) so hover effects on the
+    // revealed elements respond instantly instead of inheriting the stagger.
+    const show = () => {
+      if (el.classList.contains("on")) return;
       el.classList.add("on");
+      settleTimer = setTimeout(() => el.classList.add("settled"), opts.settleMs ?? 1200);
+    };
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.classList.add("on", "settled");
       return;
     }
     // Reveals that start fully clipped (wipe, wipeUp, maskUp) never register as
@@ -69,7 +80,7 @@ function useReveal(opts = {}) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => {
         if (e.isIntersecting) {
-          el.classList.add("on");
+          show();
           io.disconnect();
         }
       });
@@ -79,17 +90,22 @@ function useReveal(opts = {}) {
     // Guards against IO callback skipping initial intersection in some contexts.
     const r = target.getBoundingClientRect();
     if (r.top < window.innerHeight && r.bottom > 0) {
-      el.classList.add("on");
+      show();
       io.disconnect();
     }
-    return () => io.disconnect();
+    return () => { io.disconnect(); clearTimeout(settleTimer); };
   }, []);
   return ref;
 }
 
 /* Reveal — single primitive */
 function Reveal({ kind = "rise", delay = 0, stagger, threshold, as = "div", style, children, ...rest }) {
-  const ref = useReveal({ threshold, clipped: kind === "wipe" || kind === "wipeUp" || kind === "maskUp" });
+  const count = stagger ? React.Children.count(children) : 0;
+  const ref = useReveal({
+    threshold,
+    clipped: kind === "wipe" || kind === "wipeUp" || kind === "maskUp",
+    settleMs: (delay || 0) + count * (stagger || 0) + 1300,
+  });
   const Tag = as;
   const inner = stagger
     ? React.Children.map(children, (c, i) =>
