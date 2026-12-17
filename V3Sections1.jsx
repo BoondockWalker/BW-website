@@ -86,7 +86,7 @@ function V3Pillars() {
   ];
   const pillarImgSize = isMobile ? 160 : 240;
   return (
-    <section id="capabilities" style={{ background: BW.ink, color: BW.chalk, paddingTop: "clamp(56px, 8vw, 80px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
+    <section id="capabilities" style={{ background: BW.ink, color: BW.chalk, paddingTop: "clamp(80px, 10vw, 136px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
       {/* Hover + entrance choreography. The whole card is now a link to
           its Capabilities pillar deep-dive. On hover each card lifts, a
           wash of the pillar colour floods behind the content, a brass
@@ -171,7 +171,7 @@ function V3Pillars() {
         }
       `}</style>
 
-      <Reveal kind="rise" style={{ padding: "0 clamp(20px, 5vw, 64px) clamp(40px, 6vw, 56px)", maxWidth: 1440, margin: "0 auto" }}>
+      <Reveal kind="rise" style={{ padding: "0 clamp(20px, 5vw, 64px) clamp(56px, 7vw, 96px)", maxWidth: 1440, margin: "0 auto" }}>
         <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(48px, 9vw, 96px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.92, margin: 0, color: BW.chalk, maxWidth: "none" }}>
           We do the <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "normal" }}>three things</em> most teams need from <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "normal" }}>several</em> vendors.
         </h2>
