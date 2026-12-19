@@ -224,9 +224,9 @@ function WorkClosing() {
       <div style={{ margin: "0 0 0 max(0px, calc((100% - 1200px) / 2))", position: "relative", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.4fr 1fr", gap: isMobile ? 40 : 64, alignItems: "end" }}>
         <div>
           <Reveal kind="rise" delay={120} as="h2" style={{ fontFamily: BW.ffD, fontSize: "clamp(48px, 10vw, 96px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.98, margin: "0 0 32px", color: BW.chalk50 }}>
-            Want your <em style={{ color: BW.brass, fontStyle: "normal", fontWeight: 400 }}>name</em> in this archive?
+            Want your name in this archive?
           </Reveal>
-          <Reveal kind="rise" delay={260} as="p" style={{ fontFamily: BW.ffSerif, fontSize: 19, lineHeight: 1.55, margin: 0, color: "rgba(251,247,238,0.85)", maxWidth: "44ch" }}>
+          <Reveal kind="rise" delay={260} as="p" style={{ fontFamily: BW.ffSerif, fontSize: 19, lineHeight: 1.55, margin: 0, color: BW.chalk50, maxWidth: "44ch" }}>
             We take three new teams a quarter. The next opening is Q3 2026.
           </Reveal>
         </div>
