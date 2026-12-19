@@ -62,7 +62,7 @@ function WorkApp() {
   const [pillar, setPillar] = React.useState("All");
   const [industry, setIndustry] = React.useState("All industries");
   const [outcome, setOutcome] = React.useState("All outcomes");
-  const [sort, setSort] = React.useState("Most recent");
+  const [sort, setSort] = React.useState("A–Z");
   const [view, setView] = React.useState("grid");
 
   const all = window.BW_CASES;
@@ -84,8 +84,8 @@ function WorkApp() {
   const sorted = [...filtered].sort((a, b) => {
     if (sort === "Oldest") return parseInt(a.year) - parseInt(b.year);
     if (sort === "By pillar") return a.pillar.localeCompare(b.pillar);
-    if (sort === "By outcome") return a.outcome.localeCompare(b.outcome);
-    return parseInt(b.year) - parseInt(a.year);
+    if (sort === "Most recent") return parseInt(b.year) - parseInt(a.year);
+    return (a.client || "").localeCompare(b.client || "", undefined, { sensitivity: "base" });
   });
 
   return (
