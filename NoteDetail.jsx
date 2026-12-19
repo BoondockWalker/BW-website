@@ -199,6 +199,8 @@ function NoteDetailPage({ note, themed, marginNotes, drop, related, recirc }) {
   const next = idx > 0 ? FN_NOTES[idx - 1] : null; // newer
   const body = NOTE_BODIES[note.slug] || [{ kind: "p", text: "This note is being filed. Check back soon." }];
   const marginalia = NOTE_MARGINALIAS[note.slug] || [];
+  // Browser tab / share title follows the post being read.
+  React.useEffect(() => { document.title = `${note.title} — Field Notes ${note.issue || ""}`.trim(); }, [note.slug]);
 
   // Reading progress: a thin rust bar that fills as you read the article
   const articleRef = React.useRef(null);
