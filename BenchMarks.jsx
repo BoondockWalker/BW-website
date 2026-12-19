@@ -193,7 +193,7 @@ function BMMasthead() {
 
         {/* Wordmark */}
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 1fr) minmax(380px, 0.95fr)", gap: isMobile ? 24 : "clamp(28px, 4vw, 64px)", alignItems: "center", marginTop: "clamp(24px, 3.4vw, 40px)" }}>
-          <Reveal kind="rise" delay={120} as="h1" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: isMobile ? "clamp(56px, 15vw, 96px)" : "clamp(64px, 7.4vw, 118px)", lineHeight: 0.88, letterSpacing: "-0.015em", margin: 0, whiteSpace: "nowrap", color: BW.inkH }}>
+          <Reveal kind="rise" delay={120} as="h1" data-tight style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: isMobile ? "clamp(56px, 15vw, 96px)" : "clamp(64px, 7.4vw, 118px)", lineHeight: 0.88, letterSpacing: "-0.015em", margin: 0, whiteSpace: "nowrap", color: BW.inkH }}>
           Bench<em style={{ color: BW.clay, fontStyle: "normal", fontWeight: 400 }}>Marks.</em>
         </Reveal>
           <PublicationSwitcher current="BenchMarks" stacked />

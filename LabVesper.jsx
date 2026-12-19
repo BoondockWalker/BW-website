@@ -19,7 +19,7 @@ function LabVesperFeature() {
             Announcement · May 21 · 2026
           </span>
           <span style={{ width: 28, height: 1, background: BW.clay }} />
-          <span>Latest from the Lab · A new product launches</span>
+          <span>Latest from the Lab · Coming soon</span>
         </Reveal>
 
         <Reveal kind="rise" delay={160} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.4fr 1fr", gap: isMobile ? 32 : 0, alignItems: "stretch", border: `1.5px solid ${BW.ink}`, background: BW.chalk50 }}>
@@ -32,11 +32,11 @@ function LabVesperFeature() {
 
             <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(36px, 6vw, 64px)", lineHeight: 0.98, letterSpacing: "-0.02em", margin: 0, color: BW.inkH }}>
               Introducing <em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>Vesper.</em>
-              <br />Build a living brand foundation, AI-guided — <em style={{ color: BW.ink, fontStyle: "italic", fontWeight: 400 }}>for founders and small businesses.</em>
+              <br />Build a living brand foundation, AI-guided — <em style={{ color: "inherit", fontStyle: "italic", fontWeight: 400 }}>for founders and small businesses.</em>
             </h2>
 
             <p style={{ fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.6, color: BW.ink2, margin: 0, maxWidth: "60ch" }}>
-              The first Lab project we're releasing as a product, not a client tool. Vesper is an AI-guided brand strategy platform that extends Boondock Walker's expertise to the founders and small business owners who aren't ready for a full agency engagement — but are ready to build something that lasts. The same engine encodes an existing brand foundation into <a href="brand-agent.html" style={{ color: BW.ink, borderBottom: `1px solid ${BW.clay}`, textDecoration: "none" }}>Brand Agent</a>, our on-call AI agent for established teams.
+              A Lab project we're building into a product of its own, rather than a tool for one client. Vesper is an AI-guided brand strategy platform that extends Boondock Walker's expertise to the founders and small business owners who aren't ready for a full bureau engagement — but are ready to build something that lasts. The same engine encodes an existing brand foundation into <a href="brand-agent.html" style={{ color: BW.ink, borderBottom: `1px solid ${BW.clay}`, textDecoration: "none" }}>Brand Agent</a>, our on-call AI agent for established teams.
             </p>
 
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap", paddingTop: 8 }}>
@@ -72,7 +72,7 @@ function LabVesperFeature() {
               <div style={{ textAlign: "center" }}>
                 <div style={{ fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 6 }}>From the Lab · Vol I · No 01</div>
                 <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 17, lineHeight: 1.3, color: BW.chalk50, maxWidth: "26ch", margin: "0 auto" }}>
-                  Our first Lab project to launch as a product.
+                  Coming soon from the Lab, as a product all its own.
                 </div>
               </div>
             </div>

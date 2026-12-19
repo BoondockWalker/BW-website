@@ -333,7 +333,7 @@ function CapProcess() {
     <section style={{ background: BW.chalk50, color: BW.ink, fontFamily: BW.ffG, borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
       {/* paper grain */}
       <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.04) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
-      <div style={{ position: "relative", maxWidth: 1328, margin: "0 auto", padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)" }}>
+      <div style={{ position: "relative", padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px) clamp(64px, 9vw, 120px) max(clamp(20px, 5vw, 64px), calc((100% - 1200px) / 2))" }}>
         <Reveal kind="rise">
           {d.eyebrow && (<div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 28, flexWrap: "wrap" }}>
             <span>{d.eyebrow}</span>

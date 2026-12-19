@@ -89,13 +89,16 @@ h1[style*="Fraunces"], h2[style*="Fraunces"] { font-variation-settings: "opsz" 6
 /* Display headlines: no widows, no colliding lines.
    - text-wrap: pretty keeps a single word from dropping onto its own last
      line (where widening the headline isn't enough).
-   - Very tight inline leading (under 0.96) let descenders on one line hit
-     ascenders on the next. Lift those to 1, leave 0.96–0.98 alone. */
+   - Very tight inline leading (under 0.92) can let descenders on one line
+     touch ascenders on the next. Nudge those to 0.92; designed values of
+     0.92 and up are left exactly as set. */
 h1[style*="Fraunces"], h2[style*="Fraunces"] { text-wrap: pretty; }
 h1[style*="Fraunces"][style*="line-height: 0.8"]:not([data-tight]),
 h2[style*="Fraunces"][style*="line-height: 0.8"]:not([data-tight]),
-h1[style*="Fraunces"][style*="line-height: 0.9"]:not([style*="line-height: 0.96"]):not([style*="line-height: 0.98"]):not([data-tight]),
-h2[style*="Fraunces"][style*="line-height: 0.9"]:not([style*="line-height: 0.96"]):not([style*="line-height: 0.98"]):not([data-tight]) { line-height: 1 !important; }
+h1[style*="Fraunces"][style*="line-height: 0.9;"]:not([data-tight]),
+h2[style*="Fraunces"][style*="line-height: 0.9;"]:not([data-tight]),
+h1[style*="Fraunces"][style*="line-height: 0.91;"]:not([data-tight]),
+h2[style*="Fraunces"][style*="line-height: 0.91;"]:not([data-tight]) { line-height: 0.92 !important; }
 /* data-tight opts a display headline out (e.g. the home hero, whose lines
    don't stack descender-over-ascender). */
 
