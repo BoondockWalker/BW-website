@@ -78,7 +78,7 @@ function FilterRow({ pillar, setPillar, industry, setIndustry, outcome, setOutco
         <Select value={industry} onChange={setIndustry} options={INDUSTRIES} label="Industry" />
         <Select value={outcome} onChange={setOutcome} options={OUTCOMES} label="Outcome" />
         <div style={{ flex: 1 }} />
-        <Select value={sort} onChange={setSort} options={["Most recent", "Oldest", "By pillar", "By outcome"]} label="Sort" />
+        <Select value={sort} onChange={setSort} options={["A–Z", "Most recent", "Oldest", "By pillar"]} label="Sort" />
         <div style={{ display: "flex", gap: 4, borderLeft: `1px solid ${BW.ruleL}`, paddingLeft: 14 }}>
           {[
             { v: "grid", g: <svg width="14" height="14" viewBox="0 0 14 14"><rect x="0.5" y="0.5" width="5.5" height="5.5" stroke="currentColor" fill="none" /><rect x="8" y="0.5" width="5.5" height="5.5" stroke="currentColor" fill="none" /><rect x="0.5" y="8" width="5.5" height="5.5" stroke="currentColor" fill="none" /><rect x="8" y="8" width="5.5" height="5.5" stroke="currentColor" fill="none" /></svg> },
