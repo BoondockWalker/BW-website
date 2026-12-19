@@ -23,9 +23,9 @@
 const CONTACT_FORM_ENDPOINT = "https://formspree.io/f/YOUR_FORMSPREE_ID";
 
 const PRACTICES = [
-  { key: "brand",  label: "Brand",  hint: "Foundation, identity, voice, positioning."  },
-  { key: "demand", label: "Demand", hint: "Content, campaigns, lifecycle, pipeline."   },
-  { key: "lab",    label: "Lab · AI", hint: "Applied AI, custom tools, prototypes."    },
+  { key: "brand",  label: "Brand",  hint: "Foundation, identity, design, voice, positioning." },
+  { key: "demand", label: "Demand", hint: "Content, campaigns, lead gen, lifecycle, pipeline." },
+  { key: "lab",    label: "Lab · AI", hint: "Applied AI, AI agents, custom tools, prototypes." },
 ];
 
 const BUDGETS = [

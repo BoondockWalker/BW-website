@@ -165,7 +165,7 @@ function CaseHeroFullBleed({ d }) {
       <div style={{
         position: "relative", zIndex: 3,
         flex: 1, display: "flex", flexDirection: "column",
-        padding: isMobile ? "140px clamp(20px, 5vw, 48px) 0" : `150px max(${GUTTER}, calc((100% - 1200px) / 2)) 0`,
+        padding: isMobile ? "140px clamp(20px, 5vw, 48px) 0" : `150px ${GUTTER} 0 max(${GUTTER}, calc((100% - 1200px) / 2))`,
       }}>
         {/* Eyebrow row — left-side case label only */}
         <div style={{
@@ -183,9 +183,11 @@ function CaseHeroFullBleed({ d }) {
         {/* Display title — set huge, italic. Subtle entry: soft fade in
             with a small upward rise on load. */}
         <Reveal kind="rise" delay={120}>
-          <h1 style={{
+          <h1 data-tight style={{
             fontFamily: BW.ffD,
-            fontSize: "clamp(64px, 9.5vw, 160px)",
+            /* Scale with the room right of the shared left edge so the title
+               keeps the same line breaks at every width (16ch ≈ 10.4em). */
+            fontSize: "max(64px, min(9.5vw, 160px, calc((100vw - max(clamp(20px, 5vw, 64px), (100vw - 1200px) / 2) - clamp(20px, 5vw, 64px)) / 10.6)))",
             fontWeight: 400,
             letterSpacing: "-0.02em",
             lineHeight: 0.9,
@@ -274,8 +276,8 @@ function ProseBlock({ block }) {
   // padding between them, so the second one starts close.
   const pad = followsProse ? "clamp(8px, 2vw, 24px) clamp(20px, 5vw, 64px) clamp(64px, 9vw, 120px)" : SECTION_PAD;
   const isMobile = useMediaQuery("(max-width: 900px)");
-  const main = (
-      <div style={{ maxWidth: aside ? "none" : MAX_W, margin: aside ? 0 : (align === "center" ? "0 auto" : CASE_ALIGN), textAlign: align, minWidth: 0 }}>
+  const header = (
+      <>
         {eyebrow && (
           <Reveal kind="rise">
             <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: accent, fontWeight: 700, marginBottom: 28, justifyContent: align === "center" ? "center" : "flex-start" }}>
@@ -291,6 +293,9 @@ function ProseBlock({ block }) {
             </h2>
           </Reveal>
         )}
+      </>
+  );
+  const bodyEl = (
         <Reveal kind="rise" delay={240}>
           <div style={{ columnCount: columns, columnGap: 56, fontFamily: BW.ffSerif, fontSize: 19, lineHeight: 1.7, color: BW.ink2, maxWidth: maxWidth, marginLeft: align === "center" ? "auto" : 0, marginRight: align === "center" ? "auto" : 0, textAlign: align }}>
             {body.map((p, i) => (
@@ -307,22 +312,30 @@ function ProseBlock({ block }) {
             ))}
           </div>
         </Reveal>
-      </div>
   );
   return (
     <section data-case-intro={aside ? "" : undefined} style={{ background: BW.chalk50, color: BW.ink, padding: pad, fontFamily: BW.ffG }}>
       {aside ? (
-        <div style={{
-          maxWidth: MAX_W, margin: CASE_ALIGN,
-          display: "grid",
-          gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 1fr) minmax(280px, 380px)",
-          gap: isMobile ? 56 : "clamp(56px, 7vw, 120px)",
-          alignItems: "start",
-        }}>
-          {main}
-          <ServicesAside services={aside} accent={accent} topOffset={isMobile ? 0 : 6} />
+        /* The headline spans the full row; the brief and the Services list
+           sit side by side beneath it. */
+        <div style={{ maxWidth: MAX_W, margin: CASE_ALIGN }}>
+          {header}
+          <div style={{
+            display: "grid",
+            gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 1fr) minmax(280px, 380px)",
+            gap: isMobile ? 56 : "clamp(56px, 7vw, 120px)",
+            alignItems: "start",
+          }}>
+            <div style={{ minWidth: 0 }}>{bodyEl}</div>
+            <ServicesAside services={aside} accent={accent} topOffset={isMobile ? 0 : 6} />
+          </div>
         </div>
-      ) : main}
+      ) : (
+        <div style={{ maxWidth: MAX_W, margin: align === "center" ? "0 auto" : CASE_ALIGN, textAlign: align, minWidth: 0 }}>
+          {header}
+          {bodyEl}
+        </div>
+      )}
     </section>
   );
 }

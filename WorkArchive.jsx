@@ -23,7 +23,7 @@ function WorkMasthead({ count, filterCount }) {
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.5fr 1fr", gap: isMobile ? 32 : 80, alignItems: "end" }}>
           {/* Plain rise, not MaskWords — the word mask crops glyphs at
               this tight 0.88 line-height. */}
-          <Reveal kind="rise" delay={120} as="h1" style={{ fontFamily: BW.ffD, fontSize: "clamp(80px, 18vw, 168px)", fontWeight: 400, letterSpacing: "-0.015em", lineHeight: 0.88, margin: 0, color: BW.inkH }}>
+          <Reveal kind="rise" delay={120} as="h1" data-tight style={{ fontFamily: BW.ffD, fontSize: "clamp(80px, 18vw, 168px)", fontWeight: 400, letterSpacing: "-0.015em", lineHeight: 0.88, margin: 0, color: BW.inkH }}>
             Success<br/><em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>stories.</em>
           </Reveal>
           <div style={{ paddingBottom: isMobile ? 0 : 24 }}>

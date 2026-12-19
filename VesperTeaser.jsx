@@ -374,7 +374,7 @@ function VesperPage() {
           {/* Title — the signature single word. Plain text in a Reveal
              rise. MaskWords with overflow:hidden crops glyphs at this
              tight lineHeight 0.84. */}
-          <Reveal kind="rise" delay={140} as="h1" style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "normal", fontSize: "clamp(72px, 18vw, 220px)", lineHeight: 0.84, letterSpacing: "-0.02em", margin: "clamp(36px, 5vw, 56px) 0 clamp(28px, 4vw, 40px)", color: BW.chalk50 }}>
+          <Reveal kind="rise" delay={140} as="h1" data-tight style={{ fontFamily: BW.ffD, fontWeight: 400, fontStyle: "normal", fontSize: "clamp(72px, 18vw, 220px)", lineHeight: 0.84, letterSpacing: "-0.02em", margin: "clamp(36px, 5vw, 56px) 0 clamp(28px, 4vw, 40px)", color: BW.chalk50 }}>
             Vesper.
           </Reveal>
 
