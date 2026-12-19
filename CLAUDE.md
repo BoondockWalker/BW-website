@@ -22,6 +22,12 @@ Eyebrows (the small mono labels above headlines) are part of the brand's technic
 - **Drop:** eyebrows that just restate their headline ("Services" over "What you can hire us for", "Start" over a CTA headline).
 - **§ section numbers** only where they do a job: case studies (they drive the case index) and the Brand Triage form steps. Not on other marketing pages.
 
+## Headlines (don't let them drift)
+
+- Never change headline leading, size or width with a site-wide rule. Fix the specific headline instead.
+- Display headlines (page heroes, mastheads, case-study heroes) carry `data-tight` so they keep their designed leading exactly.
+- Before merging any layout or container change, compare every large headline's line count and leading against the previous version at 1512px and 1920px, and fix any that changed.
+
 ## House terminology
 
 - The firm is a **bureau**, not an agency.
