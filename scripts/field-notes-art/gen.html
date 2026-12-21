@@ -65,24 +65,38 @@ function vesper() {
   return glow + overlay(rays, `<circle cx="${CX + 70}" cy="${CY - 40}" r="225"/>`, "vclip", DARK, WHITE, CLAY);
 }
 
-/* 02 · Tuesday — one bold brick, echoed back into depth. Partway through
-   the run the echoes slip down out of line (the Tuesday the foundation
-   gives); a dark disc over the break turns the lines clay. */
+/* 02 · Tuesday — the foundation drawn as stacked bands, with one jagged
+   fault running down through all of them; the right side has dropped, the
+   way a cracked foundation settles. A chalk disc over the fault turns the
+   lines clay. */
 function tuesday() {
-  const w = 600, h = 250, n = 16, brk = 9;
-  const brick = (col) => {
+  const lines = 13, gapY = 30, top = CY - 200, x0 = CX - 560, x1 = CX + 560;
+  const gap = 58, drop = 66;
+  // fault profile: x offset from centre at each fraction of the stack height
+  const prof = [[0, 30], [0.22, -40], [0.45, 36], [0.68, -30], [0.86, 24], [1, -10]];
+  const H = (lines - 1) * gapY;
+  const fx = (y) => { const t = (y - top) / H;
+    for (let i = 1; i < prof.length; i++) if (t <= prof[i][0]) {
+      const [t0, a0] = prof[i - 1], [t1, a1] = prof[i]; return CX + a0 + (a1 - a0) * ((t - t0) / (t1 - t0)); }
+    return CX + prof[prof.length - 1][1]; };
+  const draw = (col) => {
     let s = "";
-    for (let k = n - 1; k >= 0; k--) {
-      const slip = k >= brk ? 1 : 0;
-      const x = CX - 600 + k * 42 + slip * 40;
-      const y = CY - 250 + k * 12 + slip * 120;
-      const op = col === CLAY || k === 0 ? 1 : Math.max(0.45, 1 - k * 0.035);
-      s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="56" fill="none" stroke="${col}" stroke-width="${k === 0 ? 14 : 8}" opacity="${op}"/>`;
+    for (let i = 0; i < lines; i++) {
+      const y = top + i * gapY, edge = i === 0 || i === lines - 1;
+      const sw = edge ? 14 : 11, cut = fx(y);
+      // lines run out to just inside the slab's rounded ends
+      const t = (y - (top + H / 2)) / (H / 2), bulge = 150 * Math.sqrt(Math.max(0, 1 - t * t));
+      const xa = edge ? x0 + 34 : x0 + 34 - bulge + 30, xb = edge ? x1 - 34 : x1 - 34 + bulge - 30;
+      s += `<line x1="${xa}" y1="${y}" x2="${cut - gap / 2}" y2="${y}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round"/>`;
+      s += `<line x1="${cut + gap / 2}" y1="${y + drop}" x2="${xb}" y2="${y + drop}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round"/>`;
     }
+    // the slab's rounded ends
+    s += `<path d="M ${x0 + 34} ${top} A 150 ${H / 2} 0 0 0 ${x0 + 34} ${top + H}" fill="none" stroke="${col}" stroke-width="14"/>`;
+    s += `<path d="M ${x1 - 34} ${top + drop} A 150 ${H / 2} 0 0 1 ${x1 - 34} ${top + H + drop}" fill="none" stroke="${col}" stroke-width="14"/>`;
     return s;
   };
-  const glow = `<ellipse cx="${CX + 20}" cy="${CY + 400}" rx="520" ry="26" fill="${DARK}" opacity="0.14" filter="url(#soft)"/>`;
-  return glow + overlay(brick, `<circle cx="${CX + 230}" cy="${CY - 10}" r="260"/>`, "tclip", DARK, WHITE, CLAY);
+  const glow = `<ellipse cx="${CX}" cy="${top + H + drop + 110}" rx="600" ry="24" fill="${DARK}" opacity="0.14" filter="url(#soft)"/>`;
+  return glow + overlay(draw, `<circle cx="${CX}" cy="${top + H / 2 + drop / 2}" r="235"/>`, "tclip", DARK, WHITE, CLAY);
 }
 
 /* 03 · The arc that closes — a fan of echoed arcs from one start point; the closing arc lands in a dark pill and turns clay; a faint award star drifts off. */
@@ -101,7 +115,7 @@ function arc() {
   const award = `<path d="M ${sx} ${sy} C ${sx + 260} ${CY - 520}, ${CX + 160} ${CY - 520}, ${CX + 330} ${CY - 300}" fill="none" stroke="${WHITE}" stroke-width="5" stroke-dasharray="4 22" stroke-linecap="round" opacity="0.55"/>
     <g transform="translate(${CX + 370} ${CY - 330}) rotate(12)" opacity="0.6" filter="url(#blur3)">${[0,1,2].map(i=>`<rect x="-34" y="-7" width="68" height="14" rx="7" fill="${WHITE}" transform="rotate(${i*60})"/>`).join("")}</g>`;
   const pill = `<rect x="${ex - 300}" y="${ey - 420}" width="340" height="560" rx="170"/>`;
-  const glow = `<ellipse cx="${CX - 80}" cy="${CY + 300}" rx="560" ry="24" fill="${WHITE}" opacity="0.1" filter="url(#soft)"/>`;
+  const glow = `<ellipse cx="${CX - 80}" cy="${CY + 250}" rx="560" ry="24" fill="${WHITE}" opacity="0.1" filter="url(#soft)"/>`;
   return glow + award + overlay(fan, pill, "aclip");
 }
 
