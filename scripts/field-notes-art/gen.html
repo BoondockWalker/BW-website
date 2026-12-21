@@ -96,48 +96,53 @@ function tuesday() {
   return overlay(wall, `<circle cx="${CX + 30}" cy="${top + (rows * bh) / 2 + 10}" r="245"/>`, "tclip", DARK, WHITE, CLAY);
 }
 
-/* 03 · The arc that closes — a fan of echoed arcs from one start point; the closing arc lands in a dark pill and turns clay; a faint award star drifts off. */
+/* 03 · The arc that closes — one bold story arc moving through its beats,
+   with fine echo arcs beneath it, and a dotted "award" arc drifting off to a
+   star. Where the story lands, an ink disc turns the lines clay. Dark variation. */
 function arc() {
-  const sx = CX - 560, sy = CY + 230, ex = CX + 380, ey = CY + 200;
-  const fan = (col) => {
+  // the original drawing's story curve, scaled into the middle of the canvas
+  const base = CY + 230;
+  const src = [[300, 759], [673, 529], [1043, 429], [1412, 459], [1746, 598], [1978, 759]];
+  const pts = (f) => src.map(([x, y]) => [CX - 150 + (x - 1139) * 0.58, base - (759 - y) * 0.95 * f]);  // start-to-arrow span centred, ~1270px wide
+  const P = pts(1), [sx, sy] = P[0], [ex, ey] = P.at(-1);
+  const story = (col) => {
     let s = "";
-    for (let k = 0; k < 22; k++) {
-      const h = 140 + k * 15, op = 1 - k * 0.035;
-      s += `<path d="M ${sx} ${sy} C ${sx + 380} ${sy - h * 1.55}, ${ex - 380} ${ey - h * 1.55}, ${ex} ${ey}" fill="none" stroke="${col}" stroke-width="${k === 0 ? 11 : 6}" stroke-linecap="round" opacity="${op}"/>`;
-    }
-    s += `<circle cx="${sx}" cy="${sy}" r="22" fill="${col}"/>`;
+    for (let k = 1; k <= 7; k++) s += `<path d="${smooth(pts(1 - k * 0.075))}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" opacity="${1 - k * 0.1}"/>`;
+    s += `<path d="${smooth(P)}" fill="none" stroke="${col}" stroke-width="24" stroke-linecap="round"/>`;
+    P.slice(1, 5).forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r="34" fill="${col}"/>`; });
+    s += `<circle cx="${sx}" cy="${sy}" r="30" fill="${col}"/>`;
+    s += `<circle cx="${ex}" cy="${ey}" r="50" fill="${col}"/><circle cx="${ex}" cy="${ey}" r="80" fill="none" stroke="${col}" stroke-width="12"/>`;
+    s += `<line x1="${ex + 80}" y1="${ey}" x2="${ex + 270}" y2="${ey}" stroke="${col}" stroke-width="24" stroke-linecap="round"/>`;
+    s += `<path d="M ${ex + 220} ${ey - 55} L ${ex + 280} ${ey} L ${ex + 220} ${ey + 55}" fill="none" stroke="${col}" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>`;
     return s;
   };
-  // the award arc: dashed, drifting up and away
-  const award = `<path d="M ${sx} ${sy} C ${sx + 260} ${CY - 520}, ${CX + 160} ${CY - 520}, ${CX + 330} ${CY - 300}" fill="none" stroke="${WHITE}" stroke-width="5" stroke-dasharray="4 22" stroke-linecap="round" opacity="0.55"/>
-    <g transform="translate(${CX + 370} ${CY - 330}) rotate(12)" opacity="0.85">${[0,1,2].map(i=>`<rect x="-34" y="-7" width="68" height="14" rx="7" fill="${WHITE}" transform="rotate(${i*60})"/>`).join("")}</g>`;
-  const pill = `<rect x="${ex - 300}" y="${ey - 420}" width="340" height="560" rx="170"/>`;
-  return award + overlay(fan, pill, "aclip");
+  // the award arc: one clean dotted curve drifting up and away to a small star
+  const st = [ex - 90, CY - 300];
+  const award = `<path d="M ${sx + 18} ${sy - 26} C ${sx + 220} ${sy - 420}, ${st[0] - 420} ${CY - 640}, ${st[0] - 40} ${st[1] + 20}" fill="none" stroke="${WHITE}" stroke-width="12" stroke-dasharray="0.1 34" stroke-linecap="round" opacity="0.6"/>
+    <g transform="translate(${st[0]} ${st[1]})" fill="${WHITE}" opacity="0.6">${[0, 1, 2].map(i => `<rect x="-36" y="-9" width="72" height="18" rx="9" transform="rotate(${i * 60 + 15})"/>`).join("")}</g>`;
+  return award + overlay(story, `<circle cx="${ex - 25}" cy="${ey - 45}" r="190"/>`, "aclip");
 }
 
-/* 04 · The unagency — tilted orbits drawn in dense dots, a dark core where the dots run clay, three bold bodies on their tracks. */
+/* 04 · The unagency — three bold dashed orbits around a marked core, each
+   with a body on its track and fine echo rings inside. An ink disc set off
+   the centre turns the lines clay. Dark variation. */
 function unagency() {
+  const oy = CY + 10;
   const orbits = (col) => {
     let s = "";
-    const rings = [[180, 0.42], [300, 0.42], [430, 0.42], [560, 0.42]];
-    rings.forEach(([r, squash], ri) => {
-      for (let e = 0; e < 3; e++) {                 // each orbit is a thin band of 3 echo rows
-        const rr = r + e * 16, n = Math.round(rr * 0.42);
-        for (let i = 0; i < n; i++) {
-          const a = (i / n) * Math.PI * 2;
-          const x = CX + Math.cos(a) * rr * 1.2, y = CY + Math.sin(a) * rr * squash + 30;
-          s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(6.5 - e * 1.6).toFixed(1)}" fill="${col}" opacity="${1 - e * 0.25}"/>`;
-        }
-      }
+    [[170, 22], [300, 26], [430, 30]].forEach(([r, n]) => {
+      const per = 2 * Math.PI * r / n;
+      s += `<circle cx="${CX}" cy="${oy}" r="${r}" fill="none" stroke="${col}" stroke-width="20" stroke-linecap="round" stroke-dasharray="${per * 0.45} ${per * 0.55}" transform="rotate(-84 ${CX} ${oy})"/>`;
+      for (let e = 1; e <= 3; e++) s += `<circle cx="${CX}" cy="${oy}" r="${r - 18 - e * 9}" fill="none" stroke="${col}" stroke-width="3" opacity="${1 - e * 0.25}"/>`;
     });
-    // bodies on their orbits
-    [[300, 2.2, 34], [430, -0.6, 26], [560, 0.9, 40]].forEach(([r, a, rad]) => {
-      s += `<circle cx="${CX + Math.cos(a) * r * 1.2}" cy="${CY + Math.sin(a) * r * 0.42 + 30}" r="${rad}" fill="${col}"/>`;
+    [[430, -0.95, 40], [300, 3.75, 34], [170, 1.2, 30]].forEach(([r, a, rad]) => {
+      s += `<circle cx="${CX + Math.cos(a) * r}" cy="${oy + Math.sin(a) * r}" r="${rad}" fill="${col}"/>`;
     });
+    s += `<circle cx="${CX}" cy="${oy}" r="70" fill="${col}"/>`;
     return s;
   };
-  const core = `<circle cx="${CX}" cy="${CY + 30}" r="205"/>`;
-  return overlay(orbits, core, "uclip") + `<circle cx="${CX}" cy="${CY + 30}" r="62" fill="${WHITE}"/><circle cx="${CX}" cy="${CY + 30}" r="62" fill="none" stroke="${DARK}" stroke-width="10"/>`;
+  return overlay(orbits, `<circle cx="${CX - 95}" cy="${oy + 40}" r="250"/>`, "uclip") +
+    `<path d="M ${CX - 70} ${oy} H ${CX + 70} M ${CX} ${oy - 70} V ${oy + 70}" stroke="${DARK}" stroke-width="16" stroke-linecap="butt"/>`;
 }
 
 

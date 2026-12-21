@@ -30,12 +30,12 @@ Eyebrows (the small mono labels above headlines) are part of the brand's technic
 
 ## Field Notes (blog) art
 
-Post images are generated in code: `scripts/field-notes-art/gen.html` (+ `render.js`). The current set is the `*O` functions (vesperO, tuesdayO, arcO, unagencyO).
+Post images follow one poster style, generated in code: `scripts/field-notes-art/gen.html` (+ `render.js`). The current set is `vesper`, `tuesday`, `arc` and `unagency`.
 
-- Simple line drawings (a starburst, a cracked wall, an arc, orbits) centred on a deep, flat ground, drawn with **bold strokes** (about 7–10px on the 2400px canvas) and a single accent colour.
-- Behind each drawing sits one flat **focus shape** (a disc, a dome) in the ground colour nudged 6–8% toward chalk, marking the area of focus. Keep it flat: no blur or gradient.
-- Finish every image with the fine, even film grain (`finish()`). No mottling, vignettes, glows or blur; those read as dirty.
-- Grounds are deep colours that vary per post; line accents use brand tokens (brass, clay, chalk).
+- A clean, flat ground with fine even film grain (no mottling, vignettes, glows or blur, which read as dirty).
+- Bold, round-capped strokes (about 18–26px on the 2400px canvas), a few fine echo lines for rhythm (rings, arcs), and **one overlay shape** where the lines change colour.
+- Two variations: **dark overlay** (chalk lines on a saturated ground, an ink shape where lines turn clay) and **light overlay** (ink lines on a light ground, a chalk disc where lines turn clay).
+- Use brand colours only (chalk, clay, ink, plum, sky, sky300, brass…). Grounds can and should vary from post to post.
 - Each image says something about its post. Keep the subject in the middle ~1300px of the 2400×1050 canvas (cards crop the sides). Export 1600px wide webp, and bump the file version so browsers fetch the new image.
 
 ## House terminology
