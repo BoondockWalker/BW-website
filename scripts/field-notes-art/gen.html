@@ -119,27 +119,29 @@ function tuesday() {
    with fine echo arcs beneath it, and a dotted "award" arc drifting off to a
    star. Where the story lands, an ink disc turns the lines clay. Dark variation. */
 function arc() {
-  // the original drawing's story curve, scaled into the middle of the canvas
-  const base = CY + 230;
-  const src = [[300, 759], [673, 529], [1043, 429], [1412, 459], [1746, 598], [1978, 759]];
-  const pts = (f) => src.map(([x, y]) => [CX - 150 + (x - 1139) * 0.58, base - (759 - y) * 0.95 * f]);  // start-to-arrow span centred, ~1270px wide
-  const P = pts(1), [sx, sy] = P[0], [ex, ey] = P.at(-1);
+  // One clean, symmetric arch from the start to the landing, with evenly
+  // spaced beats, fine echo arches beneath, and the award arc leaving from
+  // the same start and drifting up to a star. The ink disc sits on the landing.
+  const sx = CX - 580, ex = CX + 340, base = CY + 200, H = 340, w = ex - sx;
+  const arch = (h) => [[sx, base], [sx + w * 0.27, base - h * 4 / 3], [ex - w * 0.27, base - h * 4 / 3], [ex, base]];
+  const d = (h) => { const [p0, p1, p2, p3] = arch(h); return `M ${p0} C ${p1} ${p2} ${p3}`; };
+  const at = (t) => { const P = arch(H), u = 1 - t; return [0, 1].map(k => u*u*u*P[0][k] + 3*u*u*t*P[1][k] + 3*u*t*t*P[2][k] + t*t*t*P[3][k]); };
   const story = (col) => {
     let s = "";
-    for (let k = 1; k <= 7; k++) s += `<path d="${smooth(pts(1 - k * 0.075))}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" opacity="${1 - k * 0.1}"/>`;
-    s += `<path d="${smooth(P)}" fill="none" stroke="${col}" stroke-width="24" stroke-linecap="round"/>`;
-    P.slice(1, 5).forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r="34" fill="${col}"/>`; });
-    s += `<circle cx="${sx}" cy="${sy}" r="30" fill="${col}"/>`;
-    s += `<circle cx="${ex}" cy="${ey}" r="50" fill="${col}"/><circle cx="${ex}" cy="${ey}" r="80" fill="none" stroke="${col}" stroke-width="12"/>`;
-    s += `<line x1="${ex + 80}" y1="${ey}" x2="${ex + 270}" y2="${ey}" stroke="${col}" stroke-width="24" stroke-linecap="round"/>`;
-    s += `<path d="M ${ex + 220} ${ey - 55} L ${ex + 280} ${ey} L ${ex + 220} ${ey + 55}" fill="none" stroke="${col}" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>`;
+    for (let k = 1; k <= 5; k++) s += `<path d="${d(H * (1 - k * 0.1))}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" opacity="${(1 - k * 0.15).toFixed(2)}"/>`;
+    s += `<path d="${d(H)}" fill="none" stroke="${col}" stroke-width="22" stroke-linecap="round"/>`;
+    [0.2, 0.4, 0.6, 0.8].forEach(t => { const [x, y] = at(t); s += `<circle cx="${x}" cy="${y}" r="30" fill="${col}"/>`; });
+    s += `<circle cx="${sx}" cy="${base}" r="30" fill="${col}"/>`;
+    s += `<circle cx="${ex}" cy="${base}" r="44" fill="${col}"/><circle cx="${ex}" cy="${base}" r="74" fill="none" stroke="${col}" stroke-width="12"/>`;
+    s += `<line x1="${ex + 74}" y1="${base}" x2="${ex + 250}" y2="${base}" stroke="${col}" stroke-width="22" stroke-linecap="round"/>`;
+    s += `<path d="M ${ex + 200} ${base - 50} L ${ex + 255} ${base} L ${ex + 200} ${base + 50}" fill="none" stroke="${col}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>`;
     return s;
   };
-  // the award arc: one clean dotted curve drifting up and away to a small star
-  const st = [ex - 90, CY - 300];
-  const award = `<path d="M ${sx + 18} ${sy - 26} C ${sx + 220} ${sy - 420}, ${st[0] - 420} ${CY - 640}, ${st[0] - 40} ${st[1] + 20}" fill="none" stroke="${WHITE}" stroke-width="12" stroke-dasharray="0.1 34" stroke-linecap="round" opacity="0.6"/>
-    <g transform="translate(${st[0]} ${st[1]})" fill="${WHITE}" opacity="0.6">${[0, 1, 2].map(i => `<rect x="-36" y="-9" width="72" height="18" rx="9" transform="rotate(${i * 60 + 15})"/>`).join("")}</g>`;
-  return award + overlay(story, `<circle cx="${ex - 25}" cy="${ey - 45}" r="190"/>`, "aclip");
+  // the award arc: dotted, leaving the same start and drifting up to a star
+  const st = [CX + 170, CY - 340];
+  const award = `<path d="M ${sx} ${base - 34} C ${sx + 90} ${base - 640}, ${st[0] - 420} ${st[1] - 170}, ${st[0] - 52} ${st[1] + 6}" fill="none" stroke="${WHITE}" stroke-width="11" stroke-dasharray="0.1 30" stroke-linecap="round" opacity="0.55"/>
+    <g transform="translate(${st[0]} ${st[1]})" fill="${WHITE}" opacity="0.55">${[0, 1, 2].map(i => `<rect x="-30" y="-8" width="60" height="16" rx="8" transform="rotate(${i * 60 + 15})"/>`).join("")}</g>`;
+  return award + overlay(story, `<circle cx="${ex}" cy="${base}" r="178"/>`, "aclip");
 }
 
 /* 04 · The unagency — seven dashed orbits, one for each year, getting
