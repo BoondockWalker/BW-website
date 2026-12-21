@@ -13,7 +13,7 @@ const W = 2400, H = 1050, CX = 1200, CY = 525;
 const WHITE = "#F4ECDA", CLAY = "#C44A2A", DARK = "#14100C";
 const params = new URLSearchParams(location.search);
 const which = params.get("art");
-const GROUNDS = { tuesdayA: "#C8962B", tuesdayB: "#C8962B", tuesdayC: "#C8962B", vesper: "#8FBFCE", tuesday: "#3F3934", arc: "#5E2638", unagency: "#3F6976" };  // sky300, charcoal (inkH), plum, sky
+const GROUNDS = { tuesdayA: "#C8962B", tuesdayB: "#C8962B", tuesdayC: "#C8962B", vesper: "#8FBFCE", tuesday: "#3F3934", arc: "#5E2638", unagency: "#3F6976", unagencyB: "#3F6976" };  // sky300, charcoal (inkH), plum, sky
 
 // Clean print texture: a flat, saturated ground with fine, even speckle
 // (light and dark flecks) — no cloudy mottling, no vignette.
@@ -142,25 +142,37 @@ function arc() {
   return award + overlay(story, `<circle cx="${ex - 25}" cy="${ey - 45}" r="190"/>`, "aclip");
 }
 
-/* 04 · The unagency — seven bold dashed orbits, one for each year, around a
-   marked core, with a body out on the seventh. An ink disc set off the
-   centre turns the lines clay. Dark variation. */
+/* 04 · The unagency — seven dashed orbits, one for each year, getting
+   heavier from year one to year seven, around a marked core, with a body out
+   on the seventh. Dark variation. Two takes on the overlay:
+   unagency  — an ink wedge sweeps from the core out to the body; the orbits
+               turn clay inside it.
+   unagencyB — no overlay shape; the seventh orbit and its body are clay. */
+function unagencyRings(col, opts = {}) {
+  const oy = CY + 5, R0 = 118, gap = 54;
+  let s = "";
+  for (let i = 0; i < 7; i++) {
+    const r = R0 + i * gap, w = 7 + i * 2.6, dash = 18 + i * 3.5;
+    const n = Math.max(8, Math.round(2 * Math.PI * r / (dash * 2.1))), per = 2 * Math.PI * r / n;
+    const c = (opts.last && i === 6) ? opts.last : col;
+    s += `<circle cx="${CX}" cy="${oy}" r="${r}" fill="none" stroke="${c}" stroke-width="${w.toFixed(1)}" stroke-linecap="round" stroke-dasharray="${(per * 0.42).toFixed(2)} ${(per * 0.58).toFixed(2)}" transform="rotate(${-90 + i * 9} ${CX} ${oy})"/>`;
+  }
+  const rOut = R0 + 6 * gap, a = -0.72;
+  s += `<circle cx="${CX + Math.cos(a) * rOut}" cy="${oy + Math.sin(a) * rOut}" r="40" fill="${opts.last || col}"/>`;
+  s += `<circle cx="${CX}" cy="${oy}" r="56" fill="${col}"/>`;
+  return s;
+}
+const unagencyCross = (col) => `<path d="M ${CX - 56} ${CY + 5} H ${CX + 56} M ${CX} ${CY + 5 - 56} V ${CY + 5 + 56}" stroke="${col}" stroke-width="12"/>`;
+
 function unagency() {
-  const oy = CY + 5, R0 = 118, gap = 54, dash = 34;
-  const orbits = (col) => {
-    let s = "";
-    for (let i = 0; i < 7; i++) {
-      const r = R0 + i * gap, n = Math.max(8, Math.round(2 * Math.PI * r / (dash * 2.1))), per = 2 * Math.PI * r / n;
-      s += `<circle cx="${CX}" cy="${oy}" r="${r}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${per * 0.42} ${per * 0.58}" transform="rotate(${-90 + i * 9} ${CX} ${oy})"/>`;
-    }
-    // year seven: a body out on the last orbit, heading on
-    const rOut = R0 + 6 * gap, a = -0.72;
-    s += `<circle cx="${CX + Math.cos(a) * rOut}" cy="${oy + Math.sin(a) * rOut}" r="40" fill="${col}"/>`;
-    s += `<circle cx="${CX}" cy="${oy}" r="62" fill="${col}"/>`;
-    return s;
-  };
-  return overlay(orbits, `<circle cx="${CX - 110}" cy="${oy + 50}" r="275"/>`, "uclip") +
-    `<path d="M ${CX - 62} ${oy} H ${CX + 62} M ${CX} ${oy - 62} V ${oy + 62}" stroke="${DARK}" stroke-width="14" stroke-linecap="butt"/>`;
+  const oy = CY + 5, a = -0.72, half = 0.42, r = 468;
+  const p = (t) => `${(CX + Math.cos(t) * r).toFixed(1)},${(oy + Math.sin(t) * r).toFixed(1)}`;
+  const wedge = `<path d="M ${CX} ${oy} L ${p(a - half)} A ${r} ${r} 0 0 1 ${p(a + half)} Z"/>`;
+  return overlay(unagencyRings, wedge, "uclip") + unagencyCross(GROUNDS.unagency);
+}
+
+function unagencyB() {
+  return unagencyRings(WHITE, { last: CLAY }) + unagencyCross(GROUNDS.unagency);
 }
 
 
@@ -328,6 +340,6 @@ function unagencyO() {
   return s;
 }
 
-const ARTS = { vesper, tuesday, arc, unagency, tuesdayA, tuesdayB, tuesdayC, vesperO, tuesdayO, arcO, unagencyO };
+const ARTS = { vesper, tuesday, arc, unagency, unagencyB, tuesdayA, tuesdayB, tuesdayC, vesperO, tuesdayO, arcO, unagencyO };
 document.getElementById("art").innerHTML = defs() + ground(GROUNDS[which]) + ARTS[which]() + finish();
 </script></body></html>
