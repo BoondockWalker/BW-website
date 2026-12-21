@@ -28,6 +28,16 @@ Eyebrows (the small mono labels above headlines) are part of the brand's technic
 - Display headlines (page heroes, mastheads, case-study heroes) carry `data-tight` so they keep their designed leading exactly.
 - Before merging any layout or container change, compare every large headline's line count and leading against the previous version at 1512px and 1920px, and fix any that changed.
 
+## Field Notes (blog) art
+
+Post images follow one poster style, generated in code: `scripts/field-notes-art/gen.html` (+ `render.js`). The current set is `vesper`, `tuesday`, `arc` and `unagency`.
+
+- A clean, flat ground with fine even film grain (no mottling, vignettes, glows or blur, which read as dirty).
+- Bold, round-capped strokes (about 18–26px on the 2400px canvas), a few fine echo lines for rhythm (rings, arcs), and **one overlay shape** where the lines change colour.
+- Two variations: **dark overlay** (chalk lines on a saturated ground, an ink shape where lines turn clay) and **light overlay** (ink lines on a light ground, a chalk disc where lines turn clay).
+- Use brand colours only (chalk, clay, ink, charcoal `inkH`, plum, sky, sky300, brass…). Grounds can and should vary from post to post.
+- Each image says something about its post. Keep the subject in the middle ~1300px of the 2400×1050 canvas (cards crop the sides). Export 1600px wide webp, and bump the file version so browsers fetch the new image.
+
 ## House terminology
 
 - The firm is a **bureau**, not an agency.
