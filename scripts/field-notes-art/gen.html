@@ -137,9 +137,10 @@ function arc() {
     s += `<path d="M ${ex + 200} ${base - 50} L ${ex + 255} ${base} L ${ex + 200} ${base + 50}" fill="none" stroke="${col}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>`;
     return s;
   };
-  // the award arc: dotted, leaving the same start and drifting up to a star
-  const st = [CX + 170, CY - 340];
-  const award = `<path d="M ${sx} ${base - 34} C ${sx + 90} ${base - 640}, ${st[0] - 420} ${st[1] - 170}, ${st[0] - 52} ${st[1] + 6}" fill="none" stroke="${WHITE}" stroke-width="11" stroke-dasharray="0.1 30" stroke-linecap="round" opacity="0.55"/>
+  // the award arc: like the original, it leaves the start more steeply than
+  // the story, stays above it, crests late, and drops to a star
+  const g = [[sx + 4, base - 34], [sx + 90, base - 700], [sx + 820, base - 760], [sx + 950, base - 470]], st = [sx + 972, base - 452];
+  const award = `<path d="M ${g[0]} C ${g[1]} ${g[2]} ${g[3]}" fill="none" stroke="${WHITE}" stroke-width="11" stroke-dasharray="0.1 30" stroke-linecap="round" opacity="0.55"/>
     <g transform="translate(${st[0]} ${st[1]})" fill="${WHITE}" opacity="0.55">${[0, 1, 2].map(i => `<rect x="-30" y="-8" width="60" height="16" rx="8" transform="rotate(${i * 60 + 15})"/>`).join("")}</g>`;
   return award + overlay(story, `<circle cx="${ex}" cy="${base}" r="178"/>`, "aclip");
 }
