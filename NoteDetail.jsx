@@ -200,7 +200,16 @@ function NoteDetailPage({ note, themed, marginNotes, drop, related, recirc }) {
   const body = NOTE_BODIES[note.slug] || [{ kind: "p", text: "This note is being filed. Check back soon." }];
   const marginalia = NOTE_MARGINALIAS[note.slug] || [];
   // Browser tab / share title follows the post being read.
-  React.useEffect(() => { document.title = `${note.title} — Field Notes ${note.issue || ""}`.trim(); }, [note.slug]);
+  React.useEffect(() => {
+    document.title = `${note.title} — Field Notes ${note.issue || ""}`.trim();
+    const set = (sel, attr, val) => { const el = document.querySelector(sel); if (el && val) el.setAttribute(attr, val); };
+    const url = `https://boondockwalker.com/note.html?slug=${note.slug}`;
+    set('meta[name="description"]', "content", note.dek);
+    set('meta[property="og:title"]', "content", document.title);
+    set('meta[property="og:description"]', "content", note.dek);
+    set('meta[property="og:url"]', "content", url);
+    set('link[rel="canonical"]', "href", url);
+  }, [note.slug]);
 
   // Reading progress: a thin rust bar that fills as you read the article
   const articleRef = React.useRef(null);
