@@ -40,7 +40,7 @@ function LabVesperFeature() {
             </p>
 
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap", paddingTop: 8 }}>
-              <a href="https://vesper.build/" target="_blank" rel="noopener noreferrer" style={{ background: BW.ink, color: BW.chalk50, padding: "14px 22px", borderRadius: 4, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, textDecoration: "none" }}>Join the waitlist at vesper.build →</a>
+              <a href="vesper.html#notify" style={{ background: BW.ink, color: BW.chalk50, padding: "14px 22px", borderRadius: 4, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, textDecoration: "none" }}>Get notified at launch →</a>
               <a href="note.html?slug=introducing-vesper" style={{ background: "transparent", color: BW.ink, padding: "14px 22px", borderRadius: 4, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, textDecoration: "none", border: `1.5px solid ${BW.ink}` }}>Read the announcement →</a>
             </div>
 
@@ -63,8 +63,7 @@ function LabVesperFeature() {
              Navy radial-gradient ground, twinkling star field + shooting
              stars overlaid via NightSky (shared with VesperTeaser.jsx),
              and the Vesper mark in dark-theme on top. Visually telegraphs
-             what clicking through to vesper.build/the Vesper page looks
-             like. */}
+             what clicking through to the Vesper page looks like. */}
           <div style={{ position: "relative", padding: "clamp(28px, 4vw, 44px) clamp(24px, 4vw, 36px)", display: "flex", flexDirection: "column", gap: 24, alignItems: "center", justifyContent: "center", background: "radial-gradient(ellipse at 60% 0%, #233a52 0%, #1C2B3A 45%, #121c27 100%)", minHeight: isMobile ? 220 : 360, overflow: "hidden" }}>
             <NightSky />
             <div style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", gap: 24, alignItems: "center" }}>

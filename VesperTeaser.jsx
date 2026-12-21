@@ -1,6 +1,85 @@
 /* global React, BW */
 /* Vesper — teaser page on the Boondock Walker site. Announces Vesper and
-   routes all signups to the canonical waitlist at vesper.build. */
+   collects emails for a one-time "Vesper is open" note (§05, #notify).
+   Every Vesper link on the site points here rather than to vesper.build. */
+
+/* ────────────────────────────────────────────────────────────────────
+   ⚠  CONFIG — the launch list's form endpoint (e.g. a Formspree form:
+   https://formspree.io/f/xxxxxxxx). Until it's set, the form opens a
+   ready-to-send email to hello@boondockwalker.com instead, so nobody's
+   sign-up is lost.
+   ──────────────────────────────────────────────────────────────────── */
+const VESPER_NOTIFY_ENDPOINT = "";
+
+function VesperNotifyForm() {
+  const [state, setState] = React.useState("idle"); // idle | submitting | done | mailto | error
+  const [error, setError] = React.useState(null);
+  const isNarrow = useMediaQuery("(max-width: 560px)");
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setError(null);
+    const form = e.target;
+    const email = form.elements.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError("That email doesn't look quite right. Mind checking it?");
+      return;
+    }
+    if (!VESPER_NOTIFY_ENDPOINT) {
+      const subject = encodeURIComponent("Notify me when Vesper opens");
+      const body = encodeURIComponent(`Please add ${email} to the Vesper launch list.`);
+      window.location.href = `mailto:hello@boondockwalker.com?subject=${subject}&body=${body}`;
+      setState("mailto");
+      return;
+    }
+    setState("submitting");
+    try {
+      const res = await fetch(VESPER_NOTIFY_ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      if (res.ok) { setState("done"); form.reset(); }
+      else { setError("Something went wrong on our end. You can also email hello@boondockwalker.com and we'll add you."); setState("error"); }
+    } catch (err) {
+      setError("Couldn't send. Check your connection, or email hello@boondockwalker.com and we'll add you.");
+      setState("error");
+    }
+  }
+
+  const note = { fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(251,247,238,0.6)", fontWeight: 600 };
+
+  if (state === "done" || state === "mailto") {
+    return (
+      <div role="status" style={{ border: `1.5px solid ${BW.brass}`, padding: "22px 26px", maxWidth: 620 }}>
+        <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: "clamp(22px, 2.6vw, 28px)", lineHeight: 1.2, color: BW.chalk50 }}>
+          {state === "done" ? "You're on the list." : "Almost there."}
+        </div>
+        <p style={{ fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.55, margin: "8px 0 0", color: "rgba(251,247,238,0.85)" }}>
+          {state === "done"
+            ? "We'll write once, when Vesper opens. Nothing else in the meantime."
+            : "Your email app should have opened with a note ready to send. Hit send and we'll add you to the list."}
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form action={VESPER_NOTIFY_ENDPOINT || undefined} method="POST" onSubmit={handleSubmit} noValidate style={{ maxWidth: 620 }}>
+      <input type="hidden" name="_subject" value="Vesper launch list" />
+      <input type="hidden" name="list" value="vesper-launch" />
+      {/* Honeypot: bots fill hidden fields, people don't see them. */}
+      <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
+      <label htmlFor="vesper-notify-email" style={{ ...note, display: "block", marginBottom: 10 }}>Your email</label>
+      <div style={{ display: "flex", flexDirection: isNarrow ? "column" : "row", gap: 10 }}>
+        <input id="vesper-notify-email" name="email" type="email" required autoComplete="email" placeholder="you@company.com"
+          style={{ flex: 1, minWidth: 0, background: "rgba(251,247,238,0.08)", border: `1.5px solid rgba(251,247,238,0.45)`, borderRadius: 4, padding: "15px 16px", fontFamily: BW.ffG, fontSize: 16, color: BW.chalk50, outline: "none" }} />
+        <button type="submit" disabled={state === "submitting"}
+          style={{ background: BW.brass, color: BW.ink, border: 0, padding: "16px 26px", borderRadius: 4, fontFamily: BW.ffG, fontSize: 13, letterSpacing: "0.2em", textTransform: "uppercase", fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>
+          {state === "submitting" ? "Adding you…" : "Notify me →"}
+        </button>
+      </div>
+      {error && <p role="alert" style={{ fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.5, color: BW.clay300, margin: "12px 0 0" }}>{error}</p>}
+      <p style={{ ...note, margin: "14px 0 0" }}>One email when Vesper opens. Nothing else.</p>
+    </form>
+  );
+}
 
 function VesperMark({ size = 72, theme = "light" }) {
   // Compact Vesper mark — the gold sparkle inside a circle outline.
@@ -321,6 +400,15 @@ function VesperPage() {
   const isMobile = useMediaQuery("(max-width: 900px)");
   const isNarrow = useMediaQuery("(max-width: 560px)");
 
+  // The sections render after the browser has already tried to follow a link
+  // like vesper.html#notify, so jump to the anchor once they exist.
+  React.useEffect(() => {
+    const id = decodeURIComponent((window.location.hash || "").slice(1));
+    if (!id) return undefined;
+    const t = setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ block: "start" }); }, 120);
+    return () => clearTimeout(t);
+  }, []);
+
   const Foot = () => (
     <footer style={{ background: BW.ink, color: BW.chalk50, fontFamily: BW.ffG, padding: "44px clamp(20px, 5vw, 64px)" }}>
       <div style={{ maxWidth: 1240, margin: VS_ALIGN, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 32, alignItems: "start" }}>
@@ -489,8 +577,8 @@ function VesperPage() {
         </div>
       </section>
 
-      {/* §05 — Early access · Single CTA to vesper.build */}
-      <section style={{ background: BW.plum, color: BW.chalk50, padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
+      {/* §05 — Launch list · the "notify me" form every Vesper link points to */}
+      <section id="notify" style={{ scrollMarginTop: 90, background: BW.plum, color: BW.chalk50, padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(${BW.chalk50} 1px, transparent 1px), linear-gradient(90deg, ${BW.chalk50} 1px, transparent 1px)`, backgroundSize: "60px 60px", opacity: 0.04, pointerEvents: "none" }} />
         <div style={{ maxWidth: 1240, margin: VS_ALIGN, position: "relative" }}>
 
@@ -498,40 +586,19 @@ function VesperPage() {
             Be among the first to <em style={{ color: BW.brass, fontStyle: "italic", fontWeight: 400 }}>use Vesper.</em>
           </Reveal>
           <Reveal kind="rise" delay={260} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2vw, 21px)", lineHeight: 1.55, margin: "0 0 36px", color: "rgba(251,247,238,0.85)", maxWidth: "56ch" }}>
-            The Vesper waitlist is open. Add your email at <strong style={{ color: BW.chalk50, fontWeight: 600 }}>vesper.build</strong> to be in line when access opens for your wave.
+            Vesper isn't open yet. Leave your email and we'll let you know the moment it is. Current and past Boondock Walker clients hear first, then everyone on this list.
           </Reveal>
 
-          <Reveal kind="rise" delay={400} style={{ display: "flex", gap: 14, flexWrap: "wrap", alignItems: "center" }}>
-            <a href="https://vesper.build/" target="_blank" rel="noopener noreferrer" style={{ background: BW.brass, color: BW.ink, padding: "16px 26px", borderRadius: 4, fontFamily: BW.ffG, fontSize: 13, letterSpacing: "0.2em", textTransform: "uppercase", fontWeight: 700, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 10 }}>
-              Join the waitlist at vesper.build →
-            </a>
-            <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(251,247,238,0.6)", fontWeight: 600 }}>
-              Opens in a new tab
-            </span>
+          <Reveal kind="rise" delay={400}>
+            <VesperNotifyForm />
           </Reveal>
         </div>
       </section>
 
-      {/* §06 — Learn more · Vesper site + Field Note recirc */}
+      {/* §06 — Learn more · Field Note recirc */}
       <section style={{ background: BW.chalk, color: BW.ink, padding: "clamp(56px, 8vw, 100px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}` }}>
-        <div style={{ maxWidth: 1100, margin: VS_ALIGN }}>
-          <Reveal kind="rise" delay={120} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.4fr 1fr", gap: isMobile ? 28 : 56, alignItems: "start" }}>
-            <div>
-              {/* Vesper marketing site — vesper.build */}
-              <a href="https://vesper.build/" target="_blank" rel="noopener noreferrer" style={{ display: "block", border: `1.5px solid ${BW.ink}`, padding: "32px clamp(22px, 4vw, 36px) 28px", background: BW.chalk50, textDecoration: "none", color: BW.ink }}>
-                <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 14 }}>The Vesper site · Full product</div>
-                <h3 style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 400, lineHeight: 1.05, letterSpacing: "-0.015em", margin: "0 0 16px", color: BW.inkH }}>
-                  Visit Vesper for the full story.
-                </h3>
-                <p style={{ fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.55, color: BW.ink2, margin: "0 0 20px" }}>
-                  The complete walkthrough of the GUIDE methodology, what's in the deliverable, who Vesper is for, and how to get on the waitlist directly with the product team.
-                </p>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 16, borderTop: `1px solid ${BW.ruleL}`, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(20,16,12,0.6)", fontWeight: 600 }}>
-                  <span>vesper.build</span>
-                  <span style={{ color: BW.ink, fontWeight: 700, borderBottom: `1.5px solid ${BW.ink}`, paddingBottom: 2 }}>Visit the site →</span>
-                </div>
-              </a>
-            </div>
+        <div style={{ maxWidth: 760, margin: VS_ALIGN }}>
+          <Reveal kind="rise" delay={120}>
             <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
               <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.ink2, fontWeight: 700 }}>From the Field Notes</div>
               <a href="note.html?slug=introducing-vesper" style={{ display: "block", padding: "16px 0", borderTop: `1px solid ${BW.ruleL}`, borderBottom: `1px solid ${BW.ruleL}`, textDecoration: "none", color: BW.ink }}>

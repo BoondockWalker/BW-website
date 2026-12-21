@@ -42,7 +42,7 @@ const NOTE_BODIES = {
     { kind: "p", text: "Vesper is a product of Boondock Walker, but Vesper is its own thing. The bureau continues to do the work we have always done — full-scale brand strategy and demand engagements for clients who want a senior team running the whole motion." },
     { kind: "p", text: "Vesper extends that expertise to a market we could never reach with the agency model: the founders and small business owners who need the strategy but cannot justify the engagement. Vesper users who outgrow the platform are natural candidates for a Boondock Walker engagement when they are ready." },
     { kind: "h2", text: "How to get in." },
-    { kind: "p", text: "The Vesper waitlist is open at vesper.build. Add your email there to be in line when access opens for your wave. Current Boondock Walker clients are first; past clients are second; the public list is third." },
+    { kind: "p", text: "Vesper isn't open yet, but you can [leave your email on the Vesper page](vesper.html#notify) to hear the moment it is. Current Boondock Walker clients are first; past clients are second; everyone on the list is third." },
     { kind: "p", text: "When Vesper is ready for you, one short email lands in your inbox. No drip campaign. No countdown. The first time you hear from us about your access, it will be the email that lets you in." },
     { kind: "endnote", text: "Mark is the principal at Boondock Walker. Eighteen months ago he wrote Vesper on the back of a notebook. The notebook is on its third refill, and the name still feels right." },
   ],
@@ -432,7 +432,14 @@ function NoteBlock({ block, idx, drop }) {
       </Reveal>
     );
   }
-  if (block.kind === "p") return <p style={styleCommon}>{block.text}</p>;
+  if (block.kind === "p") {
+    // Inline links written as [label](href) inside a paragraph's text.
+    const parts = String(block.text).split(/(\[[^\]]+\]\([^)]+\))/);
+    return <p style={styleCommon}>{parts.map((t, i) => {
+      const m = t.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+      return m ? <a key={i} href={m[2]} className="bdw-nt-link" style={{ color: BW.ink, textDecoration: "none", borderBottom: `0.75px solid ${BW.ink}` }}>{m[1]}</a> : t;
+    })}</p>;
+  }
   if (block.kind === "h2") return (
     <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontStyle: "normal", fontWeight: 400, fontSize: "clamp(28px, 3vw, 36px)", lineHeight: 1.05, letterSpacing: "-0.02em", margin: "44px 0 18px", color: BW.inkH }}>{block.text}</Reveal>
   );

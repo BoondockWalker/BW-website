@@ -34,7 +34,7 @@ function V3VesperBulletin() {
           </span>
           {!isNarrow && (
             <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(244,236,218,0.6)", fontWeight: 600 }}>
-              Waitlist open
+              Launch list open
             </span>
           )}
         </div>
