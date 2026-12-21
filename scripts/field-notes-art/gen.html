@@ -65,38 +65,42 @@ function vesper() {
   return glow + overlay(rays, `<circle cx="${CX + 70}" cy="${CY - 40}" r="225"/>`, "vclip", DARK, WHITE, CLAY);
 }
 
-/* 02 · Tuesday — the foundation drawn as stacked bands, with one jagged
-   fault running down through all of them; the right side has dropped, the
-   way a cracked foundation settles. A chalk disc over the fault turns the
-   lines clay. */
+/* 02 · Tuesday — a brick wall with an obvious crack. A few big, bold
+   bricks; the crack steps down the mortar joints (the way real walls
+   crack) and the right side has pulled away and dropped, leaving a solid
+   jagged opening. A chalk disc over the crack turns everything clay. */
 function tuesday() {
-  const lines = 13, gapY = 30, top = CY - 200, x0 = CX - 560, x1 = CX + 560;
-  const gap = 58, drop = 66;
-  // fault profile: x offset from centre at each fraction of the stack height
-  const prof = [[0, 30], [0.22, -40], [0.45, 36], [0.68, -30], [0.86, 24], [1, -10]];
-  const H = (lines - 1) * gapY;
-  const fx = (y) => { const t = (y - top) / H;
-    for (let i = 1; i < prof.length; i++) if (t <= prof[i][0]) {
-      const [t0, a0] = prof[i - 1], [t1, a1] = prof[i]; return CX + a0 + (a1 - a0) * ((t - t0) / (t1 - t0)); }
-    return CX + prof[prof.length - 1][1]; };
-  const draw = (col) => {
+  const bw = 250, bh = 112, rows = 4, wallW = 1200, x0 = CX - wallW / 2, top = CY - (rows * bh) / 2 - 20;
+  const dx = 62, dy = 24;
+  const crackX = [CX + 190, CX + 65, CX - 60, CX - 185]; // steps down-left along the mortar joints
+  const wall = (col) => {
     let s = "";
-    for (let i = 0; i < lines; i++) {
-      const y = top + i * gapY, edge = i === 0 || i === lines - 1;
-      const sw = edge ? 14 : 11, cut = fx(y);
-      // lines run out to just inside the slab's rounded ends
-      const t = (y - (top + H / 2)) / (H / 2), bulge = 150 * Math.sqrt(Math.max(0, 1 - t * t));
-      const xa = edge ? x0 + 34 : x0 + 34 - bulge + 30, xb = edge ? x1 - 34 : x1 - 34 + bulge - 30;
-      s += `<line x1="${xa}" y1="${y}" x2="${cut - gap / 2}" y2="${y}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round"/>`;
-      s += `<line x1="${cut + gap / 2}" y1="${y + drop}" x2="${xb}" y2="${y + drop}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round"/>`;
+    for (let r = 0; r < rows; r++) {
+      const off = r % 2 ? bw / 2 : 0, y = top + r * bh, cx = crackX[r];
+      for (let c = -1; c <= Math.ceil(wallW / bw) + 1; c++) {
+        let xa = Math.max(x0 + c * bw - off, x0), xb = Math.min(x0 + c * bw - off + bw, x0 + wallW);
+        if (xb - xa < 30) continue;
+        const pieces = (xa < cx && xb > cx) ? [[xa, cx], [cx, xb]] : [[xa, xb]];
+        for (const [pa, pb] of pieces) {
+          const right = pa >= cx - 1, ox = right ? dx : 0, oy = right ? dy : 0;
+          if (pb - pa < 70) continue;
+          s += `<rect x="${pa + 9 + ox}" y="${y + 9 + oy}" width="${pb - pa - 18}" height="${bh - 18}" rx="12" fill="none" stroke="${col}" stroke-width="13"/>`;
+        }
+      }
     }
-    // the slab's rounded ends
-    s += `<path d="M ${x0 + 34} ${top} A 150 ${H / 2} 0 0 0 ${x0 + 34} ${top + H}" fill="none" stroke="${col}" stroke-width="14"/>`;
-    s += `<path d="M ${x1 - 34} ${top + drop} A 150 ${H / 2} 0 0 1 ${x1 - 34} ${top + H + drop}" fill="none" stroke="${col}" stroke-width="14"/>`;
+    // the opening: stair-step crack edge, and the same edge shifted with the wall
+    const edge = [];
+    for (let r = 0; r < rows; r++) {
+      const y = top + r * bh;
+      edge.push([crackX[r], y], [crackX[r], y + bh]);
+      if (r < rows - 1) edge.push([crackX[r + 1], y + bh]);
+    }
+    const far = edge.map(([x, y]) => [x + dx, y + dy]).reverse();
+    s += `<polygon points="${edge.concat(far).map(p => p.join(",")).join(" ")}" fill="${col}"/>`;
     return s;
   };
-  const glow = `<ellipse cx="${CX}" cy="${top + H + drop + 110}" rx="600" ry="24" fill="${DARK}" opacity="0.14" filter="url(#soft)"/>`;
-  return glow + overlay(draw, `<circle cx="${CX}" cy="${top + H / 2 + drop / 2}" r="235"/>`, "tclip", DARK, WHITE, CLAY);
+  const glow = `<ellipse cx="${CX}" cy="${top + rows * bh + 120}" rx="580" ry="24" fill="${DARK}" opacity="0.14" filter="url(#soft)"/>`;
+  return glow + overlay(wall, `<circle cx="${CX + 30}" cy="${top + (rows * bh) / 2 + 10}" r="245"/>`, "tclip", DARK, WHITE, CLAY);
 }
 
 /* 03 · The arc that closes — a fan of echoed arcs from one start point; the closing arc lands in a dark pill and turns clay; a faint award star drifts off. */
