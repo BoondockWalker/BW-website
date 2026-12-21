@@ -4,12 +4,14 @@
    Every Vesper link on the site points here rather than to vesper.build. */
 
 /* ────────────────────────────────────────────────────────────────────
-   ⚠  CONFIG — the launch list's form endpoint (e.g. a Formspree form:
-   https://formspree.io/f/xxxxxxxx). Until it's set, the form opens a
-   ready-to-send email to hello@boondockwalker.com instead, so nobody's
-   sign-up is lost.
+   ⚠  CONFIG — the launch list goes to a HubSpot form in the Boondock
+   Walker portal. Create the form in HubSpot (Marketing → Forms, one
+   Email field), then paste its form ID (a GUID such as
+   1a2b3c4d-…) below. Until it's set, the form opens a ready-to-send
+   email to hello@boondockwalker.com instead, so nobody's sign-up is lost.
    ──────────────────────────────────────────────────────────────────── */
-const VESPER_NOTIFY_ENDPOINT = "";
+const HUBSPOT_PORTAL_ID = "48298464";
+const HUBSPOT_VESPER_FORM_ID = "";
 
 function VesperNotifyForm() {
   const [state, setState] = React.useState("idle"); // idle | submitting | done | mailto | error
@@ -21,11 +23,12 @@ function VesperNotifyForm() {
     setError(null);
     const form = e.target;
     const email = form.elements.email.value.trim();
+    if (form.elements._gotcha.value) { setState("done"); return; } // bot: pretend it worked, send nothing
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setError("That email doesn't look quite right. Mind checking it?");
       return;
     }
-    if (!VESPER_NOTIFY_ENDPOINT) {
+    if (!HUBSPOT_VESPER_FORM_ID) {
       const subject = encodeURIComponent("Notify me when Vesper opens");
       const body = encodeURIComponent(`Please add ${email} to the Vesper launch list.`);
       window.location.href = `mailto:hello@boondockwalker.com?subject=${subject}&body=${body}`;
@@ -34,7 +37,15 @@ function VesperNotifyForm() {
     }
     setState("submitting");
     try {
-      const res = await fetch(VESPER_NOTIFY_ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      // HubSpot Forms submission API (no key needed; the form ID is public).
+      const res = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_VESPER_FORM_ID}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          fields: [{ objectTypeId: "0-1", name: "email", value: email }],
+          context: { pageUri: window.location.href, pageName: document.title },
+        }),
+      });
       if (res.ok) { setState("done"); form.reset(); }
       else { setError("Something went wrong on our end. You can also email hello@boondockwalker.com and we'll add you."); setState("error"); }
     } catch (err) {
@@ -61,9 +72,7 @@ function VesperNotifyForm() {
   }
 
   return (
-    <form action={VESPER_NOTIFY_ENDPOINT || undefined} method="POST" onSubmit={handleSubmit} noValidate style={{ maxWidth: 620 }}>
-      <input type="hidden" name="_subject" value="Vesper launch list" />
-      <input type="hidden" name="list" value="vesper-launch" />
+    <form onSubmit={handleSubmit} noValidate style={{ maxWidth: 620 }}>
       {/* Honeypot: bots fill hidden fields, people don't see them. */}
       <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
       <label htmlFor="vesper-notify-email" style={{ ...note, display: "block", marginBottom: 10 }}>Your email</label>
