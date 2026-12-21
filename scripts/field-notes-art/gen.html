@@ -142,26 +142,25 @@ function arc() {
   return award + overlay(story, `<circle cx="${ex - 25}" cy="${ey - 45}" r="190"/>`, "aclip");
 }
 
-/* 04 · The unagency — three bold dashed orbits around a marked core, each
-   with a body on its track and fine echo rings inside. An ink disc set off
-   the centre turns the lines clay. Dark variation. */
+/* 04 · The unagency — seven bold dashed orbits, one for each year, around a
+   marked core, with a body out on the seventh. An ink disc set off the
+   centre turns the lines clay. Dark variation. */
 function unagency() {
-  const oy = CY + 10;
+  const oy = CY + 5, R0 = 118, gap = 54, dash = 34;
   const orbits = (col) => {
     let s = "";
-    [[170, 22], [300, 26], [430, 30]].forEach(([r, n]) => {
-      const per = 2 * Math.PI * r / n;
-      s += `<circle cx="${CX}" cy="${oy}" r="${r}" fill="none" stroke="${col}" stroke-width="20" stroke-linecap="round" stroke-dasharray="${per * 0.45} ${per * 0.55}" transform="rotate(-84 ${CX} ${oy})"/>`;
-      for (let e = 1; e <= 3; e++) s += `<circle cx="${CX}" cy="${oy}" r="${r - 18 - e * 9}" fill="none" stroke="${col}" stroke-width="3" opacity="${1 - e * 0.25}"/>`;
-    });
-    [[430, -0.95, 40], [300, 3.75, 34], [170, 1.2, 30]].forEach(([r, a, rad]) => {
-      s += `<circle cx="${CX + Math.cos(a) * r}" cy="${oy + Math.sin(a) * r}" r="${rad}" fill="${col}"/>`;
-    });
-    s += `<circle cx="${CX}" cy="${oy}" r="70" fill="${col}"/>`;
+    for (let i = 0; i < 7; i++) {
+      const r = R0 + i * gap, n = Math.max(8, Math.round(2 * Math.PI * r / (dash * 2.1))), per = 2 * Math.PI * r / n;
+      s += `<circle cx="${CX}" cy="${oy}" r="${r}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${per * 0.42} ${per * 0.58}" transform="rotate(${-90 + i * 9} ${CX} ${oy})"/>`;
+    }
+    // year seven: a body out on the last orbit, heading on
+    const rOut = R0 + 6 * gap, a = -0.72;
+    s += `<circle cx="${CX + Math.cos(a) * rOut}" cy="${oy + Math.sin(a) * rOut}" r="40" fill="${col}"/>`;
+    s += `<circle cx="${CX}" cy="${oy}" r="62" fill="${col}"/>`;
     return s;
   };
-  return overlay(orbits, `<circle cx="${CX - 95}" cy="${oy + 40}" r="250"/>`, "uclip") +
-    `<path d="M ${CX - 70} ${oy} H ${CX + 70} M ${CX} ${oy - 70} V ${oy + 70}" stroke="${DARK}" stroke-width="16" stroke-linecap="butt"/>`;
+  return overlay(orbits, `<circle cx="${CX - 110}" cy="${oy + 50}" r="275"/>`, "uclip") +
+    `<path d="M ${CX - 62} ${oy} H ${CX + 62} M ${CX} ${oy - 62} V ${oy + 62}" stroke="${DARK}" stroke-width="14" stroke-linecap="butt"/>`;
 }
 
 
