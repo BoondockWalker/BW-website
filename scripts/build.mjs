@@ -115,4 +115,26 @@ for (const page of fs.readdirSync(ROOT).filter((f) => f.endsWith(".html"))) {
   fs.writeFileSync(path.join(OUT, page), html);
 }
 
+// Staging: if this build isn't for the live domain (per CNAME), put a plain
+// noindex tag in every page that doesn't already have a robots tag. The
+// pages' inline hostname check covers the same case before the build runs.
+const LIVE = /^(www\.)?boondockwalker\.com$/;
+const host = fs.existsSync(path.join(ROOT, "CNAME")) ? fs.readFileSync(path.join(ROOT, "CNAME"), "utf8").trim() : "";
+let noindexed = 0;
+if (!LIVE.test(host)) {
+  const walk = (dir) => {
+    for (const name of fs.readdirSync(dir)) {
+      const f = path.join(dir, name);
+      if (fs.statSync(f).isDirectory()) { walk(f); continue; }
+      if (!name.endsWith(".html")) continue;
+      const html = fs.readFileSync(f, "utf8");
+      if (/<meta name="robots"/.test(html)) continue;
+      fs.writeFileSync(f, html.replace(/<head>/i, '<head>\n<meta name="robots" content="noindex">'));
+      noindexed++;
+    }
+  };
+  walk(OUT);
+  console.log(`Not the live domain (CNAME: ${host || "none"}): added noindex to ${noindexed} pages`);
+}
+
 console.log(`Built ${pages} pages: ${externals} shared scripts and ${inlines} page scripts compiled -> _site/`);
