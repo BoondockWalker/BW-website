@@ -139,7 +139,7 @@ function arc() {
   };
   // the award arc: like the original, it leaves the start more steeply than
   // the story, stays above it, crests late, and drops to a star
-  const g = [[sx + 6, base - 34], [sx + 210, base - 560], [sx + 760, base - 640], [sx + 950, base - 430]], st = [sx + 972, base - 414];
+  const g = [[sx + 6, base - 34], [sx + 210, base - 560], [ex - 160, base - 640], [ex - 22, base - 430]], st = [ex, base - 414];  // star sits straight above the landing
   const award = `<path d="M ${g[0]} C ${g[1]} ${g[2]} ${g[3]}" fill="none" stroke="${WHITE}" stroke-width="11" stroke-dasharray="0.1 30" stroke-linecap="round" opacity="0.55"/>
     <g transform="translate(${st[0]} ${st[1]})" fill="${WHITE}" opacity="0.55">${[0, 1, 2].map(i => `<rect x="-30" y="-8" width="60" height="16" rx="8" transform="rotate(${i * 60 + 15})"/>`).join("")}</g>`;
   return award + overlay(story, `<circle cx="${ex}" cy="${base}" r="178"/>`, "aclip");
