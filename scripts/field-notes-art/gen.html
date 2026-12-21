@@ -64,7 +64,7 @@ function vesper() {
    crack) and the right side has pulled away and dropped. A band of chalk
    light fills the crack and tapers past the wall; the broken brick ends
    turn clay where they cross it. Chalk lines on charcoal (inkH). */
-function tuesday() {
+function tuesday(fill = WHITE, accent = CLAY) {
   const bw = 250, bh = 112, rows = 4, wallW = 1200, x0 = CX - wallW / 2, top = CY - (rows * bh) / 2 - 20;
   const dx = 62, dy = 24;
   const crackX = [CX + 190, CX + 65, CX - 60, CX - 185]; // steps down-left along the mortar joints
@@ -112,7 +112,7 @@ function tuesday() {
   }
   const topTip = [(ends[0][0] + ends[0][1]) / 2 + 40, top - tip], botTip = [(ends[rows - 1][0] + ends[rows - 1][1]) / 2 - 40, bottom + dy + tip];
   const fissure = `<polygon points="${[topTip, ...left, botTip, ...right.reverse()].map(p => p.join(",")).join(" ")}"/>`;
-  return overlay(wall, fissure, "tclip", WHITE, WHITE, CLAY);
+  return overlay(wall, fissure, "tclip", WHITE, fill, accent);
 }
 
 /* 03 · The arc that closes — one bold story arc moving through its beats,
@@ -343,6 +343,16 @@ function unagencyO() {
   return s;
 }
 
-const ARTS = { vesper, tuesday, arc, unagency, unagencyB, tuesdayA, tuesdayB, tuesdayC, vesperO, tuesdayO, arcO, unagencyO };
+// Colour studies for the crack on the brick wall: [fill, line colour inside it].
+const TUESDAY_FILLS = {
+  tv1: ["#F4ECDA", "#C44A2A"],  // chalk, clay ends (current)
+  tv2: ["#C44A2A", "#14100C"],  // clay, ink ends
+  tv3: ["#C8962B", "#14100C"],  // brass, ink ends
+  tv4: ["#8FBFCE", "#14100C"],  // sky300, ink ends
+  tv5: ["#14100C", "#C44A2A"],  // ink void, clay ends
+  tv6: ["#E8896A", "#14100C"],  // clay300, ink ends
+};
+for (const [k, [f, a]] of Object.entries(TUESDAY_FILLS)) { GROUNDS[k] = GROUNDS.tuesday; window[k] = () => tuesday(f, a); }
+const ARTS = { ...Object.fromEntries(Object.keys(TUESDAY_FILLS).map(k => [k, window[k]])), vesper, tuesday, arc, unagency, unagencyB, tuesdayA, tuesdayB, tuesdayC, vesperO, tuesdayO, arcO, unagencyO };
 document.getElementById("art").innerHTML = defs() + ground(GROUNDS[which]) + ARTS[which]() + finish();
 </script></body></html>
