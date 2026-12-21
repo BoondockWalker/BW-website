@@ -80,6 +80,7 @@ function NoteArt({ kind, color, caption, label }) {
 function V3FieldNotes() {
   const isMobile = useMediaQuery("(max-width: 900px)");
   const isNarrow = useMediaQuery("(max-width: 560px)");
+  const isMid = useMediaQuery("(max-width: 1240px)");
 
   const tagColorFor = (tagKey) => {
     const t = (FN_TAGS || []).find(x => x.key === tagKey);
@@ -104,7 +105,9 @@ function V3FieldNotes() {
 
   const all = (FN_NOTES || []).map(toPost);
   const featured = all[0];
-  const notes = all.slice(1, 3);
+  // The notes after the featured one, as many as fit beside it: five rows on
+  // most screens, four on narrower laptops where the rows wrap taller.
+  const notes = all.slice(1, 1 + (isMobile ? 5 : isMid ? 4 : 5));
   if (!featured) return null;
 
   return (
@@ -164,7 +167,7 @@ function V3FieldNotes() {
                   )}
                 </div>
                 <div>
-                  <div style={{ display: "flex", gap: 10, fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(20,16,12,0.55)", fontWeight: 600, marginBottom: 6 }}>
+                  <div style={{ display: "flex", flexWrap: "wrap", columnGap: 10, rowGap: 2, whiteSpace: "nowrap", fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(20,16,12,0.55)", fontWeight: 600, marginBottom: 6 }}>
                     <span style={{ color: n.color }}>{n.issue}</span><span>·</span><span>{n.date}</span><span>·</span><span style={{ color: n.color }}>{n.tag}</span>
                   </div>
                   <h4 style={{ fontFamily: BW.ffD, fontSize: 21, fontWeight: 400, letterSpacing: "-0.018em", lineHeight: 1.18, margin: 0, color: BW.inkH, fontStyle: "italic" }}>{n.title}</h4>
