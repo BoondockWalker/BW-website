@@ -61,10 +61,10 @@ function vesper() {
 
 /* 02 · Tuesday — a brick wall with an obvious crack. A few big, bold
    bricks; the crack steps down the mortar joints (the way real walls
-   crack) and the right side has pulled away and dropped. A band of chalk
-   light fills the crack and tapers past the wall; the broken brick ends
-   turn clay where they cross it. Chalk lines on charcoal (inkH). */
-function tuesday(fill = WHITE, accent = CLAY) {
+   crack) and the right side has pulled away and dropped. A brass band
+   fills the crack and tapers past the wall; the broken brick ends turn ink
+   where they cross it. Chalk lines on charcoal (inkH). */
+function tuesday(fill = "#C8962B", accent = DARK) {  // brass crack, ink brick ends
   const bw = 250, bh = 112, rows = 4, wallW = 1200, x0 = CX - wallW / 2, top = CY - (rows * bh) / 2 - 20;
   const dx = 62, dy = 24;
   const crackX = [CX + 190, CX + 65, CX - 60, CX - 185]; // steps down-left along the mortar joints
@@ -345,9 +345,9 @@ function unagencyO() {
 
 // Colour studies for the crack on the brick wall: [fill, line colour inside it].
 const TUESDAY_FILLS = {
-  tv1: ["#F4ECDA", "#C44A2A"],  // chalk, clay ends (current)
+  tv1: ["#F4ECDA", "#C44A2A"],  // chalk, clay ends
   tv2: ["#C44A2A", "#14100C"],  // clay, ink ends
-  tv3: ["#C8962B", "#14100C"],  // brass, ink ends
+  tv3: ["#C8962B", "#14100C"],  // brass, ink ends (chosen)
   tv4: ["#8FBFCE", "#14100C"],  // sky300, ink ends
   tv5: ["#14100C", "#C44A2A"],  // ink void, clay ends
   tv6: ["#E8896A", "#14100C"],  // clay300, ink ends
