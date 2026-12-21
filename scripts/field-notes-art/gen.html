@@ -144,7 +144,10 @@ function arc() {
   const g = [[sx + 6, base - 34], [sx + 210, base - 560], [ex - 160, base - 640], [ex - 22, base - 430]], st = [ex, base - 414];  // star sits straight above the landing
   const award = `<path d="M ${g[0]} C ${g[1]} ${g[2]} ${g[3]}" fill="none" stroke="${WHITE}" stroke-width="11" stroke-dasharray="0.1 30" stroke-linecap="round" opacity="0.55"/>
     <g transform="translate(${st[0]} ${st[1]})" fill="${WHITE}" opacity="0.55">${[0, 1, 2].map(i => `<rect x="-30" y="-8" width="60" height="16" rx="8" transform="rotate(${i * 60 + 15})"/>`).join("")}</g>`;
-  return award + overlay(story, `<circle cx="${ex}" cy="${base}" r="178"/>`, "aclip");
+  // Scale to 78% and centre on the drawing's outline (x 590–1806 from the start
+  // dot to the arrow tip, y 194–903 from the award arc's crest to the disc), so
+  // it fits the bulletin cards' crop even where a card is nearly square.
+  return `<g transform="translate(${CX} ${CY}) scale(0.78) translate(-1198 -548)">${award + overlay(story, `<circle cx="${ex}" cy="${base}" r="178"/>`, "aclip")}</g>`;
 }
 
 /* 04 · The unagency — seven dashed orbits, one for each year, getting
@@ -173,7 +176,9 @@ function unagency() {
   const oy = CY + 5, a = -0.72, half = 0.42, r = 492;
   const p = (t) => `${(CX + Math.cos(t) * r).toFixed(1)},${(oy + Math.sin(t) * r).toFixed(1)}`;
   const wedge = `<path d="M ${CX} ${oy} L ${p(a - half)} A ${r} ${r} 0 0 1 ${p(a + half)} Z"/>`;
-  return overlay(unagencyRings, wedge, "uclip") + unagencyCross(GROUNDS.unagency);
+  // Scale to 85% and centre on the outline (x 747–1670 incl. the wedge,
+  // y 77–983), so the outer orbit clears the cards' top and bottom edges.
+  return `<g transform="translate(${CX} ${CY}) scale(0.85) translate(-1208 -530)">${overlay(unagencyRings, wedge, "uclip") + unagencyCross(GROUNDS.unagency)}</g>`;
 }
 
 function unagencyB() {
