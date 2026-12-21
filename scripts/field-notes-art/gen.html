@@ -165,7 +165,7 @@ function unagencyRings(col, opts = {}) {
 const unagencyCross = (col) => `<path d="M ${CX - 56} ${CY + 5} H ${CX + 56} M ${CX} ${CY + 5 - 56} V ${CY + 5 + 56}" stroke="${col}" stroke-width="12"/>`;
 
 function unagency() {
-  const oy = CY + 5, a = -0.72, half = 0.42, r = 468;
+  const oy = CY + 5, a = -0.72, half = 0.42, r = 492;
   const p = (t) => `${(CX + Math.cos(t) * r).toFixed(1)},${(oy + Math.sin(t) * r).toFixed(1)}`;
   const wedge = `<path d="M ${CX} ${oy} L ${p(a - half)} A ${r} ${r} 0 0 1 ${p(a + half)} Z"/>`;
   return overlay(unagencyRings, wedge, "uclip") + unagencyCross(GROUNDS.unagency);
