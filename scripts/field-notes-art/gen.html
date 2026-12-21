@@ -62,9 +62,9 @@ function vesper() {
 /* 02 · Tuesday — a brick wall with an obvious crack. A few big, bold
    bricks; the crack steps down the mortar joints (the way real walls
    crack) and the right side has pulled away and dropped. A brass band
-   fills the crack and tapers past the wall; the broken brick ends turn ink
-   where they cross it. Chalk lines on charcoal (inkH). */
-function tuesday(fill = "#C8962B", accent = DARK) {  // brass crack, ink brick ends
+   fills the crack and tapers past the wall; the broken brick ends are
+   reversed out of it in the ground colour. Chalk lines on charcoal (inkH). */
+function tuesday(fill = "#C8962B", accent = "#3F3934") {  // brass crack; brick ends reversed out in the charcoal ground
   const bw = 250, bh = 112, rows = 4, wallW = 1200, x0 = CX - wallW / 2, top = CY - (rows * bh) / 2 - 20;
   const dx = 62, dy = 24;
   const crackX = [CX + 190, CX + 65, CX - 60, CX - 185]; // steps down-left along the mortar joints
@@ -79,7 +79,7 @@ function tuesday(fill = "#C8962B", accent = DARK) {  // brass crack, ink brick e
         for (const [pa, pb] of pieces) {
           const right = pa >= cx - 1, ox = right ? dx : 0, oy = right ? dy : 0;
           if (pb - pa < 70) continue;
-          s += `<rect x="${pa + 9 + ox}" y="${y + 9 + oy}" width="${pb - pa - 18}" height="${bh - 18}" rx="12" fill="none" stroke="${col}" stroke-width="13"/>`;
+          s += `<rect x="${pa + 9 + ox}" y="${y + 9 + oy}" width="${pb - pa - 18}" height="${bh - 18}" rx="12" fill="none" stroke="${col}" stroke-width="10"/>`;
         }
       }
     }
