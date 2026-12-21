@@ -14,7 +14,7 @@ const W = 2400, H = 1050, CX = 1200, CY = 525;
 const WHITE = "#F4ECDA", CLAY = "#C44A2A", DARK = "#14100C";
 const params = new URLSearchParams(location.search);
 const which = params.get("art");
-const GROUNDS = { vesper: "#8FBFCE", tuesday: "#C44A2A", arc: "#5E2638", unagency: "#3F6976" };  // sky300, clay, plum, sky
+const GROUNDS = { vesper: "#8FBFCE", tuesday: "#C8962B", arc: "#5E2638", unagency: "#3F6976" };  // sky300, brass, plum, sky
 
 // Film grain + paper mottling, glow, and a soft vignette — shared by every piece.
 function defs(id) {
@@ -65,27 +65,24 @@ function vesper() {
   return glow + overlay(rays, `<circle cx="${CX + 70}" cy="${CY - 40}" r="225"/>`, "vclip", DARK, WHITE, CLAY);
 }
 
-/* 02 · Tuesday — a wall of bold brick courses, extruded back in echoes; a dark fracture band where the bricks turn clay and slip. */
+/* 02 · Tuesday — one bold brick, echoed back into depth. Partway through
+   the run the echoes slip down out of line (the Tuesday the foundation
+   gives); a dark disc over the break turns the lines clay. */
 function tuesday() {
-  const bw = 130, bh = 60, rows = 6, x0 = CX - 540, y0 = CY - (rows * bh) / 2;
-  const wall = (col, shift = 0, op = 1, sw = 9) => {
+  const w = 600, h = 250, n = 16, brk = 9;
+  const brick = (col) => {
     let s = "";
-    for (let r = 0; r < rows; r++) {
-      const off = (r % 2) * (bw / 2);
-      for (let c = -1; c < 10; c++) {
-        const x = x0 + c * bw + off, y = y0 + r * bh;
-        if (x + bw < x0 - 4 || x > x0 + 1080) continue;
-        const slip = x > CX + 10 ? shift * (r + 1) * 0.6 : 0;
-        s += `<rect x="${Math.max(x, x0)}" y="${y + slip}" width="${Math.min(x + bw, x0 + 1080) - Math.max(x, x0) - 10}" height="${bh - 10}" rx="7" fill="none" stroke="${col}" stroke-width="${sw}" opacity="${op}"/>`;
-      }
+    for (let k = n - 1; k >= 0; k--) {
+      const slip = k >= brk ? 1 : 0;
+      const x = CX - 600 + k * 42 + slip * 40;
+      const y = CY - 250 + k * 12 + slip * 120;
+      const op = col === CLAY || k === 0 ? 1 : Math.max(0.45, 1 - k * 0.035);
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="56" fill="none" stroke="${col}" stroke-width="${k === 0 ? 14 : 8}" opacity="${op}"/>`;
     }
     return s;
   };
-  let echo = "";
-  for (let k = 7; k >= 1; k--) echo += `<g transform="translate(${-k * 14} ${-k * 12})">${wall(WHITE, 0, 0.11 * (8 - k) * 0.5, 3)}</g>`;
-  const band = `<rect x="${CX - 70}" y="${y0 - 70}" width="140" height="${rows * bh + 150}" rx="10"/>`;
-  const glow = `<ellipse cx="${CX}" cy="${y0 + rows * bh + 70}" rx="520" ry="24" fill="${WHITE}" opacity="0.12" filter="url(#soft)"/>`;
-  return glow + echo + overlay((col) => wall(col, 14), band, "tclip");
+  const glow = `<ellipse cx="${CX + 20}" cy="${CY + 400}" rx="520" ry="26" fill="${DARK}" opacity="0.14" filter="url(#soft)"/>`;
+  return glow + overlay(brick, `<circle cx="${CX + 230}" cy="${CY - 10}" r="260"/>`, "tclip", DARK, WHITE, CLAY);
 }
 
 /* 03 · The arc that closes — a fan of echoed arcs from one start point; the closing arc lands in a dark pill and turns clay; a faint award star drifts off. */
