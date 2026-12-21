@@ -32,7 +32,7 @@ Eyebrows (the small mono labels above headlines) are part of the brand's technic
 
 Post images follow one house style, generated in code: `scripts/field-notes-art/gen.html` (+ `render.js`).
 
-- A textured ground (fine film grain, faint paper mottling), bold forms repeated in rhythm (echoed outlines, dot rows, fans of lines), and one overlay shape where the lines change colour.
+- A clean, flat ground with fine even film grain (no mottling, vignettes, glows or blur, which read as dirty), bold forms repeated in rhythm (echoed outlines, dot rows, fans of lines), and one overlay shape where the lines change colour.
 - Two variations: **dark overlay** (chalk lines on a saturated ground, an ink shape where lines turn clay) and **light overlay** (ink lines on a light ground, a chalk disc where lines turn clay).
 - Use brand colours only (chalk, clay, ink, plum, forest, sky, sky300, brass…). Grounds can and should vary from post to post.
 - Each image says something about its post. Keep the subject in the middle ~1300px of the 2400×1050 canvas (cards crop the sides). Export 1600px wide webp.
