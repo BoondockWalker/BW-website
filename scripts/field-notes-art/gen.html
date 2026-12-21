@@ -222,6 +222,14 @@ const BRASS = "#C8962B";
 const OG = { vesperO: "#1B2B3A", tuesdayO: "#28282A", arcO: "#5F2639", unagencyO: "#1F353C" };
 Object.assign(GROUNDS, OG);
 
+// A flat focus shape behind the drawing: the ground nudged a few percent toward chalk.
+const FOCUS = { vesperO: 0.075, tuesdayO: 0.06, arcO: 0.07, unagencyO: 0.07 };
+function tint(hex, a) {
+  const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), w = [0xF4, 0xEC, 0xDA];
+  return "#" + c.map((v, i) => Math.round(v + (w[i] - v) * a).toString(16).padStart(2, "0")).join("");
+}
+const focus = (k) => tint(OG[k], FOCUS[k]);
+
 // Smooth path through points (Catmull-Rom -> cubic Bezier).
 function smooth(pts) {
   let d = `M${pts[0][0]} ${pts[0][1]}`;
@@ -233,7 +241,7 @@ function smooth(pts) {
 }
 
 function vesperO() {
-  const SW = 7, c = BRASS; let s = "";
+  const SW = 7, c = BRASS; let s = `<circle cx="${CX}" cy="${CY}" r="315" fill="${focus("vesperO")}"/>`;
   for (let a = 0; a < 360; a += 30) {
     const card = a % 90 === 0, r0 = 50, r1 = card ? 216 : 220, t = a * Math.PI / 180;
     s += `<line x1="${CX + r0 * Math.cos(t)}" y1="${CY + r0 * Math.sin(t)}" x2="${CX + r1 * Math.cos(t)}" y2="${CY + r1 * Math.sin(t)}" stroke="${c}" stroke-width="${SW}" stroke-linecap="round"/>`;
@@ -243,7 +251,7 @@ function vesperO() {
 }
 
 function tuesdayO() {
-  const G = "#7A7670", SW = 7, ox = 652, oy = 330; let s = "";
+  const G = "#7A7670", SW = 7, ox = 652, oy = 330; let s = `<circle cx="1214" cy="${CY}" r="300" fill="${focus("tuesdayO")}"/>`;
   const L = (x1, y1, x2, y2) => `<line x1="${x1 + ox}" y1="${y1 + oy}" x2="${x2 + ox}" y2="${y2 + oy}" stroke="${G}" stroke-width="${SW}" stroke-linecap="square"/>`;
   const wall = (ys, xs0, xs1, colsA, colsB) => {
     ys.forEach((y, i) => { s += L(xs0[i], y, xs1[i], y); });
@@ -258,29 +266,34 @@ function tuesdayO() {
 }
 
 function arcO() {
-  const c = BRASS, SW = 7; let s = "";
+  const c = BRASS, SW = 7;
   const pts = [[300, 759], [673, 529], [1043, 429], [1412, 459], [1746, 598], [1978, 759]];
-  // dotted baseline and the dashed "award" ghost arc
-  s += `<line x1="140" y1="759" x2="2256" y2="759" stroke="#B07A8A" stroke-width="4" stroke-dasharray="1 16" stroke-linecap="round" opacity="0.55"/>`;
-  s += `<path d="${smooth([[306, 742], [711, 345], [1228, 166], [1621, 300]])}" fill="none" stroke="#C48FA0" stroke-width="5" stroke-dasharray="16 14" stroke-linecap="round" opacity="0.8"/>`;
+  // a dome rising from the baseline under the arc: the stretch the story covers
+  let s = `<path d="M300 759 A839 540 0 0 1 1978 759 Z" fill="${focus("arcO")}"/>`;
+  // knock the lines out inside each waypoint ring, so the rings read as hollow on any ground
+  const holes = [[300, 759, 25], ...pts.slice(1, 5).map(([x, y]) => [x, y, 36]), [1978, 759, 62]];
+  s += `<mask id="arcHoles" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${holes.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#000"/>`).join("")}</mask>`;
+  // ghost arc: one cubic fitted to the original drawing
+  let lines = `<line x1="140" y1="759" x2="2256" y2="759" stroke="#B07A8A" stroke-width="4" stroke-dasharray="1 16" stroke-linecap="round" opacity="0.55"/>`;
+  lines += `<path d="M306 742 C572 403 1118 -60 1596 282" fill="none" stroke="#C48FA0" stroke-width="5" stroke-dasharray="16 14" stroke-linecap="round" opacity="0.8"/>`;
+  lines += `<path d="${smooth(pts)}" fill="none" stroke="${c}" stroke-width="${SW}" stroke-linecap="round"/>`;
+  lines += `<line x1="2040" y1="759" x2="2214" y2="759" stroke="${c}" stroke-width="${SW}" stroke-linecap="round"/>`;
+  s += `<g mask="url(#arcHoles)">${lines}</g>`;
   // award star (six soft petals)
   let star = ""; for (let k = 0; k < 6; k++) star += `<ellipse cx="0" cy="-20" rx="11" ry="22" transform="rotate(${k * 60})"/>`;
   s += `<g transform="translate(1621 300)" fill="#C48FA0">${star}<circle r="14"/></g>`;
-  // the arc that closes
-  s += `<path d="${smooth(pts)}" fill="none" stroke="${c}" stroke-width="${SW}" stroke-linecap="round"/>`;
-  s += `<circle cx="300" cy="759" r="25" fill="${OG.arcO}" stroke="${c}" stroke-width="${SW}"/>`;
+  s += `<circle cx="300" cy="759" r="25" fill="none" stroke="${c}" stroke-width="${SW}"/>`;
   pts.slice(1, 5).forEach(([x, y]) => {
-    s += `<circle cx="${x}" cy="${y}" r="36" fill="${OG.arcO}" stroke="${c}" stroke-width="${SW}"/>`;
+    s += `<circle cx="${x}" cy="${y}" r="36" fill="none" stroke="${c}" stroke-width="${SW}"/>`;
     s += `<path d="M${x - 17} ${y}H${x + 17}M${x} ${y - 17}V${y + 17}" stroke="${c}" stroke-width="${SW - 1}" stroke-linecap="round"/>`;
   });
-  s += `<line x1="2040" y1="759" x2="2214" y2="759" stroke="${c}" stroke-width="${SW}" stroke-linecap="round"/>`;
   s += `<path d="M2178 731 L2216 759 L2178 787" fill="none" stroke="${c}" stroke-width="${SW}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  s += `<circle cx="1978" cy="759" r="62" fill="${OG.arcO}" stroke="${c}" stroke-width="${SW}"/><circle cx="1978" cy="759" r="44" fill="${c}"/>`;
+  s += `<circle cx="1978" cy="759" r="62" fill="none" stroke="${c}" stroke-width="${SW}"/><circle cx="1978" cy="759" r="44" fill="${c}"/>`;
   return s;
 }
 
 function unagencyO() {
-  const c = WHITE, SW = 9; let s = "";
+  const c = WHITE, SW = 9; let s = `<circle cx="${CX}" cy="${CY}" r="455" fill="${focus("unagencyO")}"/>`;
   [[153, 30, 34], [263, 32, 30], [375, 34, 28]].forEach(([r, dash, gap]) => {
     const n = Math.round(2 * Math.PI * r / (dash + gap)), per = 2 * Math.PI * r / n;
     s += `<circle cx="${CX}" cy="${CY}" r="${r}" fill="none" stroke="${c}" stroke-width="${SW}" stroke-dasharray="${per * dash / (dash + gap)} ${per * gap / (dash + gap)}" stroke-linecap="butt" transform="rotate(-80 ${CX} ${CY})"/>`;
@@ -288,7 +301,7 @@ function unagencyO() {
   [[1444, 241], [1113, 400], [1266, 780]].forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r="29" fill="${c}"/>`; });
   s += `<circle cx="${CX}" cy="${CY}" r="66" fill="${c}"/>`;
   s += `<path d="M${CX - 96} ${CY}H${CX + 96}M${CX} ${CY - 96}V${CY + 96}" stroke="${c}" stroke-width="${SW}"/>`;
-  s += `<path d="M${CX - 66} ${CY}H${CX + 66}M${CX} ${CY - 66}V${CY + 66}" stroke="${OG.unagencyO}" stroke-width="${SW}"/>`;
+  s += `<path d="M${CX - 66} ${CY}H${CX + 66}M${CX} ${CY - 66}V${CY + 66}" stroke="${focus("unagencyO")}" stroke-width="${SW}"/>`;
   return s;
 }
 

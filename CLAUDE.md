@@ -33,6 +33,7 @@ Eyebrows (the small mono labels above headlines) are part of the brand's technic
 Post images are generated in code: `scripts/field-notes-art/gen.html` (+ `render.js`). The current set is the `*O` functions (vesperO, tuesdayO, arcO, unagencyO).
 
 - Simple line drawings (a starburst, a cracked wall, an arc, orbits) centred on a deep, flat ground, drawn with **bold strokes** (about 7–10px on the 2400px canvas) and a single accent colour.
+- Behind each drawing sits one flat **focus shape** (a disc, a dome) in the ground colour nudged 6–8% toward chalk, marking the area of focus. Keep it flat: no blur or gradient.
 - Finish every image with the fine, even film grain (`finish()`). No mottling, vignettes, glows or blur; those read as dirty.
 - Grounds are deep colours that vary per post; line accents use brand tokens (brass, clay, chalk).
 - Each image says something about its post. Keep the subject in the middle ~1300px of the 2400×1050 canvas (cards crop the sides). Export 1600px wide webp, and bump the file version so browsers fetch the new image.
