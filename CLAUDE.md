@@ -30,12 +30,12 @@ Eyebrows (the small mono labels above headlines) are part of the brand's technic
 
 ## Field Notes (blog) art
 
-Post images follow one house style, generated in code: `scripts/field-notes-art/gen.html` (+ `render.js`).
+Post images are generated in code: `scripts/field-notes-art/gen.html` (+ `render.js`). The current set is the `*O` functions (vesperO, tuesdayO, arcO, unagencyO).
 
-- A clean, flat ground with fine even film grain (no mottling, vignettes, glows or blur, which read as dirty), bold forms repeated in rhythm (echoed outlines, dot rows, fans of lines), and one overlay shape where the lines change colour.
-- Two variations: **dark overlay** (chalk lines on a saturated ground, an ink shape where lines turn clay) and **light overlay** (ink lines on a light ground, a chalk disc where lines turn clay).
-- Use brand colours only (chalk, clay, ink, plum, forest, sky, sky300, brass…). Grounds can and should vary from post to post.
-- Each image says something about its post. Keep the subject in the middle ~1300px of the 2400×1050 canvas (cards crop the sides). Export 1600px wide webp.
+- Simple line drawings (a starburst, a cracked wall, an arc, orbits) centred on a deep, flat ground, drawn with **bold strokes** (about 7–10px on the 2400px canvas) and a single accent colour.
+- Finish every image with the fine, even film grain (`finish()`). No mottling, vignettes, glows or blur; those read as dirty.
+- Grounds are deep colours that vary per post; line accents use brand tokens (brass, clay, chalk).
+- Each image says something about its post. Keep the subject in the middle ~1300px of the 2400×1050 canvas (cards crop the sides). Export 1600px wide webp, and bump the file version so browsers fetch the new image.
 
 ## House terminology
 
