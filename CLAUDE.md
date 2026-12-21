@@ -35,7 +35,7 @@ Post images follow one poster style, generated in code: `scripts/field-notes-art
 - A clean, flat ground with fine even film grain (no mottling, vignettes, glows or blur, which read as dirty).
 - Bold, round-capped strokes (about 18–26px on the 2400px canvas), a few fine echo lines for rhythm (rings, arcs), and **one overlay shape** where the lines change colour.
 - Two variations: **dark overlay** (chalk lines on a saturated ground, an ink shape where lines turn clay) and **light overlay** (ink lines on a light ground, a chalk disc where lines turn clay).
-- Use brand colours only (chalk, clay, ink, plum, sky, sky300, brass…). Grounds can and should vary from post to post.
+- Use brand colours only (chalk, clay, ink, charcoal `inkH`, plum, sky, sky300, brass…). Grounds can and should vary from post to post.
 - Each image says something about its post. Keep the subject in the middle ~1300px of the 2400×1050 canvas (cards crop the sides). Export 1600px wide webp, and bump the file version so browsers fetch the new image.
 
 ## House terminology

@@ -13,7 +13,7 @@ const W = 2400, H = 1050, CX = 1200, CY = 525;
 const WHITE = "#F4ECDA", CLAY = "#C44A2A", DARK = "#14100C";
 const params = new URLSearchParams(location.search);
 const which = params.get("art");
-const GROUNDS = { tuesdayA: "#C8962B", tuesdayB: "#C8962B", tuesdayC: "#C8962B", vesper: "#8FBFCE", tuesday: "#C8962B", arc: "#5E2638", unagency: "#3F6976" };  // sky300, brass, plum, sky
+const GROUNDS = { tuesdayA: "#C8962B", tuesdayB: "#C8962B", tuesdayC: "#C8962B", vesper: "#8FBFCE", tuesday: "#3F3934", arc: "#5E2638", unagency: "#3F6976" };  // sky300, charcoal (inkH), plum, sky
 
 // Clean print texture: a flat, saturated ground with fine, even speckle
 // (light and dark flecks) — no cloudy mottling, no vignette.
@@ -61,8 +61,9 @@ function vesper() {
 
 /* 02 · Tuesday — a brick wall with an obvious crack. A few big, bold
    bricks; the crack steps down the mortar joints (the way real walls
-   crack) and the right side has pulled away and dropped, leaving a solid
-   jagged opening. A chalk disc over the crack turns everything clay. */
+   crack) and the right side has pulled away and dropped. A band of chalk
+   light fills the crack and tapers past the wall; the broken brick ends
+   turn clay where they cross it. Chalk lines on charcoal (inkH). */
 function tuesday() {
   const bw = 250, bh = 112, rows = 4, wallW = 1200, x0 = CX - wallW / 2, top = CY - (rows * bh) / 2 - 20;
   const dx = 62, dy = 24;
@@ -82,18 +83,20 @@ function tuesday() {
         }
       }
     }
-    // the opening: stair-step crack edge, and the same edge shifted with the wall
-    const edge = [];
-    for (let r = 0; r < rows; r++) {
-      const y = top + r * bh;
-      edge.push([crackX[r], y], [crackX[r], y + bh]);
-      if (r < rows - 1) edge.push([crackX[r + 1], y + bh]);
-    }
-    const far = edge.map(([x, y]) => [x + dx, y + dy]).reverse();
-    s += `<polygon points="${edge.concat(far).map(p => p.join(",")).join(" ")}" fill="${col}"/>`;
     return s;
   };
-  return overlay(wall, `<circle cx="${CX + 30}" cy="${top + (rows * bh) / 2 + 10}" r="245"/>`, "tclip", DARK, WHITE, CLAY);
+  // The fissure: the crack's own stepped opening, widened so the broken
+  // brick ends sit inside it, tapering to a point above and below the wall.
+  const L = 62, R = 62, tip = 120, bottom = top + rows * bh;
+  const left = [], right = [];
+  for (let r = 0; r < rows; r++) {
+    const y = top + r * bh;
+    left.push([crackX[r] - L, y], [crackX[r] - L, y + bh]);
+    right.push([crackX[r] + dx + R, y + dy], [crackX[r] + dx + R, y + bh + dy]);
+  }
+  const topTip = [crackX[0] + dx / 2 + 40, top - tip], botTip = [crackX[rows - 1] + dx / 2 - 40, bottom + dy + tip];
+  const fissure = `<polygon points="${[topTip, ...left, botTip, ...right.reverse()].map(p => p.join(",")).join(" ")}"/>`;
+  return overlay(wall, fissure, "tclip", WHITE, WHITE, CLAY);
 }
 
 /* 03 · The arc that closes — one bold story arc moving through its beats,
