@@ -112,7 +112,9 @@ function tuesday(fill = "#C8962B", accent = "#3F3934") {  // brass crack; brick 
   }
   const topTip = [(ends[0][0] + ends[0][1]) / 2 + 40, top - tip], botTip = [(ends[rows - 1][0] + ends[rows - 1][1]) / 2 - 40, bottom + dy + tip];
   const fissure = `<polygon points="${[topTip, ...left, botTip, ...right.reverse()].map(p => p.join(",")).join(" ")}"/>`;
-  return overlay(wall, fissure, "tclip", WHITE, fill, accent);
+  // Scale the whole drawing to 76% and centre it on its own outline (x 604–1858,
+  // y 161–873 incl. the crack's tips), so it sits inside the bulletin cards' crop, even where a card is nearly square (~1100px wide).
+  return `<g transform="translate(${CX} ${CY}) scale(0.76) translate(-1231 -517)">${overlay(wall, fissure, "tclip", WHITE, fill, accent)}</g>`;
 }
 
 /* 03 · The arc that closes — one bold story arc moving through its beats,

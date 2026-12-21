@@ -7,3 +7,6 @@ node_modules/
 assets/cases/newbridge/iPad-Air-Space-Gray-Mock-up.psd
 assets/cases/newbridge/letterhead2.tif
 _site/
+
+# Field Notes art renders (export the webp to assets/field-notes instead)
+scripts/field-notes-art/*.png
