@@ -85,16 +85,32 @@ function tuesday() {
     }
     return s;
   };
-  // The fissure: the crack's own stepped opening, widened so the broken
-  // brick ends sit inside it, tapering to a point above and below the wall.
-  const L = 62, R = 62, tip = 120, bottom = top + rows * bh;
+  // Where the bricks actually end either side of the crack, per row (short
+  // stubs are skipped, so this isn't always the crack line itself).
+  const ends = [];
+  for (let r = 0; r < rows; r++) {
+    const off = r % 2 ? bw / 2 : 0, cx = crackX[r]; let le = -Infinity, rs = Infinity;
+    for (let c = -1; c <= Math.ceil(wallW / bw) + 1; c++) {
+      const xa = Math.max(x0 + c * bw - off, x0), xb = Math.min(x0 + c * bw - off + bw, x0 + wallW);
+      if (xb - xa < 30) continue;
+      for (const [pa, pb] of (xa < cx && xb > cx) ? [[xa, cx], [cx, xb]] : [[xa, xb]]) {
+        if (pb - pa < 70) continue;
+        if (pa >= cx - 1) rs = Math.min(rs, pa + 9 + dx); else le = Math.max(le, pb - 9);
+      }
+    }
+    ends.push([le, rs]);
+  }
+  // The fissure: a stepped band of light between the two broken edges, reaching
+  // the same depth into the bricks on both sides, tapering to a point above
+  // and below the wall.
+  const D = 52, tip = 120, bottom = top + rows * bh;
   const left = [], right = [];
   for (let r = 0; r < rows; r++) {
-    const y = top + r * bh;
-    left.push([crackX[r] - L, y], [crackX[r] - L, y + bh]);
-    right.push([crackX[r] + dx + R, y + dy], [crackX[r] + dx + R, y + bh + dy]);
+    const y = top + r * bh, [le, rs] = ends[r];
+    left.push([le - D, y], [le - D, y + bh]);
+    right.push([rs + D, y + dy], [rs + D, y + bh + dy]);
   }
-  const topTip = [crackX[0] + dx / 2 + 40, top - tip], botTip = [crackX[rows - 1] + dx / 2 - 40, bottom + dy + tip];
+  const topTip = [(ends[0][0] + ends[0][1]) / 2 + 40, top - tip], botTip = [(ends[rows - 1][0] + ends[rows - 1][1]) / 2 - 40, bottom + dy + tip];
   const fissure = `<polygon points="${[topTip, ...left, botTip, ...right.reverse()].map(p => p.join(",")).join(" ")}"/>`;
   return overlay(wall, fissure, "tclip", WHITE, WHITE, CLAY);
 }
