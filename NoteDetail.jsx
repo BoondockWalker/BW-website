@@ -42,7 +42,7 @@ const NOTE_BODIES = {
     { kind: "p", text: "Vesper is a product of Boondock Walker, but Vesper is its own thing. The bureau continues to do the work we have always done — full-scale brand strategy and demand engagements for clients who want a senior team running the whole motion." },
     { kind: "p", text: "Vesper extends that expertise to a market we could never reach with the agency model: the founders and small business owners who need the strategy but cannot justify the engagement. Vesper users who outgrow the platform are natural candidates for a Boondock Walker engagement when they are ready." },
     { kind: "h2", text: "How to get in." },
-    { kind: "p", text: "Vesper isn't open yet, but you can [leave your email on the Vesper page](vesper.html#notify) to hear the moment it is. Current Boondock Walker clients are first; past clients are second; everyone on the list is third." },
+    { kind: "p", text: "Vesper isn't open yet, but you can [register for early notification on the Vesper page](vesper.html#notify), and we'll let you know the moment it is." },
     { kind: "p", text: "When Vesper is ready for you, one short email lands in your inbox. No drip campaign. No countdown. The first time you hear from us about your access, it will be the email that lets you in." },
     { kind: "endnote", text: "Mark is the principal at Boondock Walker. Eighteen months ago he wrote Vesper on the back of a notebook. The notebook is on its third refill, and the name still feels right." },
   ],

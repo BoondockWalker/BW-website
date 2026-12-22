@@ -64,7 +64,7 @@ function VesperNotifyForm() {
         </div>
         <p style={{ fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.55, margin: "8px 0 0", color: "rgba(251,247,238,0.85)" }}>
           {state === "done"
-            ? "We'll write once, when Vesper opens. Nothing else in the meantime."
+            ? "We'll let you know the moment Vesper opens."
             : "Your email app should have opened with a note ready to send. Hit send and we'll add you to the list."}
         </p>
       </div>
@@ -77,15 +77,15 @@ function VesperNotifyForm() {
       <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
       <label htmlFor="vesper-notify-email" style={{ ...note, display: "block", marginBottom: 10 }}>Your email</label>
       <div style={{ display: "flex", flexDirection: isNarrow ? "column" : "row", gap: 10 }}>
-        <input id="vesper-notify-email" name="email" type="email" required autoComplete="email" placeholder="you@company.com"
-          style={{ flex: 1, minWidth: 0, background: "rgba(251,247,238,0.08)", border: `1.5px solid rgba(251,247,238,0.45)`, borderRadius: 4, padding: "15px 16px", fontFamily: BW.ffG, fontSize: 16, color: BW.chalk50, outline: "none" }} />
+        <style>{`.bdw-vesper-email::placeholder { color: rgba(251,247,238,0.62); }`}</style>
+        <input id="vesper-notify-email" className="bdw-vesper-email" name="email" type="email" required autoComplete="email" placeholder="you@company.com"
+          style={{ flex: 1, minWidth: 0, background: "rgba(251,247,238,0.12)", border: `1.5px solid rgba(251,247,238,0.55)`, borderRadius: 4, padding: "15px 16px", fontFamily: BW.ffG, fontSize: 16, color: BW.chalk50, outline: "none" }} />
         <button type="submit" disabled={state === "submitting"}
           style={{ background: BW.brass, color: BW.ink, border: 0, padding: "16px 26px", borderRadius: 4, fontFamily: BW.ffG, fontSize: 13, letterSpacing: "0.2em", textTransform: "uppercase", fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>
           {state === "submitting" ? "Adding you…" : "Notify me →"}
         </button>
       </div>
       {error && <p role="alert" style={{ fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.5, color: BW.clay300, margin: "12px 0 0" }}>{error}</p>}
-      <p style={{ ...note, margin: "14px 0 0" }}>One email when Vesper opens. Nothing else.</p>
     </form>
   );
 }
@@ -112,7 +112,7 @@ function VesperMark({ size = 72, theme = "light" }) {
    (src/app/globals.css `.star-meteor` on branch claude/meteor-taper)
    so the two surfaces share the same look. Suppressed under
    prefers-reduced-motion. */
-function NightSky() {
+function NightSky({ meteors: showMeteors = true } = {}) {
   const SPARKLE = "M50 10L54.5 45.5L90 50L54.5 54.5L50 90L45.5 54.5L10 50L45.5 45.5Z";
 
   // Deterministic placement — no randomness at render time, so the
@@ -216,7 +216,7 @@ function NightSky() {
       </div>
 
       {/* Falling stars */}
-      {meteors.map(([top, left, every, delay], i) => (
+      {showMeteors && meteors.map(([top, left, every, delay], i) => (
         <span
           key={i}
           aria-hidden="true"
@@ -266,7 +266,7 @@ function VsGuideBand({ isMobile }) {
     <div ref={ref} onMouseLeave={release} style={{ border: `1.5px solid ${BW.ink}`, background: BW.chalk, position: "relative" }}>
       <style>{`
         .vs-step { transition: background-color 500ms ease; cursor: pointer; }
-        .vs-step .vs-letter { display: inline-block; color: ${BW.clay}; opacity: 0.68; transform: translateY(0); transition: opacity 450ms ease, transform 500ms cubic-bezier(.2,.9,.3,1.25); }
+        .vs-step .vs-letter { display: inline-block; color: ${BW.sky}; opacity: 0.68; transform: translateY(0); transition: opacity 450ms ease, transform 500ms cubic-bezier(.2,.9,.3,1.25); }
         .vs-step.on { background-color: #FBF7EE; }
         .vs-step.on .vs-letter { opacity: 1; transform: translateY(-4px) scale(1.08); }
         .vs-step .vs-v { transition: color 400ms ease; }
@@ -279,13 +279,13 @@ function VsGuideBand({ isMobile }) {
           .vs-drop, .vs-seen .vs-drop { opacity: 1; transform: none; animation: none; }
         }
       `}</style>
-      <div style={{ padding: "14px 22px", borderBottom: `1px solid ${BW.ruleL}`, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+      <div style={{ padding: "14px 22px", borderBottom: `1px solid ${BW.ruleL}`, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.sky, fontWeight: 700, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
         <span>The GUIDE framework</span>
         <span style={{ color: "rgba(20,16,12,0.55)", fontWeight: 600 }}>Step {cur + 1} of 5 · {VS_GUIDE[cur].k}</span>
       </div>
       {/* the progress bar, filling step by step */}
       <div aria-hidden style={{ height: 3, background: BW.ruleL, position: "relative" }}>
-        <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${((cur + 1) / VS_GUIDE.length) * 100}%`, background: BW.clay, transition: still ? "none" : "width 700ms cubic-bezier(.2,.8,.2,1)" }} />
+        <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${((cur + 1) / VS_GUIDE.length) * 100}%`, background: BW.sky, transition: still ? "none" : "width 700ms cubic-bezier(.2,.8,.2,1)" }} />
       </div>
       <div className={seen ? "vs-seen" : ""} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(5, 1fr)" }}>
         {VS_GUIDE.map((p, i) => (
@@ -308,9 +308,9 @@ function VsGuideBand({ isMobile }) {
    in line by line. It turns its own pages until you pick a tab. Phones
    get the four sections stacked as tinted cards. */
 const VS_BUCKETS = [
-  { n: "01", eyebrow: "Who you are",          title: "Internal Identity",    items: ["Vision", "Core Purpose", "Mission", "Core Brand Values", "Brand Personality"], c: BW.clay,   tint: "rgba(196,74,42,0.08)" },
+  { n: "01", eyebrow: "Who you are",          title: "Internal Identity",    items: ["Vision", "Core Purpose", "Mission", "Core Brand Values", "Brand Personality"], c: BW.sky,   tint: "rgba(63,105,118,0.10)" },
   { n: "02", eyebrow: "What you communicate", title: "External Positioning", items: ["Brand Promise", "Value Proposition", "Position Statement"],                   c: BW.brass,  tint: "rgba(200,150,43,0.10)" },
-  { n: "03", eyebrow: "How you show up",      title: "Identity Guidelines",  items: ["Color Palette", "Typography", "Image and Illustration Style", "Usage Guidelines"], c: BW.plum,   tint: "rgba(94,38,56,0.08)" },
+  { n: "03", eyebrow: "How you show up",      title: "Identity Guidelines",  items: ["Color Palette", "Typography", "Image and Illustration Style", "Usage Guidelines"], c: BW.sky,    tint: "rgba(63,105,118,0.10)" },
   { n: "04", eyebrow: "Putting it to work",   title: "Messaging in Action",  items: ["Email templates", "Social Media Messaging", "Elevator Pitch Frameworks"],      c: BW.forest, tint: "rgba(46,70,38,0.08)" },
 ];
 function VsBinder({ isMobile }) {
@@ -507,7 +507,7 @@ function VesperPage() {
         <div style={{ maxWidth: 1240, margin: VS_ALIGN }}>
           <Reveal kind="rise" delay={120} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.2fr 1fr", gap: isMobile ? 28 : 64, alignItems: "start", marginBottom: 40 }}>
             <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(40px, 7vw, 72px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.98, margin: 0, color: BW.inkH }}>
-              Built on a proven framework. <span style={{ color: BW.clay }}>The GUIDE methodology.</span>
+              Built on a proven framework. <span style={{ color: BW.sky }}>The GUIDE methodology.</span>
             </h2>
             <p style={{ fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.6, color: BW.ink2, margin: 0, maxWidth: "44ch" }}>
               Vesper isn't just AI. It's AI guided by a framework Boondock Walker brand strategists have used for years. Five steps, applied in order, that take you from a blank page to a complete brand foundation.
@@ -530,7 +530,7 @@ function VesperPage() {
         <div style={{ maxWidth: 1240, margin: VS_ALIGN }}>
           <Reveal kind="rise" delay={120} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.2fr 1fr", gap: isMobile ? 28 : 64, alignItems: "start", marginBottom: 40 }}>
             <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(40px, 7vw, 72px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.98, margin: 0, color: BW.inkH }}>
-              Not a document.<br/><em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>A living foundation.</em>
+              Not a document.<br/><em style={{ color: BW.sky, fontStyle: "italic", fontWeight: 400 }}>A living foundation.</em>
             </h2>
             <p style={{ fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.6, color: BW.ink2, margin: 0, maxWidth: "44ch" }}>
               Everything your brand needs to operate with clarity — in one place, always current, built to grow with you.
@@ -542,10 +542,10 @@ function VesperPage() {
         </div>
       </section>
 
-      {/* Pullquote band on ink — the thesis */}
-      <section style={{ background: BW.ink, color: BW.chalk50, padding: "clamp(56px, 8vw, 96px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(${BW.chalk50} 1px, transparent 1px), linear-gradient(90deg, ${BW.chalk50} 1px, transparent 1px)`, backgroundSize: "60px 60px", opacity: 0.04, pointerEvents: "none" }} />
-        <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative", textAlign: "center" }}>
+      {/* Pullquote band — the thesis, under the same night sky as the hero */}
+      <section style={{ background: "radial-gradient(ellipse at 60% 0%, #233a52 0%, #1C2B3A 45%, #121c27 100%)", color: BW.chalk50, padding: "clamp(56px, 8vw, 96px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
+        <NightSky meteors={false} />
+        <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative", zIndex: 2, textAlign: "center" }}>
           <Reveal kind="fadeIn" style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 28 }}>★ The thesis</Reveal>
           <Reveal kind="rise" delay={160} as="blockquote" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(28px, 4.6vw, 56px)", lineHeight: 1.08, letterSpacing: "-0.012em", margin: 0, color: BW.chalk50 }}>
             "It's not a design problem. It's not a marketing problem. It's a foundation problem."
@@ -558,7 +558,7 @@ function VesperPage() {
       <section style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(56px, 8vw, 100px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}` }}>
         <div style={{ maxWidth: 1240, margin: VS_ALIGN }}>
           <Reveal kind="rise" delay={120} as="h2" style={{ fontFamily: BW.ffD, fontSize: "clamp(40px, 7vw, 72px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.98, margin: "0 0 48px", color: BW.inkH, maxWidth: "26ch" }}>
-            A rock-solid foundation.<br/><span style={{ color: BW.clay }}>Built for founders.</span>
+            A rock-solid foundation.<br/><span style={{ color: BW.sky }}>Built for founders.</span>
           </Reveal>
 
           <Reveal kind="cascade" stagger={160} delay={280} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", border: `1.5px solid ${BW.ink}`, background: BW.chalk }}>
@@ -567,13 +567,13 @@ function VesperPage() {
                 eyebrow: "Early-stage founders",
                 head: "You know your business. You haven't defined your brand.",
                 body: "You know your product and your market — but when someone asks what your brand stands for, you're still working it out. Vesper gives you the foundation before you build everything else, so every decision from here has something to stand on.",
-                c: BW.clay,
+                c: BW.sky,
               },
               {
                 eyebrow: "Established small businesses",
                 head: "You've grown. But growth without a foundation creates drift.",
                 body: "You've grown organically, but inconsistent messaging and unclear positioning are holding you back. Vesper defines the foundation you've been operating without — and gives your next chapter something solid to build from.",
-                c: BW.plum,
+                c: BW.sky,
               },
             ].map((a, i) => (
               <div key={a.eyebrow} style={{ padding: "32px 30px 32px", borderRight: !isMobile && i === 0 ? `1px solid ${BW.ink}` : "none", borderBottom: isMobile && i === 0 ? `1px solid ${BW.ink}` : "none", display: "flex", flexDirection: "column", gap: 16 }}>
@@ -586,16 +586,17 @@ function VesperPage() {
         </div>
       </section>
 
-      {/* §05 — Launch list · the "notify me" form every Vesper link points to */}
-      <section id="notify" style={{ scrollMarginTop: 90, background: BW.plum, color: BW.chalk50, padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(${BW.chalk50} 1px, transparent 1px), linear-gradient(90deg, ${BW.chalk50} 1px, transparent 1px)`, backgroundSize: "60px 60px", opacity: 0.04, pointerEvents: "none" }} />
-        <div style={{ maxWidth: 1240, margin: VS_ALIGN, position: "relative" }}>
+      {/* §05 — Launch list · the "notify me" form every Vesper link points to.
+          Slate blue (sky), the colour of the page's headline accents, so the
+          sign-up stands apart from the night-sky hero and thesis band. */}
+      <section id="notify" style={{ scrollMarginTop: 90, background: BW.sky, color: BW.chalk50, padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
+        <div style={{ maxWidth: 1240, margin: VS_ALIGN, position: "relative", zIndex: 2 }}>
 
           <Reveal kind="rise" delay={120} as="h2" style={{ fontFamily: BW.ffD, fontSize: "clamp(44px, 8vw, 88px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.96, margin: "0 0 28px", color: BW.chalk50, maxWidth: "22ch" }}>
-            Be among the first to <em style={{ color: BW.brass, fontStyle: "italic", fontWeight: 400 }}>use Vesper.</em>
+            Be among the first to <em style={{ color: BW.brass, fontStyle: "normal", fontWeight: 400 }}>use Vesper.</em>
           </Reveal>
           <Reveal kind="rise" delay={260} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2vw, 21px)", lineHeight: 1.55, margin: "0 0 36px", color: "rgba(251,247,238,0.85)", maxWidth: "56ch" }}>
-            Vesper isn't open yet. Leave your email and we'll let you know the moment it is. Current and past Boondock Walker clients hear first, then everyone on this list.
+            Vesper isn't open yet. Register for early notification below, and we'll let you know the moment it is.
           </Reveal>
 
           <Reveal kind="rise" delay={400}>
