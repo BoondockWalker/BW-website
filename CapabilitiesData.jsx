@@ -76,7 +76,7 @@ const BW_CAPABILITIES = {
         "Model Selection & Eval",
         { label: "Brand Agent extensions", href: "brand-agent.html#extend", note: "Additional platforms, role-specific variants, and integrations into your systems." },
       ],
-      example: { case: "Lab — internal", note: "Voice-clone content engine. Trained on our archive; staff drafts approved at 2× the rate." },
+      example: { case: "O'Neil — Communication Assessment", note: "An AI-powered assessment for health plans and financial services firms. Prospects rank their communication challenges and get a personalized executive report in minutes, and their answers go straight to O'Neil's sales team.", href: "case-oneil.html#tool-comms-audit" },
       surface: "forest",
       objectImg: "assets/brain.png",
       objectCap: "Fig. C · Cortex",
