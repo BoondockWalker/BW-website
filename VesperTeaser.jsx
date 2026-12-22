@@ -595,7 +595,7 @@ function VesperPage() {
             Be among the first to <em style={{ color: BW.brass, fontStyle: "italic", fontWeight: 400 }}>use Vesper.</em>
           </Reveal>
           <Reveal kind="rise" delay={260} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2vw, 21px)", lineHeight: 1.55, margin: "0 0 36px", color: "rgba(251,247,238,0.85)", maxWidth: "56ch" }}>
-            Vesper isn't open yet. Leave your email and we'll let you know the moment it is. Current and past Boondock Walker clients hear first, then everyone on this list.
+            Vesper isn't open yet. Register for early notification below, and we'll let you know the moment it is.
           </Reveal>
 
           <Reveal kind="rise" delay={400}>
