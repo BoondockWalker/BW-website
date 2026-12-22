@@ -532,9 +532,42 @@ function FloatingImage({ block }) {
    IMAGE + TEXT — split: floating image one side, prose other side.
    ========================================================================= */
 function ImageTextBlock({ block }) {
-  const { side = "left", src, alt, eyebrow, title, body = [], surface = BW.chalk50, imageBg, imageRatio = 1.15, imageMaxHeight = 640, frame, aspect, fit, position } = block;
+  const { side = "left", src, alt, eyebrow, title, body = [], surface = BW.chalk50, imageBg, imageRatio = 1.15, imageMaxHeight = 640, frame, aspect, fit, position, poster, layout, imageMaxWidth = 1180 } = block;
   const flip = side === "right";
   const isMobile = useMediaQuery("(max-width: 900px)");
+  if (layout === "stacked") {
+    // Text first, then the image at full width: for a screen that needs room to be seen.
+    return (
+      <section style={{ background: surface, color: BW.ink, padding: SECTION_PAD, fontFamily: BW.ffG }}>
+        <div style={{ maxWidth: MAX_W, margin: CASE_ALIGN }}>
+          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 1fr) minmax(0, 1fr)", gap: isMobile ? 24 : 64, alignItems: "end", marginBottom: isMobile ? 40 : 64 }}>
+            <div>
+              {eyebrow && (
+                <Reveal kind="rise">
+                  <div style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay, fontWeight: 700, marginBottom: 22 }}>{eyebrow}</div>
+                </Reveal>
+              )}
+              {title && (
+                <Reveal kind="rise" delay={120}>
+                  <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(32px, 5vw, 48px)", fontWeight: 400, fontStyle: "normal", letterSpacing: "-0.015em", lineHeight: 1.08, margin: 0, color: BW.inkH, maxWidth: "16ch" }}>{title}</h2>
+                </Reveal>
+              )}
+            </div>
+            <Reveal kind="rise" delay={240}>
+              <div style={{ fontFamily: BW.ffSerif, fontSize: 18, lineHeight: 1.65, color: BW.ink2, display: "flex", flexDirection: "column", gap: 18 }}>
+                {body.map((p, i) => <p key={i} style={{ margin: 0 }}>{p}</p>)}
+              </div>
+            </Reveal>
+          </div>
+          <Reveal kind="rise" threshold={0.15}>
+            <div style={{ maxWidth: imageMaxWidth, margin: "0 auto", padding: isMobile ? "0 4%" : "0 3%" }}>
+              <LaptopFrame src={src} alt={alt} aspect={aspect || "16 / 10"} fit={fit || "cover"} position={position || "top"} bg={imageBg || "#FBF7EE"} poster={poster} shadow="0 40px 80px -40px rgba(20,16,12,0.4)" />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    );
+  }
   const imgCol = `${imageRatio}fr`;
   return (
     <section style={{ background: surface, color: BW.ink, padding: SECTION_PAD, fontFamily: BW.ffG }}>
@@ -579,12 +612,20 @@ function ImageTextBlock({ block }) {
    subtle top-to-bottom silver gradient. Deck below: same gradient a shade
    deeper for a lit-from-above read, plus a trackpad-style notch.
    ========================================================================= */
-function LaptopFrame({ src, alt, aspect = "16 / 10", fit = "cover", position = "top", bg = "#FBF7EE", shadow }) {
+function LaptopFrame({ src, alt, aspect = "16 / 10", fit = "cover", position = "top", bg = "#FBF7EE", shadow, poster }) {
+  // A video src plays as a silent loop (a screen recording); reduced-motion visitors get the poster still.
+  const isVideo = /\.(mp4|webm|mov)(\?|$)/i.test(src || "");
+  const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   return (
     <div style={{ width: "100%" }}>
       <div style={{ background: "linear-gradient(180deg, #D4D1CB 0%, #B4B0A9 55%, #928E88 100%)", borderRadius: "10px 10px 4px 4px", padding: "12px 12px 8px", boxShadow: shadow }}>
         <div style={{ width: "100%", aspectRatio: aspect, overflow: "hidden", background: bg, borderRadius: 2 }}>
-          <img src={src} alt={alt || ""} style={{ width: "100%", height: "100%", objectFit: fit, objectPosition: position, display: "block" }} />
+          {isVideo && !(reduceMotion && poster) ? (
+            <video src={src} poster={poster} autoPlay muted loop playsInline preload="auto" aria-label={alt || undefined}
+              style={{ width: "100%", height: "100%", objectFit: fit, objectPosition: position, display: "block" }} />
+          ) : (
+            <img src={isVideo ? poster : src} alt={alt || ""} style={{ width: "100%", height: "100%", objectFit: fit, objectPosition: position, display: "block" }} />
+          )}
         </div>
       </div>
       <div style={{ marginLeft: "-4%", marginRight: "-4%", height: 14, background: "linear-gradient(180deg, #B4B0A9 0%, #7E7A74 100%)", borderRadius: "0 0 18px 18px", position: "relative", boxShadow: "0 12px 20px -8px rgba(0,0,0,0.22)" }}>
