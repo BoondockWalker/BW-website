@@ -284,7 +284,7 @@ function V3Footer() {
               { label: "The Lab",     href: "lab.html" },
               { label: "Field Notes", href: "field-notes.html" },
             ]],
-            ["Bureau", [
+            ["Company", [
               { label: "About",    href: "about.html" },
               { label: "Cleveland", href: "about.html" },
               // No dedicated Careers or Press page yet — route to hello@ with

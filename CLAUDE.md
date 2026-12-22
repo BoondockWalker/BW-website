@@ -2,7 +2,7 @@
 
 ## Voice & tone
 
-The bureau's voice is **conversational and approachable**.
+Our voice is **conversational and approachable**.
 
 - Avoid copy that reads as **clinical** (label-y, terse fragments, "Our X practice.").
 - Avoid copy that reads as **punchy / manifesto** (staccato three-fragment riffs, dry rhetorical contrasts).
@@ -40,7 +40,7 @@ Post images follow one poster style, generated in code: `scripts/field-notes-art
 
 ## House terminology
 
-- The firm is a **bureau**, not an agency.
+- Refer to ourselves as **we** / **us** / **Boondock Walker**, not "the bureau". Use "bureau" only to name what kind of firm we are ("a brand and demand bureau", "a bureau, not an agency"), and never call us an agency.
 - "Bench" refers only to the team — never use as a metaphor for catalog/sandbox.
 - Email everywhere: **hello@boondockwalker.com**.
 - Don't quantify engagements (avoid "X engagements since 2015"). "12 selected cases" / "12 featured cases" is fine.

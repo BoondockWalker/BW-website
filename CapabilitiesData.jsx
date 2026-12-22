@@ -10,7 +10,7 @@ const BW_CAPABILITIES = {
     facts: [
       { k: "Practices", v: "Brand · Demand · Lab" },
       { k: "Capabilities engaged on a typical retainer", v: "8 — 10" },
-      { k: "Bureau", v: "Cleveland / Remote" },
+      { k: "Based", v: "Cleveland / Remote" },
       { k: "Pricing", v: "Retainer or project" },
     ],
   },
@@ -76,7 +76,7 @@ const BW_CAPABILITIES = {
         "Model Selection & Eval",
         { label: "Brand Agent extensions", href: "brand-agent.html#extend", note: "Additional platforms, role-specific variants, and integrations into your systems." },
       ],
-      example: { case: "Lab — internal", note: "Voice-clone content engine. Trained on the bureau's archive; staff drafts approved at 2× the rate." },
+      example: { case: "Lab — internal", note: "Voice-clone content engine. Trained on our archive; staff drafts approved at 2× the rate." },
       surface: "forest",
       objectImg: "assets/brain.png",
       objectCap: "Fig. C · Cortex",

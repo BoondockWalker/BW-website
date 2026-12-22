@@ -31,11 +31,11 @@ window.BW_GUIDE = {
   ],
 
   destinations: [
-    // ——— What the bureau does ———
+    // ——— What we do ———
     {
       id: "capabilities", title: "Capabilities", href: "capabilities.html",
       blurb: "Brand, Demand and the Lab, and how the three fit together.",
-      line: "Capabilities is the best overview of what the bureau does. It walks through all three practices and the way we work, start to finish.",
+      line: "Capabilities is the best overview of what we do. It walks through all three practices and the way we work, start to finish.",
       keywords: ["services", "what do you do", "what you do", "offer", "capabilities", "practices", "process", "how you work", "approach", "guide method", "strategy", "marketing", "help with", "retainer"],
     },
     {
@@ -65,7 +65,7 @@ window.BW_GUIDE = {
     {
       id: "team", title: "Meet the agents", href: "brand-agent.html#team",
       blurb: "Eight AI specialists across Brand and Demand, each with its own job.",
-      line: "I don't work alone. There are eight other agents, each with its own job, all working from your brand foundation. The bureau's team sets us up, keeps us current and checks the work.",
+      line: "I don't work alone. There are eight other agents, each with its own job, all working from your brand foundation. Boondock Walker's team sets us up, keeps us current and checks the work.",
       keywords: ["fellow agents", "other agents", "ai team", "agent team", "specialists", "agents", "crew", "who else", "strategist", "copywriter", "writer", "designer", "developer", "seo specialist", "lifecycle"],
     },
     {
@@ -178,7 +178,7 @@ window.BW_GUIDE = {
     // ——— Reading ———
     {
       id: "field-notes", title: "Field Notes", href: "field-notes.html",
-      blurb: "Articles from the bureau, new on the 2nd and 4th Tuesday of each month.",
+      blurb: "Our articles, new on the 2nd and 4th Tuesday of each month.",
       line: "Field Notes is where we write things down. New notes come out on the 2nd and 4th Tuesday of each month, and you can subscribe there too.",
       keywords: ["field notes", "blog", "articles", "essays", "writing", "insights", "thinking", "newsletter", "subscribe", "read", "posts", "unagency"],
     },
@@ -189,7 +189,7 @@ window.BW_GUIDE = {
       keywords: ["benchmarks", "benchmark", "inspiration", "references", "design references", "daily", "reading", "archive", "examples of good branding"],
     },
 
-    // ——— The bureau ———
+    // ——— About us ———
     {
       id: "backstory", title: "The backstory", href: "backstory.html",
       blurb: "Where the name comes from: an engineer, a heavy boat and two lakes.",
@@ -198,8 +198,8 @@ window.BW_GUIDE = {
     },
     {
       id: "about", title: "About", href: "about.html",
-      blurb: "Who we are, how the bureau is built and the codes we work by.",
-      line: "The About page covers who we are, how the bureau is set up and the codes we work by. We've been at it in Cleveland since 2007.",
+      blurb: "Who we are, how we're set up and the codes we work by.",
+      line: "The About page covers who we are, how we're set up and the codes we work by. We've been at it in Cleveland since 2007.",
       keywords: ["about", "who are you", "team", "meet the team", "whole team", "people", "leadership", "founder", "mark", "principal", "history", "story", "founded", "cleveland", "ohio", "location", "located", "based", "where are you", "culture", "values", "agency", "bureau", "remote"],
     },
     {

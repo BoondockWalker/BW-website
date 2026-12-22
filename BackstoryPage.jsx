@@ -672,7 +672,7 @@ function BpClose() {
           We help brands leave familiar water, find a way through the overgrown middle and arrive somewhere new, with the messaging and meaning to match. It's more than a name to us. It's how we like to work.
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 14, marginTop: 40, opacity: bbSeg(t, 0.8, 1) }}>
-          <a href="about.html" style={{ background: BW.clay, color: BW.chalk50, padding: "15px 24px", borderRadius: 999, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, textDecoration: "none" }}>Meet the bureau →</a>
+          <a href="about.html" style={{ background: BW.clay, color: BW.chalk50, padding: "15px 24px", borderRadius: 999, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, textDecoration: "none" }}>Meet the team →</a>
           <a href="contact.html" style={{ border: "1px solid rgba(251,247,238,0.5)", color: BW.chalk50, padding: "14px 24px", borderRadius: 999, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, textDecoration: "none" }}>Tell us where you're headed</a>
         </div>
       </div>

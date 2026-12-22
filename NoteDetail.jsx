@@ -39,7 +39,7 @@ const NOTE_BODIES = {
     { kind: "p", text: "The second is the established small business. You have grown organically, but inconsistent messaging and unclear positioning are holding you back. Vesper defines the foundation you have been operating without — and gives your next chapter something solid to build from." },
     { kind: "p", text: "Both audiences share a constraint: they need real brand strategy, but they are not in a position to commission a six-figure agency engagement. Vesper is the answer for that bracket." },
     { kind: "h2", text: "The Boondock Walker relationship." },
-    { kind: "p", text: "Vesper is a product of Boondock Walker, but Vesper is its own thing. The bureau continues to do the work we have always done — full-scale brand strategy and demand engagements for clients who want a senior team running the whole motion." },
+    { kind: "p", text: "Vesper is a product of Boondock Walker, but Vesper is its own thing. We continue to do the work we've always done — full-scale brand strategy and demand engagements for clients who want a senior team running the whole motion." },
     { kind: "p", text: "Vesper extends that expertise to a market we could never reach with the agency model: the founders and small business owners who need the strategy but cannot justify the engagement. Vesper users who outgrow the platform are natural candidates for a Boondock Walker engagement when they are ready." },
     { kind: "h2", text: "How to get in." },
     { kind: "p", text: "Vesper isn't open yet, but you can [register for early notification on the Vesper page](vesper.html#notify), and we'll let you know the moment it is." },
@@ -116,7 +116,7 @@ const NOTE_BODIES = {
     { kind: "p", text: "We weren't going to scale into a holding company. We weren't going to staff up the floor with B and C teams. We weren't going to become the place that promised the senior strategist in the pitch and delivered the junior on the work. We were going to be something else — a shape the industry didn't have a word for yet, so we made one up." },
     { kind: "p", text: "We called it unagency. The name was half a punchline and half a position. The position was real." },
     { kind: "h2", text: "The shape we picked." },
-    { kind: "p", text: "The model, in one paragraph: the client and their brand at the center. A cross-functional team built specifically for that client — strategy, brand, story, demand — pulled from a pool of operators who had already shipped, already won, already failed at the work they were now being asked to do. No silos. No farm leagues. No layer of account management between the work and the people doing it. We were entrepreneurs first, agency second, and we structured the bureau accordingly: lean, flat, fluid." },
+    { kind: "p", text: "The model, in one paragraph: the client and their brand at the center. A cross-functional team built specifically for that client — strategy, brand, story, demand — pulled from a pool of operators who had already shipped, already won, already failed at the work they were now being asked to do. No silos. No farm leagues. No layer of account management between the work and the people doing it. We were entrepreneurs first, agency second, and we structured ourselves accordingly: lean, flat, fluid." },
     { kind: "p", text: "That's the part that read well in the deck. The part that read well in practice took longer to settle." },
     { kind: "h2", text: "What worked." },
     { kind: "p", text: "What worked was the math. Lower overhead meant lower fees relative to the senior talent the client got. Senior talent meant fewer revisions. Fewer revisions meant faster cycles. Faster cycles meant we could actually take on the strategic question — not just produce the deliverable. Compounding, the way good systems compound." },
@@ -136,7 +136,7 @@ const NOTE_BODIES = {
 
 const NOTE_MARGINALIAS = {
   "introducing-vesper": [
-    { after: 2, text: "Hundreds of these engagements, two decades. We've watched the math from both sides: the founder who cannot afford the engagement, and the bureau that cannot bring its fee down without breaking the model." },
+    { after: 2, text: "Hundreds of these engagements, two decades. We've watched the math from both sides: the founder who cannot afford the engagement, and the firm that cannot bring its fee down without breaking the model." },
     { after: 7, text: "GUIDE is the working framework we developed over a decade of agency engagements. The AI version is faithful to the original. Same questions. Same logic. Same outputs. The difference is who can access it." },
     { after: 14, text: "A clear foundation compounds. It is worth more on month twelve than on day one — by then every team has been making decisions against it, and the brand has the kind of consistency you cannot fake from a style guide." },
     { after: 24, text: "We are not unbundling our agency. We are extending it. Vesper is the product for the bracket of clients we could never serve at agency scale — and a natural on-ramp for the ones who outgrow it." },
@@ -238,14 +238,14 @@ function NoteDetailPage({ note, themed, marginNotes, drop, related, recirc }) {
       <div style={{ maxWidth: 1240, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 32, alignItems: "start" }}>
         <div>
           <img src="assets/BW-lockup-color.svg?v=8" alt="Boondock Walker" style={{ height: 39, display: "block" }} />
-          <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.chalk3, marginTop: 14 }}>The bureau · est. 2007 · Cleveland</div>
+          <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.chalk3, marginTop: 14 }}>Boondock Walker · est. 2007 · Cleveland</div>
         </div>
         <div style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: BW.chalk2, lineHeight: 2 }}>
           <a href="work.html" style={{ display: "block", color: BW.chalk2, textDecoration: "none" }}>Work</a>
           <a href="capabilities.html" style={{ display: "block", color: BW.chalk2, textDecoration: "none" }}>Capabilities</a>
           <a href="field-notes.html" style={{ display: "block", color: BW.brass, textDecoration: "none" }}>Field Notes</a>
         </div>
-        <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.chalk3, lineHeight: 1.8 }}>© 2026 BDW Bureau<br/>RSS · Atom · Plain text</div>
+        <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.chalk3, lineHeight: 1.8 }}>© 2026 Boondock Walker<br/>RSS · Atom · Plain text</div>
       </div>
     </footer>
   );
@@ -281,7 +281,7 @@ function NoteDetailPage({ note, themed, marginNotes, drop, related, recirc }) {
               <span style={{ width: 36, height: 36, borderRadius: "50%", background: BW.ink, color: BW.chalk50, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: BW.ffG, fontSize: 12, fontWeight: 700 }}>{a.initials || "MN"}</span>
               <div>
                 <div style={{ fontFamily: BW.ffG, fontSize: 14, fontWeight: 600, color: BW.ink }}>By {note.author}</div>
-                <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink3, fontWeight: 600, marginTop: 2 }}>{a.role || "Bureau"}</div>
+                <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink3, fontWeight: 600, marginTop: 2 }}>{a.role || "Boondock Walker"}</div>
               </div>
             </div>
           </Reveal>
@@ -361,10 +361,10 @@ function NoteDetailPage({ note, themed, marginNotes, drop, related, recirc }) {
               <span style={{ width: 64, height: 64, borderRadius: "50%", background: BW.ink, color: BW.chalk50, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: BW.ffG, fontSize: 22, fontWeight: 700 }}>{a.initials || "MN"}</span>
               <div>
                 <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 28, color: BW.inkH }}>{note.author}</div>
-                <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink3, fontWeight: 600, marginTop: 2 }}>{a.role || "Bureau"}</div>
+                <div style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: BW.ink3, fontWeight: 600, marginTop: 2 }}>{a.role || "Boondock Walker"}</div>
               </div>
             </div>
-            <p style={{ fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.55, margin: 0, color: BW.ink2, maxWidth: "40ch" }}>Principal of the bureau since 2007. Writes about positioning, demand, and what wholesale operators forget to say about themselves on the homepage.</p>
+            <p style={{ fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.55, margin: 0, color: BW.ink2, maxWidth: "40ch" }}>Principal of Boondock Walker since 2007. Writes about positioning, demand, and what wholesale operators forget to say about themselves on the homepage.</p>
             <a href="#" className="bdw-nt-link" style={{ marginTop: 4, fontFamily: BW.ffG, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 700, color: BW.ink, textDecoration: "none", borderBottom: `0.75px solid ${BW.ink}`, paddingBottom: 3, alignSelf: "flex-start" }}>All notes by {note.author.split(" ").slice(-1)[0]} →</a>
           </Reveal>
 
