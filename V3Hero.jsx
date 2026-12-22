@@ -85,7 +85,7 @@ function V3Hero() {
       )}
 
       {/* MAIN PHRASE */}
-      <div style={{ position: "relative", padding: "clamp(48px, 8vw, 80px) max(clamp(20px, 5vw, 64px), calc((100% - 1200px) / 2))", zIndex: 3 }}>
+      <div style={{ position: "relative", padding: "clamp(48px, 8vw, 80px) max(clamp(20px, 5vw, 64px), calc((100% - 1200px) / 2))", paddingTop: isMobile ? "clamp(48px, 8vw, 80px)" : 120 /* desktop: more air under the header (was 80); phone unchanged */, zIndex: 3 }}>
         <h1 data-tight style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: isMobile ? "clamp(64px, 16vw, 196px)" : "clamp(72px, calc(17vw - 61px), 196px)" /* desktop: full 196px from ~1512px up; smaller laptops scale down faster so "long road." clears the boots. Phone unchanged. */, lineHeight: 0.86, letterSpacing: "-0.015em", margin: 0, color: BW.chalk50, maxWidth: 1100 }}>
           {/* One colour and weight. On desktop "long road." gets its own line so it clears the boots. */}
           Brands built<br/>for the{isMobile ? " " : <br/>}long road.
