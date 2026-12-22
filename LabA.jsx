@@ -1,12 +1,90 @@
 /* global React, BW, BW_LAB, useMediaQuery */
 /* Lab — Hero, Thesis, How-it-runs. */
 
+/* Lab bench — the hero's right-hand panel. Cycles through real Lab tools
+   (stills from their demo recordings), so the hero shows what the Lab
+   makes rather than describing it. No client names here. */
+function LabBench({ accent }) {
+  const items = React.useMemo(() => {
+    const prod = (BW_LAB.production.items || []).filter((t) => t.demo && t.demo.video);
+    const spec = (BW_LAB.specimens.items || []).filter((t) => t.demo && t.demo.video);
+    return [...prod, ...spec].map((t) => ({
+      name: t.name,
+      status: /live|shipped/i.test(t.status || "") ? "Live" : /trial/i.test(t.status || "") ? "In trial" : "Concept",
+      k: t.metric || "Stage",
+      v: t.metricValue || (t.status === "concept" ? "Prototype" : ""),
+      poster: t.demo.video.poster,
+    }));
+  }, []);
+  const [i, setI] = React.useState(0);
+  React.useEffect(() => {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const id = setInterval(() => setI((n) => (n + 1) % items.length), 5200);
+    return () => clearInterval(id);
+  }, [items.length]);
+  const cur = items[i];
+  const pill = cur.status === "Live" ? accent : cur.status === "In trial" ? BW.brass : "rgba(244,236,218,0.55)";
+  return (
+    <div style={{ position: "relative", border: "1px solid rgba(244,236,218,0.16)", borderRadius: 14, background: "rgba(20,16,12,0.35)", padding: 14, boxShadow: `0 40px 80px -40px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,0,0,0.2) inset` }}>
+      <style>{`
+        @keyframes bdw-bench-pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
+        @keyframes bdw-bench-drift { from { transform: scale(1); } to { transform: scale(1.06); } }
+        @keyframes bdw-bench-tick { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        @media (prefers-reduced-motion: reduce) { .bdw-bench-anim { animation: none !important; } }
+      `}</style>
+      {/* header row */}
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "2px 4px 12px", fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.24em", textTransform: "uppercase", color: BW.chalk2, fontWeight: 700 }}>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
+          <span className="bdw-bench-anim" style={{ width: 8, height: 8, borderRadius: "50%", background: accent, boxShadow: `0 0 0 4px ${accent}33`, animation: "bdw-bench-pulse 1.8s ease-in-out infinite" }} />
+          On the bench
+        </span>
+        <span style={{ color: "rgba(244,236,218,0.5)" }}>{String(i + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}</span>
+      </div>
+      {/* screen */}
+      <div style={{ position: "relative", aspectRatio: "16 / 10.5", overflow: "hidden", borderRadius: 8, background: "#0C0A08", border: "1px solid rgba(244,236,218,0.08)" }}>
+        {items.map((t, n) => (
+          <img key={t.poster} src={t.poster} alt="" aria-hidden={n !== i}
+            className={n === i ? "bdw-bench-anim" : undefined}
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "top left", transformOrigin: "0 0", opacity: n === i ? 1 : 0, transition: "opacity .9s ease", animation: n === i ? "bdw-bench-drift 5.4s ease-out forwards" : "none" }} />
+        ))}
+        <div aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(12,10,8,0) 55%, rgba(12,10,8,0.55) 100%)", pointerEvents: "none" }} />
+      </div>
+      {/* caption */}
+      <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 16, padding: "14px 4px 4px" }}>
+        <div style={{ minWidth: 0 }}>
+          <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 22, lineHeight: 1.1, color: BW.chalk50, letterSpacing: "-0.015em" }}>{cur.name}</div>
+          <div style={{ marginTop: 6, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(244,236,218,0.55)", fontWeight: 700 }}>{cur.k}{cur.v ? ` · ${cur.v}` : ""}</div>
+        </div>
+        <span style={{ flexShrink: 0, fontFamily: BW.ffM, fontSize: 9, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 700, color: pill, border: `1px solid ${pill}`, borderRadius: 999, padding: "5px 10px" }}>{cur.status}</span>
+      </div>
+      {/* progress ticks */}
+      <div style={{ display: "grid", gridTemplateColumns: `repeat(${items.length}, 1fr)`, gap: 6, padding: "12px 4px 2px" }}>
+        {items.map((t, n) => (
+          <span key={n} style={{ height: 2, background: "rgba(244,236,218,0.14)", position: "relative", overflow: "hidden" }}>
+            {n === i && <span key={i} className="bdw-bench-anim" style={{ position: "absolute", inset: 0, background: accent, transformOrigin: "left", animation: "bdw-bench-tick 5.2s linear forwards" }} />}
+            {n < i && <span style={{ position: "absolute", inset: 0, background: "rgba(244,236,218,0.4)" }} />}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /* §01 — Hero. Ink surface. The spine line lives here. */
+const LAB_HERO_THEME = (typeof window !== "undefined" && window.__labHeroTheme) || "forest";
+const LAB_HERO_LAYOUT = (typeof window !== "undefined" && window.__labHeroLayout) || "split";
 function LabHero() {
   const isMobile = useMediaQuery("(max-width: 768px)");
+  const wide = useMediaQuery("(min-width: 1100px)");
   const d = BW_LAB.hero;
+  const forest = LAB_HERO_THEME === "forest";
+  const split = LAB_HERO_LAYOUT === "split" && wide;   // headline left, bench right
+  // Lab is the forest practice. "forest": a deep forest ground; "ink": ink ground with forest accents.
+  const accent = BW.forest300;
+  const italicColor = forest ? BW.clay300 : BW.forest300;
+  const groundBg = forest ? "radial-gradient(ellipse at 78% 18%, #3A5731 0%, #2E4626 38%, #1F3019 100%)" : BW.ink;
   return (
-    <section style={{ position: "relative", background: BW.ink, color: BW.chalk50, fontFamily: BW.ffG, overflow: "hidden", borderBottom: `1.5px solid ${BW.ink}` }}>
+    <section style={{ position: "relative", background: groundBg, color: BW.chalk50, fontFamily: BW.ffG, overflow: "hidden", borderBottom: `1.5px solid ${BW.ink}` }}>
       <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.025) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "screen", pointerEvents: "none" }} />
       <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none", display: "grid", gridTemplateColumns: "repeat(12, 1fr)", maxWidth: 1440, margin: "0 auto", opacity: 0.5 }}>
         {Array.from({ length: 11 }).map((_, i) => (
@@ -15,25 +93,41 @@ function LabHero() {
       </div>
 
       <div style={{ position: "relative", padding: "clamp(48px, 8vw, 96px) clamp(20px, 5vw, 64px) clamp(56px, 8vw, 96px)", maxWidth: 1328, margin: "0 auto", zIndex: 3 }}>
-        {d.eyebrow && (<Reveal kind="fadeIn" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay300, fontWeight: 700, marginBottom: 36, flexWrap: "wrap" }}>
+        {d.eyebrow && (<Reveal kind="fadeIn" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: forest ? BW.chalk2 : BW.forest300, fontWeight: 700, marginBottom: 36, flexWrap: "wrap" }}>
           <span>{d.eyebrow}</span>
         </Reveal>)}
 
-        <h1 data-tight style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(56px, 12vw, 156px)", lineHeight: 0.88, letterSpacing: "-0.015em", margin: 0, color: BW.chalk50, maxWidth: 1180 }}>
+        <div style={split ? { display: "grid", gridTemplateColumns: "minmax(0, 1.08fr) minmax(0, 1fr)", gap: "clamp(40px, 5vw, 72px)", alignItems: "center" } : undefined}>
+        <h1 data-tight style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: split ? "clamp(64px, 7.2vw, 112px)" : "clamp(56px, 12vw, 156px)", lineHeight: 0.88, letterSpacing: "-0.015em", margin: 0, color: BW.chalk50, maxWidth: 1180 }}>
           <MaskWords text={d.title} stagger={80} lineHeight={0.88} /><br />
-          <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "italic" }}>
+          <em style={{ color: italicColor, fontWeight: 400, fontStyle: "italic" }}>
             <MaskWords text={d.titleItalic} stagger={80} lineHeight={0.88} />
           </em>
         </h1>
+        {split && (
+          <Reveal kind="rise" delay={500}>
+            <LabBench accent={accent} />
+          </Reveal>
+        )}
+        </div>
 
         {/* The spine. Three beats. Keep the periods. */}
-        <Reveal kind="wipeUp" delay={520} as="p" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(24px, 3.4vw, 38px)", lineHeight: 1.18, letterSpacing: "-0.02em", color: BW.clay300, margin: "44px 0 0", maxWidth: "28ch" }}>
-          {d.spine}
-        </Reveal>
+        <div style={{ display: "grid", gridTemplateColumns: wide && !split ? "minmax(0, 1fr) minmax(0, 0.95fr)" : "1fr", gap: wide ? "clamp(40px, 5vw, 80px)" : 40, alignItems: "start", marginTop: split ? 56 : 44 }}>
+          <div>
+            <Reveal kind="wipeUp" delay={520} as="p" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(24px, 3.4vw, 38px)", lineHeight: 1.18, letterSpacing: "-0.02em", color: italicColor, margin: 0, maxWidth: "28ch" }}>
+              {d.spine}
+            </Reveal>
 
-        <Reveal kind="rise" delay={700} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2.4vw, 22px)", lineHeight: 1.5, color: BW.chalk2, maxWidth: "52ch", margin: "28px 0 0" }}>
-          {d.standfirst}
-        </Reveal>
+            <Reveal kind="rise" delay={700} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2.4vw, 22px)", lineHeight: 1.5, color: BW.chalk2, maxWidth: "52ch", margin: "28px 0 0" }}>
+              {d.standfirst}
+            </Reveal>
+          </div>
+          {!split && (
+            <Reveal kind="rise" delay={600}>
+              <LabBench accent={accent} />
+            </Reveal>
+          )}
+        </div>
 
         {/* Facts ledger — cascades in cell-by-cell */}
         <Reveal kind="cascade" stagger={90} delay={820} style={{ marginTop: 56, display: "grid", gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(4, 1fr)", gap: 0, borderTop: `1px solid rgba(244,236,218,0.18)`, borderBottom: `1px solid rgba(244,236,218,0.18)` }}>
@@ -54,7 +148,7 @@ function LabHero() {
             { k: "specimens", t: "Specimens" },
           ].map((j) => (
             <a key={j.k} href={`#${j.k}`} style={{ color: BW.chalk2, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8 }}>
-              <span style={{ color: BW.clay300 }}>↓</span>{j.t}
+              <span style={{ color: accent }}>↓</span>{j.t}
             </a>
           ))}
         </Reveal>
