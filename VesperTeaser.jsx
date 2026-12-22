@@ -309,7 +309,7 @@ function VsGuideBand({ isMobile }) {
 const VS_BUCKETS = [
   { n: "01", eyebrow: "Who you are",          title: "Internal Identity",    items: ["Vision", "Core Purpose", "Mission", "Core Brand Values", "Brand Personality"], c: BW.clay,   tint: "rgba(196,74,42,0.08)" },
   { n: "02", eyebrow: "What you communicate", title: "External Positioning", items: ["Brand Promise", "Value Proposition", "Position Statement"],                   c: BW.brass,  tint: "rgba(200,150,43,0.10)" },
-  { n: "03", eyebrow: "How you show up",      title: "Identity Guidelines",  items: ["Color Palette", "Typography", "Image and Illustration Style", "Usage Guidelines"], c: BW.plum,   tint: "rgba(94,38,56,0.08)" },
+  { n: "03", eyebrow: "How you show up",      title: "Identity Guidelines",  items: ["Color Palette", "Typography", "Image and Illustration Style", "Usage Guidelines"], c: BW.sky,    tint: "rgba(63,105,118,0.10)" },
   { n: "04", eyebrow: "Putting it to work",   title: "Messaging in Action",  items: ["Email templates", "Social Media Messaging", "Elevator Pitch Frameworks"],      c: BW.forest, tint: "rgba(46,70,38,0.08)" },
 ];
 function VsBinder({ isMobile }) {
@@ -572,7 +572,7 @@ function VesperPage() {
                 eyebrow: "Established small businesses",
                 head: "You've grown. But growth without a foundation creates drift.",
                 body: "You've grown organically, but inconsistent messaging and unclear positioning are holding you back. Vesper defines the foundation you've been operating without — and gives your next chapter something solid to build from.",
-                c: BW.plum,
+                c: BW.sky,
               },
             ].map((a, i) => (
               <div key={a.eyebrow} style={{ padding: "32px 30px 32px", borderRight: !isMobile && i === 0 ? `1px solid ${BW.ink}` : "none", borderBottom: isMobile && i === 0 ? `1px solid ${BW.ink}` : "none", display: "flex", flexDirection: "column", gap: 16 }}>
@@ -585,8 +585,9 @@ function VesperPage() {
         </div>
       </section>
 
-      {/* §05 — Launch list · the "notify me" form every Vesper link points to */}
-      <section id="notify" style={{ scrollMarginTop: 90, background: BW.plum, color: BW.chalk50, padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
+      {/* §05 — Launch list · the "notify me" form every Vesper link points to.
+          Evening sky: the hero's navy fading down to the brand's slate blue (sky). */}
+      <section id="notify" style={{ scrollMarginTop: 90, background: "linear-gradient(180deg, #121c27 0%, #1C2B3A 30%, #233a52 62%, #3F6976 100%)", color: BW.chalk50, padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(${BW.chalk50} 1px, transparent 1px), linear-gradient(90deg, ${BW.chalk50} 1px, transparent 1px)`, backgroundSize: "60px 60px", opacity: 0.04, pointerEvents: "none" }} />
         <div style={{ maxWidth: 1240, margin: VS_ALIGN, position: "relative" }}>
 
