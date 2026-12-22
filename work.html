@@ -104,7 +104,9 @@ function WorkApp() {
   return (
     <div>
       <SiteHeader current="Work" sticky={true} />
-      <WorkMasthead count={all.length} filterCount={sorted.length + (isMobile ? 0 : 1)} />
+      {/* "Showing" counts the cases in the list. The featured case is also in
+          that list, so it isn't added on top. */}
+      <WorkMasthead count={all.length} filterCount={sorted.length} />
       {!isMobile && <FeaturedCase c={featured} />}
       <FilterRow {...{ pillar, setPillar, industry, setIndustry, outcome, setOutcome, sort, setSort, view, setView }} />
       <ArchiveGrid cases={sorted} view={view} pillar={pillar} />

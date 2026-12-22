@@ -33,7 +33,8 @@ function WorkMasthead({ count, filterCount }) {
             </Reveal>
             <Reveal kind="cascade" stagger={110} delay={460} style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 14, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 700, color: "rgba(20,16,12,0.55)" }}>
               <div><div style={{ fontFamily: BW.ffG, fontSize: "clamp(24px, 4vw, 32px)", fontWeight: 700, color: BW.ink, letterSpacing: "-0.02em", marginBottom: 4 }}><CountUp to={count} duration={1200} /></div><div>Featured</div></div>
-              <div><div style={{ fontFamily: BW.ffG, fontSize: "clamp(24px, 4vw, 32px)", fontWeight: 700, color: BW.ink, letterSpacing: "-0.02em", marginBottom: 4 }}><CountUp to={47} duration={1400} /></div><div>All-time</div></div>
+              {/* Years in business (since 2007), not an engagement count. */}
+              <div><div style={{ fontFamily: BW.ffG, fontSize: "clamp(24px, 4vw, 32px)", fontWeight: 700, color: BW.ink, letterSpacing: "-0.02em", marginBottom: 4 }}><CountUp to={new Date().getFullYear() - 2007} duration={1400} /></div><div>Years</div></div>
               {/* "Showing" changes as filters change, so it stays a live
                   number rather than a one-shot count-up. */}
               <div><div style={{ fontFamily: BW.ffG, fontSize: "clamp(24px, 4vw, 32px)", fontWeight: 700, color: BW.clay, letterSpacing: "-0.02em", marginBottom: 4 }}>{filterCount}</div><div>Showing</div></div>
