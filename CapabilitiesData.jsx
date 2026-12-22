@@ -43,7 +43,7 @@ const BW_CAPABILITIES = {
       title: "Nurture & engagement",
       tag: "Demand",
       lede: "Nurture programs, lead scoring, and content that turn cold contacts into real conversations.",
-      body: "We operate the engine. Lifecycle programs, lead scoring, nurture choreography, sales-enablement, and the content that actually fuels them — editorial, campaign, social, paid creative. HubSpot is under the hood for most of it; the work is the motion, not the tool.",
+      body: "We operate the engine. Lifecycle programs, lead scoring, nurture choreography, sales-enablement, and the content that actually fuels them — editorial, campaign, social, paid creative. HubSpot is under the hood for most of it.",
       services: [
         "Lifecycle & Nurture",
         "Email Programs",
