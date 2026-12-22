@@ -31,7 +31,8 @@ window.BW_CASE_DETAIL = {
     imagePosition: "center center",
     imageBg: "#343e52",
     scrim: "bottomOnly",
-    clientLogo: `${MT_BASE}/logo.svg`,
+    // Dark-background version: navy -> chalk, grey -> light grey, star unchanged.
+    clientLogo: `${MT_BASE}/logo-on-dark.svg`,
     clientLogoHeight: 56,
     clientLogoInvert: false,
     standfirst: "Maker Town is the gateway to exploring and celebrating the vibrant maker culture throughout Ohio — a 5-star mobile app, localized popup markets, a dynamic YouTube channel, and a steadfast commitment to promoting maker businesses, all making Ohio's makers, events, and storefronts more accessible to residents and visitors passionate about handmade goods.",
