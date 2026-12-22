@@ -77,7 +77,7 @@ function V3Hero() {
           width="960"
           height="960"
           aria-hidden="true"
-          style={{ position: "absolute", right: -40, top: 210, width: "min(720px, 92vw)", maxWidth: 720, height: "auto", mixBlendMode: "darken", transform: "rotate(-4deg)", pointerEvents: "none", zIndex: 4, maskImage: "linear-gradient(to right, transparent 0%, black 22%, black 100%), linear-gradient(to bottom, transparent 0%, black 8%, black 100%)", maskComposite: "intersect", WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 22%, black 100%), linear-gradient(to bottom, transparent 0%, black 8%, black 100%)", WebkitMaskComposite: "source-in" }}
+          style={{ position: "absolute", right: -40, top: 210, width: "min(720px, 92vw)", maxWidth: 720, height: "auto", mixBlendMode: "darken", transform: "rotate(-4deg)", pointerEvents: "none", zIndex: 4 /* no edge-fade mask: its white ground is already invisible, and the fade made the boot toe see-through */ }}
         >
           <source src="assets/boots-walk-front.webm?v=1" type="video/webm" />
           <source src="assets/boots-walk-front.mp4?v=1" type="video/mp4" />
