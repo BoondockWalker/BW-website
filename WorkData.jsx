@@ -58,8 +58,9 @@ window.BW_CASES = [
     imagery: "photo",
     heroImage: "assets/cases/archdiocese-detroit/hero.jpg",
     featuredBg: "linear-gradient(90deg, #082841 0%, #0c3b60 55%, #a93439 100%)",
-    clientLogo: "assets/cases/archdiocese-detroit/logo.svg",
-    clientLogoInvert: true,
+    // Light version for dark grounds: translucent shield, so the artwork inside it still reads.
+    clientLogo: "assets/cases/archdiocese-detroit/logo-on-dark.svg",
+    clientLogoInvert: false,
     clientLogoHeight: 72,
     href: "case-archdiocese-detroit.html",
   },

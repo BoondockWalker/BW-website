@@ -404,7 +404,7 @@ function LogoBlock({ block }) {
           <Reveal kind="rise" delay={200}>
             <div style={{ paddingTop: 16, display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
               <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 14, color: BW.ink3 }}>{caption.label || "fig."}</span>
-              <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 18, color: BW.ink }}>{caption.title || caption}</span>
+              <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 18, color: BW.ink }}>{typeof caption === "string" ? caption : caption.title}</span>
             </div>
           </Reveal>
         )}
@@ -475,7 +475,7 @@ function FullBleedImage({ block }) {
         <Reveal kind="rise" delay={200}>
           <div style={{ maxWidth: 1328, margin: "0 auto", padding: "18px clamp(20px, 5vw, 64px) 0", display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
             <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 14, color: BW.ink3, fontWeight: 400, letterSpacing: "-0.005em" }}>{caption.label || "fig."}</span>
-            <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 18, color: caption.fg || BW.ink, fontWeight: 400, letterSpacing: "-0.005em" }}>{caption.title || caption}</span>
+            <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 18, color: caption.fg || BW.ink, fontWeight: 400, letterSpacing: "-0.005em" }}>{typeof caption === "string" ? caption : caption.title}</span>
           </div>
         </Reveal>
       )}
@@ -598,12 +598,12 @@ function LaptopFrame({ src, alt, aspect = "16 / 10", fit = "cover", position = "
    TWO-UP / THREE-UP — image grids with captions, generous gaps.
    ========================================================================= */
 function MultiImageBlock({ block }) {
-  const { items = [], cols = items.length, surface = BW.chalk50, surfaceGradient, gap = 40, padding = SECTION_PAD, maxWidth = MAX_W, eyebrow, title, fg, eyebrowColor, captionColor } = block;
+  const { items = [], cols = items.length, surface = BW.chalk50, surfaceGradient, gap = 40, padding = SECTION_PAD, maxWidth = MAX_W, eyebrow, title, titleMaxWidth = "20ch", fg, eyebrowColor, captionColor } = block;
   const isMobile = useMediaQuery("(max-width: 700px)");
   const isTablet = useMediaQuery("(max-width: 1000px)");
   const responsiveCols = isMobile ? 1 : (isTablet && cols > 2 ? 2 : cols);
   const bg = surfaceGradient || surface;
-  const titleColor = fg || BW.ink;
+  const titleColor = fg || BW.inkH;
   const ebColor = eyebrowColor || (fg ? "rgba(244,236,218,0.85)" : BW.clay);
   const capColor = captionColor || (fg ? "rgba(244,236,218,0.78)" : BW.ink2);
   return (
@@ -618,7 +618,7 @@ function MultiImageBlock({ block }) {
             )}
             {title && (
               <Reveal kind="rise" delay={120}>
-                <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(36px, 5.5vw, 56px)", fontWeight: 400, fontStyle: "normal", letterSpacing: "-0.015em", lineHeight: 1.05, margin: 0, color: titleColor, maxWidth: "20ch" }}>{title}</h2>
+                <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(36px, 5.5vw, 56px)", fontWeight: 400, fontStyle: "normal", letterSpacing: "-0.015em", lineHeight: 1.05, margin: 0, color: titleColor, maxWidth: titleMaxWidth }}>{title}</h2>
               </Reveal>
             )}
           </div>
@@ -717,15 +717,6 @@ function SliderBlock({ block }) {
             </Reveal>
           )}
         </div>
-        <Reveal kind="fadeIn" delay={300}>
-          <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-            <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", color: "rgba(20,16,12,0.55)", fontWeight: 700, marginRight: 10 }}>
-              {String(idx + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
-            </span>
-            <button onClick={() => scrollTo(idx - 1)} aria-label="Previous" disabled={idx === 0} style={sliderArrow(idx === 0)}>←</button>
-            <button onClick={() => scrollTo(idx + 1)} aria-label="Next" disabled={idx === items.length - 1} style={sliderArrow(idx === items.length - 1)}>→</button>
-          </div>
-        </Reveal>
       </div>
       <div
         ref={trackRef}
@@ -763,6 +754,15 @@ function SliderBlock({ block }) {
           </figure>
         ))}
       </div>
+      {/* Controls sit below the slides, on the left, so the case index panel
+          (fixed top-right) never covers them. */}
+      <div style={{ maxWidth: MAX_W, margin: "4px auto 0", display: "flex", gap: 10, alignItems: "center" }}>
+        <button onClick={() => scrollTo(idx - 1)} aria-label="Previous" disabled={idx === 0} style={sliderArrow(idx === 0)}>←</button>
+        <button onClick={() => scrollTo(idx + 1)} aria-label="Next" disabled={idx === items.length - 1} style={sliderArrow(idx === items.length - 1)}>→</button>
+        <span style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", color: "rgba(20,16,12,0.55)", fontWeight: 700, marginLeft: 10 }}>
+          {String(idx + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
+        </span>
+      </div>
     </section>
   );
 }
@@ -781,17 +781,17 @@ function sliderArrow(disabled) {
    STAT CALLOUT — single large stat. Earned, rare.
    ========================================================================= */
 function StatCalloutBlock({ block }) {
-  const { eyebrow, value, prefix = "", suffix = "", numeric, label, body, surface = BW.chalk50, accent = BW.clay } = block;
+  const { eyebrow, value, prefix = "", suffix = "", numeric, label, body, surface = BW.chalk50, accent = BW.clay, valueSize = "clamp(96px, 14vw, 220px)" } = block;
   const isMobile = useMediaQuery("(max-width: 768px)");
   return (
     <section style={{ background: surface, color: BW.ink, padding: SECTION_PAD, fontFamily: BW.ffG }}>
-      <div style={{ maxWidth: MAX_W, margin: CASE_ALIGN, display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.4fr 1fr", gap: isMobile ? 32 : 80, alignItems: "center" }}>
+      <div style={{ maxWidth: MAX_W, margin: CASE_ALIGN, display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 1.4fr) minmax(0, 1fr)", gap: isMobile ? 32 : 80, alignItems: "center" }}>
         <Reveal kind="rise">
           <div>
             {eyebrow && (
               <div style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: accent, fontWeight: 700, marginBottom: 28 }}>{eyebrow}</div>
             )}
-            <div style={{ fontFamily: BW.ffG, fontWeight: 700, fontSize: "clamp(96px, 14vw, 220px)", letterSpacing: "-0.05em", lineHeight: 0.85, color: accent, marginBottom: 18 }}>
+            <div style={{ fontFamily: BW.ffG, fontWeight: 700, fontSize: valueSize, letterSpacing: "-0.05em", lineHeight: 0.85, color: accent, marginBottom: 18 }}>
               {numeric != null ? (
                 <CountUp to={numeric} prefix={prefix} suffix={suffix} duration={1600} />
               ) : (
@@ -1117,7 +1117,7 @@ function VideoBlock({ block }) {
         <Reveal kind="rise" delay={200}>
           <div style={{ maxWidth: 1328, margin: "0 auto", padding: "18px clamp(20px, 5vw, 64px) 0", display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
             <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 14, color: BW.ink3, fontWeight: 400, letterSpacing: "-0.005em" }}>{caption.label || "fig."}</span>
-            <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 18, color: caption.fg || BW.ink, fontWeight: 400, letterSpacing: "-0.005em" }}>{caption.title || caption}</span>
+            <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 18, color: caption.fg || BW.ink, fontWeight: 400, letterSpacing: "-0.005em" }}>{typeof caption === "string" ? caption : caption.title}</span>
           </div>
         </Reveal>
       )}
@@ -1193,7 +1193,7 @@ function OverlapBlock({ block }) {
           <Reveal kind="rise" delay={200}>
             <div style={{ padding: "26px 0 0", display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
               <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 14, color: BW.ink3, fontWeight: 400, letterSpacing: "-0.005em" }}>{caption.label || "fig."}</span>
-              <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 18, color: caption.fg || BW.ink, fontWeight: 400, letterSpacing: "-0.005em" }}>{caption.title || caption}</span>
+              <span style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 18, color: caption.fg || BW.ink, fontWeight: 400, letterSpacing: "-0.005em" }}>{typeof caption === "string" ? caption : caption.title}</span>
             </div>
           </Reveal>
         )}

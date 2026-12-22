@@ -486,7 +486,7 @@ function BMToday({ artifact, isArchive, onPrev, onNext, onShare, sharing, shareT
               <h2 style={{
                 fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400,
                 fontSize: "clamp(36px, 4.5vw, 64px)", lineHeight: 1.04,
-                letterSpacing: "-0.02em", margin: "0 0 24px", color: BW.ink,
+                letterSpacing: "-0.02em", margin: "0 0 24px", color: BW.inkH,
                 maxWidth: "22ch",
               }}>
                 {renderInlineItalic(artifact.commentary.hook, { reverse: true })}

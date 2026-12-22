@@ -137,7 +137,7 @@ window.BW_CASE_DETAIL = {
     /* -- Website — three-device showcase --------------------------- */
     {
       kind: "fullbleed",
-      src: `${ENVERA_BASE}/website-devices.jpg`,
+      src: `${ENVERA_BASE}/website-devices.webp`,   // transparent cut-out, shadow kept
       alt: "Envera responsive website — desktop, tablet, and phone mockups",
       caption: { label: "fig. 08 · Website", title: "Responsive website — three devices, one brand" },
       surface: "#FBF7EE",
@@ -181,7 +181,7 @@ window.BW_CASE_DETAIL = {
       kind: "fullbleed",
       src: `${ENVERA_BASE}/website-phone.jpg`,
       alt: "Envera mobile site — tilted phone mockup on teal, showing \"Possibility, meet reality.\"",
-      caption: { label: "fig. 11 · Mobile", title: "\"Possibility, meet reality.\" — in your pocket" },
+      caption: { label: "fig. 11 · Mobile" },
       surface: "#FBF7EE",
       height: "min(82vh, 760px)",
       fit: "contain",

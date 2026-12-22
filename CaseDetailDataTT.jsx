@@ -27,7 +27,8 @@ window.BW_CASE_DETAIL = {
     imagePosition: "center center",
     imageBg: "#0F2A44",
     scrim: "bottomOnly",
-    clientLogo: `${TT_BASE}/TT-logo-mono.svg`,
+    // Tight-cropped copy (the original has wide padding): about 245px wide, like the other wordmarks.
+    clientLogo: `${TT_BASE}/TT-logo-mono-tight.svg`,
     clientLogoHeight: 72,
     clientLogoInvert: false,
     standfirst: "TT Electronics IMS specializes in low-volume, high-mix electronics for aerospace & defense, medical, industrial, and rail. Globally distributed, locally embedded — but lost inside the parent company's shadow. We built the brand foundation that gave IMS its own voice, its own tagline, and its own pipeline.",
@@ -83,7 +84,7 @@ window.BW_CASE_DETAIL = {
       kind: "stat",
       eyebrow: "Tagline · Owned",
       value: "Your Vision. Integrated.",
-      label: "Four words. One commitment. The shorthand IMS now leads with — internally and to every customer.",
+      valueSize: "clamp(56px, 7.4vw, 124px)",   // a phrase, not a number: sized to fit its column
       body: "A tagline isn't a slogan; it's a contract. \"Your Vision. Integrated.\" tells a procurement officer that IMS will become part of the team — not a vendor on a PO. It also gave the campaign system its anchor: every ad, every headline, every position paper now ends in the same place.",
     },
 
@@ -156,7 +157,7 @@ window.BW_CASE_DETAIL = {
     {
       kind: "statrow",
       eyebrow: "§07 · Receipts",
-      title: "The results we’re cleared to share.",
+      title: "The results.",
       items: [
         { v: "+300", k: "Percent traffic lift, twelve months", suffix: "%", color: "#2C7DB8" },
         { v: "5",    k: "Languages on the deployed site",                   color: "#5E2638" },
