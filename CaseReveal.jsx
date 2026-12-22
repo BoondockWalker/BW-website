@@ -239,7 +239,7 @@ Object.assign(window, { useReveal, Reveal, CountUp, Parallax, MaskWords });
         return;
       }
       if (/^\s+$/.test(t.data) && before) { t.data = NBSP; return; }
-      // The gap sits at the start of this node (e.g. " vendors." after an <em>).
+      // The gap sits at the start of this node (e.g. " partners." after an <em>).
       if (idx === 0 && before) { t.data = NBSP + t.data.replace(/^\s+/, ""); return; }
       if (/\S/.test(t.data)) continue;
     }
