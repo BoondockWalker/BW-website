@@ -6,7 +6,7 @@ const BW_LAB = {
     eyebrow: "The Lab",
     title: "The Lab.",
     titleItalic: "A home for ideas that used to cost millions.",
-    spine: "The marketers write the hypothesis. The engineers ship it. Same room, same week.",
+    spine: "Our marketers and engineers work in the same room, so the person with the idea and the person building it are talking every day.",
     standfirst: "An exploratory sandbox where we prototype the next thing for clients — applications that, until a year ago, would have taken a team of twenty and seven figures to build. Now a pair of us ships a working one in a fortnight.",
     facts: [
       { k: "Cadence", v: "Two-week experiments" },
