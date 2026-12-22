@@ -588,9 +588,10 @@ function VesperPage() {
 
       {/* §05 — Launch list · the "notify me" form every Vesper link points to.
           Slate blue (sky), the colour of the page's headline accents, with a
-          gentle radial glow like the hero's and the same star field (no
-          falling stars), so it stands apart from the night-sky sections. */}
-      <section id="notify" style={{ scrollMarginTop: 90, background: "radial-gradient(ellipse at 60% 0%, #4E7F8D 0%, #3F6976 48%, #31545F 100%)", color: BW.chalk50, padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
+          gentle radial glow rising from the bottom (deeper behind the
+          headline, lighter low down like the last light on the horizon) and
+          the same star field (no falling stars). */}
+      <section id="notify" style={{ scrollMarginTop: 90, background: "radial-gradient(ellipse at 60% 100%, #4E7F8D 0%, #3F6976 48%, #31545F 100%)", color: BW.chalk50, padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
         <NightSky meteors={false} />
         <div style={{ maxWidth: 1240, margin: VS_ALIGN, position: "relative", zIndex: 2 }}>
 
