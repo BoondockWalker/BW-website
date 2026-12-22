@@ -74,7 +74,7 @@ window.BW_CASE_DETAIL = {
       title: "Fifteen rules for what's next.",
       body: [
         "Brave & Boundless is a self-improvement platform built on fifteen rules for breaking the cycle and building what's next. It speaks to people ready to stop repeating the same year twice — and to founders, operators, and creators who need a framework and a community to move on it.",
-        "The brief: a brand foundation strong enough to carry a franchise (rules, essays, community, publishing, product), a demand engine that turns readers into subscribers into members, and applied AI tooling that keeps every piece of content in the author's voice. TODO — expand with two or three specific outcomes from the engagement once year-one milestones land.",
+        "The brief: a brand foundation strong enough to carry a franchise (rules, essays, community, publishing, product), a demand engine that turns readers into subscribers into members, and applied AI tooling that keeps every piece of content in the author's voice.",
       ],
       dropCap: true,
       maxWidth: 820,
@@ -134,8 +134,11 @@ window.BW_CASE_DETAIL = {
     {
       kind: "imagetext",
       side: "right",
-      src: `${BASE}/BB-web-home.png`,
-      alt: "braveandboundless.com — homepage",
+      layout: "stacked",
+      // A 4-second loop recorded from the live home page: the hero chain's sway.
+      src: `${BASE}/BB-web-home-chain.mp4`,
+      poster: `${BASE}/BB-web-home-chain-poster.webp`,
+      alt: "braveandboundless.com — homepage, with the hero chain swaying",
       frame: "laptop",
       aspect: "16 / 10",
       fit: "cover",
@@ -146,7 +149,6 @@ window.BW_CASE_DETAIL = {
       title: "braveandboundless.com — the home the framework lives in.",
       body: [
         "The full experience lives at braveandboundless.com. The site is the home for the rules, the essays, the community, and the ongoing content programs — a place where readers move from browsing to subscribed to invested.",
-        "TODO — two sentences on the responsive build, the content system, and the AI-assist tooling built into the CMS.",
       ],
     },
 
@@ -226,12 +228,6 @@ window.BW_CASE_DETAIL = {
       ],
     },
 
-    /* -- Pullquote — text-only until a real quote lands ---------- */
-    {
-      kind: "pullquote",
-      quote: "TODO — a real client quote naming the outcome, in the founder's voice.",
-      by: "The Brave & Boundless engagement",
-      role: "Boondock Walker × Brave & Boundless · 2026 — present",
-    },
+    /* Pull quote removed until a real one lands (the placeholder was showing). */
   ],
 };
