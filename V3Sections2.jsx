@@ -114,8 +114,10 @@ function V3Lab() {
         </Reveal>
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.1fr 1fr", gap: isMobile ? 40 : 64, alignItems: "start" }}>
           <Reveal kind="rise">
-            <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(44px, 8.5vw, 80px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.98, margin: "0 0 28px", color: BW.chalk50 }}>
-              Tools that move the brand — and the <em style={{ color: BW.brass, fontStyle: "italic", fontWeight: 400 }}>demand</em> for it.
+            <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(44px, 8.5vw, 80px)", fontWeight: 400, letterSpacing: "-0.025em", lineHeight: 0.98, margin: "0 0 28px", color: BW.chalk50 }}>
+              {/* -0.025em (not -0.02em): with "demand" set upright for the marker, the
+                  last line "the demand for it." otherwise just misses fitting. */}
+              Tools that move the brand — and the <em className="bw-marker" style={{ "--bw-marker": "rgba(200,150,43,0.5)", fontWeight: 400 }}>demand</em> for it.
             </h2>
             <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(16px, 2.4vw, 19px)", lineHeight: 1.6, margin: "0 0 32px", color: "rgba(251,247,238,0.85)", maxWidth: 560 }}>
               The Lab is where we build the AI that's shaped to your work — a quiet assistant inside the CRM, a content engine that drafts in your voice, a model that watches the pipeline overnight and surfaces what you'd want to see first thing. We build each one around the brand you're trying to grow and the demand you're trying to earn, so both get sharper as they go.
@@ -244,7 +246,7 @@ function V3CTA() {
       <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(20,16,12,0.06) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "multiply", pointerEvents: "none" }} />
       <Reveal kind="rise" style={{ maxWidth: 1200, margin: "0 auto", position: "relative" }}>
         <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(56px, 13vw, 124px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.9, margin: "0 0 40px", color: BW.chalk50, maxWidth: 1200 }}>
-          If your story <em style={{ color: BW.brass, fontStyle: "normal", fontWeight: 400 }}>isn't closing,</em> let's fix the story <em style={{ color: BW.ink, fontStyle: "normal", fontWeight: 400 }}>and the close.</em>
+          If your story <em className="bw-marker" style={{ "--bw-marker": "rgba(20,16,12,0.3)", fontWeight: 400 }}>isn't closing,</em> let's fix the story <em className="bw-marker" style={{ "--bw-marker": "rgba(20,16,12,0.3)", fontWeight: 400 }}>and the close.</em>
         </h2>
         <div style={{ display: "flex", gap: 14, alignItems: isMobile ? "flex-start" : "center", flexWrap: "wrap", flexDirection: isMobile ? "column" : "row" }}>
           <a style={{ background: BW.ink, color: BW.chalk50, padding: "14px 24px", borderRadius: 999, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, textDecoration: "none", cursor: "pointer" }}>Start a project →</a>

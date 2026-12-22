@@ -459,3 +459,17 @@ h2[style*="Fraunces"][style*="line-height: 0.91;"]:not([data-tight]) { line-heig
 }
 .bw-rule--dark { background: var(--bw-rule-dark); }
 .bw-rule--strong { background: var(--bw-ink-800); height: 1.5px; }
+
+/* Marker highlight for headline emphasis (home page). A translucent band
+   behind the lower part of the words, like a highlighter pass, instead of
+   coloured italics. Set the band colour per section with --bw-marker.
+   It sits behind the text, so it never changes headline leading. */
+.bw-marker {
+  font-style: normal;
+  color: inherit;
+  padding: 0 0.05em;
+  margin: 0 -0.05em;
+  background: linear-gradient(transparent 58%, var(--bw-marker, rgba(200,150,43,0.5)) 58%, var(--bw-marker, rgba(200,150,43,0.5)) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

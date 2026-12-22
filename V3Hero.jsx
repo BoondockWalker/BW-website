@@ -48,7 +48,7 @@ function V3Hero() {
       {/* MAIN PHRASE */}
       <div style={{ position: "relative", padding: "clamp(48px, 8vw, 80px) max(clamp(20px, 5vw, 64px), calc((100% - 1200px) / 2))", zIndex: 3 }}>
         <h1 data-tight style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(64px, 16vw, 196px)", lineHeight: 0.86, letterSpacing: "-0.015em", margin: 0, color: BW.chalk50, maxWidth: 1100 }}>
-          Brands built<br/>for the <em style={{ color: BW.ink, fontWeight: 400, fontStyle: "italic" }}>long</em> <em style={{ color: BW.ink, fontWeight: 400, fontStyle: "italic" }}>road.</em>
+          Brands built<br/>for the <em className="bw-marker" style={{ "--bw-marker": "rgba(20,16,12,0.3)", fontWeight: 400 }}>long</em> <em className="bw-marker" style={{ "--bw-marker": "rgba(20,16,12,0.3)", fontWeight: 400 }}>road.</em>
         </h1>
       </div>
 
