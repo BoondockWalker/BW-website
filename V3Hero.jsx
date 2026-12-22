@@ -39,7 +39,7 @@ function V3Hero() {
         width="960"
         height="960"
         aria-hidden="true"
-        style={{ position: "absolute", right: isMobile ? "-20vw" : -40, top: isMobile ? 180 : 210, width: "min(720px, 92vw)", maxWidth: 720, height: "auto", mixBlendMode: "multiply", filter: "brightness(1.12) contrast(1.05) saturate(0.9)", transform: "rotate(-4deg)", pointerEvents: "none", zIndex: 1, opacity: 1, maskImage: "linear-gradient(to right, transparent 0%, black 22%, black 100%), linear-gradient(to bottom, transparent 0%, black 8%, black 100%)", maskComposite: "intersect", WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 22%, black 100%), linear-gradient(to bottom, transparent 0%, black 8%, black 100%)", WebkitMaskComposite: "source-in" }}
+        style={{ position: "absolute", right: isMobile ? "-20vw" : -40, top: isMobile ? 180 : 210, width: "min(720px, 92vw)", maxWidth: 720, height: "auto", mixBlendMode: "multiply", filter: "brightness(1.12) contrast(1.05) saturate(0.9)", transform: "rotate(-4deg)", pointerEvents: "none", zIndex: isMobile ? 1 : 4, /* desktop: boots in front of the headline */ opacity: 1, maskImage: "linear-gradient(to right, transparent 0%, black 22%, black 100%), linear-gradient(to bottom, transparent 0%, black 8%, black 100%)", maskComposite: "intersect", WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 22%, black 100%), linear-gradient(to bottom, transparent 0%, black 8%, black 100%)", WebkitMaskComposite: "source-in" }}
       >
         <source src="assets/boots-walk-loop.webm?v=2" type="video/webm" />
         <source src="assets/boots-walk-loop.mp4?v=2" type="video/mp4" />
@@ -48,7 +48,8 @@ function V3Hero() {
       {/* MAIN PHRASE */}
       <div style={{ position: "relative", padding: "clamp(48px, 8vw, 80px) max(clamp(20px, 5vw, 64px), calc((100% - 1200px) / 2))", zIndex: 3 }}>
         <h1 data-tight style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(64px, 16vw, 196px)", lineHeight: 0.86, letterSpacing: "-0.015em", margin: 0, color: BW.chalk50, maxWidth: 1100 }}>
-          Brands built<br/>for the <em style={{ color: BW.ink, fontWeight: 400, fontStyle: "normal" }}>long</em> <em style={{ color: BW.ink, fontWeight: 400, fontStyle: "normal" }}>road.</em>
+          {/* One colour and weight. On desktop "long road." gets its own line so it clears the boots. */}
+          Brands built<br/>for the{isMobile ? " " : <br/>}long road.
         </h1>
       </div>
 
