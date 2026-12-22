@@ -67,7 +67,7 @@ function BAHero() {
         <Reveal kind="rise" delay={120} as="h1" data-tight style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: isWide ? "clamp(80px, 8.6vw, 140px)" : "clamp(56px, 12vw, 156px)", lineHeight: 0.88, letterSpacing: "-0.04em", margin: 0, color: BW.chalk50, maxWidth: 1180 }}>
           Your super-<br />
           intelligent<br />
-          <em style={{ color: BA_AQUA, fontWeight: 400, fontStyle: "italic" }}>dream team.</em>
+          <em style={{ color: BA_AQUA, fontWeight: 400, fontStyle: "normal" }}>dream team.</em>
         </Reveal>
 
         <Reveal kind="rise" delay={300} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2.4vw, 22px)", lineHeight: 1.5, color: BW.chalk2, maxWidth: "52ch", margin: "44px 0 0" }}>
@@ -359,7 +359,7 @@ function BATeam() {
       {T.texture && <div aria-hidden style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.035) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "screen", pointerEvents: "none" }} />}
       <div style={{ maxWidth: 1200, margin: "0 auto", position: "relative" }}>
         <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 24px", color: T.h, maxWidth: 1000 }}>
-          You&rsquo;re not hiring one agent. <em style={{ color: T.em, fontStyle: "italic", fontWeight: 400 }}>You&rsquo;re hiring a team.</em>
+          You&rsquo;re not hiring one agent. <em style={{ color: T.em, fontStyle: "normal", fontWeight: 400 }}>You&rsquo;re hiring a team.</em>
         </Reveal>
         <Reveal kind="rise" delay={120} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2vw, 20px)", lineHeight: 1.55, color: T.body, margin: "0 0 48px", maxWidth: 820 }}>
           A brand agent isn&rsquo;t a chatbot with a persona bolted on. Underneath, it&rsquo;s a small roster of specialist agents — one for each job a senior team would normally cover — talking to each other and to the humans who use them. One drafts; another checks it against positioning; a third keeps the SEO and AI-search angles in view; a fourth sanity-checks the campaign framing. You get senior output because senior work was done by each specialist in the stack.
@@ -389,7 +389,7 @@ function BATeamHead({ c, intro = true }) {
   return (
     <>
       <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 24px", color: c.h, maxWidth: 1000 }}>
-        You&rsquo;re not hiring one agent. <em style={{ color: c.em, fontStyle: "italic", fontWeight: 400 }}>You&rsquo;re hiring a team.</em>
+        You&rsquo;re not hiring one agent. <em style={{ color: c.em, fontStyle: "normal", fontWeight: 400 }}>You&rsquo;re hiring a team.</em>
       </Reveal>
       {intro && (
         <Reveal kind="rise" delay={120} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2vw, 20px)", lineHeight: 1.55, color: c.body, margin: "0 0 clamp(40px, 5vw, 64px)", maxWidth: 820 }}>
@@ -790,7 +790,7 @@ function BAContinuity() {
       <div aria-hidden style={{ position: "absolute", inset: 0, background: `repeating-linear-gradient(45deg, ${C.tex} 0 1.5px, transparent 1.5px 6px)`, mixBlendMode: "multiply", pointerEvents: "none" }} />
       <div style={{ maxWidth: 1240, margin: BA_ALIGN, position: "relative" }}>
         <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 clamp(40px, 5vw, 64px)", color: C.h, maxWidth: 920 }}>
-          A brand agent is only as good <em style={{ color: C.em, fontStyle: "italic", fontWeight: 400 }}>as its last update.</em>
+          A brand agent is only as good <em style={{ color: C.em, fontStyle: "normal", fontWeight: 400 }}>as its last update.</em>
         </Reveal>
         {/* the retainer copy, staggered to the right in two short columns (matches "How we build it" in §01) */}
         <Reveal kind="rise" delay={150} style={{ marginLeft: isWide ? "clamp(0px, 16vw, 260px)" : 0, paddingTop: 32, borderTop: `1px solid rgba(20,16,12,0.22)`, display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: isMobile ? 28 : "clamp(32px, 4vw, 64px)" }}>
@@ -826,7 +826,7 @@ function BAExtend() {
       <div style={{ maxWidth: 1180, margin: BA_ALIGN, position: "relative", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.1fr 1fr", gap: isMobile ? 40 : 72, alignItems: "start" }}>
         <div>
           <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 24px", color: BW.chalk50 }}>
-            Built to <em style={{ color: BA_AQUA, fontStyle: "italic", fontWeight: 400 }}>grow with you.</em>
+            Built to <em style={{ color: BA_AQUA, fontStyle: "normal", fontWeight: 400 }}>grow with you.</em>
           </Reveal>
           <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2.2vw, 20px)", lineHeight: 1.55, color: BW.chalk2, margin: "0 0 32px" }}>
             Brand Agent is the starting point. Through <strong style={{ color: BW.chalk50, fontWeight: 600 }}>Lab</strong>, we extend it into your systems and your roles.
@@ -912,7 +912,7 @@ function BAFitFaq() {
       `}</style>
       <div style={{ maxWidth: 1240, margin: BA_ALIGN }}>
         <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 clamp(32px, 4vw, 48px)", color: BW.inkH, maxWidth: 900 }}>
-          Who it&rsquo;s for, <em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>and who it isn&rsquo;t.</em>
+          Who it&rsquo;s for, <em style={{ color: BW.clay, fontStyle: "normal", fontWeight: 400 }}>and who it isn&rsquo;t.</em>
         </Reveal>
 
         {/* the two panels */}

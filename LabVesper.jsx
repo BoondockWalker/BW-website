@@ -31,8 +31,8 @@ function LabVesperFeature() {
             </div>
 
             <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(36px, 6vw, 64px)", lineHeight: 0.98, letterSpacing: "-0.02em", margin: 0, color: BW.inkH }}>
-              Introducing <em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>Vesper.</em>
-              <br />Build a living brand foundation, AI-guided — <em style={{ color: "inherit", fontStyle: "italic", fontWeight: 400 }}>for founders and small businesses.</em>
+              Introducing <em style={{ color: BW.clay, fontStyle: "normal", fontWeight: 400 }}>Vesper.</em>
+              <br />Build a living brand foundation, AI-guided — <em style={{ color: "inherit", fontStyle: "normal", fontWeight: 400 }}>for founders and small businesses.</em>
             </h2>
 
             <p style={{ fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.6, color: BW.ink2, margin: 0, maxWidth: "60ch" }}>

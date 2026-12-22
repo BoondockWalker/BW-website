@@ -78,7 +78,7 @@ function LabThesis() {
 
         <Reveal kind="rise" delay={120} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.4fr 1fr", gap: isMobile ? 32 : 80, alignItems: "start", marginBottom: 56 }}>
           <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 80px)", lineHeight: 0.98, letterSpacing: "-0.02em", margin: 0, color: BW.inkH }}>
-            {d.title}{d.italic ? <> <em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>{d.italic}</em></> : null}
+            {d.title}{d.italic ? <> <em style={{ color: BW.clay, fontStyle: "normal", fontWeight: 400 }}>{d.italic}</em></> : null}
           </h2>
           <p style={{ fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.6, color: BW.ink2, margin: 0, maxWidth: "44ch" }}>
             {d.standfirst}
@@ -196,7 +196,7 @@ function LabRules() {
         {/* same two columns as the pinned rules below, so the standfirst lines up with the notes */}
         <Reveal kind="rise" delay={120} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 1fr) minmax(0, 1fr)", gap: isMobile ? 32 : "clamp(40px, 6vw, 96px)", alignItems: "end", marginBottom: 56 }}>
           <h2 style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 80px)", lineHeight: 0.98, letterSpacing: "-0.02em", margin: 0, color: BW.chalk50 }}>
-            {d.title} <em style={{ color: BW.clay300, fontStyle: "italic", fontWeight: 400 }}>{d.italic}</em>
+            {d.title} <em style={{ color: BW.clay300, fontStyle: "normal", fontWeight: 400 }}>{d.italic}</em>
           </h2>
           <p style={{ fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.6, color: BW.chalk2, margin: 0, maxWidth: "52ch", paddingLeft: isMobile ? 0 : 24 }}>
             {d.standfirst}

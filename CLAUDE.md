@@ -27,6 +27,7 @@ Eyebrows (the small mono labels above headlines) are part of the brand's technic
 - Never change headline leading, size or width with a site-wide rule. Fix the specific headline instead.
 - Display headlines (page heroes, mastheads, case-study heroes) carry `data-tight` so they keep their designed leading exactly.
 - Before merging any layout or container change, compare every large headline's line count and leading against the previous version at 1512px and 1920px, and fix any that changed.
+- **Emphasis inside a headline is coloured and upright**, not italic (e.g. "We do the *three things*…", the second half of "Not a document. A living foundation."). **Italic is for a different voice:** whole-line subheads, ledes and quotes (the Capabilities pillar subtitles, the Vesper hero subhead, the Lab hero's second line). Keep exceptions to two or three.
 
 ## Field Notes (blog) art
 
