@@ -27,6 +27,8 @@ const BA_ALIGN = "0 auto 0 max(0px, calc((100% - 1200px) / 2))";
 /* Aqua Splash: the page's light accent. It carries the hero's italic,
    the team headline, and the Continuity section's ground. */
 const BA_AQUA = "#97CBD1";
+const BA_SLATE = "#1F3E45";   // deep slate: the "extend" band and the "fit" panel accent
+const BA_SLATE_TEXT = "#1F5560"; // a touch lighter, for slate text and marks on cream
 
 const BA_INQUIRY_HREF = "contact.html?reason=brand-agent";
 
@@ -819,17 +821,17 @@ function BAExtend() {
     "Custom workflows and multi-agent setups",
   ];
   return (
-    <section id="extend" style={{ background: BW.forest, color: BW.chalk50, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, position: "relative", overflow: "hidden" }}>
+    <section id="extend" style={{ background: BA_SLATE, color: BW.chalk50, padding: "clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG, position: "relative", overflow: "hidden" }}>
       <div aria-hidden style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.04) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "screen", pointerEvents: "none" }} />
       <div style={{ maxWidth: 1180, margin: BA_ALIGN, position: "relative", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.1fr 1fr", gap: isMobile ? 40 : 72, alignItems: "start" }}>
         <div>
           <Reveal kind="rise" as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(40px, 7vw, 72px)", lineHeight: 0.95, letterSpacing: "-0.03em", margin: "0 0 24px", color: BW.chalk50 }}>
-            Built to <em style={{ color: BW.brass, fontStyle: "italic", fontWeight: 400 }}>grow with you.</em>
+            Built to <em style={{ color: BA_AQUA, fontStyle: "italic", fontWeight: 400 }}>grow with you.</em>
           </Reveal>
           <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2.2vw, 20px)", lineHeight: 1.55, color: BW.chalk2, margin: "0 0 32px" }}>
             Brand Agent is the starting point. Through <strong style={{ color: BW.chalk50, fontWeight: 600 }}>Lab</strong>, we extend it into your systems and your roles.
           </p>
-          <a href="lab.html" className="ba-btn" style={{ display: "inline-flex", alignItems: "center", gap: 10, background: BW.brass, color: BW.ink, padding: "14px 24px", borderRadius: 999, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, textDecoration: "none" }}>
+          <a href="lab.html" className="ba-btn" style={{ display: "inline-flex", alignItems: "center", gap: 10, background: BA_AQUA, color: BW.ink, padding: "14px 24px", borderRadius: 999, fontFamily: BW.ffG, fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 700, textDecoration: "none" }}>
             Explore Lab →
           </a>
         </div>
@@ -837,7 +839,7 @@ function BAExtend() {
         <Reveal kind="cascade" stagger={110} delay={150} as="ul" style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 0, borderTop: `1px solid rgba(244,236,218,0.22)` }}>
           {items.map((it) => (
             <li key={it} style={{ display: "flex", alignItems: "baseline", gap: 16, padding: "18px 0", borderBottom: `1px solid rgba(244,236,218,0.22)`, fontFamily: BW.ffSerif, fontSize: "clamp(17px, 2.1vw, 19px)", lineHeight: 1.45, color: BW.chalk50 }}>
-              <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", color: BW.brass, fontWeight: 700, paddingTop: 2 }}>—</span>
+              <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", color: BA_AQUA, fontWeight: 700, paddingTop: 2 }}>—</span>
               <span>{it}</span>
             </li>
           ))}
@@ -877,14 +879,14 @@ const BA_NOT_FIT = [
 function BAFitFaq() {
   const isMobile = useMediaQuery("(max-width: 900px)");
   const panel = (tone) => ({
-    background: tone === "fit" ? "rgba(46,70,38,0.08)" : "rgba(196,74,42,0.08)",
-    borderTop: `3px solid ${tone === "fit" ? BW.forest : BW.clay}`,
+    background: tone === "fit" ? "rgba(151,203,209,0.22)" : "rgba(196,74,42,0.08)",
+    borderTop: `3px solid ${tone === "fit" ? BA_SLATE_TEXT : BW.clay}`,
     borderRadius: "0 0 14px 14px",
     padding: isMobile ? "26px 22px 28px" : "32px 36px 36px",
   });
   const mark = (tone) => ({
     flexShrink: 0, width: 24, height: 24, borderRadius: "50%", display: "inline-flex", alignItems: "center", justifyContent: "center",
-    fontFamily: BW.ffG, fontSize: 13, fontWeight: 700, color: BW.chalk50, background: tone === "fit" ? BW.forest : BW.clay, marginTop: 3,
+    fontFamily: BW.ffG, fontSize: 13, fontWeight: 700, color: BW.chalk50, background: tone === "fit" ? BA_SLATE_TEXT : BW.clay, marginTop: 3,
   });
   return (
     <section id="fit" style={{ background: BW.chalk50, color: BW.ink, padding: "clamp(72px, 9vw, 112px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, fontFamily: BW.ffG }}>
@@ -918,7 +920,7 @@ function BAFitFaq() {
           {[{ tone: "fit", label: "A fit if", items: BA_FIT, sym: "✓" }, { tone: "not", label: "Not a fit if", items: BA_NOT_FIT, sym: "✕" }].map((g) => (
             <div key={g.tone} style={{ display: "grid" }}>
               <div style={panel(g.tone)}>
-                <div style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: g.tone === "fit" ? BW.forest : BW.clay, fontWeight: 700, marginBottom: 22 }}>{g.label}</div>
+                <div style={{ fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: g.tone === "fit" ? BA_SLATE_TEXT : BW.clay, fontWeight: 700, marginBottom: 22 }}>{g.label}</div>
                 <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 18 }}>
                   {g.items.map((it, k) => (
                     <li key={k} style={{ display: "flex", alignItems: "flex-start", gap: 14, fontFamily: BW.ffSerif, fontSize: "clamp(18px, 1.6vw, 20px)", lineHeight: 1.45, color: BW.inkH }}>
