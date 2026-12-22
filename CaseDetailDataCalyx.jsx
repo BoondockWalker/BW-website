@@ -116,6 +116,7 @@ window.BW_CASE_DETAIL = {
     },
 
     /* -- Sub-brand architecture — three-up ----------------------- */
+    /* Short 4:1 tiles: the wordmarks are ~6.5:1, so 16:9 left the captions far below them. */
     {
       kind: "multi",
       eyebrow: "§06 · Sub-brand Architecture",
@@ -125,9 +126,9 @@ window.BW_CASE_DETAIL = {
       surface: "#FBF7EE",
       padding: "120px 56px",
       items: [
-        { src: `${BASE}/sub-framework.webp`,   alt: "calyx framework — sub-brand wordmark",   caption: "Framework · IT strategy & roadmap",  bg: "#FBF7EE", aspect: "16 / 9", tilePadding: "48px", fit: "contain" },
-        { src: `${BASE}/sub-groundwork.webp`,  alt: "calyx groundwork — sub-brand wordmark",  caption: "Groundwork · Foundational managed IT", bg: "#FBF7EE", aspect: "16 / 9", tilePadding: "48px", fit: "contain" },
-        { src: `${BASE}/sub-intelliwork.webp`, alt: "calyx intelliwork — sub-brand wordmark", caption: "Intelliwork · Intelligence + insight", bg: "#FBF7EE", aspect: "16 / 9", tilePadding: "48px", fit: "contain" },
+        { src: `${BASE}/sub-framework.webp`,   alt: "calyx framework — sub-brand wordmark",   caption: "Framework · IT strategy & roadmap",  bg: "#FBF7EE", aspect: "4 / 1", tilePadding: "16px 48px", fit: "contain" },
+        { src: `${BASE}/sub-groundwork.webp`,  alt: "calyx groundwork — sub-brand wordmark",  caption: "Groundwork · Foundational managed IT", bg: "#FBF7EE", aspect: "4 / 1", tilePadding: "16px 48px", fit: "contain" },
+        { src: `${BASE}/sub-intelliwork.webp`, alt: "calyx intelliwork — sub-brand wordmark", caption: "Intelliwork · Intelligence + insight", bg: "#FBF7EE", aspect: "4 / 1", tilePadding: "16px 48px", fit: "contain" },
       ],
     },
 
@@ -212,7 +213,7 @@ window.BW_CASE_DETAIL = {
     {
       kind: "statrow",
       eyebrow: "§12 · Receipts",
-      title: "The results we’re cleared to share.",
+      title: "The results.",
       accent: "#e95d15",
       items: [
         { v: "9",   k: "Boondock Walker capabilities engaged", color: "#e95d15" },

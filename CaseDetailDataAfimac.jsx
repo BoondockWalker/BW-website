@@ -194,6 +194,7 @@ window.BW_CASE_DETAIL = {
       kind: "multi",
       eyebrow: "§08 · Digital Advertising",
       title: "Macro stories, AFIMAC's voice.",
+      titleMaxWidth: "none",   // one line on desktop
       cols: 4,
       gap: 18,
       items: [
@@ -251,7 +252,7 @@ window.BW_CASE_DETAIL = {
     {
       kind: "statrow",
       eyebrow: "§12 · Receipts",
-      title: "The results we’re cleared to share.",
+      title: "The results.",
       items: [
         { v: "1",  k: "New service category named & owned (CSTL)", color: "#2C7DB8" },
         { v: "9",  k: "Boondock Walker capabilities engaged",       color: "#5E2638" },
