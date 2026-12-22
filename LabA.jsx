@@ -71,20 +71,17 @@ function LabBench({ accent }) {
 }
 
 /* §01 — Hero. Ink surface. The spine line lives here. */
-const LAB_HERO_THEME = (typeof window !== "undefined" && window.__labHeroTheme) || "forest";
-const LAB_HERO_LAYOUT = (typeof window !== "undefined" && window.__labHeroLayout) || "split";
 function LabHero() {
   const isMobile = useMediaQuery("(max-width: 768px)");
   const wide = useMediaQuery("(min-width: 1100px)");
   const d = BW_LAB.hero;
-  const forest = LAB_HERO_THEME === "forest";
-  const split = LAB_HERO_LAYOUT === "split" && wide;   // headline left, bench right
-  // Lab is the forest practice. "forest": a deep forest ground; "ink": ink ground with forest accents.
+  const split = wide;   // wide screens: headline left, lab bench right
+  // Lab is the forest practice: ink ground with forest-green accents
+  // (the forest ground is kept for the house-rules section below).
   const accent = BW.forest300;
-  const italicColor = forest ? BW.clay300 : BW.forest300;
-  const groundBg = forest ? "radial-gradient(ellipse at 78% 18%, #3A5731 0%, #2E4626 38%, #1F3019 100%)" : BW.ink;
+  const italicColor = BW.forest300;
   return (
-    <section style={{ position: "relative", background: groundBg, color: BW.chalk50, fontFamily: BW.ffG, overflow: "hidden", borderBottom: `1.5px solid ${BW.ink}` }}>
+    <section style={{ position: "relative", background: BW.ink, color: BW.chalk50, fontFamily: BW.ffG, overflow: "hidden", borderBottom: `1.5px solid ${BW.ink}` }}>
       <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, rgba(244,236,218,0.025) 0 1.5px, transparent 1.5px 6px)", mixBlendMode: "screen", pointerEvents: "none" }} />
       <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none", display: "grid", gridTemplateColumns: "repeat(12, 1fr)", maxWidth: 1440, margin: "0 auto", opacity: 0.5 }}>
         {Array.from({ length: 11 }).map((_, i) => (
@@ -93,7 +90,7 @@ function LabHero() {
       </div>
 
       <div style={{ position: "relative", padding: "clamp(48px, 8vw, 96px) clamp(20px, 5vw, 64px) clamp(56px, 8vw, 96px)", maxWidth: 1328, margin: "0 auto", zIndex: 3 }}>
-        {d.eyebrow && (<Reveal kind="fadeIn" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: forest ? BW.chalk2 : BW.forest300, fontWeight: 700, marginBottom: 36, flexWrap: "wrap" }}>
+        {d.eyebrow && (<Reveal kind="fadeIn" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.forest300, fontWeight: 700, marginBottom: 36, flexWrap: "wrap" }}>
           <span>{d.eyebrow}</span>
         </Reveal>)}
 
