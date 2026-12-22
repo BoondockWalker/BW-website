@@ -879,7 +879,7 @@ const BA_NOT_FIT = [
 function BAFitFaq() {
   const isMobile = useMediaQuery("(max-width: 900px)");
   const panel = (tone) => ({
-    background: tone === "fit" ? "rgba(151,203,209,0.22)" : "rgba(196,74,42,0.08)",
+    background: tone === "fit" ? "#E2EFF0" : "rgba(196,74,42,0.08)", // solid pale aqua: a see-through aqua tint read greenish over the warm cream
     borderTop: `3px solid ${tone === "fit" ? BA_SLATE_TEXT : BW.clay}`,
     borderRadius: "0 0 14px 14px",
     padding: isMobile ? "26px 22px 28px" : "32px 36px 36px",
