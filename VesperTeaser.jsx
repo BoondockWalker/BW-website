@@ -111,7 +111,7 @@ function VesperMark({ size = 72, theme = "light" }) {
    (src/app/globals.css `.star-meteor` on branch claude/meteor-taper)
    so the two surfaces share the same look. Suppressed under
    prefers-reduced-motion. */
-function NightSky() {
+function NightSky({ meteors: showMeteors = true } = {}) {
   const SPARKLE = "M50 10L54.5 45.5L90 50L54.5 54.5L50 90L45.5 54.5L10 50L45.5 45.5Z";
 
   // Deterministic placement — no randomness at render time, so the
@@ -215,7 +215,7 @@ function NightSky() {
       </div>
 
       {/* Falling stars */}
-      {meteors.map(([top, left, every, delay], i) => (
+      {showMeteors && meteors.map(([top, left, every, delay], i) => (
         <span
           key={i}
           aria-hidden="true"
@@ -541,10 +541,10 @@ function VesperPage() {
         </div>
       </section>
 
-      {/* Pullquote band on ink — the thesis */}
-      <section style={{ background: BW.ink, color: BW.chalk50, padding: "clamp(56px, 8vw, 96px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(${BW.chalk50} 1px, transparent 1px), linear-gradient(90deg, ${BW.chalk50} 1px, transparent 1px)`, backgroundSize: "60px 60px", opacity: 0.04, pointerEvents: "none" }} />
-        <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative", textAlign: "center" }}>
+      {/* Pullquote band — the thesis, under the same night sky as the hero */}
+      <section style={{ background: "radial-gradient(ellipse at 60% 0%, #233a52 0%, #1C2B3A 45%, #121c27 100%)", color: BW.chalk50, padding: "clamp(56px, 8vw, 96px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
+        <NightSky meteors={false} />
+        <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative", zIndex: 2, textAlign: "center" }}>
           <Reveal kind="fadeIn" style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700, marginBottom: 28 }}>★ The thesis</Reveal>
           <Reveal kind="rise" delay={160} as="blockquote" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(28px, 4.6vw, 56px)", lineHeight: 1.08, letterSpacing: "-0.012em", margin: 0, color: BW.chalk50 }}>
             "It's not a design problem. It's not a marketing problem. It's a foundation problem."
@@ -586,10 +586,10 @@ function VesperPage() {
       </section>
 
       {/* §05 — Launch list · the "notify me" form every Vesper link points to.
-          Evening sky: the hero's navy fading down to the brand's slate blue (sky). */}
-      <section id="notify" style={{ scrollMarginTop: 90, background: "linear-gradient(180deg, #121c27 0%, #1C2B3A 30%, #233a52 62%, #3F6976 100%)", color: BW.chalk50, padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(${BW.chalk50} 1px, transparent 1px), linear-gradient(90deg, ${BW.chalk50} 1px, transparent 1px)`, backgroundSize: "60px 60px", opacity: 0.04, pointerEvents: "none" }} />
-        <div style={{ maxWidth: 1240, margin: VS_ALIGN, position: "relative" }}>
+          Same night sky as the hero and the thesis band. */}
+      <section id="notify" style={{ scrollMarginTop: 90, background: "radial-gradient(ellipse at 60% 0%, #233a52 0%, #1C2B3A 45%, #121c27 100%)", color: BW.chalk50, padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
+        <NightSky meteors={false} />
+        <div style={{ maxWidth: 1240, margin: VS_ALIGN, position: "relative", zIndex: 2 }}>
 
           <Reveal kind="rise" delay={120} as="h2" style={{ fontFamily: BW.ffD, fontSize: "clamp(44px, 8vw, 88px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.96, margin: "0 0 28px", color: BW.chalk50, maxWidth: "22ch" }}>
             Be among the first to <em style={{ color: BW.brass, fontStyle: "normal", fontWeight: 400 }}>use Vesper.</em>
