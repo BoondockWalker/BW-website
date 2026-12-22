@@ -22,9 +22,10 @@ function WorkMasthead({ count, filterCount }) {
         </Reveal>
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.5fr 1fr", gap: isMobile ? 32 : 80, alignItems: "end" }}>
           {/* Plain rise, not MaskWords — the word mask crops glyphs at
-              this tight 0.88 line-height. */}
-          <Reveal kind="rise" delay={120} as="h1" data-tight style={{ fontFamily: BW.ffD, fontSize: "clamp(80px, 18vw, 168px)", fontWeight: 400, letterSpacing: "-0.015em", lineHeight: 0.88, margin: 0, color: BW.inkH }}>
-            Success<br/><em style={{ color: BW.clay, fontStyle: "italic", fontWeight: 400 }}>stories.</em>
+              this tight line-height. 0.78 rather than the usual 0.88:
+              "Success" has no descenders, so the standard gap read loose. */}
+          <Reveal kind="rise" delay={120} as="h1" data-tight style={{ fontFamily: BW.ffD, fontSize: "clamp(80px, 18vw, 168px)", fontWeight: 400, letterSpacing: "-0.015em", lineHeight: 0.78, margin: 0, color: BW.inkH }}>
+            Success<br/><em style={{ color: BW.clay, fontStyle: "normal", fontWeight: 400 }}>stories.</em>
           </Reveal>
           <div style={{ paddingBottom: isMobile ? 0 : 24 }}>
             <Reveal kind="rise" delay={320} as="p" style={{ fontFamily: BW.ffSerif, fontSize: "clamp(16px, 2vw, 19px)", lineHeight: 1.55, margin: "0 0 28px", color: BW.ink2, maxWidth: "44ch" }}>
