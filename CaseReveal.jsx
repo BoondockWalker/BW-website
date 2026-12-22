@@ -25,7 +25,9 @@ const REVEAL_THR  = 0.12;      // intersection threshold
     [data-rv="wipe"].on{opacity:1;clip-path:inset(0 0 0 0);transform:scale(1)}
 
     [data-rv="wipeUp"]{opacity:0;clip-path:inset(100% 0 0 0);transform:translateY(40px);transition:opacity 900ms ${REVEAL_EASE},clip-path 1100ms ${REVEAL_EASE},transform 1100ms ${REVEAL_EASE}}
-    [data-rv="wipeUp"].on{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(0)}
+    [data-rv="wipeUp"].on{opacity:1;clip-path:inset(-0.3em -0.25em -0.45em -0.25em);transform:translateY(0)}
+    /* wipeUp ends with the clip pushed a little past the box (negative inset):
+       a plain inset(0) cropped italic descenders (y, g, p) and overhangs. */
 
     /* Mask-up uses the classic overflow-hidden wrapper + translate pattern
        instead of clip-path. The inner Reveal span translates 110% DOWN at

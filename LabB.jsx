@@ -568,7 +568,8 @@ function LabCTA() {
         {d.eyebrow && (<Reveal kind="rise" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: BW.ffM, fontSize: 11, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.clay300, fontWeight: 700, marginBottom: 28, flexWrap: "wrap" }}>
           <span>{d.eyebrow}</span>
         </Reveal>)}
-        <Reveal kind="rise" delay={120} as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(48px, 7.6vw, 112px)", lineHeight: 0.92, letterSpacing: "-0.015em", margin: 0, color: BW.chalk50, maxWidth: 1240 }}>
+        {/* 0.98, not 0.92: the "g" in "Bring" touched the apostrophe in "We'll". */}
+        <Reveal kind="rise" delay={120} as="h2" style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(48px, 7.6vw, 112px)", lineHeight: 0.98, letterSpacing: "-0.015em", margin: 0, color: BW.chalk50, maxWidth: 1240 }}>
           {d.title}<br /><em style={{ color: BW.clay300, fontStyle: "normal", fontWeight: 400, whiteSpace: "nowrap" }}>{d.italic}</em>{d.after ? <> {d.after}</> : null}
         </Reveal>
         <Reveal kind="rise" delay={280} style={{ marginTop: 40, display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.2fr 1fr", gap: isMobile ? 32 : 64, alignItems: "end" }}>
