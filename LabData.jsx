@@ -3,7 +3,7 @@
 
 const BW_LAB = {
   hero: {
-    eyebrow: "The Lab",
+    eyebrow: "",   // the headline already says "The Lab."
     title: "The Lab.",
     titleItalic: "A home for ideas that used to cost millions.",
     spine: "Our marketers and engineers work in the same room, so the person with the idea and the person building it are talking every day.",
