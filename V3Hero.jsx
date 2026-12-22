@@ -4,6 +4,7 @@
 function V3Hero() {
   const isMobile = useMediaQuery("(max-width: 768px)");
   const videoRef = React.useRef(null);
+  const frontRef = React.useRef(null);   // boots-only copy layered over the headline (desktop)
 
   /* Honor prefers-reduced-motion: pause the walk loop and leave the poster
      frame visible. Re-apply if the user flips the preference at runtime.
@@ -13,11 +14,26 @@ function V3Hero() {
     if (!v || typeof window.matchMedia !== "function") return;
     v.playbackRate = 0.85;
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => { if (mq.matches) v.pause(); else v.play().catch(() => {}); };
+    const f = frontRef.current;
+    if (f) f.playbackRate = 0.85;
+    const apply = () => {
+      if (mq.matches) { v.pause(); if (f) f.pause(); }
+      else { v.play().catch(() => {}); if (f) f.play().catch(() => {}); }
+    };
+    // Keep the front copy on the same frame as the main loop.
+    const sync = () => { if (f && Math.abs(f.currentTime - v.currentTime) > 0.04) f.currentTime = v.currentTime; };
     apply();
     mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
-  }, []);
+    v.addEventListener("timeupdate", sync);
+    v.addEventListener("seeked", sync);
+    v.addEventListener("play", sync);
+    return () => {
+      mq.removeEventListener("change", apply);
+      v.removeEventListener("timeupdate", sync);
+      v.removeEventListener("seeked", sync);
+      v.removeEventListener("play", sync);
+    };
+  }, [isMobile]);
 
   return (
     <section style={{ position: "relative", background: BW.clay, color: BW.chalk50, minHeight: isMobile ? 640 : 920, fontFamily: BW.ffG, overflow: "hidden", borderBottom: `1.5px solid ${BW.ink}`, display: "flex", flexDirection: "column" }}>
@@ -39,15 +55,38 @@ function V3Hero() {
         width="960"
         height="960"
         aria-hidden="true"
-        style={{ position: "absolute", right: isMobile ? "-20vw" : -40, top: isMobile ? 180 : 210, width: "min(720px, 92vw)", maxWidth: 720, height: "auto", mixBlendMode: "multiply", filter: "brightness(1.12) contrast(1.05) saturate(0.9)", transform: "rotate(-4deg)", pointerEvents: "none", zIndex: isMobile ? 1 : 4, /* desktop: boots in front of the headline */ opacity: 1, maskImage: "linear-gradient(to right, transparent 0%, black 22%, black 100%), linear-gradient(to bottom, transparent 0%, black 8%, black 100%)", maskComposite: "intersect", WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 22%, black 100%), linear-gradient(to bottom, transparent 0%, black 8%, black 100%)", WebkitMaskComposite: "source-in" }}
+        style={{ position: "absolute", right: isMobile ? "-20vw" : -40, top: isMobile ? 180 : 210, width: "min(720px, 92vw)", maxWidth: 720, height: "auto", mixBlendMode: "multiply", filter: "brightness(1.12) contrast(1.05) saturate(0.9)", transform: "rotate(-4deg)", pointerEvents: "none", zIndex: 1, opacity: 1, maskImage: "linear-gradient(to right, transparent 0%, black 22%, black 100%), linear-gradient(to bottom, transparent 0%, black 8%, black 100%)", maskComposite: "intersect", WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 22%, black 100%), linear-gradient(to bottom, transparent 0%, black 8%, black 100%)", WebkitMaskComposite: "source-in" }}
       >
         <source src="assets/boots-walk-loop.webm?v=2" type="video/webm" />
         <source src="assets/boots-walk-loop.mp4?v=2" type="video/mp4" />
       </video>
 
+      {/* BOOTS IN FRONT (desktop): a boots-only copy of the loop, pre-tinted
+          to match the multiply look, on white. "darken" makes the white
+          vanish and keeps the boots solid over the headline (multiply let the
+          cream letters show through). Same box as the main video; synced. */}
+      {!isMobile && (
+        <video
+          ref={frontRef}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          poster="assets/boots-front-poster.jpg?v=1"
+          width="960"
+          height="960"
+          aria-hidden="true"
+          style={{ position: "absolute", right: -40, top: 210, width: "min(720px, 92vw)", maxWidth: 720, height: "auto", mixBlendMode: "darken", transform: "rotate(-4deg)", pointerEvents: "none", zIndex: 4, maskImage: "linear-gradient(to right, transparent 0%, black 22%, black 100%), linear-gradient(to bottom, transparent 0%, black 8%, black 100%)", maskComposite: "intersect", WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 22%, black 100%), linear-gradient(to bottom, transparent 0%, black 8%, black 100%)", WebkitMaskComposite: "source-in" }}
+        >
+          <source src="assets/boots-walk-front.webm?v=1" type="video/webm" />
+          <source src="assets/boots-walk-front.mp4?v=1" type="video/mp4" />
+        </video>
+      )}
+
       {/* MAIN PHRASE */}
       <div style={{ position: "relative", padding: "clamp(48px, 8vw, 80px) max(clamp(20px, 5vw, 64px), calc((100% - 1200px) / 2))", zIndex: 3 }}>
-        <h1 data-tight style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: "clamp(64px, 16vw, 196px)", lineHeight: 0.86, letterSpacing: "-0.015em", margin: 0, color: BW.chalk50, maxWidth: 1100 }}>
+        <h1 data-tight style={{ fontFamily: BW.ffD, fontWeight: 400, fontSize: isMobile ? "clamp(64px, 16vw, 196px)" : "clamp(72px, calc(17vw - 61px), 196px)" /* desktop: full 196px from ~1512px up; smaller laptops scale down faster so "long road." clears the boots. Phone unchanged. */, lineHeight: 0.86, letterSpacing: "-0.015em", margin: 0, color: BW.chalk50, maxWidth: 1100 }}>
           {/* One colour and weight. On desktop "long road." gets its own line so it clears the boots. */}
           Brands built<br/>for the{isMobile ? " " : <br/>}long road.
         </h1>
