@@ -587,9 +587,11 @@ function VesperPage() {
       </section>
 
       {/* §05 — Launch list · the "notify me" form every Vesper link points to.
-          Slate blue (sky), the colour of the page's headline accents, so the
-          sign-up stands apart from the night-sky hero and thesis band. */}
-      <section id="notify" style={{ scrollMarginTop: 90, background: BW.sky, color: BW.chalk50, padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
+          Slate blue (sky), the colour of the page's headline accents, with a
+          gentle radial glow like the hero's and the same star field (no
+          falling stars), so it stands apart from the night-sky sections. */}
+      <section id="notify" style={{ scrollMarginTop: 90, background: "radial-gradient(ellipse at 60% 0%, #4E7F8D 0%, #3F6976 48%, #31545F 100%)", color: BW.chalk50, padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
+        <NightSky meteors={false} />
         <div style={{ maxWidth: 1240, margin: VS_ALIGN, position: "relative", zIndex: 2 }}>
 
           <Reveal kind="rise" delay={120} as="h2" style={{ fontFamily: BW.ffD, fontSize: "clamp(44px, 8vw, 88px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.96, margin: "0 0 28px", color: BW.chalk50, maxWidth: "22ch" }}>
