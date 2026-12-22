@@ -173,7 +173,7 @@ function V3Pillars() {
 
       <Reveal kind="rise" style={{ padding: "0 clamp(20px, 5vw, 64px) clamp(56px, 7vw, 96px)", maxWidth: 1328, margin: "0 auto" }}>
         <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(48px, 9vw, 96px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.92, margin: 0, color: BW.chalk, maxWidth: "none" }}>
-          We do the <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "normal" }}>three things</em> most teams need from <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "normal" }}>several</em> vendors.
+          We do the <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "normal" }}>three things</em> most teams need from <em style={{ color: BW.clay300, fontWeight: 400, fontStyle: "normal" }}>several</em> partners.
         </h2>
       </Reveal>
       <Reveal kind="cascade" stagger={160} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", borderTop: `1px solid rgba(244,236,218,0.18)`, maxWidth: 1328, margin: "0 auto" }}>
