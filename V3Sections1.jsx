@@ -16,8 +16,10 @@ function V3Thesis() {
       <div style={{ padding: "clamp(56px, 8vw, 100px) clamp(20px, 5vw, 64px) clamp(40px, 6vw, 80px)", maxWidth: 1328, margin: "0 auto" }}>
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.4fr 1fr", gap: isMobile ? 40 : 80, alignItems: "start" }}>
           <Reveal kind="rise">
-            <p style={{ fontFamily: BW.ffD, fontSize: "clamp(32px, 6vw, 56px)", lineHeight: 1.08, fontStyle: "normal", margin: "0 0 32px", color: BW.inkH, letterSpacing: "-0.015em", fontWeight: 400 }}>
-              Brand-led demand, <em style={{ fontStyle: "normal", color: BW.clay, fontWeight: 400 }}>built to compound.</em>
+            {/* A <p>, so it misses the global h1/h2 Fraunces rule: match the
+                other headlines' weight and axes here. */}
+            <p style={{ fontFamily: BW.ffD, fontSize: "clamp(32px, 6vw, 56px)", lineHeight: 1.08, fontStyle: "normal", margin: "0 0 32px", color: BW.inkH, letterSpacing: "-0.015em", fontWeight: 550, fontVariationSettings: '"opsz" 60, "SOFT" 30, "wght" 550' }}>
+              Brand-led demand, <em style={{ fontStyle: "normal", color: BW.clay, fontWeight: "inherit" }}>built to compound.</em>
             </p>
             <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(16px, 2.4vw, 20px)", lineHeight: 1.55, margin: "0 0 24px", color: BW.ink2, maxWidth: "44ch" }}>
               Most firms split brand and growth into separate disciplines, separate teams, separate invoices. We don't. Boondock Walker builds the brand foundation and the demand engine as <em style={{ fontFamily: BW.ffSerif, fontStyle: "italic", color: BW.ink, fontWeight: 400 }}>one connected system</em> — so the strategy that defines who you are shapes the strategy that generates pipeline. Senior principals lead the work, our own tools help it move faster, and what we build keeps paying off after the engagement&nbsp;ends.
