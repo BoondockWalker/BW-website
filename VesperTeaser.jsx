@@ -530,7 +530,7 @@ function VesperPage() {
         <div style={{ maxWidth: 1240, margin: VS_ALIGN }}>
           <Reveal kind="rise" delay={120} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.2fr 1fr", gap: isMobile ? 28 : 64, alignItems: "start", marginBottom: 40 }}>
             <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(40px, 7vw, 72px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.98, margin: 0, color: BW.inkH }}>
-              Not a document.<br/><em style={{ color: BW.sky, fontStyle: "italic", fontWeight: 400 }}>A living foundation.</em>
+              Not a document.<br/><em style={{ color: BW.sky, fontStyle: "normal", fontWeight: 400 }}>A living foundation.</em>
             </h2>
             <p style={{ fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.6, color: BW.ink2, margin: 0, maxWidth: "44ch" }}>
               Everything your brand needs to operate with clarity — in one place, always current, built to grow with you.

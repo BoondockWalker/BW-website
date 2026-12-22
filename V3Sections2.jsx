@@ -114,8 +114,10 @@ function V3Lab() {
         </Reveal>
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.1fr 1fr", gap: isMobile ? 40 : 64, alignItems: "start" }}>
           <Reveal kind="rise">
-            <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(44px, 8.5vw, 80px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.98, margin: "0 0 28px", color: BW.chalk50 }}>
-              Tools that move the brand — and the <em style={{ color: BW.brass, fontStyle: "italic", fontWeight: 400 }}>demand</em> for it.
+            <h2 style={{ fontFamily: BW.ffD, fontSize: "clamp(44px, 8.5vw, 80px)", fontWeight: 400, letterSpacing: "-0.025em", lineHeight: 0.98, margin: "0 0 28px", color: BW.chalk50 }}>
+              {/* -0.025em (not -0.02em): with "demand" upright, the last line
+                  "the demand for it." otherwise just misses fitting. */}
+              Tools that move the brand — and the <em style={{ color: BW.brass, fontStyle: "normal", fontWeight: 400 }}>demand</em> for it.
             </h2>
             <p style={{ fontFamily: BW.ffSerif, fontSize: "clamp(16px, 2.4vw, 19px)", lineHeight: 1.6, margin: "0 0 32px", color: "rgba(251,247,238,0.85)", maxWidth: 560 }}>
               The Lab is where we build the AI that's shaped to your work — a quiet assistant inside the CRM, a content engine that drafts in your voice, a model that watches the pipeline overnight and surfaces what you'd want to see first thing. We build each one around the brand you're trying to grow and the demand you're trying to earn, so both get sharper as they go.
