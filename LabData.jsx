@@ -5,7 +5,7 @@ const BW_LAB = {
   hero: {
     eyebrow: "The Lab",
     title: "The Lab.",
-    titleItalic: "A bureau for ideas that used to cost millions.",
+    titleItalic: "A home for ideas that used to cost millions.",
     spine: "The marketers write the hypothesis. The engineers ship it. Same room, same week.",
     standfirst: "An exploratory sandbox where we prototype the next thing for clients — applications that, until a year ago, would have taken a team of twenty and seven figures to build. Now a pair of us ships a working one in a fortnight.",
     facts: [
@@ -19,7 +19,7 @@ const BW_LAB = {
   thesis: {
     eyebrow: "",
     title: "We build the tools inside our clients' marketing programs.",
-    standfirst: "A model that scores leads against real sales conversations. An agent that triages inbound like someone who's been on the account for a year. An engine that drafts content in the client's actual voice. Each one lives inside a client's marketing program — not a separate pilot, not a demo, not a SaaS subscription they renew once and forget. Same bureau writes the brand foundation, the strategy, and the code. Same week the problem lands, the first version ships.",
+    standfirst: "A model that scores leads against real sales conversations. An agent that triages inbound like someone who's been on the account for a year. An engine that drafts content in the client's actual voice. Each one lives inside a client's marketing program — not a separate pilot, not a demo, not a SaaS subscription they renew once and forget. The same team writes the brand foundation, the strategy and the code. Same week the problem lands, the first version ships.",
     columns: [
       {
         n: "01",
@@ -50,7 +50,7 @@ const BW_LAB = {
       { n: "03", head: "Kill criteria, written before the build", body: "We agree what 'failed' looks like before we write a line of code. About half of our experiments hit that line. Saying so out loud is the price of the other half." },
       { n: "04", head: "The client owns the output", body: "Code, weights, prompts, dashboards. No vendor lock, no licensing trap, no 'platform fee' in year two. We hand off the keys when we hand off the work." },
       { n: "05", head: "Marketer + engineer, paired", body: "Every experiment is staffed with one of each from day one. Not a brief thrown over a wall — a shared desk, a shared Slack, a shared commit log." },
-      { n: "06", head: "Production is a separate decision", body: "Specimens that work get a second conversation about whether and how to operate them in production. The Lab builds; the bureau runs — and they are priced separately, on purpose." },
+      { n: "06", head: "Production is a separate decision", body: "Specimens that work get a second conversation about whether and how to operate them in production. The Lab builds them; we run them, and the two are priced separately, on purpose." },
     ],
   },
 
@@ -144,7 +144,7 @@ const BW_LAB = {
         n: "03",
         name: "Sales Call → Asset Pipeline",
         hypothesis: "The best content in the company is already being said on sales calls. Most of it evaporates.",
-        build: "Recorded call → structured transcript → drafted one-pager, FAQ entry, and Field Note seed. Editors triage; the bureau publishes.",
+        build: "Recorded call → structured transcript → drafted one-pager, FAQ entry, and Field Note seed. Editors triage; we publish.",
         result: "One client now produces six pieces of mid-funnel content a month from material that previously vanished.",
         status: "shipped",
         accent: "clay300",

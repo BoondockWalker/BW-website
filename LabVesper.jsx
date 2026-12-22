@@ -1,5 +1,5 @@
 /* global React, BW, VesperMark */
-/* Lab page — Vesper feature module. The first Lab specimen the bureau is
+/* Lab page — Vesper feature module. The first Lab specimen we're
    releasing as its own product, not a client engagement. Sits between
    LabHero and LabThesis so it reads as a fresh-from-the-bench dispatch.
    Easy to retire post-launch: delete this file and the import in lab.html. */
@@ -26,7 +26,7 @@ function LabVesperFeature() {
           {/* Left — copy */}
           <div style={{ padding: "clamp(28px, 4vw, 44px) clamp(24px, 4vw, 44px)", borderRight: !isMobile ? `1.5px solid ${BW.ink}` : "none", borderBottom: isMobile ? `1.5px solid ${BW.ink}` : "none", display: "flex", flexDirection: "column", gap: 22 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
-              <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700 }}>Vesper · A bureau release</span>
+              <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700 }}>Vesper · A Boondock Walker release</span>
               <span style={{ fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(20,16,12,0.55)", fontWeight: 600 }}>Early access · rolling</span>
             </div>
 
@@ -36,7 +36,7 @@ function LabVesperFeature() {
             </h2>
 
             <p style={{ fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.6, color: BW.ink2, margin: 0, maxWidth: "60ch" }}>
-              A Lab project we're building into a product of its own, rather than a tool for one client. Vesper is an AI-guided brand strategy platform that extends Boondock Walker's expertise to the founders and small business owners who aren't ready for a full bureau engagement — but are ready to build something that lasts. The same engine encodes an existing brand foundation into <a href="brand-agent.html" style={{ color: BW.ink, borderBottom: `1px solid ${BW.clay}`, textDecoration: "none" }}>Brand Agent</a>, our on-call AI agent for established teams.
+              A Lab project we're building into a product of its own, rather than a tool for one client. Vesper is an AI-guided brand strategy platform that extends Boondock Walker's expertise to the founders and small business owners who aren't ready for a full engagement with us — but are ready to build something that lasts. The same engine encodes an existing brand foundation into <a href="brand-agent.html" style={{ color: BW.ink, borderBottom: `1px solid ${BW.clay}`, textDecoration: "none" }}>Brand Agent</a>, our on-call AI agent for established teams.
             </p>
 
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap", paddingTop: 8 }}>

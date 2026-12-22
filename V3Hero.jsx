@@ -63,7 +63,7 @@ function V3Hero() {
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", borderBottom: "none" }}>
             {[
               { k: "Discipline", v: "Brand · Demand · Lab", c: BW.chalk50 },
-              { k: "Bureau", v: "Cleveland", c: BW.chalk50 },
+              { k: "Based", v: "Cleveland", c: BW.chalk50 },
               { k: "Practice", v: "Since 2007", c: BW.brass },
             ].map((s, i) => (
               <div key={s.k} style={{ padding: "16px 12px", borderRight: i < 2 ? `1px solid rgba(244,236,218,0.25)` : "none" }}>
@@ -76,7 +76,7 @@ function V3Hero() {
           <>
             {[
               { k: "Discipline", v: "Brand · Demand · Lab", c: BW.chalk50 },
-              { k: "Bureau", v: "Cleveland / Remote", c: BW.chalk50 },
+              { k: "Based", v: "Cleveland / Remote", c: BW.chalk50 },
               { k: "Practice", v: "Since 2007", c: BW.brass },
             ].map((s) => (
               <div key={s.k} style={{ padding: "18px clamp(16px, 3.5vw, 22px)", borderRight: `1px solid rgba(244,236,218,0.25)` }}>

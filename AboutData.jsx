@@ -16,14 +16,14 @@ const AB_LEAD = {
   role: "Co-Founder & President",
   roles: ["Designer", "Strategist", "Writer", "Author", "Mentor"],
   photo: "assets/about/mark-nead.webp",
-  photoAlt: "Mark Nead, smiling with arms crossed, in the bureau's office",
+  photoAlt: "Mark Nead, smiling with arms crossed, in our office",
   bio: [
     "Mark has run his own business since 1999, when he founded Nead Design Co. He launched Boondock Walker in 2007 and still runs it from Cleveland, Ohio. In more than 25 years of design, creative direction and brand development, he's come to enjoy the complicated communication problems most people would rather avoid, and he uses information architecture and design to bring them into focus.",
     "Most of his time goes into positioning, concepts and design that work together, so a brand feels the same to clients as it does to the people behind it. He's done that work for companies like the NFL, Progressive, UBS and O'Neil Digital Solutions, as well as for professional services, health care, hospitality and manufacturing firms. He's also an author, and he writes most of what you'll read in Field Notes.",
   ],
   facts: [
     { value: 1999, plain: true, label: "Business owner since" },
-    { value: 2007, plain: true, label: "Launched the bureau" },
+    { value: 2007, plain: true, label: "Founded" },
     { pills: [["Brand", "#C44A2A"], ["Demand", "#5E2638"], ["Lab", "#2E4626"]], label: "Practices he leads" },
   ],
 };
@@ -39,7 +39,7 @@ const AB_BUILD = [
   {
     label: "02 · A bench, not a pyramid",
     title: "Cross-functional, assembled per engagement.",
-    body: "Each engagement gets a team built around your brand, not around our org chart. The right specialist is the one who's done it eight times — and they don't have to live in our zip code. The bureau dissolves and reforms with every engagement.",
+    body: "Each engagement gets a team built around your brand, not around our org chart. The right specialist is the one who's done it eight times — and they don't have to live in our zip code. The team dissolves and reforms with every engagement.",
     metric: "27",
     metricLabel: "Specialists on call",
   },

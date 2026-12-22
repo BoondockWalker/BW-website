@@ -316,7 +316,7 @@ function LabSpecimens() {
   const d = BW_LAB.specimens;
   const cols = isMobile ? 1 : isTablet ? 2 : 3;
   const [demoItem, setDemoItem] = React.useState(null);
-  const openDemo = (it) => setDemoItem({ ...it, kicker: `Spec. ${it.n}`, status: statusLabel(it.status), statusColor: BW.sky, client: it.client || "Bureau" });
+  const openDemo = (it) => setDemoItem({ ...it, kicker: `Spec. ${it.n}`, status: statusLabel(it.status), statusColor: BW.sky, client: it.client || "In-house" });
   // Wide specimens span the full row; count only the regular ones for the grid maths.
   const regular = d.items.filter((x) => !(x.wide && cols > 1));
 

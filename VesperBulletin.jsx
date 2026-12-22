@@ -24,7 +24,7 @@ function V3VesperBulletin() {
         {/* badge */}
         <div style={{ display: "flex", alignItems: "center", gap: 12, fontFamily: BW.ffM, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: BW.brass, fontWeight: 700 }}>
           <span style={{ width: 8, height: 8, background: BW.brass, borderRadius: "50%", boxShadow: `0 0 0 4px rgba(200,150,43,0.18)` }} />
-          {isNarrow ? "Bulletin" : "Bulletin · A bureau release"}
+          {isNarrow ? "Bulletin" : "Bulletin · A Boondock Walker release"}
         </div>
 
         {/* message */}
