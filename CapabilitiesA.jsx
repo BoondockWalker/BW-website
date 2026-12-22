@@ -361,7 +361,7 @@ function CapPillarSection({ pillar, idx }) {
                 <div style={{ fontFamily: BW.ffD, fontStyle: "italic", fontSize: 22, color: s.text, letterSpacing: "-0.015em", marginBottom: 4 }}>{pillar.example.case}</div>
                 <div style={{ fontFamily: BW.ffSerif, fontSize: 14, color: s.body, lineHeight: 1.5, maxWidth: "48ch" }}>{pillar.example.note}</div>
               </div>
-              <a href="work.html" style={{ flexShrink: 0, fontFamily: BW.ffG, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: s.text, textDecoration: "none", borderBottom: `1.5px solid ${s.accent}`, paddingBottom: 4, fontWeight: 700 }}>See the work →</a>
+              <a href={pillar.example.href || "work.html"} style={{ flexShrink: 0, fontFamily: BW.ffG, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: s.text, textDecoration: "none", borderBottom: `1.5px solid ${s.accent}`, paddingBottom: 4, fontWeight: 700 }}>See the work →</a>
             </Reveal>
           </div>
 
