@@ -77,8 +77,9 @@ function VesperNotifyForm() {
       <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
       <label htmlFor="vesper-notify-email" style={{ ...note, display: "block", marginBottom: 10 }}>Your email</label>
       <div style={{ display: "flex", flexDirection: isNarrow ? "column" : "row", gap: 10 }}>
-        <input id="vesper-notify-email" name="email" type="email" required autoComplete="email" placeholder="you@company.com"
-          style={{ flex: 1, minWidth: 0, background: "rgba(251,247,238,0.08)", border: `1.5px solid rgba(251,247,238,0.45)`, borderRadius: 4, padding: "15px 16px", fontFamily: BW.ffG, fontSize: 16, color: BW.chalk50, outline: "none" }} />
+        <style>{`.bdw-vesper-email::placeholder { color: rgba(251,247,238,0.62); }`}</style>
+        <input id="vesper-notify-email" className="bdw-vesper-email" name="email" type="email" required autoComplete="email" placeholder="you@company.com"
+          style={{ flex: 1, minWidth: 0, background: "rgba(251,247,238,0.12)", border: `1.5px solid rgba(251,247,238,0.55)`, borderRadius: 4, padding: "15px 16px", fontFamily: BW.ffG, fontSize: 16, color: BW.chalk50, outline: "none" }} />
         <button type="submit" disabled={state === "submitting"}
           style={{ background: BW.brass, color: BW.ink, border: 0, padding: "16px 26px", borderRadius: 4, fontFamily: BW.ffG, fontSize: 13, letterSpacing: "0.2em", textTransform: "uppercase", fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>
           {state === "submitting" ? "Adding you…" : "Notify me →"}
@@ -586,9 +587,9 @@ function VesperPage() {
       </section>
 
       {/* §05 — Launch list · the "notify me" form every Vesper link points to.
-          Same night sky as the hero and the thesis band. */}
-      <section id="notify" style={{ scrollMarginTop: 90, background: "radial-gradient(ellipse at 60% 0%, #233a52 0%, #1C2B3A 45%, #121c27 100%)", color: BW.chalk50, padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
-        <NightSky meteors={false} />
+          Slate blue (sky), the colour of the page's headline accents, so the
+          sign-up stands apart from the night-sky hero and thesis band. */}
+      <section id="notify" style={{ scrollMarginTop: 90, background: BW.sky, color: BW.chalk50, padding: "clamp(64px, 9vw, 120px) clamp(20px, 5vw, 64px)", borderBottom: `1.5px solid ${BW.ink}`, position: "relative", overflow: "hidden" }}>
         <div style={{ maxWidth: 1240, margin: VS_ALIGN, position: "relative", zIndex: 2 }}>
 
           <Reveal kind="rise" delay={120} as="h2" style={{ fontFamily: BW.ffD, fontSize: "clamp(44px, 8vw, 88px)", fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 0.96, margin: "0 0 28px", color: BW.chalk50, maxWidth: "22ch" }}>
