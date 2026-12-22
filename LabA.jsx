@@ -13,22 +13,26 @@ function LabBench({ accent }) {
       status: /live|shipped/i.test(t.status || "") ? "Live" : /trial/i.test(t.status || "") ? "In trial" : "Concept",
       k: t.metric || "Stage",
       v: t.metricValue || (t.status === "concept" ? "Prototype" : ""),
-      poster: t.demo.video.poster,
+      // 6-second bench clip cut from the tool's demo recording (assets/lab/bench-<key>.mp4)
+      clip: `assets/lab/bench-${t.demo.video.src.split("/").pop().replace(/-(demo|concept)-v\d+\.mp4$/, "")}.mp4`,
+      poster: `assets/lab/bench-${t.demo.video.src.split("/").pop().replace(/-(demo|concept)-v\d+\.mp4$/, "")}-poster.jpg`,
     }));
   }, []);
   const [i, setI] = React.useState(0);
+  const reduce = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const next = React.useCallback(() => setI((n) => (n + 1) % items.length), [items.length]);
+  // Advance when the clip ends; a timer covers a clip that fails to play.
   React.useEffect(() => {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const id = setInterval(() => setI((n) => (n + 1) % items.length), 5200);
-    return () => clearInterval(id);
-  }, [items.length]);
+    if (reduce) return undefined;
+    const id = setTimeout(next, 7000);
+    return () => clearTimeout(id);
+  }, [i, reduce, next]);
   const cur = items[i];
   const pill = cur.status === "Live" ? accent : cur.status === "In trial" ? BW.brass : "rgba(244,236,218,0.55)";
   return (
     <div style={{ position: "relative", border: "1px solid rgba(244,236,218,0.16)", borderRadius: 14, background: "rgba(20,16,12,0.35)", padding: 14, boxShadow: `0 40px 80px -40px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,0,0,0.2) inset` }}>
       <style>{`
         @keyframes bdw-bench-pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
-        @keyframes bdw-bench-drift { from { transform: scale(1); } to { transform: scale(1.06); } }
         @keyframes bdw-bench-tick { from { transform: scaleX(0); } to { transform: scaleX(1); } }
         @media (prefers-reduced-motion: reduce) { .bdw-bench-anim { animation: none !important; } }
       `}</style>
@@ -43,10 +47,14 @@ function LabBench({ accent }) {
       {/* screen */}
       <div style={{ position: "relative", aspectRatio: "16 / 10.5", overflow: "hidden", borderRadius: 8, background: "#0C0A08", border: "1px solid rgba(244,236,218,0.08)" }}>
         {items.map((t, n) => (
-          <img key={t.poster} src={t.poster} alt="" aria-hidden={n !== i}
-            className={n === i ? "bdw-bench-anim" : undefined}
-            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "top left", transformOrigin: "0 0", opacity: n === i ? 1 : 0, transition: "opacity .9s ease", animation: n === i ? "bdw-bench-drift 5.4s ease-out forwards" : "none" }} />
+          <img key={t.poster} src={t.poster} alt="" aria-hidden
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "top left", opacity: n === i ? 1 : 0, transition: "opacity .7s ease" }} />
         ))}
+        {!reduce && (
+          <video key={cur.clip} src={cur.clip} poster={cur.poster} autoPlay muted playsInline preload="auto" aria-label={`${cur.name}, in use`}
+            onEnded={next}
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "top left" }} />
+        )}
         <div aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(12,10,8,0) 55%, rgba(12,10,8,0.55) 100%)", pointerEvents: "none" }} />
       </div>
       {/* caption */}
@@ -61,7 +69,7 @@ function LabBench({ accent }) {
       <div style={{ display: "grid", gridTemplateColumns: `repeat(${items.length}, 1fr)`, gap: 6, padding: "12px 4px 2px" }}>
         {items.map((t, n) => (
           <span key={n} style={{ height: 2, background: "rgba(244,236,218,0.14)", position: "relative", overflow: "hidden" }}>
-            {n === i && <span key={i} className="bdw-bench-anim" style={{ position: "absolute", inset: 0, background: accent, transformOrigin: "left", animation: "bdw-bench-tick 5.2s linear forwards" }} />}
+            {n === i && <span key={i} className="bdw-bench-anim" style={{ position: "absolute", inset: 0, background: accent, transformOrigin: "left", animation: "bdw-bench-tick 6s linear forwards" }} />}
             {n < i && <span style={{ position: "absolute", inset: 0, background: "rgba(244,236,218,0.4)" }} />}
           </span>
         ))}
@@ -108,7 +116,7 @@ function LabHero() {
         )}
         </div>
 
-        {/* The spine. Three beats. Keep the periods. */}
+        {/* The spine: one full sentence on how the Lab works. */}
         <div style={{ display: "grid", gridTemplateColumns: wide && !split ? "minmax(0, 1fr) minmax(0, 0.95fr)" : "1fr", gap: wide ? "clamp(40px, 5vw, 80px)" : 40, alignItems: "start", marginTop: split ? 56 : 44 }}>
           <div>
             <Reveal kind="wipeUp" delay={520} as="p" style={{ fontFamily: BW.ffD, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(24px, 3.4vw, 38px)", lineHeight: 1.18, letterSpacing: "-0.02em", color: italicColor, margin: 0, maxWidth: "28ch" }}>
