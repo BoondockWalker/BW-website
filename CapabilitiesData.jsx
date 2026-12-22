@@ -172,9 +172,9 @@ const BW_CAPABILITIES = {
 
   process: {
     eyebrow: "",
-    title: "There's no formula. There's a",
-    italic: "discipline.",
-    after: "We call it GUIDE.",
+    title: "There's no formula. There's a discipline. We call it",
+    italic: "GUIDE.",
+    after: "",
     standfirst: "Lots of design and marketing firms tout a 'proprietary' process — as if a great brand falls out of a flowchart. It doesn't. Our approach is less about process and more about discipline. Recognizing that all great brands are built on solid foundations. Taking the time to unearth the story — asking the right questions and looking in unconventional places for answers.",
     steps: [
       { n: "01", letter: "G", t: "Gather", sub: "Brand Discovery", body: "We use traditional and unconventional methods to collect and distill information — and work to gain a deeper understanding of your company's culture, values, and marketable differences.", deliverables: ["Stakeholder interviews", "Customer & sales-call review", "Competitive audit", "Insight memo"] },
