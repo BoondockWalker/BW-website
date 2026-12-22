@@ -188,7 +188,7 @@ const BW_LAB = {
     title: "Bring us a hypothesis.",
     italic: "We'll ship it.",
     after: "",
-    body: "Bring us a problem you think AI might help with. Within two weeks, for a fixed fee agreed up front, we'll build a working prototype, test it against a measure of success we set with you, and tell you plainly whether to keep going, change course or stop.",
+    body: "Start with a problem you think AI might help with. Within two weeks, for a fixed fee agreed up front, we'll build a working prototype, test it against a measure of success we set with you, and tell you plainly whether to keep going, change course or stop.",
   },
 };
 
