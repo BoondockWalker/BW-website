@@ -53,6 +53,7 @@ function CapGrowthLoop() {
           box-shadow: 0 0 0 4px rgba(20, 16, 12, 0.08);
           margin-left: -4px;
           pointer-events: none;
+          z-index: 3; /* above the panels: the lit panel's background was covering it */
         }
         @keyframes bdw-loop-runner {
           0%   { left: 0%;    background: #C44A2A; box-shadow: 0 0 0 4px rgba(196,74,42,0.14); }
