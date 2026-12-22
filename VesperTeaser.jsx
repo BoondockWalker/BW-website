@@ -64,7 +64,7 @@ function VesperNotifyForm() {
         </div>
         <p style={{ fontFamily: BW.ffSerif, fontSize: 17, lineHeight: 1.55, margin: "8px 0 0", color: "rgba(251,247,238,0.85)" }}>
           {state === "done"
-            ? "We'll write once, when Vesper opens. Nothing else in the meantime."
+            ? "We'll let you know the moment Vesper opens."
             : "Your email app should have opened with a note ready to send. Hit send and we'll add you to the list."}
         </p>
       </div>
@@ -85,7 +85,6 @@ function VesperNotifyForm() {
         </button>
       </div>
       {error && <p role="alert" style={{ fontFamily: BW.ffSerif, fontSize: 15, lineHeight: 1.5, color: BW.clay300, margin: "12px 0 0" }}>{error}</p>}
-      <p style={{ ...note, margin: "14px 0 0" }}>One email when Vesper opens. Nothing else.</p>
     </form>
   );
 }
