@@ -3,11 +3,11 @@
 
 const BW_LAB = {
   hero: {
-    eyebrow: "The Lab",
+    eyebrow: "",   // the headline already says "The Lab."
     title: "The Lab.",
     titleItalic: "A home for ideas that used to cost millions.",
     spine: "Our marketers and engineers work in the same room, so the person with the idea and the person building it are talking every day.",
-    standfirst: "An exploratory sandbox where we prototype the next thing for clients — applications that, until a year ago, would have taken a team of twenty and seven figures to build. Now a pair of us ships a working one in a fortnight.",
+    standfirst: "An exploratory sandbox where we prototype the next thing for clients — applications that, until a year ago, would have taken a team of twenty and seven figures to build. Now a pair of us ships a working one in two weeks.",
     facts: [
       { k: "Cadence", v: "Two-week experiments" },
       { k: "Engagement", v: "Fixed fee" },
@@ -45,7 +45,7 @@ const BW_LAB = {
     italic: "house rules.",
     standfirst: "Every Lab engagement runs the same way. Same shape, same shape of bill, same exit. The rules exist because the alternative — an open-ended pilot with no kill criterion — is how agencies waste a year of a client's budget proving nothing.",
     items: [
-      { n: "01", head: "Two-week timebox", body: "Every experiment ships, parks, or dies within a fortnight. Anything that wants longer becomes a production engagement with a different shape." },
+      { n: "01", head: "Two-week timebox", body: "Every experiment ships, parks, or dies within two weeks. Anything that wants longer becomes a production engagement with a different shape." },
       { n: "02", head: "Fixed fee, written up front", body: "We price the experiment, not the hours. If we underestimate, we eat it. The client never gets a surprise invoice from the Lab." },
       { n: "03", head: "Kill criteria, written before the build", body: "We agree what 'failed' looks like before we write a line of code. About half of our experiments hit that line. Saying so out loud is the price of the other half." },
       { n: "04", head: "The client owns the output", body: "Code, weights, prompts, dashboards. No vendor lock, no licensing trap, no 'platform fee' in year two. We hand off the keys when we hand off the work." },
