@@ -32,6 +32,8 @@ const BW_CAPABILITIES = {
         "Website Design + Development",
         { label: "Brand Agent", href: "brand-agent.html", note: "A team of AI specialists that knows your brand, built from your foundation." },
       ],
+      // Shown by "+ N more services" under the list above: only services not already listed there.
+      moreServices: ["Reputation & Review Management", "Pitch & Sales Decks"],
       example: { case: "O'Neil Digital Solutions", note: "Brand foundation, identity, sales collateral, website — across a near-decade engagement." },
       surface: "clay",
       objectImg: "assets/field-journal.png",
@@ -54,6 +56,8 @@ const BW_CAPABILITIES = {
         "Attribution & Reporting",
         "HubSpot Architecture",
       ],
+      // Shown by "+ N more services" under the list above: only services not already listed there.
+      moreServices: ["Thought Leadership & Editorial", "Short-Form Video", "Creator & Customer Stories", "Paid Social, Search & Creative", "Landing Page Optimization", "SEO & AI Search Visibility (AEO / GEO)"],
       example: { case: "AFIMAC", note: "Lifecycle engine for a long-cycle service — introducing CSTL to buyers who didn't know the category existed." },
       surface: "plum",
       objectImg: "assets/coffee-napkin-burg.png",
@@ -76,6 +80,8 @@ const BW_CAPABILITIES = {
         "Model Selection & Eval",
         { label: "Brand Agent extensions", href: "brand-agent.html#extend", note: "Additional platforms, role-specific variants, and integrations into your systems." },
       ],
+      // Shown by "+ N more services" under the list above: only services not already listed there.
+      moreServices: ["Internal AI Training", "Workflow Automation", "CRM Segmentation & Personalization", "AI-Assisted Research"],
       example: { case: "O'Neil — Communication Assessment", note: "An AI-powered assessment for health plans and financial services firms. Prospects rank their communication challenges and get a personalized executive report in minutes, and their answers go straight to O'Neil's sales team.", href: "case-oneil.html#tool-comms-audit" },
       surface: "forest",
       objectImg: "assets/brain.png",
