@@ -338,7 +338,7 @@ function CapPillarSection({ pillar, idx }) {
                   const href  = isObj ? sv.href  : null;
                   const note  = isObj ? sv.note  : null;
                   return (
-                    <li key={label} style={{ display: "flex", alignItems: "baseline", gap: 12, fontFamily: BW.ffSerif, fontSize: 16, color: s.text, paddingBottom: 10, borderBottom: `1px solid ${s.subtle}` }}>
+                    <li key={label} style={{ display: "flex", alignItems: "baseline", gap: 12, fontFamily: BW.ffSerif, fontSize: 16, color: s.text, lineHeight: 1.35, paddingBottom: 10, borderBottom: `1px solid ${s.subtle}` }}>
                       <span style={{ fontFamily: BW.ffM, fontSize: 10, color: s.accent, letterSpacing: "0.18em", fontWeight: 700, paddingTop: 2 }}>—</span>
                       <span>
                         {href ? (
