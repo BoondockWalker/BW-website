@@ -352,6 +352,7 @@ function CapPillarSection({ pillar, idx }) {
                   );
                 })}
               </Reveal>
+              <CapFullList pillar={pillar} s={s} isMobile={isMobile} />
             </div>
 
             {/* EXAMPLE / SEE IT — wipes up as a whole card */}
@@ -414,3 +415,40 @@ function CapPillars() {
 window.CapHero = CapHero;
 window.CapPillars = CapPillars;
 window.CapPillarSection = CapPillarSection;
+
+/* Full service list for one practice: the broad "What we ship" categories
+   stay in view; this opens in place to show every service we offer under
+   that practice (from BW_CAPABILITIES.catalog). */
+function CapFullList({ pillar, s, isMobile }) {
+  const col = ((BW_CAPABILITIES.catalog || {}).columns || []).find((c) => c.head === pillar.tag);
+  const [open, setOpen] = React.useState(false);
+  if (!col || !col.items || !col.items.length) return null;
+  const id = `full-list-${String(pillar.tag).toLowerCase()}`;
+  return (
+    <div style={{ marginTop: 18 }}>
+      <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}
+        style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "transparent", border: 0, padding: "6px 0", cursor: "pointer", fontFamily: BW.ffG, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 700, color: s.text }}>
+        <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 22, height: 22, borderRadius: "50%", border: `1px solid ${s.accent}`, color: s.accent, fontSize: 14, lineHeight: 1, transition: "transform .3s ease", transform: open ? "rotate(45deg)" : "none" }}>+</span>
+        {open ? `Hide the full list` : `See all ${col.items.length} ${pillar.tag} services`}
+      </button>
+      <div id={id} role="region" aria-label={`All ${pillar.tag} services`}
+        style={{ display: "grid", gridTemplateRows: open ? "1fr" : "0fr", transition: "grid-template-rows .45s cubic-bezier(.22,.61,.36,1)" }}>
+        <div style={{ overflow: "hidden" }}>
+          <ol style={{ listStyle: "none", margin: 0, padding: "16px 0 4px", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: "0 28px", visibility: open ? "visible" : "hidden" }}>
+            {col.items.map((it, j) => {
+              const isObj = typeof it === "object" && it !== null;
+              const label = isObj ? it.label : it;
+              const href = isObj ? it.href : null;
+              return (
+                <li key={label} style={{ display: "flex", alignItems: "baseline", gap: 12, padding: "9px 0", borderBottom: `1px solid ${s.subtle}`, fontFamily: BW.ffSerif, fontSize: 15, color: s.text, lineHeight: 1.4 }}>
+                  <span style={{ fontFamily: BW.ffM, fontSize: 10, color: s.accent, letterSpacing: "0.18em", fontWeight: 700, minWidth: 20 }}>{String(j + 1).padStart(2, "0")}</span>
+                  {href ? <a href={href} style={{ color: s.text, textDecoration: "none", borderBottom: `1px solid ${s.accent}`, paddingBottom: 1 }}>{label}</a> : label}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </div>
+    </div>
+  );
+}
