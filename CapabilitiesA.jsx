@@ -338,7 +338,7 @@ function CapPillarSection({ pillar, idx }) {
                   const href  = isObj ? sv.href  : null;
                   const note  = isObj ? sv.note  : null;
                   return (
-                    <li key={label} style={{ display: "flex", alignItems: "baseline", gap: 12, fontFamily: BW.ffSerif, fontSize: 16, color: s.text, paddingBottom: 10, borderBottom: `1px solid ${s.subtle}` }}>
+                    <li key={label} style={{ display: "flex", alignItems: "baseline", gap: 12, fontFamily: BW.ffSerif, fontSize: 16, color: s.text, lineHeight: 1.35, paddingBottom: 10, borderBottom: `1px solid ${s.subtle}` }}>
                       <span style={{ fontFamily: BW.ffM, fontSize: 10, color: s.accent, letterSpacing: "0.18em", fontWeight: 700, paddingTop: 2 }}>—</span>
                       <span>
                         {href ? (
@@ -352,7 +352,6 @@ function CapPillarSection({ pillar, idx }) {
                   );
                 })}
               </Reveal>
-              <CapFullList pillar={pillar} s={s} isMobile={isMobile} />
             </div>
 
             {/* EXAMPLE / SEE IT — wipes up as a whole card */}
@@ -415,35 +414,3 @@ function CapPillars() {
 window.CapHero = CapHero;
 window.CapPillars = CapPillars;
 window.CapPillarSection = CapPillarSection;
-
-/* "+ N more services": the broad "What we ship" list stays as it is, and this
-   reveals only the additional services (pillar.moreServices), continuing the
-   same list in the same style, so nothing appears twice. */
-function CapFullList({ pillar, s, isMobile }) {
-  const more = pillar.moreServices || [];
-  const [open, setOpen] = React.useState(false);
-  if (!more.length) return null;
-  const id = `more-services-${String(pillar.tag).toLowerCase()}`;
-  return (
-    <div>
-      <div id={id} role="region" aria-label={`More ${pillar.tag} services`}
-        style={{ display: "grid", gridTemplateRows: open ? "1fr" : "0fr", transition: "grid-template-rows .45s cubic-bezier(.22,.61,.36,1)" }}>
-        <div style={{ overflow: "hidden" }}>
-          <ul style={{ listStyle: "none", margin: 0, padding: "10px 0 0", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: "10px 28px", visibility: open ? "visible" : "hidden" }}>
-            {more.map((label) => (
-              <li key={label} style={{ display: "flex", alignItems: "baseline", gap: 12, fontFamily: BW.ffSerif, fontSize: 16, color: s.text, lineHeight: 1.35, paddingBottom: 10, borderBottom: `1px solid ${s.subtle}` }}>
-                <span style={{ fontFamily: BW.ffM, fontSize: 10, color: s.accent, letterSpacing: "0.18em", fontWeight: 700, paddingTop: 2 }}>—</span>
-                <span>{label}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}
-        style={{ marginTop: 16, display: "inline-flex", alignItems: "center", gap: 10, background: "transparent", border: 0, padding: "6px 0", cursor: "pointer", fontFamily: BW.ffG, fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", fontWeight: 700, color: s.text }}>
-        <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 22, height: 22, borderRadius: "50%", border: `1px solid ${s.accent}`, color: s.accent, fontSize: 14, lineHeight: 1, transition: "transform .3s ease", transform: open ? "rotate(45deg)" : "none" }}>+</span>
-        {open ? "Show fewer" : `${more.length} more ${pillar.tag} services`}
-      </button>
-    </div>
-  );
-}
