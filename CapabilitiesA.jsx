@@ -431,7 +431,7 @@ function CapFullList({ pillar, s, isMobile }) {
         <div style={{ overflow: "hidden" }}>
           <ul style={{ listStyle: "none", margin: 0, padding: "10px 0 0", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: "10px 28px", visibility: open ? "visible" : "hidden" }}>
             {more.map((label) => (
-              <li key={label} style={{ display: "flex", alignItems: "baseline", gap: 12, fontFamily: BW.ffSerif, fontSize: 16, color: s.text, paddingBottom: 10, borderBottom: `1px solid ${s.subtle}` }}>
+              <li key={label} style={{ display: "flex", alignItems: "baseline", gap: 12, fontFamily: BW.ffSerif, fontSize: 16, color: s.text, lineHeight: 1.35, paddingBottom: 10, borderBottom: `1px solid ${s.subtle}` }}>
                 <span style={{ fontFamily: BW.ffM, fontSize: 10, color: s.accent, letterSpacing: "0.18em", fontWeight: 700, paddingTop: 2 }}>—</span>
                 <span>{label}</span>
               </li>
